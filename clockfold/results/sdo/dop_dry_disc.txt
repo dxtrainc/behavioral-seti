@@ -1,0 +1,19 @@
+orbital-fit windows: t27
+orbital fit: 11 rotations, residual rms 2.25e+00 vs raw-detrended
+DRYRUN: every clock gets a random phase per UT day (null by construction)
+Dopplergram disc mean, orbital signal removed: 5744 frames; 783 tests counted; Bonferroni p < 1.28e-05; null p<0.01 0.89%
+  eq    k=279  period    2.26 h  p 2.05e-04  
+  core  k=237  period    2.94 h  p 4.06e-04  
+  carr  k=153  period    4.28 h  p 4.62e-04  
+  core  k= 77  period    9.06 h  p 3.40e-03  
+  carr  k=207  period    3.16 h  p 4.96e-03  
+  core  k=165  period    4.23 h  p 7.47e-03  
+leave-one-out calibration: 0/40 wrong clocks fire
+  injection 0.03 m/s square wave (before the orbital fit) at carr k=128 (5.1 h): recovered 0/10
+  injection 0.1 m/s square wave (before the orbital fit) at carr k=128 (5.1 h): recovered 10/10
+  injection 0.3 m/s square wave (before the orbital fit) at carr k=128 (5.1 h): recovered 10/10
+  injection 1 m/s square wave (before the orbital fit) at carr k=128 (5.1 h): recovered 10/10
+  injection 0.03 m/s square wave (before the orbital fit) at carr k=250 (2.6 h): recovered 0/10
+  injection 0.1 m/s square wave (before the orbital fit) at carr k=250 (2.6 h): recovered 10/10
+  injection 0.3 m/s square wave (before the orbital fit) at carr k=250 (2.6 h): recovered 10/10
+  injection 1 m/s square wave (before the orbital fit) at carr k=250 (2.6 h): recovered 10/10

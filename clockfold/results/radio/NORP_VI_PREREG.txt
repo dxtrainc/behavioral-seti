@@ -1,0 +1,32 @@
+PRE-REGISTRATION: clock searches on the circular-polarization fraction V/I of the Nobeyama Radio Polarimeters
+Written 2026-09-27, BEFORE any fold of V/I except the k = 1 carrier test (T4 of K1_STRUCTURE_PREREG.txt, null).
+
+QUESTION
+Polarization as a switch: a modulation of the Sun's circular polarization locked to a solar clock, with or without any
+change in total flux. Total flux (Stokes I) has been searched (fold_radio_norp_notch.txt, fold_norp_pmode.txt); V/I has
+not.
+
+DATA
+red/norp_YYYY.npz (reduce_norp.py): vfrac = mean Stokes V / mean Stokes I per 1-s bin at 1, 2, 3.75, 9.4 GHz, with the
+excursion flags of the reduction (bins flagged in I are not used). Units: fraction of the flux (dimensionless).
+
+SEARCH A (rotation clocks): exactly fold_radio.py with the amended day notch (+-2.5/27 c/d) and the 5-sigma clip, on
+1-minute means of V/I (>= 30 unflagged seconds), 1994-2026. Clocks Carrington (ephemeris), equatorial, interior; bits
+1.28-8 h; 40 wrong clocks, clock-independent line masks, leave-one-out calibration; Bonferroni at alpha = 0.01 over all
+counted tests of the four frequencies. Injection: a sinusoid in V/I at Carrington k = 128 (5.1 h), amplitudes
+1e-5, 3e-5, 1e-4, 3e-4 (fraction of the flux), cleaned by the same linear projection.
+
+SEARCH B (p-mode clock): exactly fold_norp_pmode.py on 10-s means of V/I (>= 5 unflagged seconds), 1996-2022: GOLF
+phase, bits k = 2..22 cycles, 0.25-d detrend, 5-sigma clip per 27-d window, 40 wrong clocks, line masks, the day
+notch at each test's nominal frequency, leave-one-out calibration, Bonferroni at alpha = 0.01. Injection at k = 4,
+amplitudes 1e-5, 3e-5, 1e-4.
+
+CALIBRATION RULE (both searches): if the leave-one-out calibration fires more than 1 of 40 times, the threshold is set
+from the wrong clocks (below the second-lowest wrong-clock minimum) and the failure is reported.
+
+WHAT WOULD COUNT
+A test past its threshold, in a calibrated search, that also reaches p < 1e-3 in each half of the record (A: split at
+2010-01-01; B: split at 2009-01-01), and that is not matched by a stronger signal at the same clock and bit in Stokes I
+(a polarization switch is the hypothesis; a flux signal was tested separately). Physics note stated in advance: V/I
+from active regions is slowly varying and sign-changing with polarity; it is not expected to lock to these clocks.
+Nothing here is edited after the first result; amendments are appended, dated, with the reason.

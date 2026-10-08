@@ -1,0 +1,31 @@
+Test 10: backend NumPy; 156045 minutes; antennas 14; used series per pol 4149 / 4163; dry=False
+  pol X folded (16305 s)
+  pol Y folded (35967 s)
+  block rot polX carr: fitted Gamma shape 3.0 from 43860 decoy sums (independent channels would give ~4149)
+  block rot polX eq: fitted Gamma shape 2.8 from 42126 decoy sums (independent channels would give ~4149)
+  block rot polX core: fitted Gamma shape 3.0 from 45700 decoy sums (independent channels would give ~4149)
+  block rot polX carrS: fitted Gamma shape 1.9 from 40698 decoy sums (independent channels would give ~4149)
+  block rot polX eqS: fitted Gamma shape 1.8 from 39270 decoy sums (independent channels would give ~4149)
+  block rot polX coreS: fitted Gamma shape 1.8 from 43248 decoy sums (independent channels would give ~4149)
+  block pm polX pmode: fitted Gamma shape 12.2 from 2464 decoy sums (independent channels would give ~4149)
+  block rot polY carr: fitted Gamma shape 2.9 from 43860 decoy sums (independent channels would give ~4163)
+  block rot polY eq: fitted Gamma shape 2.7 from 42126 decoy sums (independent channels would give ~4163)
+  block rot polY core: fitted Gamma shape 2.9 from 45700 decoy sums (independent channels would give ~4163)
+  block rot polY carrS: fitted Gamma shape 1.8 from 40698 decoy sums (independent channels would give ~4163)
+  block rot polY eqS: fitted Gamma shape 1.7 from 39270 decoy sums (independent channels would give ~4163)
+  block rot polY coreS: fitted Gamma shape 1.7 from 43248 decoy sums (independent channels would give ~4163)
+  block pm polY pmode: fitted Gamma shape 10.9 from 2464 decoy sums (independent channels would give ~4163)
+tests counted 3998; Bonferroni p < 2.50e-06; null check p<0.01 0.05%  p<1e-3 0.000%
+leave-one-out: 0/40 wrong clocks fire; lowest 4.0e-05, 1.1e-04, 3.3e-04
+  4.58e-03  pmode  polX k=   9  
+  6.72e-03  pmode  polY k=   9  
+  1.29e-02  pmode  polY k=  16  
+  1.58e-02  eq     polX k= 436  
+  2.02e-02  pmode  polX k=  16  
+  3.07e-02  eq     polY k= 436  
+  3.89e-02  pmode  polX k=  20  
+  4.41e-02  pmode  polY k=  20  
+  4.43e-02  carrS  polY k= 242  
+  4.61e-02  carr   polY k= 334  
+MASKED (Test 26): 0 true tests below the threshold removed by line masks; masked candidates: 0
+final threshold 2.50e-06; tests passing: 0; DONE 35969 s

@@ -1,0 +1,38 @@
+2026-10-06 13:14:45 T11 key 1305 clock pmode k=4 eps 1e-5 seed 2: p(XX, YY) = 3.54e-01 7.86e-01
+2026-10-06 13:15:00 T11 key 1305 clock pmode k=4 eps 1e-5 seed 1: p(XX, YY) = 4.29e-01 3.74e-01
+2026-10-06 13:15:24 T11 key 1305 clock pmode k=4 eps 1e-4 seed 1: p(XX, YY) = 4.14e-22 3.27e-25
+2026-10-06 14:15:02 T11 key 1305 clock pmode k=4 eps 1e-3 seed 1: p(XX, YY) = 0.00e+00 0.00e+00
+2026-10-06 14:15:50 T11 key 1305 clock pmode k=4 eps 1e-4 seed 2: p(XX, YY) = 6.24e-23 1.42e-23
+2026-10-06 14:16:09 T11 key 1305 clock pmode k=4 eps 1e-3 seed 2: p(XX, YY) = 0.00e+00 0.00e+00
+2026-10-06 15:11:48 T11 key 1305 clock carr k=128 eps 1e-4 seed 1: p(XX, YY) = 1.44e-02 7.77e-02
+2026-10-06 15:12:16 T11 key 1305 clock carr k=128 eps 1e-5 seed 1: p(XX, YY) = 1.15e-01 3.47e-01
+2026-10-06 15:14:03 T11 key 1305 clock carr k=128 eps 1e-5 seed 2: p(XX, YY) = 1.73e-01 4.45e-01
+2026-10-06 16:08:42 T11 key 1305 clock carr k=128 eps 1e-4 seed 2: p(XX, YY) = 8.49e-01 9.31e-01
+2026-10-06 16:09:08 T11 key 1305 clock carr k=128 eps 1e-3 seed 1: p(XX, YY) = 1.66e-39 2.89e-42
+2026-10-06 16:10:59 T11 key 1305 clock carr k=128 eps 1e-3 seed 2: p(XX, YY) = 3.76e-30 1.47e-36
+2026-10-06 17:10:16 T11 key 40 clock pmode k=4 eps 1e-4 seed 1: p(XX, YY) = 1.73e-03 3.42e-02
+2026-10-06 17:10:42 T11 key 40 clock pmode k=4 eps 1e-5 seed 2: p(XX, YY) = 8.26e-02 3.78e-02
+2026-10-06 17:11:49 T11 key 40 clock pmode k=4 eps 1e-5 seed 1: p(XX, YY) = 1.30e-01 1.01e-01
+2026-10-06 18:07:11 T11 key 40 clock pmode k=4 eps 1e-4 seed 2: p(XX, YY) = 2.08e-05 2.61e-06
+2026-10-06 18:07:40 T11 key 40 clock pmode k=4 eps 1e-3 seed 1: p(XX, YY) = 0.00e+00 0.00e+00
+2026-10-06 18:08:43 T11 key 40 clock pmode k=4 eps 1e-3 seed 2: p(XX, YY) = 0.00e+00 0.00e+00
+2026-10-06 19:04:16 T11 key 40 clock carr k=128 eps 1e-5 seed 2: p(XX, YY) = 5.01e-01 8.94e-02
+2026-10-06 19:05:03 T11 key 40 clock carr k=128 eps 1e-4 seed 1: p(XX, YY) = 4.19e-01 4.10e-02
+2026-10-06 19:06:56 T11 key 40 clock carr k=128 eps 1e-5 seed 1: p(XX, YY) = 4.74e-01 7.79e-02
+2026-10-06 20:03:22 T11 key 40 clock carr k=128 eps 1e-4 seed 2: p(XX, YY) = 7.36e-01 1.70e-01
+2026-10-06 20:06:51 T11 key 40 clock carr k=128 eps 1e-3 seed 2: p(XX, YY) = 7.01e-03 8.72e-03
+2026-10-06 20:08:18 T11 key 40 clock carr k=128 eps 1e-3 seed 1: p(XX, YY) = 3.91e-05 1.89e-08
+2026-10-06 20:08:18 T11_INJECT_DONE
+2026-10-07 07:43:33 T10 clock pmode k=4 eps 1e-5 seed 2: INJ pmode k=4: p(XX, YY) = 5.17e-01 3.89e-01
+2026-10-07 07:56:51 T10 clock pmode k=4 eps 1e-5 seed 1: INJ pmode k=4: p(XX, YY) = 5.17e-01 3.89e-01
+2026-10-07 08:08:45 T10 clock pmode k=4 eps 1e-4 seed 1: INJ pmode k=4: p(XX, YY) = 4.99e-01 3.78e-01
+2026-10-08 06:47:46 T10 clock pmode k=4 eps 1e-4 seed 2: INJ pmode k=4: p(XX, YY) = 4.98e-01 3.79e-01
+2026-10-08 06:56:50 T10 clock pmode k=4 eps 1e-3 seed 1: INJ pmode k=4: p(XX, YY) = 3.37e-08 1.11e-09
+2026-10-08 07:25:36 T10 clock pmode k=4 eps 1e-3 seed 2: INJ pmode k=4: p(XX, YY) = 2.65e-08 1.05e-09
+2026-10-08 07:46:12 T10 clock carr k=128 eps 1e-5 seed 1: INJ carr k=128: p(XX, YY) = 1.79e-01 2.63e-01
+2026-10-08 08:14:30 T10 clock carr k=128 eps 1e-5 seed 2: INJ carr k=128: p(XX, YY) = 1.79e-01 2.64e-01
+2026-10-08 08:52:27 T10 clock carr k=128 eps 1e-4 seed 1: INJ carr k=128: p(XX, YY) = 1.79e-01 2.63e-01
+2026-10-08 09:04:48 T10 clock carr k=128 eps 1e-4 seed 2: INJ carr k=128: p(XX, YY) = 1.79e-01 2.64e-01
+2026-10-08 09:34:45 T10 clock carr k=128 eps 1e-3 seed 1: INJ carr k=128: p(XX, YY) = 1.44e-01 2.13e-01
+2026-10-08 09:59:03 T10 clock carr k=128 eps 1e-3 seed 2: INJ carr k=128: p(XX, YY) = 1.47e-01 2.27e-01
+2026-10-08 09:59:03 T10_INJECT_DONE (12/12 logged)

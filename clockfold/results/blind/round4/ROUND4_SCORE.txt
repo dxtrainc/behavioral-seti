@@ -1,0 +1,21 @@
+BLIND ROUND 4 - SCORE (written 2026-10-03 11:51 EDT, after the PI ran unblind.py ~/blind/round4: commitment matches True; analyst report
+unchanged since sealing True; report sha256 49a5b850...bf775).
+TRUTH: B1 NoRP carrS k=239 (2.549 h), SINE 7.10e-4 (2.37 x sens at period), coincidence-prone; B2 HARPS-N contrast, eqS
+k=576 (61.17 min), SQUARE 1.245e-3 (4.15 x), coincidence-prone; B3 none; B4 AIA 1700 disc carrS k=465 (1.310 h), SQUARE
+8.00e-5 (2.54 x sens 3.14e-5 at period), placement "any" (coincidence-prone True).
+SCORE: B1 NULL -> MISS, EXEMPT (sine on a coincidence-prone harmonic, as registered). Sealed note named carrS k=239 exactly;
+          sine amplitude 6.8e-4 vs 7.10e-4 (-4%).
+       B2 CANDIDATE contrast eqS k=576 -> HIT (exact; square identified; 1.15e-3 vs 1.245e-3, -8%); routes: 1e3 rule AND
+          family rule.
+       B3 NULL -> correct.
+       B4 NULL -> MISS at 2.54 x sensitivity (square, not exempt) -> FAILURE of the registered rules. Sealed note named carrS
+          k=465 exactly (square amplitude 7.3e-5 vs 8.00e-5, -9%); a note is not the registered decision.
+       False alarms: none. Amendment 2 (sidelobes): not needed.
+ROUND 4 RESULT: FAILS (one non-exempt miss).
+WHY: B4 at p 1.0e-26 was masked by a wrong-clock line at nearly the same frequency that read even stronger (1.2e-34): for a
+uniform (sidereal) clock a signal is a fixed-frequency line, so a wrong-clock harmonic within a small fraction of a
+resolution element sees it as strongly as the true clock. The 1e3 rule cannot fire (line not weaker) and the family rule
+cannot act (3k = 1395 above k_max = 512). B1 failed the same way (exempt only because it was a sine). Gap: STRONG signals
+in the top third of the harmonic range with a near-exact wrong-clock coincidence.
+WHAT WORKED: period-scaled amplitudes were all detectable in the data (every injection reached p < 1e-26, both halves);
+the family rule again recovered a masked square wave with waveform and amplitude (B2); no false alarm.

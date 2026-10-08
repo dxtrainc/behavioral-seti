@@ -1,0 +1,17 @@
+PRE-REGISTRATION: blind injection test, round 9 (written 2026-10-03 18:00 EDT, before the PI generates the round-9 data)
+Purpose: test, blind, MASKED_CANDIDATE_PREREG Amendment 4 (the peak-frequency rule in single cells, multi-year records;
+registered 2026-10-03 17:53, sha256 4517dd43...), with B3 moved from HMI 2014 (1 yr) to HMI 2010-2025 (16 yr), where the
+rule can act. All other amendments in force.
+GENERATOR: ~/blind/make_blind9.py (sha256 in BLIND_TEST9_PREREG.sha256), run by the PI in their own terminal (OS entropy;
+ AES-256/PBKDF2 seal; commitment hash). Each data set independently: P(injection) = 0.8, amplitude log-uniform 2-5 x the
+ sensitivity at the injected period. B1 NoRP, B2 HARPS-N (one of four series), B4 AIA 1700 A disc 2010-2025: as round 5
+ (six clocks, weight 1/k, coincidence-prone with probability 0.5, square 0.8 / sine 0.2). B3 HMI |B| 2010-2025
+ (~/sdo/combhmiM_all.npz, identical to the registered cell data): always one cell at latitude -35..+35 deg, sidereal clock
+ (carrS, eqS, coreS), coincidence-prone harmonic with 3k above k = 300, sine or square 0.5 each; sensitivity curve
+ SENS_CURVES_RESULT4.txt (1e-2 at 2.2-10.7 h, 3e-2 at 15-20 h).
+ANALYST: ~/blind/blind_round9.sh: the frozen pipelines on the blinded files only (B3 disc and B3 cells on the 16-yr file,
+ FOLD_KMAX=300 as registered for HMI), then ~/blind/amend34_auto.py (Amendment 3 for B1, B2, B3 disc, B4; Amendment 4 for
+ masked B3 cell tests; tested on round 8). Decision rule as rounds 5-8 plus Amendment 4. Report sealed before unblinding.
+SCORING: hit / miss / false alarm as before. PASS if no false alarm and every injection is a hit, with the objective
+ exemption of round 6 (a masked injection with a masking line within 4 sigma of its harmonic, from the blinded pipeline
+ output) and no waveform exemption. Reported: which route found each hit, and whether Amendment 4 was needed for B3.

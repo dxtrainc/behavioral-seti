@@ -1,0 +1,24 @@
+p-mode polX: TRUE clock best p 1.6e-04 (bit k=11)
+p-mode polY: TRUE clock best p 7.0e-04 (bit k=1)
+p-mode wrong-clock counted tests below 1.58e-09: 0; clocks firing 0/40
+  firing scales: [] %;  all 40 scales: [-2.5, -2.48, -2.41, -2.4, -2.37, -2.35, -2.3, -1.98, -1.97, -1.96, -1.85, -1.7, -1.7, -1.65, -1.63, -1.55, -1.52, 1.53, 1.53, 1.58, 1.59, 1.66, 1.67, 1.7, 1.72, 1.74, 1.78, 1.81, 1.82, 1.84, 1.85, 1.93, 1.97, 2.05, 2.09, 2.09, 2.17, 2.19, 2.2, 2.4] %
+POST-HOC: counted wrong-clock tests below 1.58e-09: 71 (clocks firing: 7/40); resolution 0.0032 c/d
+clusters of firing frequencies (most wrong clocks first):
+  clocks  f (c/d)   period      span (c/d)        tests  keys  families  pols  clock families    min p
+       1   14.5851    98.7 min  14.5851-14.5851       4     3         1  XY    coreS             7.6e-11
+       1   14.6780    98.1 min  14.6780-14.6780       3     3         1  XY    coreS             6.4e-10
+       1   16.2043    88.9 min  16.2043-16.2043       8     8         3  X     carrS             3.3e-11
+       1   16.2863    88.4 min  16.2863-16.2863       3     3         1  X     coreS             1.1e-09
+       1   16.7189    86.1 min  16.7189-16.7189       6     6         2  X     eqS               2.2e-11
+       1   17.6133    81.8 min  17.6133-17.6133       1     1         1  X     eqS               1.5e-09
+       1   17.6318    81.7 min  17.6318-17.6318       8     8         2  X     carrS             4.6e-12
+       1   18.3829    78.3 min  18.3829-18.3829      38    35         6  XY    carrS             7.8e-12
+  ... 8 clusters in all
+true leading test carrS k=449: f 17.6911 c/d (81.4 min)
+  nearest cluster 17.6318 c/d: 18.5 resolution elements away, 1 clocks, pols X, min p 4.6e-12
+  nearest cluster 17.6133 c/d: 24.2 resolution elements away, 1 clocks, pols X, min p 1.5e-09
+  nearest cluster 18.3829 c/d: 215.4 resolution elements away, 1 clocks, pols XY, min p 7.8e-12
+clusters hit by >= 3 clocks: 0; frequencies []
+  distance to multiples of 1 c/d       : median nan cycles (0.25 = random)
+  distance to multiples of sidereal day: median nan cycles (0.25 = random)
+  distance to multiples of 1/2 c/d     : median nan cycles (0.25 = random)

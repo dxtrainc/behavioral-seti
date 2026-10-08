@@ -1,0 +1,17 @@
+BLIND ROUND 8 - SCORE (written 2026-10-03 17:42 EDT, after the PI ran unblind.py ~/blind/round8: commitment matches True; analyst report
+unchanged since sealing True; report sha256 95d033da...77d222).
+TRUTH: B1 NoRP eq k=241 (2.612 h), SQUARE 5.88e-4 (1.96 x sens), placement any; B2 HARPS-N FWHM eqS k=281 (125.4 min),
+SQUARE 0.0475 (1.58 x), coincidence-prone; B3 HMI 2014 CELL row 6 col 10 (lat +5, lon 105), core k=50 (13.95 h), SINE 0.199
+(1.99 x sens 0.1), placement any (coincidence-prone True); B4 AIA disc eqS k=129 (4.552 h), SQUARE 1.505e-4 (1.51 x),
+coincidence-prone.
+SCORE: B1 CANDIDATE eq k=241 -> HIT (exact, all four frequencies; square 5.1e-4 vs 5.88e-4, -13%); route 1e3.
+       B2 CANDIDATE FWHM eqS k=281 -> HIT (exact; square identified; 0.042 vs 0.0475, -11%); route family.
+       B3 NULL -> MISS. Cause (iii) as registered: a masked CELL test (core k=50, p 1.1e-17, masked by a line 1e16 stronger,
+          no odd harmonics) with no Amendment-3 cell implementation. The sealed note named the exact cell, clock and k.
+       B4 CANDIDATE eqS k=129 -> HIT (exact; square identified; 1.54e-4 vs 1.505e-4, +2%); route family.
+       False alarms: none.
+ROUND 8 RESULT: PASSES its registered criterion (no false alarm). MEASUREMENT: 3 of 4 injections at 1.5-2.0 x recovered;
+the miss is the stated single-cell limit, not the amplitude (the cell test reached p 1.1e-17, far past its threshold).
+NEAR-LIMIT RECORD, rounds 1-8 (injections below 2 x the quoted sensitivity): R1 B2 1.88 x hit; R2 B2 0.97 x hit, R2 B3 cell
+1.1 x miss, R2 B4 0.50 x hit; R8 B1 1.96 x hit, B2 1.58 x hit, B3 cell 1.99 x miss, B4 1.51 x hit -> 6 of 8 recovered; both
+misses are single HMI cells (round 2: a sine on a coincidence-prone harmonic; round 8: masked). Disc, radio and HARPS-N injections below 2 x: 6 of 6.

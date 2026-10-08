@@ -1,0 +1,142 @@
+PRE-REGISTRATION: key-family search for a natural spreading code across EOVSA's 451 radio channels (Test 11)
+Written and frozen 2026-09-28 (constants list extended at the user's request before freezing), while the 451-channel data are still being collected and before any of them has been folded or
+despread. The KEY SPACE, statistics, controls and decision rules are fixed here. Pre-processing details (per-channel
+drift removal, interference masks, antenna weighting) are fixed after a clock-free characterisation of the spectra and
+appended, dated, BEFORE any key is folded.
+
+PREMISE (game theory)
+A designer who wants a capable receiver to find a signal, but not a casual one, chooses a code from a small family that
+any mathematically literate civilisation would converge on (a focal point), defined in physical units rather than in any
+instrument's channels, carrying structure nature does not produce (primes, quadratic residues), and weak enough that
+only coherent despreading with the right key over long integrations reveals it. Finding it takes knowledge (the family),
+compute (enumerating keys) and data (integration time): the gate.
+
+AXIS AND UNITS
+Frequency in units of the hydrogen line, x = nu / nu_H, nu_H = 1420.405751768 MHz. EOVSA 1.1-18 GHz spans x ~ 0.8-12.7.
+A key is a weight function W(x); each EOVSA channel gets the mean of W over its own frequency range (from the file's
+channel frequencies and widths). Every key is made ZERO-SUM over the channels used (its mean over the band subtracted):
+broadband natural variations, including the p-mode carrier seen in total flux, cancel.
+Chip grids (for chip codes): chips of width w nu_H starting at x0 = 1, w in {1, 1/2, 1/4, 1/8} (octave halvings);
+a code of length L occupies x in [1, 1 + L w), which must fit below x = 12.7.
+
+KEY FAMILIES (enumerated in full by keys_enumerate() in the analysis code; counts at registration)
+ F1 Integer harmonics of H: +1 in a +-1/32 nu_H window at x = m, m = 1..12.                                       1 key
+ F2 Prime harmonics, m in {2,3,5,7,11}, all sign patterns up to a global sign.                                    16 keys
+ F3 Octaves, m in {1,2,4,8}.                                                                                      1 key
+ F4 Fibonacci, m in {1,2,3,5,8}.                                                                                  1 key
+ F5 Residue classes: harmonics m in 1..12 with m = r (mod q), q = 2..7, r = 0..q-1 (non-empty classes);
+    and the same restricted to primes.                                                                          ~54 keys
+ F6 LEGENDRE (quadratic-residue) sequences: chip i = +1 if i is a nonzero quadratic residue mod p, -1 if a non-residue,
+    0 for i = 0 (i = 0..p-1), for every prime p >= 5 that fits the chip grid, every cyclic shift, every chip width w.
+    (w = 1: p = 5, 7, 11; w = 1/2: p <= 23; w = 1/4: p <= 43; w = 1/8: p <= 89)                                 ~1352 keys
+ F7 Hydrogen radio recombination lines H n-alpha with nu in band: all n; prime n; n = r (mod q), q = 2, 3, 4.      ~10 keys
+ F8 Binary expansions of dimensionless constants, bits as +-1 chips (bit 1 -> +1, bit 0 -> -1), on each chip width,
+    first L bits of the fractional part (L = chips that fit), limited to the bits known reliably:
+      physics: 1/alpha = 137.035999084 (CODATA 2018; ~37 reliable bits; integer-part bits also used),
+               m_p/m_e = 1836.15267343 (CODATA 2018; ~40 bits; integer-part bits also used);
+      mathematics (computed to arbitrary precision with mpmath): pi, e, phi = (1+sqrt5)/2, sqrt2,
+               Euler-Mascheroni gamma, Apery zeta(3), omega (x e^x = 1);
+      from OEIS decimal expansions (A006890, A006891, A014715): Feigenbaum delta = 4.6692016..., Feigenbaum
+               alpha = 2.5029078..., Conway's constant lambda = 1.3035772...
+    Binary because it is the only base that is not a cultural choice.                              12 constants: ~56 keys
+ F11 Geometric combs: harmonics at x = c^k, integer k >= 0, inside the band, for c in {phi, sqrt2, e, pi, zeta(3),
+    Feigenbaum delta, Feigenbaum alpha, Conway lambda, 1/gamma, 1/omega}: the constant as a frequency RATIO rather
+    than a bit string.                                                                                            10 keys
+ F9 Prime-indicator chips: chip i = +1 if i is prime else -1, on each chip width.                                  4 keys
+ F10 Modular frequency hopping: the active harmonic in clock cycle N is m = (N mod p) + 1 (p prime, 2..13), or the
+    (N mod K)-th prime; clocks: p-mode cycle count, Carrington rotation number.                                  ~24 keys
+ Total ~1.5 x 10^3 keys (F6 Legendre 1352 of them).
+
+STATISTIC
+For each key: despread series s(t) = sum over channels of W_ch * y_ch(t), per antenna and polarization, where y_ch is the
+cleaned per-channel log power; antennas combined with inverse-variance weights (the code is the same at every antenna).
+F10 keys use time-dependent weights. Each s(t) is folded as in the earlier searches:
+  p-mode clock (GOLF phase): bits k = 2..22 (k = 1 reported, not counted), as fold_norp_pmode.py;
+  rotation clocks (Carrington ephemeris, equatorial, interior): bits 1.3-8 h, as fold_radio.py (day notch +-2.5/27 c/d).
+Per-test p from local off-harmonic decoys. Threshold: Bonferroni over (keys x counted tests) at alpha = 0.01.
+
+CONTROLS
+ Wrong keys: 2000 random zero-sum keys matched to the real families in number of active chips, chip widths and band
+ extent (random +-1 chips on the same grids; random harmonic subsets). They go through the identical pipeline; the
+ fraction of random keys whose best test crosses the threshold is the family-wise false-alarm rate (target <= 1/40 per
+ 40 keys, i.e. <= 2.5%). If exceeded, the threshold is set from the random keys (their 1st percentile of the minimum p).
+ Wrong clocks: 40 wrong-rate clocks on the leading real keys, as in every search.
+ Injection (BEFORE any per-channel cleaning): the code pattern of the leading key and of one Legendre key, keyed on and
+ off at p-mode k = 4 and at Carrington k = 128, amplitudes from 1e-5 to 1e-3 of the per-channel power.
+
+WHAT WOULD COUNT
+A key past the threshold that survives the random-key and wrong-clock controls, appears in both halves of the quarter
+(split 2019-05-16) at p < 1e-2, and in both polarizations with the same sign. Anything else: a null over the whole
+enumerated key space, with the measured sensitivity. Nothing here is edited after the first fold; amendments are
+appended, dated, with the reason.
+
+AMENDMENT 1, 2026-09-28, written BEFORE any 451-channel spectrum has been folded or despread (the Q2 2019 data are still
+being collected; no key of any family has been applied to any data). Added at the user's suggestion: the harmonic series
+sorted into its natural families, as musical theory sorts it. Everything else in this registration is unchanged.
+
+ F12 HARMONIC-SERIES FAMILIES. Fundamentals f0 = nu_H / q, q = 1..6 (hydrogen is then the q-th harmonic of f0, and the
+    series fills the band at spacing 1/q nu_H). Harmonic n sits at x = n/q; only harmonics inside the band of the channels
+    used count (EOVSA 1.1-18 GHz: x = 0.774-12.672). Each harmonic is a window of +-1/32 nu_H, as F1. Keys are made
+    zero-sum over the channels, as all keys.
+  F12a Octave families (odd part). Every n = 2^k m with m odd; the harmonics sharing m form one family (one musical
+       pitch class: m = 1 the fundamental, 3 the fifth, 5 the major third, 7 the natural seventh, ...). A key = +1 on
+       one family; families with >= 2 members in band.                                          q = 1..6: 66 keys
+  F12b Prime-limit families (smooth numbers): the harmonics whose largest prime factor is <= P, P in {3, 5, 7, 11}
+       (3-limit = Pythagorean, 5-limit = just intonation, 7-, 11-limit), nested; a set is used only if it differs from
+       the next smaller limit and from the whole series.                                        q = 1..6: 23 keys
+  F12c Timbres (canonical waveform spectra as weights on the harmonics in band): square wave, odd n only, weight 1/n;
+       sawtooth, all n, weight 1/n; triangle, odd n only, weight (-1)^((n-1)/2) / n^2. The square wave is the spectrum
+       of a carrier keyed on and off, so a keyed designer produces it without choosing to.       q = 1..6: 18 keys
+  F12d The plain harmonic series of each sub-fundamental (all n in band, +1).                   q = 2..6:  5 keys
+    Total before de-duplication 112 keys.
+  DE-DUPLICATION (applies to all families): after averaging each key over the channels, keys whose channel weight
+  vectors are identical up to a positive scale (e.g. the q = 2, m = 1 octave family is F3) are counted once, under the
+  lowest-numbered family. The counted total is reported. Registered total is now ~1.6 x 10^3 keys.
+  CONTROLS for F12: random harmonic subsets of the same q grid with the same number of members (F12a, F12b, F12d), and
+  the same weight values randomly permuted across the in-band harmonics of the same q grid (F12c), added to the 2000
+  random keys in the same proportion as F12 is of the whole key space. The Bonferroni count includes F12.
+  NOT INCLUDED, stated so it is not added later: the Sun's own p-mode frequencies as a key (the Sun puts natural power
+  there; that needs a separate test), culture-specific tunings (A = 440 Hz and its octaves, named scales and melodies),
+  and equal divisions of the octave (12, 41, 53).
+
+AMENDMENT 2, 2026-09-30 08:22 EDT, fixing the pre-processing from the clock-free characterisation (auto_char_Q2.npz / auto_char_Q2.txt,
+2026-09-30), BEFORE any key has been applied to any data. Also covers Test 10 (the incoherent 451-channel fold).
+DATA: EOVSA Q2 2019 per-antenna total power, 451 channels, 60-s means (q2_2019/auto): 5,547 solar scans, 50,461 spectra,
+92 days. (Other quarters, once downloaded, get their own run under this amendment.)
+ANTENNAS: 0-13. Excluded: 14 (27-m dish; 60-s noise 0.20 in log vs 0.002-0.004 for the 2.1-m dishes) and 15 (test
+input, 20% complete).
+CHANNELS: excluded everywhere: the 119 channels whose median interference score across antennas exceeds 1% (narrowband
+deviations from spectral neighbours, v3 detector; concentrated at 1.26-1.74 and 2.41-2.74 GHz); excluded per
+antenna/polarization: completeness < 0.5 or interference score > 1%. A key's weights are recomputed zero-sum over the
+channels actually used by each antenna/polarization.
+CLEANING, per antenna/polarization: y_ch = log power; subtract, minute by minute, the median over the used channels
+(common mode: broadband solar variation and gain/attenuator steps; zero-sum keys cancel it anyway, this protects the
+robust statistics); then per channel (a) rotation part: a quadratic per UT observing day removed (bits up to ~1 d
+survive; EOVSA_SCALEUP Correction 1 showed per-scan detrends destroy multi-hour bits), (b) p-mode part: a 1-h running
+mean removed; then each channel divided by its robust sigma over the quarter. Injections go into the raw log power,
+before all of this.
+DESPREADING: s(t) = sum_ch W_ch y_ch(t) per antenna/polarization; antennas combined with inverse-variance weights per key;
+XX and YY kept separate (the registered "both polarizations with the same sign" criterion).
+CLOCKS: the six rotation clocks of ERRATUM_CLOCKS_PREREG (Carrington, equatorial, interior; true-orbit synodic and
+sidereal), each with 40 wrong-rate clocks, bits 1.3-8 h (M = 2048 bins per cycle, as EOVSA Part R), and the p-mode clock
+(bits k = 2..22). The MASKED-CANDIDATE rule (Test 26) applies. Halves: interleaved even/odd UT days for the rotation clocks
+(each 45-d time half spans < 2 cycles), the 2019-05-16 split for the p-mode clock.
+TEST 10 (incoherent): same cleaning; statistic at each clock harmonic = sum over used channels of the per-channel decoy
+ratio r_ch, per antenna/polarization, combined over antennas, null Gamma(N_channels), thresholds as the other searches.
+COMPUTE: on hercules' RTX A5000 with CuPy (<= 3 GB of GPU memory; the production dxtra-node container is not touched),
+identical mathematics; the GPU code is validated against a CPU reference on a subset before use.
+DRY RUN: every part is first run with a random clock phase per UT day (a genuine null), then the registered run.
+
+AMENDMENT 3 (Test 10 only), 2026-09-30 11:34 EDT, after the Test 10 DRY RUN (random clock phase per observing day, a null) and before
+any registered Test 10 statistic. The registered null for the channel-summed ratio, Gamma(N_channels), assumes the ~4,100
+per-channel ratios per polarization are independent; they are strongly correlated (adjacent channels, and the same
+channel on 14 antennas), so the sum's variance far exceeds N: the dry run returned p ~ 1e-85 with no signal, 35/40 wrong
+clocks fired, the line masks removed almost every rotation test (212 counted), and the empirical rule set the threshold to
+0. As registered, Test 10 cannot pass or fail anything.
+Changed: the null is taken from the data. At every decoy frequency the SAME channel-summed statistic is computed (each
+channel's power there divided by that channel's decoy mean, summed over channels and antennas); per polarization and clock
+(and wrong-clock scale), a Gamma distribution is fitted to the pooled decoy sums by matching their mean and variance
+(Satterthwaite), and p = its upper tail at the harmonic's sum. Correlations between channels are thereby included.
+Also corrected (an implementation error, not a design change): the p-mode fundamental (k = 1) is reported, not counted,
+as registered. Everything else (masks, wrong clocks, empirical rule, masked-candidate rule, halves) is unchanged. The dry
+run is repeated before the registered run.

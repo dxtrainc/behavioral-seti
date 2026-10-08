@@ -1,0 +1,21 @@
+CLIPPED AIA 1700 A DISC CLOCK SEARCH 2010-2025 - RESULT of CLIPPED_AIA_PREREG.txt (sha d9bcf9d6...), written 2026-10-03 21:20 EDT
+DRY (DRYRUN=1): null 1.00%, 1/40 wrong clocks fire -> gate passed.
+REGISTERED:
+orbital-fit windows: t27
+orbital fit: 212 rotations, residual rms 8.19e-03 vs raw-detrended
+CLIP: samples replaced by the window median: 10-d branch 2013, 1-d branch 8393 of 667778
+disc, 16 yr, orbital signal removed: 667778 frames; 2703 tests counted; Bonferroni p < 3.70e-06; null p<0.01 1.15%
+  carrS k= 16  period   38.07 h  p 3.21e-04  
+  coreS k=265  period    2.44 h  p 4.47e-04  
+  core  k=183  period    3.81 h  p 5.59e-04  
+  core  k=274  period    2.55 h  p 6.85e-04  
+  core  k=199  period    3.50 h  p 1.11e-03  
+  core  k=195  period    3.58 h  p 1.19e-03  
+leave-one-out calibration: 1/40 wrong clocks fire
+MASKED (Test 26): 0 true tests below the threshold (3.7e-06) were removed by the line mask; masked candidates (>= 1e3 stronger than the masking line): 0; wrong-clock minima (lowest 3) 4.9e-11, 1.9e-05, 2.4e-05
+DECISION: no counted test past 3.70e-6 (best 3.2e-4), no masked test -> NULL.
+SENSITIVITY (all 10 trials, through the clip): registered injections carr/eq/eqS at 5.1 h: 1e-5 (unclipped run: 1e-4).
+Sweep (Carrington): 1.28-4.20 h 1e-5; 7.61-13.64 h 3e-5; 27.28 h 1e-4; 46.76-81.83 h 3e-4 (unclipped SENS_CURVES: 3e-5 at 1.28 h, 1e-4 at 2.3-27 h, 3e-4 at 47-82 h).
+f2ea3e202ec1318f63766915ca15fd6ba67681a41c31ae7f976c4f113a1bd385  clip_aia_dry.txt
+597d1d841c6d9bce193ba029ec89793f9117999add8955149f831eaecac6280f  clip_aia_reg.txt
+6451425a1ec89af67cb86cf1449162d747db02c5dc2fe0b1671d7350739ba370  clip_aia_sweep.txt

@@ -1,0 +1,49 @@
+[R] series per band [56, 54, 28, 26]; 19945401 60-s bins
+[R] series usable per clock (>= 2 cycles): carr 164/164, eq 164/164, core 164/164, carrS 164/164, eqS 164/164, coreS 164/164
+[R] calibration  2.98: 77295 pooled wrong-clock tests, p10 5.5e-04, tail slope 1.357, q(1e-2) 1.00e-02, q(1e-4) 1.00e-04, q(1.1e-6) 1.10e-06
+[R] calibration  5.51: 77096 pooled wrong-clock tests, p10 1.5e-04, tail slope 0.980, q(1e-2) 1.00e-02, q(1e-4) 1.00e-04, q(1.1e-6) 1.10e-06
+[R] calibration  9.49: 77436 pooled wrong-clock tests, p10 2.3e-04, tail slope 1.073, q(1e-2) 1.00e-02, q(1e-4) 1.00e-04, q(1.1e-6) 1.10e-06
+[R] calibration 15.50: 76806 pooled wrong-clock tests, p10 1.7e-04, tail slope 1.002, q(1e-2) 1.00e-02, q(1e-4) 1.00e-04, q(1.1e-6) 1.10e-06
+[R] calibration   all: 77057 pooled wrong-clock tests, p10 2.2e-04, tail slope 0.984, q(1e-2) 1.00e-02, q(1e-4) 1.00e-04, q(1.1e-6) 1.10e-06
+[R] tests counted 9710; Bonferroni p < 1.0e-06; CALIBRATED null check p<0.01 0.70%  p<1e-3 0.031%  (nominal 0.70% / 0.031%)
+    calibrated null check  2.98: 1942 tests, p<0.01 0.57%  p<1e-3 0.051%
+    calibrated null check  5.51: 1940 tests, p<0.01 0.88%  p<1e-3 0.052%
+    calibrated null check  9.49: 1947 tests, p<0.01 0.67%  p<1e-3 0.000%
+    calibrated null check 15.50: 1937 tests, p<0.01 0.72%  p<1e-3 0.000%
+    calibrated null check   all: 1944 tests, p<0.01 0.67%  p<1e-3 0.051%
+     5.51 GHz core k=451 period 1.55 h  p 1.5e-04 (nominal 1.5e-04)  
+      all GHz core k=450 period 1.55 h  p 6.2e-04 (nominal 6.2e-04)  
+     2.98 GHz coreS k=177 period 3.65 h  p 8.2e-04 (nominal 8.2e-04)  
+     5.51 GHz eq   k=380 period 1.66 h  p 1.3e-03 (nominal 1.3e-03)  
+    15.50 GHz carrS k=136 period 4.48 h  p 1.3e-03 (nominal 1.3e-03)  
+      all GHz core k=304 period 2.29 h  p 1.6e-03 (nominal 1.6e-03)  
+[R] leave-one-out calibration (calibrated scale): 0/40 wrong clocks fire; lowest 1.8e-06, 1.7e-05, 1.9e-05
+[R] MASKED (Test 26): 0 true tests below the threshold (1.0e-06) removed by the line mask; masked candidates: 0
+[R] leading 5.51 GHz core k=451, even UT days: p 2.8e-07 (nominal; calibration is full-span)
+[R] leading 5.51 GHz core k=451, odd UT days: p 3.0e-02 (nominal; calibration is full-span)
+[R] injection carr k=128 (5.1 h) 0.1 ps: 2.98:3/3, 5.51:3/3, 9.49:3/3, 15.50:3/3, all:3/3
+[R] injection carr k=128 (5.1 h) 0.3 ps: 2.98:3/3, 5.51:3/3, 9.49:3/3, 15.50:3/3, all:3/3
+[R] injection carr k=128 (5.1 h) 1.0 ps: 2.98:3/3, 5.51:3/3, 9.49:3/3, 15.50:3/3, all:3/3
+[R] injection carr k=128 (5.1 h) 3.0 ps: 2.98:3/3, 5.51:3/3, 9.49:3/3, 15.50:3/3, all:3/3
+[R] injection eq k=123 (5.1 h) 0.1 ps: 2.98:3/3, 5.51:3/3, 9.49:3/3, 15.50:3/3, all:3/3
+[R] injection eq k=123 (5.1 h) 0.3 ps: 2.98:3/3, 5.51:3/3, 9.49:3/3, 15.50:3/3, all:3/3
+[R] injection eq k=123 (5.1 h) 1.0 ps: 2.98:3/3, 5.51:3/3, 9.49:3/3, 15.50:3/3, all:3/3
+[R] injection eq k=123 (5.1 h) 3.0 ps: 2.98:3/3, 5.51:3/3, 9.49:3/3, 15.50:3/3, all:3/3
+[R] injection core k=137 (5.1 h) 0.1 ps: 2.98:3/3, 5.51:3/3, 9.49:3/3, 15.50:3/3, all:3/3
+[R] injection core k=137 (5.1 h) 0.3 ps: 2.98:3/3, 5.51:3/3, 9.49:3/3, 15.50:3/3, all:3/3
+[R] injection core k=137 (5.1 h) 1.0 ps: 2.98:3/3, 5.51:3/3, 9.49:3/3, 15.50:3/3, all:3/3
+[R] injection core k=137 (5.1 h) 3.0 ps: 2.98:3/3, 5.51:3/3, 9.49:3/3, 15.50:3/3, all:3/3
+[R] injection carrS k=119 (5.1 h) 0.1 ps: 2.98:3/3, 5.51:3/3, 9.49:3/3, 15.50:3/3, all:3/3
+[R] injection carrS k=119 (5.1 h) 0.3 ps: 2.98:3/3, 5.51:3/3, 9.49:3/3, 15.50:3/3, all:3/3
+[R] injection carrS k=119 (5.1 h) 1.0 ps: 2.98:3/3, 5.51:3/3, 9.49:3/3, 15.50:3/3, all:3/3
+[R] injection carrS k=119 (5.1 h) 3.0 ps: 2.98:3/3, 5.51:3/3, 9.49:3/3, 15.50:3/3, all:3/3
+[R] injection eqS k=115 (5.1 h) 0.1 ps: 2.98:3/3, 5.51:3/3, 9.49:3/3, 15.50:3/3, all:3/3
+[R] injection eqS k=115 (5.1 h) 0.3 ps: 2.98:3/3, 5.51:3/3, 9.49:3/3, 15.50:3/3, all:3/3
+[R] injection eqS k=115 (5.1 h) 1.0 ps: 2.98:3/3, 5.51:3/3, 9.49:3/3, 15.50:3/3, all:3/3
+[R] injection eqS k=115 (5.1 h) 3.0 ps: 2.98:3/3, 5.51:3/3, 9.49:3/3, 15.50:3/3, all:3/3
+[R] injection coreS k=127 (5.1 h) 0.1 ps: 2.98:3/3, 5.51:3/3, 9.49:3/3, 15.50:3/3, all:3/3
+[R] injection coreS k=127 (5.1 h) 0.3 ps: 2.98:3/3, 5.51:3/3, 9.49:3/3, 15.50:3/3, all:3/3
+[R] injection coreS k=127 (5.1 h) 1.0 ps: 2.98:3/3, 5.51:3/3, 9.49:3/3, 15.50:3/3, all:3/3
+[R] injection coreS k=127 (5.1 h) 3.0 ps: 2.98:3/3, 5.51:3/3, 9.49:3/3, 15.50:3/3, all:3/3
+[R] done 6648 s
+DONE

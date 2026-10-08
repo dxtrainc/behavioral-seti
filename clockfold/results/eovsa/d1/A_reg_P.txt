@@ -1,0 +1,39 @@
+[P] 17219 solar scans; series per band [56, 54, 28, 26]; 19945401 60-s bins
+[P] 5000 slides (15957 s); true-clock coverage per series min 0.99 median 1.00 (slides need >= 0.80)
+   9.49 GHz k=2  S/E  1.85  rank p 1.1e-02  
+   5.51 GHz k=2  S/E  1.54  rank p 1.7e-02  
+    all GHz k=2  S/E  1.43  rank p 2.6e-02  
+   2.98 GHz k=2  S/E  1.38  rank p 4.1e-02  
+  15.50 GHz k=3  S/E  1.55  rank p 4.4e-02  
+   5.51 GHz k=3  S/E  1.26  rank p 9.6e-02  
+    all GHz k=3  S/E  1.16  rank p 1.4e-01  
+  15.50 GHz k=6  S/E  1.26  rank p 1.4e-01  
+  15.50 GHz k=4  S/E  1.25  rank p 1.5e-01  
+   2.98 GHz k=6  S/E  1.14  rank p 2.0e-01  
+    all GHz k=6  S/E  1.05  rank p 3.0e-01  
+    all GHz k=4  S/E  1.04  rank p 3.4e-01  
+   5.51 GHz k=4  S/E  1.06  rank p 3.4e-01  
+   9.49 GHz k=6  S/E  1.05  rank p 3.7e-01  
+   2.98 GHz k=3  S/E  1.04  rank p 3.8e-01  
+   9.49 GHz k=4  S/E  1.00  rank p 4.7e-01  
+   2.98 GHz k=4  S/E  0.95  rank p 5.9e-01  
+   2.98 GHz k=5  S/E  0.94  rank p 6.1e-01  
+  15.50 GHz k=2  S/E  0.85  rank p 6.2e-01  
+   5.51 GHz k=5  S/E  0.92  rank p 6.6e-01  
+   9.49 GHz k=3  S/E  0.84  rank p 6.9e-01  
+   9.49 GHz k=5  S/E  0.87  rank p 7.0e-01  
+   5.51 GHz k=6  S/E  0.87  rank p 7.4e-01  
+  15.50 GHz k=5  S/E  0.84  rank p 7.5e-01  
+    all GHz k=5  S/E  0.90  rank p 7.8e-01  
+  k=1 (not counted): 2.98 1.97e-01, 5.51 4.17e-01, 9.49 6.21e-01, 15.50 7.34e-02, all 1.93e-01
+  leading ('9.49', 2): halves rank p 3.4e-02 (Apr 1-May 15), 2.4e-01 (May 16-Jun 30)
+  noise-subtracted amplitude per band (ps): 3.0 GHz 0.051, 5.5 GHz 0.049, 9.5 GHz 0.029, 15.5 GHz 0.011
+  [P] injection k=4 0.03 ps: 2.98:0/5, 5.51:0/5, 9.49:2/5, 15.50:5/5, all:5/5
+  [P] injection k=4 0.10 ps: 2.98:5/5, 5.51:5/5, 9.49:5/5, 15.50:5/5, all:5/5
+  [P] injection k=4 0.30 ps: 2.98:5/5, 5.51:5/5, 9.49:5/5, 15.50:5/5, all:5/5
+  [P] injection k=4 1.00 ps: 2.98:5/5, 5.51:5/5, 9.49:5/5, 15.50:5/5, all:5/5
+  [P] injection k=2 0.03 ps: 2.98:2/5, 5.51:5/5, 9.49:5/5, 15.50:5/5, all:5/5
+  [P] injection k=2 0.10 ps: 2.98:5/5, 5.51:5/5, 9.49:5/5, 15.50:5/5, all:5/5
+  [P] injection k=2 0.30 ps: 2.98:5/5, 5.51:5/5, 9.49:5/5, 15.50:5/5, all:5/5
+  [P] injection k=2 1.00 ps: 2.98:5/5, 5.51:5/5, 9.49:5/5, 15.50:5/5, all:5/5
+DONE

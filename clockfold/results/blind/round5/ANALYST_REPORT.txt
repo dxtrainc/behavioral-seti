@@ -1,0 +1,31 @@
+BLIND ROUND 5 - ANALYST REPORT (BLIND_TEST5_PREREG.txt), sealed 2026-10-03 13:26 EDT BEFORE unblinding.
+Commitment: d0ae03e9631387708ac6516e101b08992a9268d6f20f7ac6944d711783f0b9f2 (2026-10-03T13:09:45).
+Analysis: ~/blind/blind_round5.sh (frozen pipelines + amend3_auto.py; checksums OK) on the blinded files only; candidate
+checks (halves, amplitude) on the blinded files only: analysis/B1_checks.txt, B2_checks.txt, B3_disc_checks.txt.
+Process note: the disc check script (fold_disc16_checks5_B3.py, from round 3's) used the 1-d detrend for halves and
+amplitude at every period; it was corrected to the pipeline's own branch (10-d for periods > 1 d) before its output was
+read. The registered decision does not depend on it (the candidate passes halves either way).
+
+REGISTERED DECISIONS
+B1 NoRP:      CANDIDATE coreS k=247 (2.6154 h, 9.17654 c/d). Masked at all four frequencies (p 7.0e-74 / 3.5e-73 /
+              1.5e-53 / 1.3e-75; final threshold 4.0e-14, empirical) and reported by the 1e3 rule at each. Halves pass at
+              every frequency (1e-34 .. 1e-63). Amplitude |z| 7.7-8.0e-4 of the flux (sine 7.8e-4, or square 6.2e-4);
+              waveform not determinable (3k = 741 > 511). Phase -0.47 cyc at all four frequencies.
+              SIDELOBE (Amendment 2): eqS k=249 (10.17649 c/d) lies +0.99995 c/d from the parent (1 c/d within 2/span),
+              p 1e-17 .. 1e-25 >= 1e6 x the parent's p -> reported as the parent's daily sidelobe, including the counted
+              3750 MHz test past the threshold (p 9.2e-17). Not a separate candidate.
+B2 HARPS-N:   CANDIDATE series 1 (CCF contrast), eq k=1351 (0.4659 h, 51.5159 c/d), p 8.2e-66, masked (line 2.8e-60) and
+              reported by the 1e3 rule; halves 2.4e-57 / 5.8e-57. Amplitude |z| 8.9e-4 (% of continuum; sine 8.9e-4 or
+              square 7.0e-4); waveform not determinable (3k out of range). Phase +0.25 cyc.
+B3 HMI 2014:  CANDIDATE DISC eqS k=12 (48.936 h, 0.49043 c/d), p 8.9e-142 (final threshold 5.4e-42, empirical: 29/40
+              wrong clocks fire on it), masked and reported by the 1e3 rule AND the family rule (3k 1.9e-113, 5k 1.1e-89,
+              7k 5.8e-62). Halves 2.2e-107 / 8.7e-63. Waveform SQUARE (3rd harmonic 0.41, 5th 0.18 of the fundamental).
+              Amplitude: square 0.109 of the disc mean |B| (fundamental |z| 0.139). Phase +0.30 cyc.
+              Family members, reported with the parent: eqS k=36, 60, 84, 108, 132 (3rd-11th harmonics); coreS k=66 lies
+              at the frequency of the 5th harmonic (2.45203 vs 2.45215 c/d) and is that line seen on another clock.
+              carrS k=112 (masked; 0.36 res from the 9th harmonic): Amendment 3 rejects it (peak +0.35 res from its own
+              harmonic) -> leakage, not a candidate. carrS k=258 (p 2.7e-25) is above the final threshold.
+              Cells: no test past 1.31e-8; no masked test.
+B4 AIA disc:  NULL. No counted test past 3.7e-6 (0/40 firing); best 4.2e-4; no masked test.
+Amendment 3 (peak rule) produced no candidate this round: every masked signal was already reported by the 1e3 or family
+rule; it rejected one leakage test (B3 carrS k=112).

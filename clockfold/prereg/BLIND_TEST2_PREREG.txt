@@ -1,0 +1,25 @@
+PRE-REGISTRATION: blind injection test, round 2 (written 2026-10-02 14:01 EDT, before the PI generates the round-2 data)
+Purpose: test the amended masked-candidate rule (MASKED_CANDIDATE_PREREG Amendment 1, harmonic family) where round 1 failed
+(self-masking at coincident harmonics), on a short and a long record, with square waves AND sinusoids.
+GENERATOR: ~/blind/make_blind2.py, run by the PI in their own terminal (OS entropy; AES-256/PBKDF2 seal; commitment hash).
+ Datasets: B1 NoRP 1-min (all four frequencies, fractional); B2 HARPS-N (one of four series, native units); B3 HMI |B| 2014
+ (disc, fractional, or one cell at -35..+35 deg, additive in log); B4 AIA 1700 A disc 2010-2025 (fractional).
+ Each independently: P(injection) = 0.7; clock uniform among the six rotation clocks; harmonic inside the pipeline's tested
+ range, outside the day/orbit notches, and with probability 0.5 chosen among COINCIDENCE-PRONE harmonics (a wrong-clock
+ harmonic within 0.25 / span of the true frequency), else uniform; waveform square (0.7) or sine (0.3); amplitude
+ log-uniform 0.5-5 x the dataset's measured sensitivity (B1 3e-4; B2 3e-4, 0.1, 0.03, 0.03; B3 disc 3e-3, cell 3e-2; B4 1e-4).
+ANALYST: reads only the blinded files; runs the registered pipelines in their family-rule copies, built and validated
+ BEFORE this registration (~/blind/fold_{radio,harps,disc16,fine}_family.py: identical, plus a listing of every masked test
+ below the threshold with its 3k, 5k, 7k p-values; validation on round 1 B3 flagged Carrington k = 42 as the only family
+ candidate: round1/VALIDATION_family_rule_B3.txt). Settings as the audited runs: B1 fold_radio (4 procs); B2 fold_harps;
+ B3 fold_disc16 (FOLD_KMAX=300) and fold_fine (FOLD_KMAX=300); B4 fold_disc16 (KMAX 512).
+ Decision per dataset: CANDIDATE if a counted test passes the search's final threshold, or a masked test is a masked
+ candidate (10^3 rule) or a family candidate (Amendment 1), and the search's registered criteria are met (halves for all;
+ sites for NoRP; geometry for cells); else NULL. The report (clock, harmonic, period, series/cell/target, amplitude estimate,
+ criteria) is written to round2/ANALYST_REPORT.txt, its sha256 recorded and the file set read-only BEFORE unblinding.
+SCORING (after the PI runs unblind.py ~/blind/round2): hit = CANDIDATE at the injected frequency (+-2 resolution elements);
+ miss = NULL for an injected dataset; false alarm = a CANDIDATE where nothing was injected or at another frequency.
+ PASS if: no false alarm; every SQUARE-wave injection at >= 2 x sensitivity is a hit (coincidence-prone or not); every SINE
+ injection at >= 2 x sensitivity on a NON-coincidence-prone harmonic is a hit. Sine injections on coincidence-prone harmonics
+ are scored and reported but exempt (the family rule cannot rescue a sinusoid; this measures that known limitation).
+ Every outcome is reported, including a failure.

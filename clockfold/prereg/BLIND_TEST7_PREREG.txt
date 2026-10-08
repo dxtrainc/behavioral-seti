@@ -1,0 +1,20 @@
+PRE-REGISTRATION: blind injection test, round 7 (written 2026-10-03 15:20 EDT, before the PI generates the round-7 data)
+Purpose: a general check with every amendment in force (MASKED_CANDIDATE_PREREG Amendments 1-3, sha256 2bf312bd...), back to
+the full mix of placements after the targeted rounds 5-6, with (a) amplitudes reaching down to the stated sensitivity, to
+measure detection near the limit, and (b) more empty data sets, for false alarms.
+GENERATOR: ~/blind/make_blind7.py (= make_blind5.py with P(injection) 0.7 and amplitudes 1-5 x; sha256 in
+ BLIND_TEST7_PREREG.sha256), run by the PI in their own terminal (OS entropy; AES-256/PBKDF2 seal; commitment hash).
+ Datasets: B1 NoRP; B2 HARPS-N (one of four series); B3 HMI |B| 2014 (disc or one cell, 50/50); B4 AIA 1700 A disc
+ 2010-2025. Each independently: P(injection) = 0.7; any of the six rotation clocks; harmonic outside the notches, weight 1/k
+ (about log-uniform in period), coincidence-prone with probability 0.5; square 0.8 / sine 0.2; amplitude log-uniform 1-5 x
+ the sensitivity at the injected period (measured curves).
+ANALYST: ~/blind/blind_round7.sh = round 5's script (frozen pipelines + amend3_auto.py, checksums unchanged) on the blinded
+ files only; decision rule exactly as rounds 5-6 (counted / 1e3 / family / peak candidate with halves etc.; sidelobes by
+ Amendment 2). Report sealed (round7/ANALYST_REPORT.txt + sha256) before unblinding.
+SCORING: hit = CANDIDATE at the injected frequency (+-2 resolution elements); miss = NULL for an injected data set; false
+ alarm = a CANDIDATE where nothing was injected or at another frequency (a reported sidelobe is not a candidate).
+ PASS if no false alarm and every injection at >= 2 x the period-scaled sensitivity is a hit, with the objective exemption
+ of round 6 (a masked injection with a masking line within 4 sigma of its harmonic) and no waveform exemption for disc,
+ radio or HARPS-N injections; a masked CELL injection (no Amendment 3 implementation) that only the 1e3 or family rule
+ could report is listed separately and does not decide the round. Injections at 1-2 x are scored and reported but do not
+ decide the round (expected recovery there is partial by construction: "sensitivity" = recovered in every trial).

@@ -1,0 +1,45 @@
+PRE-REGISTRATION: ROTATION-RATE SCAN (D11) (written 2026-10-03 18:40 EDT, before the scan has been run on any real data; the engine was
+tested only on synthetic data: ~/ratescan/synth.npz).
+WHY: the clock searches tested six fixed rotation clocks. A beacon locked to rotation at a rate we did not pick is missed.
+DESIGN (~/blind/rate_scan.py; sha256 in RATE_SCAN_PREREG.sha256):
+ U (uniform): every frequency f in the band on a 1-resolution-element grid (1/span), phase f t. A clock at ANY fixed rate and
+   harmonic is a fixed frequency, so U covers all uniform-rate clocks; it cannot tell a clock signal from a clock-free line.
+ S (Earth-view synodic): phase f (t + P delta(t)), delta = true minus mean Carrington phase (the annual equation-of-centre
+   wobble), P = 25, 26, ..., 35 d. Covers every rotation rate seen from Earth with synodic period 25-35 d. Synthetic test: a
+   P = 28 d signal at 11.1 c/d gave S p 4e-14, U p 0.13, control p 0.07.
+ Controls: S at P = 27.2753 d with delta shifted by 20 random times (30-335 d): wrong annual phase.
+ Statistic: binned FFT, local decoys 5-60 resolution elements both sides, p = (1 + r/n)^-n, as the clock pipelines.
+ Notches: SDO orbital harmonics (disc data, +-max(2/span, 1.5/27.27) c/d); solar and sidereal day harmonics +-2.5/27 c/d
+   (ground data). Bands and series: the registered clock pipelines' own:
+   AIA 1700 A disc 2010-2025 and HMI |B| disc 2010-2025 (orbital fit in 27-d windows; 1-d detrend for f >= 1 c/d, 10-d below):
+   0.286-18.75 c/d (3.5 d .. 1.28 h). NoRP 1, 2, 3.75, 9.4 GHz 1994-2026 (pipeline cleaned()): 3-18.75 c/d (8 .. 1.28 h).
+THRESHOLD per data set (each NoRP frequency its own): Bonferroni at alpha 0.01 over ALL its U and S tests (11 S axes counted
+ as independent: conservative).
+DECISION RULES
+ S CANDIDATE: p_S < threshold on some axis P, AND p_S <= 1e-3 x p_U at that f, AND p_S <= 1e-3 x the minimum control p at f;
+   then halves (p < 1e-3 in both) and, for NoRP, consistency across the four frequencies. A surviving S candidate is a
+   detection claim to be followed up (second instrument, blind injection of the same kind).
+ U LINES: every U test past the threshold, grouped within 2 resolution elements (the strongest kept), is LISTED and classified:
+   (a) sidelobe of a stronger line (MASKED_CANDIDATE Amendment 2 relations); (b) instrument/orbit/observing-window lines
+   (within 2 res of n/0.99727, n, n/365.25 combinations already notched or Amendment-2 related to a notched line); (c) fails
+   halves (transient); (d) present at the same frequency (+-2 res) in another data set of a DIFFERENT instrument -> solar or
+   terrestrial, reported as such; (e) otherwise UNEXPLAINED. Unexplained persistent lines are reported with their frequency,
+   amplitude and halves; they are not detection claims (a uniform-rate beacon cannot be told from an instrumental line by
+   frequency alone) and each gets a registered follow-up before any statement.
+DRY RUN (gate, before the registered run): --dry shifts every sample by a random offset per UT day (phase-coherent signals at
+ f >= 1 c/d destroyed). Gate: null check (fraction of tests below p = 0.01) 0.5-2% in U and S, and no S candidate. If it
+ fails, the cause is found and fixed by a dated amendment before the registered run.
+SENSITIVITY (after the registered run): injection of a U line and an S signal (P = 28 d) at 4 frequencies per band, sine,
+ amplitudes in half decades, 5 phases, recovered = p below the threshold (and, for S, the S criteria).
+RESULT: the S scan is null if no S candidate survives; the U scan is reported as its classified line list.
+
+AMENDMENT 1 (2026-10-03 18:50 EDT), after the dry run and BEFORE any registered run: the dry-run gate FAILED for the AIA 1700 A disc high
+band (fraction of tests below p = 0.01: 0.00%, median p 0.37: a flat, deterministic periodogram). Cause: the AIA disc residual
+is dominated by flare spikes (the top 0.1% of samples hold 93% of the variance; maximum 2,699 robust sigma). HMI disc 16%
+(max 36 sigma). All other data sets passed (0.80-1.06%). FIX: before the scan, every series is clipped at 5 robust sigma
+(1.4826 MAD) about its median in fixed 27-d windows (as Test 22 Amendment 3), clipped samples dropped; applied to every data
+set. Engine: ~/blind/rate_scan_a1.py (sha256 below). The dry run is repeated for all six data sets under the same gate.
+NOTE for the clock searches: the AIA disc clock searches used the same unclipped residual; their null checks were low
+(0.07-0.11%, recorded as conservative) for this reason, and their injected sensitivities stand as measured; a clipped
+rerun could be deeper. Not part of this registration.
+  rate_scan_a1.py sha256 3389fdafffa60e13dfea229fd377526343a1a7c5b7d7a6127b065b1a6a01c4c1

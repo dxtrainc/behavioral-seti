@@ -1,0 +1,28 @@
+
+AMENDMENT 3 (2026-10-04 17:20 EDT), D1-A Part R only, after the Part R DRY RUN failed its gate and before any registered D1-A run
+(approved by the PI): the Part R dry run on y2019s (random clock phase per UT day; d1/A_dryR_a2.txt) gave a null check of
+2.52% of counted tests at p < 0.01 (gate 0.5-2%; per band set 2.35 / 2.55 / 2.03 / 2.34%, all-band 3.45%; p < 1e-3 0.48%),
+1/40 wrong clocks firing (lowest 1.1e-6, 1.2e-6, 2.9e-6 against the 1.1e-6 Bonferroni threshold). The Q2 dry runs were
+1.80-1.88%. Diagnosis (d1/r_spikes.py, d1/R_spikes.txt): the delay series are heavy-tailed but NOT spike-dominated (top
+0.1% of samples carry 5-9% of the variance per band, vs 93% for the AIA disc), so a clip is not the fix. The excess is
+consistent with correlation between the 164 series (shared antennas / atmosphere within a band; worst for the all-band
+sum), which the gamma p-value (independent series) ignores and which grows with the 3.4x longer span.
+FIX (copy ~/eovsa/eovsa_scale_d1r.py, built by ~/eovsa/mk_scale_d1r.py from eovsa_scale_d1.py; Part P unchanged and still
+run from eovsa_scale_d1.py): every Part R p-value is CALIBRATED against the pooled wrong-clock tests of the same band set.
+The pool is the 40 wrong clocks' counted tests (each wrong clock with its own leave-one-out line mask, exactly the tests the
+registered leave-one-out calibration already uses; ~1,800 per band set per clock, ~72,000 per band set). The calibrated
+value q(p) = fraction of pooled tests with p_wrong <= p; where fewer than 10 pooled tests lie at or below p, q follows a power
+law anchored at the 10th-lowest pooled value p10 with the log-log slope fitted over [p10, 1e-2]; q is never below p
+(calibration can only make a test less significant). The decision rule is unchanged on the calibrated scale: Bonferroni
+0.01 / (counted tests); leave-one-out: each wrong clock is calibrated against the other 39 and fires if its lowest calibrated
+p passes; if more than 1 of 40 fire, the registered empirical threshold applies. MASKED_CANDIDATE: a true test enters if its
+CALIBRATED p passes; the 1e3 ratio to the masking line stays on the nominal scale (both nominal). Injections (registered and
+the Part R sweep) are scored on the calibrated scale using the registered run's calibration (saved to d1/R_calib.npz).
+Even/odd-day splits are reported nominal (no half-span calibration exists). Rationale: wrong clocks are nulls on the SAME data,
+so correlation and heavy tails affect them exactly as the true clock; the leave-one-out rule already used them at the tail,
+this extends it to the whole distribution. Cost: the tail beyond the pool is extrapolated; a synthetic check (uniform^1.25
+nulls) gave a calibrated null of 1.00% and an extrapolated tail ~2x conservative.
+GATE for the new Part R dry run (DRYRUN=1, same random-phase-per-UT-day null): CALIBRATED null check 0.5-2% and <= 1/40 wrong
+clocks firing on the calibrated scale. Note the calibrated null check is close to 1% by construction when the true and wrong
+clocks share the noise; its real content is that the true clock behaves like the wrong clocks, and the leave-one-out count
+remains the binding test. If this dry run fails, no registered Part R run is made without a further amendment.

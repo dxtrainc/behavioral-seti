@@ -1,0 +1,18 @@
+clock-specific mode: 40 wrong clocks; clock-independent lines: 3866 in 427 series; tolerance 0.0055 c/d
+   disc       235 hits at periods (h): [np.float64(1.2), np.float64(1.21), np.float64(1.22), np.float64(1.24), np.float64(1.25), np.float64(1.29), np.float64(1.3), np.float64(1.31)]
+   cell11_02   28 hits at periods (h): [np.float64(1.28), np.float64(2.74), np.float64(6.92), np.float64(6.93), np.float64(6.94), np.float64(7.0), np.float64(8.58), np.float64(13.62)]
+   cell10_25   27 hits at periods (h): [np.float64(1.32), np.float64(1.41), np.float64(1.78), np.float64(1.89), np.float64(1.9), np.float64(2.08), np.float64(2.33), np.float64(2.9)]
+   cell06_26   26 hits at periods (h): [np.float64(1.43), np.float64(1.7), np.float64(1.74), np.float64(1.93), np.float64(1.94), np.float64(3.05), np.float64(4.62), np.float64(4.65)]
+   cell08_19   25 hits at periods (h): [np.float64(1.26), np.float64(1.96), np.float64(3.24), np.float64(4.83), np.float64(4.86), np.float64(4.87), np.float64(7.21), np.float64(7.22)]
+   cell05_00   25 hits at periods (h): [np.float64(1.22), np.float64(1.29), np.float64(1.32), np.float64(1.33), np.float64(1.93), np.float64(2.02), np.float64(2.44), np.float64(2.45)]
+leave-one-out calibration: family-wise false-positive rate 3/40 (target <= 1%)
+true clocks: 1230396 of 1249782 counted tests kept after masking; Bonferroni p < 8.13e-09
+null check: p<0.01 0.93% (1%), p<1e-3 0.075% (0.1%)
+  disc       coreS k= 289  period    2.24 h  ratio   19.1  p 2.51e-08  
+  disc       coreS k= 453  period    1.43 h  ratio   13.3  p 3.81e-06  
+  cell05_06  carr  k= 474  period    1.38 h  ratio   12.7  p 6.35e-06  
+  cell09_13  coreS k= 424  period    1.52 h  ratio   12.1  p 1.11e-05  
+  cell00_24  carr  k= 403  period    1.62 h  ratio   11.9  p 1.25e-05  
+  cell07_28  eq    k= 511  period    1.23 h  ratio   11.9  p 1.26e-05  
+  cell06_19  carr  k= 243  period    2.69 h  ratio   11.8  p 1.44e-05  
+  cell09_35  coreS k= 181  period    3.57 h  ratio   11.7  p 1.57e-05  

@@ -1,0 +1,32 @@
+ser_euvs.npz: 4252320 samples, 2594.0-5575.0 d since 2010; series 15 (goes); clocks rotation (true synodic + sidereal) + p-mode; dry=True
+  harmonics: carr k=8-3927 (M=131072), eq k=8-3776 (M=131072), core k=9-4184 (M=131072), carrS k=8-3654 (M=131072), eqS k=7-3523 (M=131072), coreS k=8-3875 (M=131072); p-mode: 2607658 samples in GOLF span, mean period 5.19 min, 16 bins/cycle; sampling 60 s
+  [0] log irr_256 n: n {'short': 4140707, 'long': 4140707, 'pm': 2525818}  2187 s
+  [1] log irr_284 n: n {'short': 4140707, 'long': 4140707, 'pm': 2524390}  2484 s
+  [2] log irr_304 n: n {'short': 4140707, 'long': 4140707, 'pm': 2524622}  2170 s
+  [3] log irr_1175 n: n {'short': 4140707, 'long': 4140707, 'pm': 2531827}  2187 s
+  [4] log irr_1216 n: n {'short': 4140707, 'long': 4140707, 'pm': 2522555}  2184 s
+  [5] log irr_1335 n: n {'short': 4140707, 'long': 4140707, 'pm': 2526013}  2295 s
+  [6] log irr_1405 n: n {'short': 4140707, 'long': 4140707, 'pm': 2526837}  2185 s
+  [7] log MgII_EXIS n: n {'short': 4140706, 'long': 4140706, 'pm': 2532747}  2493 s
+  [8] log irr_256/Ly-a n: n {'short': 4140707, 'long': 4140707, 'pm': 2526855}  2211 s
+  [9] log irr_284/Ly-a n: n {'short': 4140707, 'long': 4140707, 'pm': 2524974}  2513 s
+  [10] log irr_304/Ly-a n: n {'short': 4140707, 'long': 4140707, 'pm': 2518721}  2390 s
+  [11] log irr_1175/Ly-a n: n {'short': 4140707, 'long': 4140707, 'pm': 2532455}  2441 s
+  [12] log irr_1335/Ly-a n: n {'short': 4140707, 'long': 4140707, 'pm': 2522910}  2481 s
+  [13] log irr_1405/Ly-a n: n {'short': 4140707, 'long': 4140707, 'pm': 2527665}  2187 s
+  [14] log MgII_EXIS/Ly-a n: n {'short': 4140706, 'long': 4140706, 'pm': 2519253}  2468 s
+tests counted 231571 (rotation/constant + p-mode); Bonferroni p < 4.32e-08; null check p<0.01 1.06%  p<1e-3 0.102%
+leave-one-out: 0/40 wrong clocks fire; lowest 5.4e-07, 6.4e-07, 1.1e-06
+  1.49e-05  log irr_1216 n  carr   k= 1179  period     33.31 min  
+  4.31e-05  log MgII_EXIS/Ly-a n  carr   k= 1179  period     33.31 min  
+  4.62e-05  log irr_304 n  carr   k= 2494  period     15.75 min  
+  6.53e-05  log irr_304/Ly-a n  eq     k=  467  period     80.86 min  
+  6.70e-05  log irr_1405/Ly-a n  coreS  k= 2217  period     17.48 min  
+  6.75e-05  log irr_1405 n  carrS  k= 1889  period     19.35 min  
+  6.76e-05  log irr_1335 n  carr   k= 2494  period     15.75 min  
+  6.86e-05  log irr_304 n  eq     k=  467  period     80.86 min  
+  8.10e-05  log irr_1405/Ly-a n  carrS  k= 1889  period     19.35 min  
+  8.57e-05  log irr_1335/Ly-a n  coreS  k= 2217  period     17.48 min  
+MASKED (Test 26): 0 true tests below the threshold removed by line masks; masked candidates: 0
+final threshold 4.32e-08; tests passing 0; candidates surviving halves: 0
+DONE runs/dry_euvs.txt

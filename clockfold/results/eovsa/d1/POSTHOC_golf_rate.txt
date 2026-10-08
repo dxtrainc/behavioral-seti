@@ -1,0 +1,12 @@
+GOLF MEAN phase: 40845600 samples, step 20.0 s
+  2019-02: good 120869 samples, mean rate 0.1928 cyc/min = 5.19 min/cycle; k=4 bit 20.7 min; local rate 5/50/95% 0.153/0.193/0.233; gap fraction 0.001
+  2019-03: good 133829 samples, mean rate 0.1943 cyc/min = 5.15 min/cycle; k=4 bit 20.6 min; local rate 5/50/95% 0.151/0.194/0.237; gap fraction 0.001
+  2019-04: good 129418 samples, mean rate 0.1927 cyc/min = 5.19 min/cycle; k=4 bit 20.8 min; local rate 5/50/95% 0.150/0.193/0.235; gap fraction 0.001
+  2019-05: good 132192 samples, mean rate 0.1923 cyc/min = 5.20 min/cycle; k=4 bit 20.8 min; local rate 5/50/95% 0.151/0.192/0.235; gap fraction 0.013
+  2019-06: good 129509 samples, mean rate 0.1928 cyc/min = 5.19 min/cycle; k=4 bit 20.7 min; local rate 5/50/95% 0.149/0.193/0.236; gap fraction 0.001
+  2019-07: good 133829 samples, mean rate 0.1927 cyc/min = 5.19 min/cycle; k=4 bit 20.8 min; local rate 5/50/95% 0.151/0.193/0.236; gap fraction 0.001
+  2019-08: good 133829 samples, mean rate 0.1917 cyc/min = 5.22 min/cycle; k=4 bit 20.9 min; local rate 5/50/95% 0.150/0.192/0.235; gap fraction 0.001
+  2019-09: good 129509 samples, mean rate 0.1931 cyc/min = 5.18 min/cycle; k=4 bit 20.7 min; local rate 5/50/95% 0.153/0.193/0.235; gap fraction 0.001
+  2019-10: good 133829 samples, mean rate 0.1937 cyc/min = 5.16 min/cycle; k=4 bit 20.6 min; local rate 5/50/95% 0.152/0.194/0.236; gap fraction 0.001
+  2019-11: good 129509 samples, mean rate 0.1923 cyc/min = 5.20 min/cycle; k=4 bit 20.8 min; local rate 5/50/95% 0.149/0.192/0.235; gap fraction 0.001
+  2019-12: good 133829 samples, mean rate 0.1925 cyc/min = 5.19 min/cycle; k=4 bit 20.8 min; local rate 5/50/95% 0.151/0.193/0.234; gap fraction 0.001

@@ -1,0 +1,18 @@
+[R] series per band [58, 54, 34, 28]; 4543297 60-s bins [DRYRUN]
+[R] series usable per clock (>= 2 cycles): carr 174/174, eq 174/174, core 174/174
+[R] tests counted 4480; Bonferroni p < 2.2e-06; null check p<0.01 1.88%  p<1e-3 0.268%
+     5.51 GHz eq   k=119 period 5.29 h  p 8.5e-05  
+      all GHz core k=487 period 1.43 h  p 1.1e-04  
+    15.50 GHz eq   k=483 period 1.30 h  p 1.4e-04  
+     5.51 GHz eq   k=144 period 4.37 h  p 1.6e-04  
+     5.51 GHz eq   k=485 period 1.30 h  p 3.2e-04  
+      all GHz core k=103 period 6.77 h  p 5.3e-04  
+[R] leave-one-out calibration: 0/40 wrong clocks fire; lowest 1.0e-05, 1.3e-05, 2.6e-05
+[R] leading 5.51 GHz eq k=119, Apr 1-May 15: p 1.0e+00
+[R] leading 5.51 GHz eq k=119, May 16-Jun 30: p 1.0e+00
+[R] injection carr k=128 0.1 ps: 2.98:3/3, 5.51:3/3, 9.49:3/3, 15.50:3/3, all:3/3
+[R] injection carr k=128 0.3 ps: 2.98:3/3, 5.51:3/3, 9.49:3/3, 15.50:3/3, all:3/3
+[R] injection carr k=128 1.0 ps: 2.98:3/3, 5.51:3/3, 9.49:3/3, 15.50:3/3, all:3/3
+[R] injection carr k=128 3.0 ps: 2.98:3/3, 5.51:3/3, 9.49:3/3, 15.50:3/3, all:3/3
+[R] done 456 s
+DONE

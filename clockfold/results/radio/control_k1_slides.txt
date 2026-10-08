@@ -1,0 +1,62 @@
+  learmonth 2695: 26665150 bins
+  learmonth 4995: 25913869 bins
+  learmonth 8800: 25279198 bins
+  learmonth 15400: 23821745 bins
+  palehua 2695: 18444006 bins
+  palehua 4995: 17787154 bins
+  palehua 8800: 17362921 bins
+  palehua 15400: 16299675 bins
+  sagamore-hill 2695: 28057569 bins
+  sagamore-hill 4995: 25791371 bins
+  sagamore-hill 8800: 24271391 bins
+  sagamore-hill 15400: 24918844 bins
+  san-vito 2695: 28256466 bins
+  san-vito 4995: 28386328 bins
+  san-vito 8800: 26616071 bins
+  san-vito 15400: 26624424 bins
+  norp_1996.npz: 1346499 10-s bins
+  norp_1997.npz: 1333067 10-s bins
+  norp_1998.npz: 1341565 10-s bins
+  norp_1999.npz: 1343456 10-s bins
+  norp_2000.npz: 1348575 10-s bins
+  norp_2001.npz: 1339966 10-s bins
+  norp_2002.npz: 1341878 10-s bins
+  norp_2003.npz: 1338068 10-s bins
+  norp_2004.npz: 1341813 10-s bins
+  norp_2005.npz: 1270689 10-s bins
+  norp_2006.npz: 1279663 10-s bins
+  norp_2007.npz: 1305519 10-s bins
+  norp_2008.npz: 1346115 10-s bins
+  norp_2009.npz: 1342158 10-s bins
+  norp_2010.npz: 1339515 10-s bins
+  norp_2011.npz: 1352319 10-s bins
+  norp_2012.npz: 1349762 10-s bins
+  norp_2013.npz: 1305056 10-s bins
+  norp_2014.npz: 1353981 10-s bins
+  norp_2015.npz: 1342259 10-s bins
+  norp_2016.npz: 1335946 10-s bins
+  norp_2017.npz: 1334879 10-s bins
+  norp_2018.npz: 1309650 10-s bins
+  norp_2019.npz: 1330809 10-s bins
+  norp_2020.npz: 1346022 10-s bins
+  norp_2021.npz: 1335957 10-s bins
+  norp_2022.npz: 1321601 10-s bins
+  nobeyama 9400.0: 28559848 bins
+TRUE: 2695 MHz Z +1.04, 4995 MHz Z +1.56, 8800 MHz Z +2.36, 15400 MHz Z +2.93; 4995+8800 Z +2.77; NoRP 9.4 GHz |z|/sigma 3.98
+  100/1000 slides: pair Z >= true in 1, NoRP |z|/sigma >= true in 0
+  200/1000 slides: pair Z >= true in 1, NoRP |z|/sigma >= true in 0
+  300/1000 slides: pair Z >= true in 1, NoRP |z|/sigma >= true in 0
+  400/1000 slides: pair Z >= true in 1, NoRP |z|/sigma >= true in 0
+  500/1000 slides: pair Z >= true in 3, NoRP |z|/sigma >= true in 0
+  600/1000 slides: pair Z >= true in 3, NoRP |z|/sigma >= true in 0
+  700/1000 slides: pair Z >= true in 3, NoRP |z|/sigma >= true in 0
+  800/1000 slides: pair Z >= true in 4, NoRP |z|/sigma >= true in 0
+  900/1000 slides: pair Z >= true in 6, NoRP |z|/sigma >= true in 0
+  1000/1000 slides: pair Z >= true in 6, NoRP |z|/sigma >= true in 0
+RESULT (fraction of slides at least as extreme; one-sided for projections):
+   2695 MHz: Z +1.04; slides >= : 194/1000; slide Z mean +0.05 sd 1.17
+   4995 MHz: Z +1.56; slides >= : 47/1000; slide Z mean +0.01 sd 0.87
+   8800 MHz: Z +2.36; slides >= : 5/1000; slide Z mean -0.01 sd 0.90
+  15400 MHz: Z +2.93; slides >= : 2/1000; slide Z mean -0.02 sd 0.99
+  4995+8800 (pre-stated): Z +2.77; slides >= : 6/1000; slide Z mean +0.00 sd 1.01
+  NoRP 9.4 GHz |z|/sigma 3.98; slides >= : 0/1000; slide mean 1.15 sd 0.59

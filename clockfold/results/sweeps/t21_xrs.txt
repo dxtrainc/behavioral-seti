@@ -1,0 +1,12 @@
+ser_xrs16.npz: 25755840 samples, 2594.0-5575.0 d since 2010; series 3 (goes); clocks rotation (true synodic + sidereal) + p-mode; dry=False
+  harmonics: carr k=8-19638 (M=524288), eq k=8-18881 (M=524288), core k=9-20921 (M=524288), carrS k=8-18273 (M=524288), eqS k=7-17617 (M=524288), coreS k=8-19379 (M=524288); p-mode: 15887775 samples in GOLF span, mean period 5.19 min, 64 bins/cycle; sampling 10 s
+SWEEP harmonics carr [8, 24, 74, 227, 692, 2111, 6440, 19634]; periods (h) [81.83, 27.28, 8.85, 2.88, 0.95, 0.31, 0.1, 0.03]; threshold 4.39e-08 (registered run)
+  SWEEP carr k=8 (81.83 h): per series 3e-02 3e-02 3e-02; median 3e-02, best 3e-02, worst 3e-02
+  SWEEP carr k=24 (27.28 h): per series 1e-02 1e-02 1e-02; median 1e-02, best 1e-02, worst 1e-02
+  SWEEP carr k=74 (8.85 h): per series 3e-03 1e-02 1e-02; median 1e-02, best 3e-03, worst 1e-02
+  SWEEP carr k=227 (2.88 h): per series 3e-03 3e-03 3e-03; median 3e-03, best 3e-03, worst 3e-03
+  SWEEP carr k=692 (0.95 h): per series 1e-03 3e-03 1e-03; median 1e-03, best 1e-03, worst 3e-03
+  SWEEP carr k=2111 (0.31 h): per series 3e-04 1e-03 1e-03; median 1e-03, best 3e-04, worst 1e-03
+  SWEEP carr k=6440 (0.10 h): per series 1e-04 3e-04 3e-04; median 3e-04, best 1e-04, worst 3e-04
+  SWEEP carr k=19634 (0.03 h): per series 1e-04 3e-04 3e-04; median 3e-04, best 1e-04, worst 3e-04
+DONE /home/dxtra/sweeps/t21_xrs.txt

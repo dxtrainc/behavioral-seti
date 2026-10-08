@@ -1,0 +1,77 @@
+DRYRUN: every clock gets a random phase per UT day (null by construction)
+5744 frames, 273 d; cells valid 360 of 432; 8 clocks x 269 harmonics x 41 rates; 13 s
+tests: 774720 total, 758958 counted after masking (2.0% masked); Bonferroni p < 1.32e-08
+null check: p<0.01 0.882% (1%), p<1e-3 0.0611% (0.1%)
+strongest counted tests (central disc, mu > 0.6); geometry = the cell's viewing-angle series folded at the same clock and harmonic:
+  cell lat -45.00 lon  15.00  core  k= 69  period  10.11 h  p 2.27e-05  geometry p 7.1e-01  
+  cell lat +15.00 lon  35.00  eqS   k= 91  period   6.45 h  p 2.43e-05  geometry p 2.6e-01  
+  cell lat -35.00 lon 255.00  eqS   k=272  period   2.16 h  p 3.01e-05  geometry p 2.2e-01  
+  cell lat -15.00 lon 355.00  coreS k=251  period   2.57 h  p 3.12e-05  geometry p 3.8e-02  
+  cell lat -25.00 lon  55.00  localS k=267  period   2.27 h  p 4.53e-05  geometry p 1.1e-01  
+  cell lat  -5.00 lon 345.00  carr  k=225  period   2.91 h  p 5.04e-05  geometry p 7.9e-01  
+  cell lat  +5.00 lon 205.00  coreS k=259  period   2.49 h  p 5.36e-05  geometry p 1.0e-01  
+  cell lat -45.00 lon  65.00  carrS k=227  period   2.68 h  p 5.45e-05  geometry p 7.9e-01  
+  cell lat -35.00 lon 125.00  core  k=215  period   3.24 h  p 5.85e-05  geometry p 1.0e+00  
+  cell lat  +5.00 lon  45.00  eqS   k= 89  period   6.60 h  p 5.99e-05  geometry p 8.3e-02  
+leave-one-out calibration: 0/40 wrong clocks fire at the true threshold (target <= 1%)
+wrong-clock minima (sorted, first 5): 1.2e-06, 2.2e-06, 3.4e-06, 4.8e-06, 5.2e-06; EMPIRICAL threshold 1.32e-08 (Bonferroni 1.32e-08)
+tests below the empirical threshold (band = cells in the same latitude row with the same clock and k at p < 1e-6):
+positive control: rotation velocity = coefficient of sin(CMD) / cos(lat), median over each row's cells (km/s):
+  lat  -55.0: +1.481 km/s (36 cells)
+  lat  -45.0: +1.600 km/s (36 cells)
+  lat  -35.0: +1.694 km/s (36 cells)
+  lat  -25.0: +1.758 km/s (36 cells)
+  lat  -15.0: +1.810 km/s (36 cells)
+  lat   -5.0: +1.831 km/s (36 cells)
+  lat   +5.0: +1.837 km/s (36 cells)
+  lat  +15.0: +1.819 km/s (36 cells)
+  lat  +25.0: +1.774 km/s (36 cells)
+  lat  +35.0: +1.708 km/s (36 cells)
+  lat  +45.0: +1.611 km/s (36 cells)
+  lat  +55.0: +1.493 km/s (36 cells)
+injection (square wave into the RAW velocity, before regression and detrend), carr k=128 (period ~5.11 h), 12 random cells:
+  1 m/s: recovered in 0/12
+  3 m/s: recovered in 0/12
+  10 m/s: recovered in 12/12
+  30 m/s: recovered in 12/12
+injection (square wave into the RAW velocity, before regression and detrend), carr k=250 (period ~2.62 h), 12 random cells:
+  1 m/s: recovered in 0/12
+  3 m/s: recovered in 1/12
+  10 m/s: recovered in 12/12
+  30 m/s: recovered in 12/12
+injection (square wave into the RAW velocity, before regression and detrend), eq k=123 (period ~5.12 h), 12 random cells:
+  1 m/s: recovered in 0/12
+  3 m/s: recovered in 0/12
+  10 m/s: recovered in 12/12
+  30 m/s: recovered in 12/12
+injection (square wave into the RAW velocity, before regression and detrend), core k=137 (period ~5.09 h), 12 random cells:
+  1 m/s: recovered in 0/12
+  3 m/s: recovered in 0/12
+  10 m/s: recovered in 12/12
+  30 m/s: recovered in 12/12
+injection (square wave into the RAW velocity, before regression and detrend), local k=124 (period ~5.08 h), 12 random cells:
+  1 m/s: recovered in 0/12
+  3 m/s: recovered in 0/12
+  10 m/s: recovered in 12/12
+  30 m/s: recovered in 12/12
+injection (square wave into the RAW velocity, before regression and detrend), carrS k=119 (period ~5.12 h), 12 random cells:
+  1 m/s: recovered in 0/12
+  3 m/s: recovered in 0/12
+  10 m/s: recovered in 12/12
+  30 m/s: recovered in 12/12
+injection (square wave into the RAW velocity, before regression and detrend), eqS k=115 (period ~5.11 h), 12 random cells:
+  1 m/s: recovered in 0/12
+  3 m/s: recovered in 0/12
+  10 m/s: recovered in 12/12
+  30 m/s: recovered in 12/12
+injection (square wave into the RAW velocity, before regression and detrend), coreS k=127 (period ~5.09 h), 12 random cells:
+  1 m/s: recovered in 0/12
+  3 m/s: recovered in 0/12
+  10 m/s: recovered in 12/12
+  30 m/s: recovered in 12/12
+injection (square wave into the RAW velocity, before regression and detrend), localS k=115 (period ~5.11 h), 12 random cells:
+  1 m/s: recovered in 0/12
+  3 m/s: recovered in 0/12
+  10 m/s: recovered in 12/12
+  30 m/s: recovered in 12/12
+total 18 s

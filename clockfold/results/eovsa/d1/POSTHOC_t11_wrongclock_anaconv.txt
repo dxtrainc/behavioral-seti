@@ -1,0 +1,36 @@
+p-mode polX: TRUE clock best p 1.6e-04 (bit k=11)
+p-mode polY: TRUE clock best p 7.0e-04 (bit k=1)
+p-mode wrong-clock counted tests below 1.58e-09: 0; clocks firing 0/40
+  firing scales: [] %;  all 40 scales: [-2.5, -2.48, -2.41, -2.4, -2.37, -2.35, -2.3, -1.98, -1.97, -1.96, -1.85, -1.7, -1.7, -1.65, -1.63, -1.55, -1.52, 1.53, 1.53, 1.58, 1.59, 1.66, 1.67, 1.7, 1.72, 1.74, 1.78, 1.81, 1.82, 1.84, 1.85, 1.93, 1.97, 2.05, 2.09, 2.09, 2.17, 2.19, 2.2, 2.4] %
+POST-HOC: counted wrong-clock tests below 1.58e-09: 329 (clocks firing: 21/40); resolution 0.0032 c/d
+clusters of firing frequencies (most wrong clocks first):
+  clocks  f (c/d)   period      span (c/d)        tests  keys  families  pols  clock families    min p
+       4    9.9910   144.1 min  9.9904-9.9980      42    40         3  XY    coreS,eq,eqS      1.3e-13
+       3    5.0011   287.9 min  4.9990-5.0051      11    11         1  XY    eqS               3.9e-14
+       3    7.9911   180.2 min  7.9904-7.9914       7     7         2  XY    carr,coreS,eq     2.9e-11
+       3   14.9899    96.1 min  14.9876-14.9917       5     5         2  XY    carrS,coreS,eqS   2.9e-13
+       3   16.9979    84.7 min  16.9959-16.9980      26    24         4  XY    carrS,coreS       1.9e-16
+       2    6.0015   239.9 min  6.0011-6.0061      26    26         5  XY    eqS               8.7e-14
+       2   12.0033   120.0 min  12.0021-12.0057       3     3         1  XY    eqS               9.1e-11
+       2   12.9925   110.8 min  12.9924-12.9929      14    14         6  X     coreS,eqS         4.5e-12
+       2   15.9997    90.0 min  15.9981-16.0004       3     3         2  XY    carrS             1.3e-11
+       2   18.9903    75.8 min  18.9873-18.9933       4     4         2  XY    coreS,eqS         3.5e-11
+       2   19.0088    75.8 min  19.0083-19.0093       4     4         1  X     coreS,eqS         7.0e-11
+       1    4.9872   288.7 min  4.9872-4.9872       1     1         1  X     core              1.9e-10
+       1    5.9913   240.3 min  5.9913-5.9913       1     1         1  X     carrS             1.2e-09
+       1    7.0006   205.7 min  7.0006-7.0006       3     3         1  X     eq                2.0e-11
+       1    7.0143   205.3 min  7.0143-7.0143       2     2         1  X     coreS             2.0e-10
+       1    8.0076   179.8 min  8.0076-8.0076       3     3         1  X     core              5.1e-10
+       1    8.9893   160.2 min  8.9893-8.9893      40    37         6  XY    eq                3.3e-14
+       1    9.0016   160.0 min  9.0016-9.0016      18    18         1  XY    eqS               5.7e-15
+       1    9.0128   159.8 min  9.0128-9.0128       4     4         2  X     coreS             6.6e-11
+       1   10.0113   143.8 min  10.0113-10.0113       1     1         1  X     carrS             3.0e-10
+  ... 38 clusters in all
+true leading test carrS k=449: f 17.6911 c/d (81.4 min)
+  nearest cluster 17.6318 c/d: 18.5 resolution elements away, 1 clocks, pols X, min p 4.6e-12
+  nearest cluster 17.0067 c/d: 213.1 resolution elements away, 1 clocks, pols X, min p 1.3e-10
+  nearest cluster 16.9979 c/d: 215.8 resolution elements away, 3 clocks, pols XY, min p 1.9e-16
+clusters hit by >= 3 clocks: 5; frequencies [5.001, 7.991, 9.991, 14.99, 16.998]
+  distance to multiples of 1 c/d       : median 0.009 cycles (0.25 = random)
+  distance to multiples of sidereal day: median 0.036 cycles (0.25 = random)
+  distance to multiples of 1/2 c/d     : median 0.018 cycles (0.25 = random)

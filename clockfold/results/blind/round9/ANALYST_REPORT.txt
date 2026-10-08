@@ -1,0 +1,20 @@
+BLIND ROUND 9 - ANALYST REPORT (BLIND_TEST9_PREREG.txt), sealed 2026-10-03 18:24 EDT BEFORE unblinding.
+Commitment: 1588f094e22b10980829efa2a10c6fd4584e2ea4699aab09bbaba51b773eb6cc (2026-10-03T18:08:33).
+Analysis: ~/blind/blind_round9.sh (frozen pipelines + amend34_auto.py; checksums OK) on the blinded files only; candidate
+checks on the blinded files only (analysis/B1_checks.txt, B4_checks.txt).
+
+REGISTERED DECISIONS
+B1 NoRP:      CANDIDATE coreS k=155 (4.1677 h). Counted at all four frequencies (p 5.2e-72 / 4.5e-68 / 2.1e-53 / 2.5e-73;
+              final threshold 1.6e-21, empirical: 12/40 wrong clocks fire on it); halves pass everywhere (1e-28 .. 1e-64).
+              Family: coreS k=465 = 3k (p 1e-41 .. 3e-83; masked at three frequencies and reported by the 1e3 rule; counted
+              at 1000 MHz) - reported with the parent. Waveform SQUARE (3rd harmonic 0.37 of the fundamental). Amplitude:
+              square 7.8e-4 of the flux (mean of four). Phase -0.31 cyc.
+B2 HARPS-N:   NULL. No counted test past 3.35e-7 (0/40), no masked test.
+B3 HMI 2010-2025: NULL. Disc: no test past 2.4e-6 (3/40), no masked test. Cells: no test past 3.89e-11 (3/40,
+              empirical), best 2.3e-6, NO masked test past the threshold; Amendment 4 had nothing to act on.
+B4 AIA disc:  CANDIDATE carr k=13 (50.354 h, 0.4766 c/d), p 2.0e-148, counted (final threshold 7.7e-14, empirical: 6/40).
+              Halves 3.4e-119 / 1.8e-140. Family: odd harmonics k=39, 65, 91, 117, 143, 169, 195, 221, 299, 403, 507
+              (3k .. 39k), counted or masked and reported by the 1e3 / family rules - reported with the parent, not as
+              separate candidates. Waveform SQUARE (3rd 0.43, 5th 0.18 of the fundamental). Amplitude: square 1.21e-3 of
+              disc brightness. Phase -0.23 cyc.
+Routes: B1 counted; B4 counted. Amendments 3 and 4 not needed. No sidelobe reported.

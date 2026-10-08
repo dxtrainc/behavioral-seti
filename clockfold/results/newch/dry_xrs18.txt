@@ -1,0 +1,21 @@
+ser_xrs18.npz: 13271040 samples, 4550.0-6115.0 d since 2010; series 3 (goes); clocks rotation (true synodic + sidereal) + p-mode; dry=True
+  harmonics: carr k=8-19638 (M=524288), eq k=8-18881 (M=524288), core k=9-20921 (M=524288), carrS k=8-18273 (M=524288), eqS k=7-17617 (M=524288), coreS k=8-19379 (M=524288); p-mode clock: no data inside GOLF's span (dropped); sampling 10 s
+  [0] log xrsb 1-8 A n: n {'short': 8184555, 'long': 8184555}  1552 s
+  [1] log xrsa 0.5-4 A n: n {'short': 8154113, 'long': 8154113}  1574 s
+  [2] log xrsa/xrsb n: n {'short': 8154113, 'long': 8154113}  1650 s
+tests counted 227352 (rotation/constant + p-mode); Bonferroni p < 4.40e-08; null check p<0.01 0.97%  p<1e-3 0.097%
+leave-one-out: 0/40 wrong clocks fire; lowest 2.6e-07, 8.7e-07, 9.0e-07
+  1.72e-05  log xrsa/xrsb n  carr   k=11474  period      3.42 min  
+  3.62e-05  log xrsb 1-8 A n  carrS  k= 8640  period      4.23 min  
+  3.77e-05  log xrsa 0.5-4 A n  carr   k=11474  period      3.42 min  
+  3.93e-05  log xrsb 1-8 A n  core   k= 1086  period     38.53 min  
+  4.97e-05  log xrsa 0.5-4 A n  carr   k=   50  period    785.53 min  
+  5.01e-05  log xrsa 0.5-4 A n  coreS  k=16011  period      2.42 min  
+  5.44e-05  log xrsa/xrsb n  coreS  k=16011  period      2.42 min  
+  5.76e-05  log xrsa/xrsb n  core   k=14300  period      2.93 min  
+  6.68e-05  log xrsb 1-8 A n  core   k= 4541  period      9.21 min  
+  7.92e-05  log xrsb 1-8 A n  coreS  k=12673  period      3.06 min  
+MASKED (Test 26): 0 true tests below the threshold removed by line masks; masked candidates: 0
+Holm step-down (alpha 0.01): 0 tests pass; Bonferroni: 0
+final threshold 4.40e-08; tests passing 0; candidates surviving halves: 0
+DONE runs/dry_xrs18.txt

@@ -1,30 +1,27 @@
 # Pushing this repository
 
-gh 2.100.0 is installed on zeus. The repository is committed on branch `main`
-with no remote. Authentication is the one step that needs you.
+The repository is public at https://github.com/dxtrainc/behavioral-seti (remote `origin`).
+Pushing needs your GitHub login on the machine that holds this working copy (zeus).
 
-## 1. Authenticate
-
-    gh auth login
-
-Choose GitHub.com, then HTTPS, then "Login with a web browser". gh prints a
-one-time code; open the URL it gives on any machine and enter it. Nothing is
-stored anywhere but zeus.
-
-## 2. Create and push
+## Review what is staged
 
     cd ~/beacon-repo
-    gh repo create beacon-seti --private --source=. --remote=origin --push
+    git log --oneline main..clockfold-2026-10      # the update, on its own branch
+    git show --stat clockfold-2026-10 | head -40   # files added or changed
+    git diff main clockfold-2026-10 -- README.md   # the README change
 
-Use `--public` instead of `--private` only when you intend it to stay public.
+`main` is unchanged and still equal to GitHub; nothing is pushed until you push it.
 
-## Before making it public
+## Push
 
-- The paper says the repository becomes public **on submission**. If that is
-  still the plan, create it private and flip it later:
-  `gh repo edit --visibility public --accept-visibility-change-consequences`
-- No data is committed; no credentials appear in any tracked file (checked).
-- Add a LICENSE. MIT or BSD-3 for the code, CC-BY-4.0 for the result JSONs is
-  the usual pairing for a paper repository.
-- Replace the data-availability line in the paper with the real URL.
-- Once public, assume it is cached and forked at once. Treat it as irreversible.
+    gh auth login                                  # GitHub.com, HTTPS, browser; once per machine
+    git checkout main && git merge --ff-only clockfold-2026-10
+    git push origin main
+
+## Before pushing, every time
+
+- No data is committed; credentials, private hosts and e-mail addresses were removed and the
+  tree was re-scanned (see clockfold/README.md for the five edited files).
+- A public push is effectively irreversible: assume it is cached and forked at once.
+- Zenodo can archive each GitHub release automatically (Zenodo > GitHub > enable this
+  repository); a tagged release then gets a version under the concept DOI.

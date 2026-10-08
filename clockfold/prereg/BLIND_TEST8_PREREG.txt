@@ -1,0 +1,20 @@
+PRE-REGISTRATION: blind injection test, round 8 (written 2026-10-03 16:02 EDT, before the PI generates the round-8 data)
+Purpose: MEASURE detection just above the stated limits, and test a single-cell injection, neither of which rounds 1-7
+drew. Every amendment in force (MASKED_CANDIDATE_PREREG Amendments 1-3, sha256 2bf312bd...).
+GENERATOR: ~/blind/make_blind8.py (= make_blind7.py with P(injection) 0.85, amplitudes 1-2 x, B3 always one CELL; sha256 in
+ BLIND_TEST8_PREREG.sha256), run by the PI in their own terminal (OS entropy; AES-256/PBKDF2 seal; commitment hash).
+ Datasets: B1 NoRP; B2 HARPS-N (one of four series); B3 HMI |B| 2014, one cell at latitude -35..+35 deg; B4 AIA 1700 A disc
+ 2010-2025. Each independently: P(injection) = 0.85; any of the six rotation clocks; harmonic outside the notches, weight
+ 1/k, coincidence-prone with probability 0.5; square 0.8 / sine 0.2; amplitude log-uniform 1-2 x the sensitivity at the
+ injected period (measured curves; a curve point is the smallest amplitude on a ~3 x grid recovered in EVERY trial on the
+ Carrington clock, so 1-2 x of it is near the true detection limit and recovery is EXPECTED TO BE PARTIAL).
+ANALYST: ~/blind/blind_round8.sh = round 5's script (frozen pipelines + amend3_auto.py, checksums unchanged) on the blinded
+ files only; decision rule exactly as rounds 5-7. Report sealed (round8/ANALYST_REPORT.txt + sha256) before unblinding.
+SCORING: hit / miss / false alarm as in rounds 5-7.
+ PASS/FAIL is decided ONLY by false alarms: the round passes if there is none.
+ MEASUREMENT (the purpose): the number of injections recovered, and for every miss its cause, read from the blinded
+ pipeline output after unblinding: (i) the injected test's own p against the final threshold (below the limit), (ii)
+ masked with a masking line within 4 sigma (the Amendment-3 limit), (iii) a masked cell (no Amendment-3 implementation),
+ (iv) other. Recoveries are reported against amplitude / sensitivity, clock, period and placement. No conclusion is drawn
+ from one round alone; the counts are added to rounds 2-7's record of injections below and above 2 x.
+CORRECTION 2026-10-03 16:02 EDT, before generation: the cell latitude range read -35..+45; the generator draws rows 2-9 = -35..+35 deg.

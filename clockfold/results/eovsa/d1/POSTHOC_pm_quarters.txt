@@ -1,0 +1,6 @@
+POST-HOC p-mode injection per quarter (key 1305, pmode k=4, eps 1e-4, seed 1); started 2026-10-06 16:15:57
+Q1: 1833 scans, 37 observing days, p-mode coverage 0.998: p(XX, YY) = 3.65e-09 4.82e-10
+Q2: 5547 scans, 91 observing days, p-mode coverage 0.992: p(XX, YY) = 1.08e-36 3.83e-41
+Q4: 3971 scans, 87 observing days, p-mode coverage 0.999: p(XX, YY) = 5.54e-02 3.73e-03
+Q3: 5869 scans, 93 observing days, p-mode coverage 0.999: p(XX, YY) = 6.32e-18 3.13e-19
+DONE 2026-10-06 16:56:49; full year (registered injection): 4.14e-22 3.27e-25; Q2 2026-09-30 (q2_2019 + auto_char_Q2): 1.83e-38 3.59e-36

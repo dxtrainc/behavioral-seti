@@ -1,0 +1,60 @@
+PRE-REGISTRATION: SDO/HMI Dopplergrams, 2014 pilot, folded on the rotation clocks (Test 17)
+Written 2026-09-28, while the 2014 frames are still arriving, before any Dopplergram is folded on any clock.
+
+IDEA
+The surface VELOCITY field is an observable the program has not searched resolved: GOLF measures only the disc-integrated
+velocity, and the resolved searches so far used brightness (AIA) and magnetic field (HMI). A modulator acting on the
+photospheric flow (a Doppler key) would show in cell-averaged line-of-sight velocity locked to a rotation clock.
+
+DATA
+hmi.V_45s, 2014-01-01 to 2014-12-31, one frame per hour (VSO, JSOC provider), reduced by dop_pilot.py on arrival:
+4096^2 -> 1024^2 (4x4 mean), CROTA2 applied; frames with QUALITY != 0 or a roll manoeuvre dropped; SDO's radial velocity
+OBS_VR subtracted. Stored per frame: 12 x 36 Carrington cells (10 deg, lat -60..60), mean velocity (m/s) over the
+cell's pixels with mu > 0.3 (cell used when > 90% on disc); cell-centre mu; disc mean over r < 0.95; CRLN/CRLT_OBS,
+OBS_VR/VW/VN; T_REC, T_OBS. Daily files joined, then combined with combine_years.py (Carrington phase phic: fraction from
+CRLN_OBS, integer cycles from time). Frame counts are reported with the result.
+
+PART 1: CELLS (fold_dop_cells.py = fold_fine.py with the changes below)
+Clocks: Carrington (phic), equatorial, interior, and each cell's local latitude rate. Harmonics k = 32..300 (bits
+~0.85 d down to ~2.2 h; hourly sampling). Cells used at mu > 0.6 only, >= 10% of frames. Geometry regressors per cell
+(as fold_fine.py): 1, mu, mu^2, mu^3, s, s^2, s*mu, s^3 with s = sin(central-meridian distance); these absorb the Sun's
+rotation Doppler (~ +-2 km/s limb to limb, proportional to s at fixed latitude), convective blueshift (a function of mu)
+and SDO's residual transverse velocity. Then a 1-d running-mean detrend. Velocity folded LINEARLY (m/s; it is signed, so
+no log). Statistic, decoys, 40 wrong-rate clocks, clock-independent line masks (p < 1e-4), SDO orbital harmonics
+(n / 0.99727 d) masked, leave-one-out calibration, Bonferroni at alpha = 0.01 over all counted tests; if > 1 of 40 wrong
+clocks fire, the threshold is set below the second-lowest wrong-clock minimum (as in every search). The cell's own mu
+series is folded at any leading test (geometry check), and band-wide structure (>= 2 cells in the same latitude row,
+same clock and k, p < 1e-6) is reported.
+PART 2: DISC (fold_dop_disc.py = fold_disc16_orb.py with the changes below)
+Disc-mean velocity, LINEAR (m/s). Orbital signal removed by the 8-harmonic orbital-phase fit in fixed 27-d windows (the
+amended default, not tied to any clock). Harmonics k = 8..300 of the three clocks; 10-d detrend for periods > 1 d, else
+1 d; same statistic, masks, calibration.
+
+POSITIVE CONTROL (stated in advance): the Sun's rotation. For each latitude row, the median over cells of the coefficient
+of s in a fit of the raw cell velocity to [1, s], divided by cos(lat), must come out near the synodic surface rotation
+speed (~1.9-2.0 km/s at the equator, falling with latitude); its sign fixes the east-west convention.
+
+SENSITIVITY (injection into the RAW velocity, before the geometry regression, orbital fit and every detrend)
+Square wave keyed on Carrington k = 128 (5.1 h) and k = 250 (2.6 h). Cells: 12 random valid cells, eps = 1, 3, 10, 30 m/s
+(half peak-to-peak). Disc: 10 trials, eps = 0.03, 0.1, 0.3, 1 m/s. Report the smallest eps recovered in every trial.
+
+DRY RUN (code test, before the year is complete): DRYRUN=1 adds an independent random phase per UT day to every clock,
+which destroys day-to-day coherence with the Sun (a time SHIFT would not: for a uniform clock it only adds a constant
+phase, and fold power does not depend on phase). The dry run's statistics are not results and are not used.
+
+WHAT WOULD COUNT
+A test past its threshold in a calibrated search that (1) is not geometry-locked (the cell's mu folded at the same clock
+and k has p > 1e-2), (2) reaches p < 1e-3 in both halves of the year (split 2014-07-01), (3) is not within two
+resolution elements of an orbital harmonic or wrong-clock line. Otherwise a null with the measured sensitivity. A null
+here covers one year only; extending to 2010-2025 needs JSOC export registration and is not part of this registration.
+Nothing here is edited after the first result; amendments are appended, dated, with the reason.
+
+AMENDMENT 1, 2026-09-29 10:34 EDT, before any registered fold (only the random-phase dry run has run). The equatorial, interior and
+local-latitude clocks were uniform synodic rates built with Earth's MEAN orbital motion (0.9856 deg/d); the rotation phase
+seen from Earth follows Earth's TRUE orbit, +-2.06 deg of solar longitude off uniform over a year (Carrington ephemeris),
+i.e. up to 0.86 cycles at k = 128 and 2 cycles at k = 300: a signal truly locked to those rates would be smeared over the
+year. The Carrington clock (ephemeris phic) was never affected. Changed: (a) those clocks use phase = phic + (W - 14.1844)
+t / 360 with W the sidereal rate (equatorial 14.713, interior 430 nHz, local: the Snodgrass-Ulrich profile used before,
+now in sidereal form); (b) SIDEREAL twins of all four clocks are added (phase = W t / 360), the Sun's own rotation for an
+observer anywhere; each with 40 wrong-rate clocks, all in the Bonferroni count and the calibration; (c) injection on every
+clock family (the harmonic nearest a 5.1-h bit), not only Carrington. The dry run is repeated with these clocks.

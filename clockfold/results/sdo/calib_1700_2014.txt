@@ -1,0 +1,102 @@
+calibration: the whole search on wrong-rate clocks (no signal can be phase-coherent there)
+  rate x 0.9804: min p 2.90e-16  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0101% (expect 0.0100%)  FIRES
+  rate x 0.9781: min p 3.90e-19  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0106% (expect 0.0100%)  FIRES
+  rate x 1.0155: min p 1.08e-08  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0085% (expect 0.0100%)  FIRES
+  rate x 0.9847: min p 1.15e-06  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0085% (expect 0.0100%)  
+  rate x 1.0235: min p 1.48e-06  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0061% (expect 0.0100%)  
+  rate x 1.0209: min p 7.63e-06  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0078% (expect 0.0100%)  
+  rate x 1.0181: min p 2.46e-10  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0069% (expect 0.0100%)  FIRES
+  rate x 0.9818: min p 3.94e-06  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0090% (expect 0.0100%)  
+  rate x 0.9841: min p 6.84e-07  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0094% (expect 0.0100%)  
+  rate x 0.9833: min p 1.52e-07  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0112% (expect 0.0100%)  
+  rate x 0.9848: min p 8.48e-07  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0093% (expect 0.0100%)  
+  rate x 1.0234: min p 4.51e-07  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0077% (expect 0.0100%)  
+  rate x 1.0197: min p 2.18e-06  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0080% (expect 0.0100%)  
+  rate x 0.9837: min p 8.55e-09  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0058% (expect 0.0100%)  FIRES
+  rate x 1.0224: min p 3.53e-09  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0080% (expect 0.0100%)  FIRES
+  rate x 0.9830: min p 2.69e-06  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0098% (expect 0.0100%)  
+  rate x 1.0156: min p 3.90e-08  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0078% (expect 0.0100%)  
+  rate x 1.0210: min p 4.45e-06  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0083% (expect 0.0100%)  
+  rate x 1.0240: min p 8.60e-07  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0086% (expect 0.0100%)  
+  rate x 1.0153: min p 6.97e-11  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0086% (expect 0.0100%)  FIRES
+  rate x 1.0231: min p 2.68e-06  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0074% (expect 0.0100%)  
+  rate x 0.9831: min p 8.90e-08  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0093% (expect 0.0100%)  
+  rate x 0.9841: min p 7.17e-07  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0066% (expect 0.0100%)  
+  rate x 1.0152: min p 2.49e-11  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0094% (expect 0.0100%)  FIRES
+  rate x 0.9821: min p 3.81e-07  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0067% (expect 0.0100%)  
+  rate x 1.0223: min p 2.48e-09  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0074% (expect 0.0100%)  FIRES
+  rate x 1.0199: min p 6.18e-09  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0082% (expect 0.0100%)  FIRES
+  rate x 0.9765: min p 8.63e-49  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0094% (expect 0.0100%)  FIRES
+  rate x 1.0172: min p 3.21e-09  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0077% (expect 0.0100%)  FIRES
+  rate x 0.9818: min p 1.63e-06  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0072% (expect 0.0100%)  
+  rate x 0.9824: min p 1.66e-06  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0110% (expect 0.0100%)  
+  rate x 1.0248: min p 1.69e-07  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0077% (expect 0.0100%)  
+  rate x 0.9756: min p 1.65e-43  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0091% (expect 0.0100%)  FIRES
+  rate x 1.0184: min p 4.51e-09  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0098% (expect 0.0100%)  FIRES
+  rate x 0.9806: min p 1.16e-13  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0090% (expect 0.0100%)  FIRES
+  rate x 1.0181: min p 2.27e-10  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0072% (expect 0.0100%)  FIRES
+  rate x 1.0225: min p 1.13e-08  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0085% (expect 0.0100%)  FIRES
+  rate x 1.0154: min p 8.22e-10  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0066% (expect 0.0100%)  FIRES
+  rate x 1.0157: min p 1.81e-08  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0080% (expect 0.0100%)  
+  rate x 1.0190: min p 1.02e-06  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0086% (expect 0.0100%)  
+  rate x 1.0175: min p 6.75e-07  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0109% (expect 0.0100%)  
+  rate x 1.0235: min p 4.10e-06  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0069% (expect 0.0100%)  
+  rate x 0.9776: min p 6.46e-32  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0085% (expect 0.0100%)  FIRES
+  rate x 0.9795: min p 3.44e-17  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0091% (expect 0.0100%)  FIRES
+  rate x 0.9784: min p 7.03e-14  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0125% (expect 0.0100%)  FIRES
+  rate x 1.0219: min p 2.94e-07  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0085% (expect 0.0100%)  
+  rate x 1.0228: min p 1.19e-07  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0091% (expect 0.0100%)  
+  rate x 0.9757: min p 1.91e-44  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0104% (expect 0.0100%)  FIRES
+  rate x 1.0165: min p 4.69e-12  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0067% (expect 0.0100%)  FIRES
+  rate x 0.9787: min p 3.24e-11  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0091% (expect 0.0100%)  FIRES
+  rate x 1.0164: min p 4.71e-12  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0096% (expect 0.0100%)  FIRES
+  rate x 1.0194: min p 1.23e-06  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0099% (expect 0.0100%)  
+  rate x 1.0229: min p 5.13e-07  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0078% (expect 0.0100%)  
+  rate x 0.9761: min p 8.57e-47  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0096% (expect 0.0100%)  FIRES
+  rate x 1.0226: min p 1.15e-07  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0098% (expect 0.0100%)  
+  rate x 1.0154: min p 3.14e-10  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0083% (expect 0.0100%)  FIRES
+  rate x 1.0186: min p 3.50e-07  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0080% (expect 0.0100%)  
+  rate x 1.0166: min p 5.59e-12  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0082% (expect 0.0100%)  FIRES
+  rate x 1.0250: min p 1.36e-06  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0072% (expect 0.0100%)  
+  rate x 0.9836: min p 6.17e-09  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0080% (expect 0.0100%)  FIRES
+  rate x 1.0174: min p 5.82e-07  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0094% (expect 0.0100%)  
+  rate x 0.9814: min p 4.40e-07  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0075% (expect 0.0100%)  
+  rate x 1.0156: min p 3.55e-08  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0083% (expect 0.0100%)  
+  rate x 0.9763: min p 2.74e-48  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0098% (expect 0.0100%)  FIRES
+  rate x 0.9786: min p 1.54e-11  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0093% (expect 0.0100%)  FIRES
+  rate x 0.9834: min p 1.62e-08  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0090% (expect 0.0100%)  
+  rate x 1.0200: min p 1.77e-09  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0069% (expect 0.0100%)  FIRES
+  rate x 1.0158: min p 4.35e-09  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0096% (expect 0.0100%)  FIRES
+  rate x 0.9789: min p 1.92e-11  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0074% (expect 0.0100%)  FIRES
+  rate x 0.9827: min p 3.98e-07  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0098% (expect 0.0100%)  
+  rate x 0.9846: min p 2.88e-06  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0075% (expect 0.0100%)  
+  rate x 0.9838: min p 1.60e-08  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0088% (expect 0.0100%)  FIRES
+  rate x 1.0206: min p 8.17e-10  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0077% (expect 0.0100%)  FIRES
+  rate x 1.0214: min p 2.34e-06  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0083% (expect 0.0100%)  
+  rate x 0.9818: min p 1.19e-06  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0062% (expect 0.0100%)  
+  rate x 0.9786: min p 6.37e-12  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0085% (expect 0.0100%)  FIRES
+  rate x 1.0185: min p 4.52e-08  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0070% (expect 0.0100%)  
+  rate x 1.0163: min p 8.34e-12  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0104% (expect 0.0100%)  FIRES
+  rate x 1.0182: min p 2.86e-10  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0070% (expect 0.0100%)  FIRES
+  rate x 0.9810: min p 2.44e-08  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0094% (expect 0.0100%)  
+  rate x 1.0241: min p 1.13e-06  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0074% (expect 0.0100%)  
+  rate x 0.9838: min p 1.47e-08  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0085% (expect 0.0100%)  FIRES
+  rate x 0.9841: min p 6.06e-07  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0091% (expect 0.0100%)  
+  rate x 0.9794: min p 1.03e-15  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0106% (expect 0.0100%)  FIRES
+  rate x 0.9754: min p 2.63e-42  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0114% (expect 0.0100%)  FIRES
+  rate x 0.9759: min p 4.81e-46  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0101% (expect 0.0100%)  FIRES
+  rate x 1.0220: min p 3.37e-08  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0101% (expect 0.0100%)  
+  rate x 0.9843: min p 9.04e-07  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0112% (expect 0.0100%)  
+  rate x 0.9769: min p 7.86e-46  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0101% (expect 0.0100%)  FIRES
+  rate x 1.0218: min p 2.92e-06  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0098% (expect 0.0100%)  
+  rate x 1.0164: min p 3.96e-12  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0093% (expect 0.0100%)  FIRES
+  rate x 1.0196: min p 1.08e-06  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0072% (expect 0.0100%)  
+  rate x 1.0155: min p 3.56e-09  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0077% (expect 0.0100%)  FIRES
+  rate x 0.9770: min p 5.35e-45  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0077% (expect 0.0100%)  FIRES
+  rate x 1.0222: min p 2.73e-09  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0083% (expect 0.0100%)  FIRES
+  rate x 0.9770: min p 1.88e-45  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0090% (expect 0.0100%)  FIRES
+  rate x 0.9774: min p 1.04e-36  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0077% (expect 0.0100%)  FIRES
+  rate x 0.9823: min p 2.42e-06  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0099% (expect 0.0100%)  
+  rate x 0.9771: min p 4.41e-43  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0098% (expect 0.0100%)  FIRES
+  rate x 1.0175: min p 1.51e-06  (Bonferroni 1.60e-08)  fraction p<1e-4: 0.0110% (expect 0.0100%)  
+family-wise false-positive rate: 51/100 (target <= 1%)

@@ -1,0 +1,37 @@
+BLIND ROUND 3 - ANALYST REPORT (written 2026-10-02 16:37 EDT, BEFORE unblinding)
+Commitment (PI): 4f7828113bb06662cf67f246e93582b44e9819cb9e1a2cbc5e2fd32f6cab8589 (round3/COMMITMENT.txt, 2026-10-02T16:22:50)
+Registration: ~/blind/BLIND_TEST3_PREREG.txt (sha256 3d393ac9...); pipelines: the frozen family-rule copies (unchanged since
+round 2). Only the blinded files B1-B4 were read. Outputs: round3/analysis/*.txt (incl. B2_checks, B4_checks, B3_disc_checks).
+
+B1 (NoRP): NULL. 7,811 tests, Bonferroni 1.28e-6, null check 1.02%, 0/40 wrong clocks, no masked test below the threshold.
+  Leading 2000 MHz Carrington k = 289 (2.27 h) p 1.9e-4.
+
+B2 (HARPS-N): CANDIDATE. Series 2 = FWHM. Equatorial clock k = 440: period 1.4305 h, 16.7779 c/d; p 5.5e-70; removed by
+  the line mask (12/40 wrong clocks fired -> empirical threshold 1.2e-13); route: masked candidate by the 1e3 rule (masking
+  line 6.2e-66) AND family candidate (3k = 1320: p 5.3e-60, itself a 1e3-rule masked candidate). Halves 1.1e-68 / 1.9e-75.
+  Single site. Amplitude: square wave 0.37 (FWHM units; fundamental 0.47), 3k/k amplitude ratio 0.37 (square: 1/3).
+
+B3 (HMI |B| 2014): NULL by the registered criteria (disc and cells).
+  Cells: identical statistics to a null run (762,180 tests, 0/40, leading 5.7e-6); no masked test.
+  Disc: 1,534 tests, null check 2.67%, 2/40 wrong clocks -> empirical threshold 5.9e-6; leading counted eq k = 247 (2.55 h)
+    p 4.7e-5. One masked test below the threshold: eq k = 19 (33.13 h, 0.7245 c/d), p 3.1e-7, masking line 7.3e-7 (1e3 rule
+    not met); odd multiples 3k 1.1e-4, 5k 3.8e-3, 7k 9.5e-4 (family cut 1e-4 not met); halves 5.8e-8 / 1.4e-2 (second half
+    fails). -> NULL.
+  ANALYST NOTE (not a registered candidate): eq k = 19 has the look of an injected square wave the rules narrowly miss
+    (masked, weak odd family, first half strong): amplitude ~4.2e-3 of the disc |B| as a square wave. If an injection is
+    confirmed there, round 3 should record a MISS of the registered rules at a long period (33 h, in the 10-d-detrend
+    branch), where the stated sensitivity (measured at 5.1 h) does not apply.
+
+B4 (AIA 1700 A disc 2010-2025): CANDIDATE (two tests pass the registered criteria; analyst judgement below).
+  (i) Sidereal equatorial k = 103: period 5.7013 h, 4.2096 c/d; p 1.5e-110; removed by the line mask (3/40 wrong clocks
+      fired); route: masked candidate by the 1e3 rule (masking line 1.9e-106) AND family candidate (3k = 309: p 3.8e-43).
+      Halves 8.4e-186 / 2.1e-61. Amplitude: square wave 3.3e-4 of the disc brightness; 3k/k amplitude ratio 0.33.
+  (ii) Interior clock k = 122: period 5.7163 h, 4.1985 c/d; p 5.6e-8, a COUNTED test past the empirical threshold
+      (1.2e-6); halves 4.1e-6 / 9.9e-4: formally a second candidate under the registered rule.
+  ANALYST JUDGEMENT: (ii) lies 0.0111 c/d = 4.05 cycles/yr from (i): an annual sidelobe of the strong carrier (i), not a
+  separate signal. The registered rule has no alias provision, so (ii) is reported; if scored as a false alarm, the rule
+  needs an alias clause.
+
+Summary for scoring: B1 NULL; B2 CANDIDATE (FWHM, eq k = 440, 1.4305 h, square ~0.37); B3 NULL (analyst note: disc eq
+k = 19, 33.1 h, ~4.2e-3); B4 CANDIDATE (eqS k = 103, 5.7013 h, square ~3.3e-4) + registered second test core k = 122
+(5.7163 h), judged a 4/yr sidelobe.

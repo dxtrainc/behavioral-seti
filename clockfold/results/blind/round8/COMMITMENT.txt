@@ -1,0 +1,1 @@
+2026-10-03T17:13:27 commitment sha256(truth) 9885a167e10c54adcb98f275f33b559c66bb448f9800723ea3fc6d0423bd8fca  sealed /home/dxtra/blind/round8/SEALED_TRUTH.enc

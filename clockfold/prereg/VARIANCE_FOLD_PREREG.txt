@@ -1,0 +1,76 @@
+PRE-REGISTRATION: the VARIANCE (second-order) clock fold
+Drafted and frozen 2026-09-27, before any variance fold was run on any data.
+
+MOTIVATION
+Every clock search so far folds the MEAN of a series: it finds a modulation that raises and lowers the average level
+in step with a solar clock. A noise-like (spread-spectrum) embedding, coded for capacity, need not change the mean at
+all; what it cannot avoid is the scaffolding of any transmission (a symbol or chip timing, a power level that switches),
+which appears as a PERIODIC CHANGE IN VARIANCE. An entropy/compression search would miss such a signal (its content is
+noise-like) and would fire on natural structure. The variance fold asks: does the Sun's output become noisier and
+quieter in step with a solar clock, beyond what natural physics and the instruments produce?
+
+STATISTIC
+For each series, after its existing cleaning (as in the corresponding mean search), form the instantaneous power
+  w(t) = y(t)^2 - <y^2>_(running 1 d)          (primary)
+  w'(t) = |y(t)| - <|y|>_(running 1 d)          (robust companion, reported alongside, not counted separately)
+and fold w exactly as the mean searches fold y: phase-binned FFT, harmonic k on bin k*Phi, local off-harmonic decoys
+(5 <= |j| <= 60, other harmonics excluded), p = (1 + r/n)^-n, same harmonic ranges as each series' mean search.
+The 5-sigma outlier clip of the mean searches is kept (its windows are clock-free; it bounds w's tail) and noted as a
+limit: very bursty power modulation is partly clipped, and injection measures the cost.
+
+SERIES AND CLOCKS (Stage 1: disc-integrated series only, in this order)
+  1. GOLF velocity, 1996-2022, 1-min: Carrington (ephemeris), equatorial, interior; bits 3.5 d to ~10 min.
+     (No p-mode clock: GOLF is the clock.)
+  2. NoRP 1, 2, 3.75, 9.4 GHz, 1994-2026, 1-min: rotation clocks, bits 1.3-8 h (as fold_radio.py);
+     and 10-s, 1996-2022: p-mode clock, bits k = 2..22 cycles (as fold_norp_pmode.py).
+  3. RSTN 8 frequencies, 4 sites, 1-min: rotation clocks, bits 1.3-8 h; every leading test refolded site by site.
+  4. AIA 1700 A disc, 2010-2025, 2-min: rotation clocks, bits 3.5 d to 1.3 h, orbital signal fitted in fixed 27-d
+     windows (as fold_disc16_orb.py after the window amendment).
+Stage 2 (AIA 1700 A 10-deg cells) runs only if every Stage 1 family passes calibration.
+
+MASKS (as the mean searches, plus what variance adds)
+- Natural rotation band: rotation-clock harmonics with period > 3.5 d are not counted (active regions rotating on and
+  off the disc modulate variance as well as level).
+- Ground series (NoRP, RSTN): solar- and sidereal-day harmonics notched +-2.5/27 c/d. Noise depends on elevation and
+  time of day, so the daily cycle is expected to be STRONGER in variance than in the mean.
+- SDO: orbital harmonics (n / 0.99727 d) notched +-2.5/27 c/d in the variance fold (the orbital fit removes the
+  mean orbital signal, not a variance modulation from it).
+- Clock-independent lines found by 40 wrong clocks (p < 1e-4) masked per series; leave-one-out calibration.
+
+SIGNIFICANCE AND CALIBRATION
+- Four families, each with its own Bonferroni threshold at alpha = 0.01: (a) GOLF, (b) radio rotation clocks
+  (NoRP + RSTN), (c) NoRP p-mode clock, (d) AIA 1700 disc.
+- Calibration per family: leave-one-out wrong clocks, target <= 1/40; null check (1% below p = 0.01, 0.1% below 1e-3).
+  NoRP p-mode family additionally: 200 time slides of the GOLF phase.
+- If a family's calibration fails (> 1/40), its threshold is set EMPIRICALLY from the wrong clocks (below the
+  second-lowest wrong-clock minimum), as for the 2.5-deg grid, and the failure is reported. This rule is stated now,
+  before any result.
+
+SENSITIVITY (injection, per family)
+Add zero-mean Gaussian noise whose variance is keyed on/off by a clock harmonic (Carrington k = 128, 5.1 h; for the
+p-mode family k = 4): y_inj = y + sqrt(eps * var(y) * g(t)) * n(t), g = 1 on half of each bit period, 0 on the other.
+Report the smallest eps (fractional change in fluctuation power) recovered in 5 of 5 trials, and translate it into the
+rms of a noise-like signal: sqrt(eps) * rms(y), as a fraction of the flux (or m/s for GOLF).
+Power statement, in advance: for a coherent signal of given power the mean fold is the more sensitive test; the
+variance fold is the only one of the two that responds to a noise-like signal whose mean is zero.
+
+WHAT WOULD COUNT AS A CANDIDATE
+A variance-fold test that passes its family threshold, in a family whose calibration passes (or under the empirical
+threshold if it did not), AND:
+  - radio: appears at the same clock and harmonic in the other network (NoRP <-> RSTN) at p < 1e-2, and for RSTN is
+    consistent across sites (a site's local noise cycles are the main expected impostor);
+  - GOLF / AIA: appears in both halves of the record (split at 2009 / 2018) at p < 1e-3;
+  - is not band-limited to one series where physics predicts a broadband effect, and survives the natural-band and
+    notch masks without being within 2 resolution elements of their edges.
+Anything else is reported as a null with the measured sensitivity.
+
+ORDER AND TIMING
+Runs after the k = 1 structure tests (K1_STRUCTURE_PREREG.txt) finish. Stage 1 in the order above; Stage 2 only if all
+Stage 1 families calibrate. Nothing here is edited after the first variance-fold result; amendments are appended,
+dated, with the reason.
+
+AMENDMENT 1, 2026-09-27, written at freezing, before any result: at the user's request two sample runs are made
+immediately, ahead of the k = 1 structure tests: (i) Stage 1 item 1 (GOLF velocity, full record) exactly as registered,
+run early; (ii) a PILOT on the NoRP two-year development set (1995, 2001; the set used to build fold_radio.py). The
+pilot is exploratory: it tests the code and the calibration, and its p-values do not count. Stage 1 NoRP results come
+only from the full registered run.

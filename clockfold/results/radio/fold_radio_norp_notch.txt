@@ -1,0 +1,22 @@
+norp1min.npz: frequencies ['1000', '2000', '3750', '9400'] MHz; periods 1.28-8.0 h; harmonics carr [ 82 511], eq [ 79 491], core [ 88 512]
+    1000 MHz: 4900081 min on 11131 d, per site [4900081], residual rms 1.09e-02, 183 s; clip {'clipped': 0.01113780490881111, 'rms_before': 0.01588335056266729, 'robust_sigma': 0.008045784395150028}
+    2000 MHz: 5896542 min on 10684 d, per site [5896542], residual rms 1.02e-02, 202 s; clip {'clipped': 0.0215315161186852, 'rms_before': 0.022181847387414903, 'robust_sigma': 0.007712884233615542}
+    3750 MHz: 6380487 min on 11522 d, per site [6380487], residual rms 2.42e-02, 237 s; clip {'clipped': 0.01937158202457112, 'rms_before': 0.03892862884153531, 'robust_sigma': 0.009000627653227783}
+    9400 MHz: 6067091 min on 11255 d, per site [6067091], residual rms 9.72e-03, 226 s; clip {'clipped': 0.02290920732380919, 'rms_before': 0.016840185812699828, 'robust_sigma': 0.005223128438953141}
+tests counted 3999 (after solar/sidereal-day notches and wrong-clock lines); Bonferroni p < 2.50e-06
+null check: p<0.01 0.90%  p<1e-3 0.100%
+    2000 MHz  eq   k=128  period   4.92 h  p 9.47e-06  
+    2000 MHz  carr k=289  period   2.27 h  p 1.89e-04  
+    3750 MHz  core k=140  period   4.98 h  p 4.19e-04  
+    3750 MHz  carr k=442  period   1.48 h  p 8.68e-04  
+    3750 MHz  eq   k=207  period   3.04 h  p 1.08e-03  
+    1000 MHz  eq   k=451  period   1.40 h  p 1.92e-03  
+    3750 MHz  carr k=287  period   2.28 h  p 2.00e-03  
+    2000 MHz  carr k=204  period   3.21 h  p 2.18e-03  
+    by site, 2000 MHz eq k=128: nobeyama 9.5e-06
+    by site, 2000 MHz carr k=289: nobeyama 1.9e-04
+    by site, 3750 MHz core k=140: nobeyama 4.2e-04
+leave-one-out calibration: 1/40 wrong clocks fire; wrong-clock minima (lowest 3): 1.6e-06, 9.4e-06, 1.4e-05
+  injection eps 1e-04 at carr k=128 (5.1 h): recovered 1000:0/5, 2000:0/5, 3750:0/5, 9400:0/5
+  injection eps 3e-04 at carr k=128 (5.1 h): recovered 1000:4/5, 2000:5/5, 3750:4/5, 9400:5/5
+  injection eps 1e-03 at carr k=128 (5.1 h): recovered 1000:5/5, 2000:5/5, 3750:5/5, 9400:5/5

@@ -1,0 +1,88 @@
+series 164 (per band [56, 54, 28, 26]), 19945401 60-s bins, 17219 solar scans; antennas excluded (incomplete positions) [15] -> 0 series dropped
+[C] 24 antpos conventions; days 305; best ((0, 1, 2), 1, 1) total chi2 1.44e+09; next ((0, 1, 2), 1, -1) 1.44e+09; median per-day chi2 margin 11.0 (rule: >= 10)
+    ((0, 1, 2), 1, 1): total chi2 1.44028e+09
+    ((0, 1, 2), 1, -1): total chi2 1.44031e+09
+    ((1, 0, 2), -1, -1): total chi2 1.44313e+09
+    ((1, 0, 2), -1, 1): total chi2 1.44315e+09
+[C] daily offset of the emission centroid from the phase centre (best variant): median 179.8 arcsec, IQR 119.8-365.1
+[C] non-dispersive check: rms band-to-band difference 815.5 arcsec vs day-to-day spread 876.0 arcsec (305 days)
+[C] convention used: ((0, 1, 2), 1, 1) (fixed from the files' recorded (u, v)); the per-day fit's own best was ((0, 1, 2), 1, 1)
+[C] projected baselines: median |(u,v)| 124 ns = 37 m
+[WR] 8 clocks, 100 s; tests counted 2635; Bonferroni p < 3.80e-06; null check p<0.01 0.61%  p<1e-3 0.038%
+    core    k= 185 period  3.77 h  p 9.1e-04  |shift| 9.24 mas = 6.70 km at the Sun  
+    plasma  k= 127 period  5.18 h  p 1.0e-03  |shift| 4.64 mas = 3.36 km at the Sun  
+    coreS   k= 493 period  1.31 h  p 2.0e-03  |shift| 30.46 mas = 22.08 km at the Sun  
+    eq      k= 167 period  3.77 h  p 2.1e-03  |shift| 8.68 mas = 6.29 km at the Sun  
+    core    k= 214 period  3.26 h  p 5.0e-03  |shift| 10.45 mas = 7.58 km at the Sun  
+    coreS   k= 388 period  1.66 h  p 5.9e-03  |shift| 24.97 mas = 18.10 km at the Sun  
+    core    k= 156 period  4.47 h  p 5.9e-03  |shift| 5.66 mas = 4.11 km at the Sun  
+    core    k= 227 period  3.07 h  p 6.0e-03  |shift| 14.40 mas = 10.44 km at the Sun  
+[WR] leave-one-out: 0/40 wrong clocks fire; lowest 1.7e-04, 2.4e-04, 4.3e-04
+[WR] MASKED (Test 26): 0 true tests below the threshold (3.80e-06) removed by the line mask; masked candidates: 0
+[WR] leading core k=185, even UT days: p 1.7e-01, |shift| 12.99 mas
+[WR] leading core k=185, odd UT days: p 2.0e-01, |shift| 11.88 mas
+[WR] leading core k=185, XX: p 2.7e-01, |shift| 6.13 mas
+[WR] leading core k=185, YY: p 3.4e-05, |shift| 13.73 mas
+[WR] leading test per band (mas): 3.0 GHz 29.12, 5.5 GHz 6.98, 9.5 GHz 1.42, 15.5 GHz 3.56; non-dispersive chi2 16.6 / 12 dof, p 0.16
+[WR] injection carr    k= 128 (5.1 h) 10 mas (7.25 km): wobble filter 0/5, sign-blind scale-up statistic 0/5
+[WR] injection carr    k= 128 (5.1 h) 30 mas (21.75 km): wobble filter 0/5, sign-blind scale-up statistic 0/5
+[WR] injection carr    k= 128 (5.1 h) 100 mas (72.50 km): wobble filter 0/5, sign-blind scale-up statistic 0/5
+[WR] injection carr    k= 128 (5.1 h) 300 mas (217.50 km): wobble filter 0/5, sign-blind scale-up statistic 0/5
+[WR] injection carr    k= 128 (5.1 h) 1000 mas (725.00 km): wobble filter 0/5, sign-blind scale-up statistic 0/5
+[WR] injection carr    k= 128 (5.1 h) 3000 mas (2175.00 km): wobble filter 3/5, sign-blind scale-up statistic 5/5
+[WR] injection carrS   k= 119 (5.1 h) 10 mas (7.25 km): wobble filter 0/5, sign-blind scale-up statistic 0/5
+[WR] injection carrS   k= 119 (5.1 h) 30 mas (21.75 km): wobble filter 0/5, sign-blind scale-up statistic 0/5
+[WR] injection carrS   k= 119 (5.1 h) 100 mas (72.50 km): wobble filter 0/5, sign-blind scale-up statistic 0/5
+[WR] injection carrS   k= 119 (5.1 h) 300 mas (217.50 km): wobble filter 0/5, sign-blind scale-up statistic 0/5
+[WR] injection carrS   k= 119 (5.1 h) 1000 mas (725.00 km): wobble filter 0/5, sign-blind scale-up statistic 0/5
+[WR] injection carrS   k= 119 (5.1 h) 3000 mas (2175.00 km): wobble filter 2/5, sign-blind scale-up statistic 0/5
+[WR] injection core    k= 137 (5.1 h) 10 mas (7.25 km): wobble filter 0/5, sign-blind scale-up statistic 0/5
+[WR] injection core    k= 137 (5.1 h) 30 mas (21.75 km): wobble filter 0/5, sign-blind scale-up statistic 0/5
+[WR] injection core    k= 137 (5.1 h) 100 mas (72.50 km): wobble filter 0/5, sign-blind scale-up statistic 0/5
+[WR] injection core    k= 137 (5.1 h) 300 mas (217.50 km): wobble filter 0/5, sign-blind scale-up statistic 0/5
+[WR] injection core    k= 137 (5.1 h) 1000 mas (725.00 km): wobble filter 0/5, sign-blind scale-up statistic 0/5
+[WR] injection core    k= 137 (5.1 h) 3000 mas (2175.00 km): wobble filter 3/5, sign-blind scale-up statistic 0/5
+[WR] injection coreS   k= 127 (5.1 h) 10 mas (7.25 km): wobble filter 0/5, sign-blind scale-up statistic 0/5
+[WR] injection coreS   k= 127 (5.1 h) 30 mas (21.75 km): wobble filter 0/5, sign-blind scale-up statistic 0/5
+[WR] injection coreS   k= 127 (5.1 h) 100 mas (72.50 km): wobble filter 0/5, sign-blind scale-up statistic 0/5
+[WR] injection coreS   k= 127 (5.1 h) 300 mas (217.50 km): wobble filter 0/5, sign-blind scale-up statistic 0/5
+[WR] injection coreS   k= 127 (5.1 h) 1000 mas (725.00 km): wobble filter 0/5, sign-blind scale-up statistic 0/5
+[WR] injection coreS   k= 127 (5.1 h) 3000 mas (2175.00 km): wobble filter 4/5, sign-blind scale-up statistic 0/5
+[WR] injection eq      k= 123 (5.1 h) 10 mas (7.25 km): wobble filter 0/5, sign-blind scale-up statistic 0/5
+[WR] injection eq      k= 123 (5.1 h) 30 mas (21.75 km): wobble filter 0/5, sign-blind scale-up statistic 0/5
+[WR] injection eq      k= 123 (5.1 h) 100 mas (72.50 km): wobble filter 0/5, sign-blind scale-up statistic 0/5
+[WR] injection eq      k= 123 (5.1 h) 300 mas (217.50 km): wobble filter 0/5, sign-blind scale-up statistic 0/5
+[WR] injection eq      k= 123 (5.1 h) 1000 mas (725.00 km): wobble filter 0/5, sign-blind scale-up statistic 0/5
+[WR] injection eq      k= 123 (5.1 h) 3000 mas (2175.00 km): wobble filter 3/5, sign-blind scale-up statistic 0/5
+[WR] injection eqS     k= 115 (5.1 h) 10 mas (7.25 km): wobble filter 0/5, sign-blind scale-up statistic 0/5
+[WR] injection eqS     k= 115 (5.1 h) 30 mas (21.75 km): wobble filter 0/5, sign-blind scale-up statistic 0/5
+[WR] injection eqS     k= 115 (5.1 h) 100 mas (72.50 km): wobble filter 0/5, sign-blind scale-up statistic 0/5
+[WR] injection eqS     k= 115 (5.1 h) 300 mas (217.50 km): wobble filter 0/5, sign-blind scale-up statistic 0/5
+[WR] injection eqS     k= 115 (5.1 h) 1000 mas (725.00 km): wobble filter 0/5, sign-blind scale-up statistic 0/5
+[WR] injection eqS     k= 115 (5.1 h) 3000 mas (2175.00 km): wobble filter 3/5, sign-blind scale-up statistic 0/5
+[WR] injection plasma  k= 129 (5.1 h) 10 mas (7.25 km): wobble filter 0/5, sign-blind scale-up statistic 0/5
+[WR] injection plasma  k= 129 (5.1 h) 30 mas (21.75 km): wobble filter 0/5, sign-blind scale-up statistic 0/5
+[WR] injection plasma  k= 129 (5.1 h) 100 mas (72.50 km): wobble filter 0/5, sign-blind scale-up statistic 0/5
+[WR] injection plasma  k= 129 (5.1 h) 300 mas (217.50 km): wobble filter 0/5, sign-blind scale-up statistic 0/5
+[WR] injection plasma  k= 129 (5.1 h) 1000 mas (725.00 km): wobble filter 0/5, sign-blind scale-up statistic 0/5
+[WR] injection plasma  k= 129 (5.1 h) 3000 mas (2175.00 km): wobble filter 2/5, sign-blind scale-up statistic 0/5
+[WR] injection plasmaS k= 120 (5.1 h) 10 mas (7.25 km): wobble filter 0/5, sign-blind scale-up statistic 0/5
+[WR] injection plasmaS k= 120 (5.1 h) 30 mas (21.75 km): wobble filter 0/5, sign-blind scale-up statistic 0/5
+[WR] injection plasmaS k= 120 (5.1 h) 100 mas (72.50 km): wobble filter 0/5, sign-blind scale-up statistic 0/5
+[WR] injection plasmaS k= 120 (5.1 h) 300 mas (217.50 km): wobble filter 0/5, sign-blind scale-up statistic 0/5
+[WR] injection plasmaS k= 120 (5.1 h) 1000 mas (725.00 km): wobble filter 0/5, sign-blind scale-up statistic 0/5
+[WR] injection plasmaS k= 120 (5.1 h) 3000 mas (2175.00 km): wobble filter 3/5, sign-blind scale-up statistic 0/5
+[WP] 5000 slides (14241 s); threshold rank p < 2.0e-03
+    k=1 bit ~ 5.2 min  Q/<Q_slides>  0.82  rank p 5.2e-01  (not counted)
+    k=2 bit ~10.4 min  Q/<Q_slides>  2.32  rank p 5.5e-02  
+    k=3 bit ~15.6 min  Q/<Q_slides>  1.83  rank p 1.2e-01  
+    k=4 bit ~20.8 min  Q/<Q_slides>  1.97  rank p 9.7e-02  
+    k=5 bit ~26.0 min  Q/<Q_slides>  1.14  rank p 3.3e-01  
+    k=6 bit ~31.2 min  Q/<Q_slides>  0.49  rank p 7.4e-01  
+[WP] injection k=4 (~21 min) 10 mas (7.25 km): recovered 0/5
+[WP] injection k=4 (~21 min) 30 mas (21.75 km): recovered 3/5
+[WP] injection k=4 (~21 min) 100 mas (72.50 km): recovered 5/5
+[WP] injection k=4 (~21 min) 300 mas (217.50 km): recovered 5/5
+[WP] injection k=4 (~21 min) 1000 mas (725.00 km): recovered 5/5
+[WP] injection k=4 (~21 min) 3000 mas (2175.00 km): recovered 5/5
+DONE 17255 s

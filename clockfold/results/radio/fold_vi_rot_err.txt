@@ -1,0 +1,31 @@
+norpv1min.npz: frequencies ['1000', '2000', '3750', '9400'] MHz; periods 1.28-8.0 h; harmonics carr [ 82 511], eq [ 79 491], core [ 88 512]
+    1000 MHz: 4925423 min on 11131 d, per site [4925423], residual rms 4.12e-03, 449 s; clip {'clipped': 0.006044345786141325, 'rms_before': 0.005430675744718769, 'robust_sigma': 0.0016355671590996407}
+    2000 MHz: 5973257 min on 10684 d, per site [5973257], residual rms 2.34e-03, 529 s; clip {'clipped': 0.008792749284016854, 'rms_before': 0.008082368215639566, 'robust_sigma': 0.0016790205261312421}
+    3750 MHz: 6422980 min on 11518 d, per site [6422980], residual rms 6.14e-03, 595 s; clip {'clipped': 0.01283713304336076, 'rms_before': 0.0146052293253778, 'robust_sigma': 0.001595780922316943}
+    9400 MHz: 6175604 min on 11260 d, per site [6175604], residual rms 5.75e-04, 525 s; clip {'clipped': 0.005494402855884983, 'rms_before': 0.010011823674751218, 'robust_sigma': 0.0005181081171342335}
+tests counted 7809 (after solar/sidereal-day notches and wrong-clock lines); Bonferroni p < 1.28e-06
+null check: p<0.01 1.05%  p<1e-3 0.064%
+    1000 MHz  carrS k=288  period   2.11 h  p 9.24e-05  
+    1000 MHz  eq   k=443  period   1.42 h  p 6.15e-04  
+    3750 MHz  eq   k=311  period   2.02 h  p 6.45e-04  
+    9400 MHz  eq   k=377  period   1.67 h  p 7.29e-04  
+    2000 MHz  core k=101  period   6.90 h  p 8.49e-04  
+    2000 MHz  carrS k=371  period   1.64 h  p 1.03e-03  
+    3750 MHz  eq   k=293  period   2.15 h  p 1.06e-03  
+    2000 MHz  carr k=450  period   1.45 h  p 1.42e-03  
+    by site, 1000 MHz carrS k=288: nobeyama 9.2e-05
+    by site, 1000 MHz eq k=443: nobeyama 6.1e-04
+    by site, 3750 MHz eq k=311: nobeyama 6.5e-04
+leave-one-out calibration: 2/40 wrong clocks fire; wrong-clock minima (lowest 3): 1.8e-11, 1.1e-06, 1.8e-06
+  injection eps 1e-05 at carr k=128 (5.1 h): recovered 1000:0/5, 2000:0/5, 3750:0/5, 9400:5/5
+  injection eps 3e-05 at carr k=128 (5.1 h): recovered 1000:0/5, 2000:1/5, 3750:1/5, 9400:5/5
+  injection eps 1e-04 at carr k=128 (5.1 h): recovered 1000:4/5, 2000:5/5, 3750:5/5, 9400:5/5
+  injection eps 3e-04 at carr k=128 (5.1 h): recovered 1000:5/5, 2000:5/5, 3750:5/5, 9400:5/5
+  injection eps 1e-05 at eq k=123 (5.1 h): recovered 1000:0/5, 2000:0/5, 3750:0/5, 9400:5/5
+  injection eps 3e-05 at eq k=123 (5.1 h): recovered 1000:0/5, 2000:3/5, 3750:1/5, 9400:5/5
+  injection eps 1e-04 at eq k=123 (5.1 h): recovered 1000:3/5, 2000:5/5, 3750:5/5, 9400:5/5
+  injection eps 3e-04 at eq k=123 (5.1 h): recovered 1000:5/5, 2000:5/5, 3750:5/5, 9400:5/5
+  injection eps 1e-05 at eqS k=115 (5.1 h): recovered 1000:0/5, 2000:0/5, 3750:0/5, 9400:5/5
+  injection eps 3e-05 at eqS k=115 (5.1 h): recovered 1000:0/5, 2000:3/5, 3750:3/5, 9400:5/5
+  injection eps 1e-04 at eqS k=115 (5.1 h): recovered 1000:5/5, 2000:5/5, 3750:5/5, 9400:5/5
+  injection eps 3e-04 at eqS k=115 (5.1 h): recovered 1000:5/5, 2000:5/5, 3750:5/5, 9400:5/5

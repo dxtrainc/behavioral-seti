@@ -1,0 +1,36 @@
+  YX 15.50 GHz b   carr  k= 2530 (  15.52 min) p 7.0e-11; odd multiples: 3k p 1.9e-01, 5k p 6.3e-01, 7k p 1.7e-01
+  YX 15.50 GHz b   core  k= 2695 (  15.53 min) p 4.8e-09; odd multiples: 3k p 8.9e-01, 5k p 7.2e-01, 7k p 9.8e-02
+  YX 9.49 GHz a    core  k= 2579 (  16.22 min) p 6.7e-09; odd multiples: 3k p 2.3e-01, 5k p 1.5e-01, 7k p 4.9e-01
+  YX 9.49 GHz b    core  k= 2579 (  16.22 min) p 3.5e-09; odd multiples: 3k p 2.0e-01, 5k p 9.4e-02, 7k p 5.1e-01
+  YX 15.50 GHz a   carr  k= 2530 (  15.52 min) p 6.2e-10; odd multiples: 3k p 2.1e-01, 5k p 5.1e-01, 7k p 1.3e-01
+  YX 2.98 GHz b    carr  k= 1224 (  32.09 min) p 2.1e-09; odd multiples: 3k p 8.9e-01, 5k p 5.3e-01, 7k p 2.7e-02
+  YX 2.98 GHz b    eq    k= 1177 (  32.08 min) p 1.6e-09; odd multiples: 3k p 8.8e-01, 5k p 6.3e-01, 7k p 2.3e-01
+  YX 2.98 GHz a    carr  k= 1224 (  32.09 min) p 3.7e-09; odd multiples: 3k p 9.7e-01, 5k p 5.5e-01, 7k p 5.2e-02
+  YX 2.98 GHz a    eq    k= 1177 (  32.08 min) p 3.4e-09; odd multiples: 3k p 9.8e-01, 5k p 5.8e-01, 7k p 4.8e-01
+  XY 5.51 GHz b    eq    k= 1831 (  20.62 min) p 4.0e-09; odd multiples: 3k p 5.9e-02, 5k p 1.3e-01, 7k p 1.2e-01
+  YX 5.51 GHz a    eq    k=  994 (  37.99 min) p 1.6e-09; odd multiples: 3k p 1.8e-01, 7k p 1.3e-01
+  YX 5.51 GHz a    eq    k= 1020 (  37.02 min) p 1.7e-09; odd multiples: 3k p 6.1e-05, 7k p 9.1e-01  -> FAMILY CANDIDATE
+  YX 5.51 GHz a    core  k= 1130 (  37.03 min) p 7.3e-10; odd multiples: 3k p 4.8e-03, 7k p 1.6e-01
+  YX 5.51 GHz a    core  k= 3245 (  12.89 min) p 6.0e-09; odd multiples: 5k p 3.6e-01
+  YX 5.51 GHz b    eq    k=  994 (  37.99 min) p 3.1e-10; odd multiples: 3k p 1.6e-01, 7k p 1.4e-01
+  YX 5.51 GHz b    eq    k= 1020 (  37.02 min) p 1.3e-10; odd multiples: 3k p 6.6e-05, 7k p 9.9e-01  -> FAMILY CANDIDATE
+  YX 5.51 GHz b    core  k= 1130 (  37.03 min) p 4.4e-11; odd multiples: 3k p 4.8e-03, 7k p 2.5e-01
+masked (not notched) true tests below 8.36e-09: 17; family candidates: 2
+eq k=1020 -> 38.8943 c/d; core k=1130 -> 38.8881 c/d; 39 - 3/27 = 38.8889; resolution (91 d) 0.0110 c/d
+p at eq k=1020 in every series (registered cross-checks: XY and YX, >= 2 bands):
+   XY 2.98 GHz a    1.1e-01
+   XY 2.98 GHz b    5.1e-02
+   XY 5.51 GHz a    4.6e-03
+   XY 5.51 GHz b    4.0e-03
+   XY 9.49 GHz a    7.7e-03
+   XY 9.49 GHz b    4.4e-03
+   XY 15.50 GHz a   1.3e-01
+   XY 15.50 GHz b   7.8e-02
+   YX 2.98 GHz a    8.4e-05
+   YX 2.98 GHz b    3.4e-05
+   YX 5.51 GHz a    1.7e-09
+   YX 5.51 GHz b    1.3e-10
+   YX 9.49 GHz a    1.8e-03
+   YX 9.49 GHz b    1.9e-03
+   YX 15.50 GHz a   1.2e-01
+   YX 15.50 GHz b   2.8e-01

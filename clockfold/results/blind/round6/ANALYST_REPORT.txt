@@ -1,0 +1,23 @@
+BLIND ROUND 6 - ANALYST REPORT (BLIND_TEST6_PREREG.txt), sealed 2026-10-03 15:13 EDT BEFORE unblinding.
+Commitment: a089999b0508919fd6f031547a306c2258d27a8f1b17e725ac80c61e6316da17 (2026-10-03T14:48:20).
+Analysis: ~/blind/blind_round6.sh (frozen pipelines + amend3_auto.py; checksums OK) on the blinded files only; candidate
+checks on the blinded files only (analysis/B1_checks.txt, B2_checks.txt, B4_checks.txt).
+
+REGISTERED DECISIONS
+B1 NoRP:      CANDIDATE coreS k=289 (2.2353 h, 10.73693 c/d). Masked at all four frequencies (p 2.1e-116 / 2.5e-117 /
+              3.4e-105 / 5.6e-106; final threshold 4.5e-73, empirical: 21/40 wrong clocks fire on it) and reported by the
+              1e3 rule. Halves pass at every frequency (1e-71 .. 1e-117). |z| 1.23-1.25e-3 of the flux (sine 1.23e-3 or
+              square 9.7e-4); waveform not determinable (3k out of range). Phase +0.16 cyc at all four.
+              eq k=281 (10.715 c/d, p 1e-13 .. 8e-12 at the four frequencies) is above the final threshold: not a
+              candidate (it lies 0.022 c/d = 8.0 cycles/yr from the parent: leakage).
+B2 HARPS-N:   CANDIDATE series 3 (CCF bisector), coreS k=1177 (0.5488 h, 43.7279 c/d), p 1.3e-65, masked (line 7.7e-62)
+              and reported by the 1e3 rule; halves 6.1e-55 / 1.2e-62. |z| 0.117 (m/s; sine 0.117 or square 0.091);
+              waveform not determinable. Phase +0.09 cyc.
+              eqS k=1021 (41.7277 c/d, masked, p 2.9e-9): Amendment 3 rejects it (peak +0.72 res from its harmonic); it
+              lies 2.0002 c/d from the parent (the parent's 2 c/d sidelobe). Not a candidate.
+B3 HMI 2014:  NULL. Disc: no test past 3.5e-6, no masked test. Cells: no test past 1.31e-8, no masked test.
+B4 AIA disc:  CANDIDATE carrS k=438 (1.3907 h, 17.25769 c/d), p 3.2e-40, masked by a stronger wrong-clock line (4.7e-69):
+              the 1e3 rule cannot fire and 3k is out of range; reported by AMENDMENT 3 (peak +0.013 res from the harmonic,
+              sigma 0.023; nearest masking line 0.215 res away = 9 sigma). Halves 4.8e-165 / 1.6e-16. |z| 1.32e-4 of disc
+              brightness (sine 1.32e-4 or square 1.04e-4); waveform not determinable. Phase +0.30 cyc.
+Routes: B1 1e3 rule; B2 1e3 rule; B4 peak rule (Amendment 3). No sidelobe reported as a candidate.

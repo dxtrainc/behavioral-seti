@@ -1,0 +1,13 @@
+2026-09-30 12:01:26 clock pmode k=4 eps 1e-5 seed 1: INJ pmode k=4: p(XX, YY) = 5.55e-01 4.70e-01
+2026-09-30 12:10:30 clock pmode k=4 eps 1e-5 seed 2: INJ pmode k=4: p(XX, YY) = 5.52e-01 4.68e-01
+2026-09-30 12:19:37 clock pmode k=4 eps 1e-4 seed 2: INJ pmode k=4: p(XX, YY) = 5.36e-01 4.62e-01
+2026-09-30 12:28:45 clock pmode k=4 eps 1e-4 seed 1: INJ pmode k=4: p(XX, YY) = 5.62e-01 4.76e-01
+2026-09-30 12:47:19 clock carr k=128 eps 1e-5 seed 1: INJ carr k=128: p(XX, YY) = 5.67e-01 5.64e-01
+2026-09-30 12:56:15 clock pmode k=4 eps 1e-3 seed 2: INJ pmode k=4: p(XX, YY) = 1.06e-03 1.86e-03
+2026-09-30 13:05:25 clock pmode k=4 eps 1e-3 seed 1: INJ pmode k=4: p(XX, YY) = 3.74e-03 3.76e-03
+2026-09-30 13:14:21 clock carr k=128 eps 1e-5 seed 2: INJ carr k=128: p(XX, YY) = 5.67e-01 5.64e-01
+2026-09-30 13:31:10 clock carr k=128 eps 1e-4 seed 1: INJ carr k=128: p(XX, YY) = 5.66e-01 5.63e-01
+2026-09-30 13:40:14 clock carr k=128 eps 1e-3 seed 1: INJ carr k=128: p(XX, YY) = 5.46e-01 5.40e-01
+2026-09-30 13:49:19 clock carr k=128 eps 1e-3 seed 2: INJ carr k=128: p(XX, YY) = 5.62e-01 5.53e-01
+2026-09-30 13:58:00 clock carr k=128 eps 1e-4 seed 2: INJ carr k=128: p(XX, YY) = 5.68e-01 5.64e-01
+2026-09-30 13:58:00 KF10_INJECT_DONE

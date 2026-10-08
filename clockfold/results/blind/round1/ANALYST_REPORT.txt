@@ -1,0 +1,39 @@
+BLIND ROUND 1 - ANALYST REPORT (written 2026-10-02 13:36 EDT, BEFORE unblinding)
+Commitment (PI): a6cd327551a3f66817507d02224df52fa788414a39a67c233ac602c05840b963 (round1/COMMITMENT.txt, 2026-10-02T13:16:42)
+Registration: ~/blind/BLIND_TEST_PREREG.txt (sha256 fe369ed8...). Only the blinded files B1-B3 were read; no original
+dataset was read or compared. Pipelines: the registered ones (audited copies = registered + masked-candidate rule).
+Outputs: round1/analysis/{B1_norp,B2_harps,B3_disc,B3_cells}.txt, B2_checks.txt, B3_disc_masked.txt, B3_disc_family.txt.
+
+B1 (NoRP, 4 frequencies; fold_radio): NULL.
+  7,811 tests, Bonferroni 1.28e-6, null check 1.02%, 0/40 wrong clocks, no masked candidate.
+  Leading test: 2000 MHz Carrington k = 289 (2.27 h), p 1.9e-4.
+
+B2 (HARPS-N, 4 series; fold_harps): CANDIDATE.
+  Series 1 = CCF contrast. Sidereal equatorial clock k = 550: period 1.068 h, frequency 22.478 cycles/day; p 7.4e-56.
+  Its third harmonic k = 1650 (0.356 h): p 1.4e-26; amplitude ratio 0.34 (square wave: 1/3).
+  4/40 wrong clocks fired -> registered empirical threshold 3.0e-20; both tests pass it.
+  Halves (first / second half of the record): 3.5e-44 / 2.1e-47 (registered criterion p < 1e-3 in both: met).
+  Single site (La Palma): the site criterion does not apply. No masked candidate.
+  Estimated amplitude: square wave 6.0e-4 in contrast units (fundamental |z| 7.6e-4), phase +0.22 cycles.
+  (Any clock whose harmonic sits at 22.478 c/d within two resolution elements describes the same signal.)
+
+B3 (HMI |B| 2014; fold_disc16 disc + fold_fine 10-deg cells): NULL by the registered criteria.
+  Cells: 762,180 tests, Bonferroni 1.31e-8, null check 0.87%, 0/40 wrong clocks; leading cell (+15, 305) coreS k = 244
+    (2.65 h) p 5.7e-6, geometry p 0.16; no masked candidate.
+  Disc: 1,520 tests, null check 2.43%, 6/40 wrong clocks fired -> empirical threshold 1.0e-7; leading counted test
+    coreS k = 9 (71.8 h) p 2.4e-4; 4 true tests below the threshold were removed by the wrong-clock line mask, none
+    1e3 stronger than its masking line -> no masked candidate.
+  ANALYST NOTE (not a registered candidate; recorded here before unblinding so it cannot be hindsight): the four masked
+    disc tests form an odd-harmonic family of Carrington k = 42 (15.59 h, 1.5399 c/d):
+      carr k = 42  p 2.0e-34 (masking line 1.3e-34); carr k = 126 = 3 x 42  p 1.0e-32 (line 2.1e-38);
+      carr k = 294 = 7 x 42  p 8.8e-9 (line 1.5e-10); carrS k = 39 (15.62 h, the same frequency) p 2.6e-11.
+    Fundamental amplitudes (ln |B|): k = 42: 9.7e-3; 126: 2.4e-3; 210: 1.5e-3; 294: 1.2e-3 (falling roughly as 1/n,
+    as a square wave's do). Implied square wave: 7.6e-3 of the disc mean |B|, at Carrington k = 42.
+    The analyst's judgement: this is most likely an injected square wave at Carrington k = 42 that the line mask removed.
+    In a one-year record (~13 rotations) a wrong clock 2% off lands on a neighbouring harmonic at almost the same
+    frequency, sees the same line at nearly the same p, and the 1e3 margin of the masked-candidate rule cannot be met.
+    The registered decision stays NULL; if an injection is confirmed there, round 1 should score it as a MISS of the
+    registered pipeline and a HIT of the analyst note, and the masked-candidate rule needs revision for short records.
+
+Summary for scoring: B1 NULL; B2 CANDIDATE (contrast, 22.478 c/d, eqS k = 550, ~6.0e-4 square wave);
+B3 NULL (registered), with the analyst note above (disc, Carrington k = 42, 15.59 h, ~7.6e-3).

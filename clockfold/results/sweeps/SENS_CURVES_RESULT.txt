@@ -1,0 +1,36 @@
+SENSITIVITY CURVES - result of SENS_CURVES_PREREG.txt (sha b62688ee...)
+written 2026-10-02 19:26:28 EDT; sweeps run 2026-10-02 16:44:52 - 19:25:01 by ~/sweep_chain.sh
+Entry: smallest injected amplitude recovered in EVERY trial at the search's own family-wise threshold, Carrington clock, per period; amplitudes stepped by ~3x; >x = not reached.
+HARPS contrast is in % of continuum (3e-4 % = 3e-6 of continuum). Raw: ~/sweeps/*.txt
+
+aia_disc16                 [fraction of disc]  1.28 h: 3e-05 | 2.31 h: 1e-04 | 4.2 h: 1e-04 | 7.61 h: 1e-04 | 13.64 h: 1e-04 | 27.28 h: 1e-04 | 46.76 h: 3e-04 | 81.83 h: 3e-04
+colour                     [ppm in green (G-R)]  0.33 h: 1e-01 | 0.73 h: 3e-01 | 1.62 h: 3e-01 | 3.52 h: 3e-01 | 7.62 h: 3e-01 | 16.78 h: 1e+00 | 36.37 h: 1e+00 | 81.83 h: 3e+00
+golf_vel                   [m/s]  0.16 h: 3e-03 | 0.4 h: 3e-03 | 0.96 h: 1e-02 | 2.35 h: 1e-02 | 5.69 h: 1e-02 | 13.93 h: 3e-02 | 34.45 h: 3e-02 | 81.83 h: 3e-02
+harps_ccf contrast         [native units]  0.33 h: 1e-04 | 0.48 h: 3e-04 | 0.68 h: 3e-04 | 0.97 h: 3e-04 | 1.38 h: 3e-04 | 1.97 h: 3e-04 | 2.8 h: 3e-04 | 3.9 h: 3e-04
+harps_ccf FWHM             [native units]  0.33 h: 3e-02 | 0.48 h: 3e-02 | 0.68 h: 3e-02 | 0.97 h: 3e-02 | 1.38 h: 3e-02 | 1.97 h: 3e-02 | 2.8 h: 3e-02 | 3.9 h: 3e-02
+harps_ccf bisector         [native units]  0.33 h: 3e-02 | 0.48 h: 3e-02 | 0.68 h: 3e-02 | 0.97 h: 3e-02 | 1.38 h: 3e-02 | 1.97 h: 3e-02 | 2.8 h: 3e-02 | 3.9 h: 3e-02
+harps_ccf RV               [native units]  0.33 h: 1e-02 | 0.48 h: 3e-02 | 0.68 h: 3e-02 | 0.97 h: 3e-02 | 1.38 h: 3e-02 | 1.97 h: 3e-02 | 2.8 h: 3e-02 | 3.9 h: 3e-02
+hmi_cells2014              [fraction of a cell]  2.21 h: 3e-02 | 3.06 h: 3e-02 | 4.14 h: 3e-02 | 5.69 h: 3e-02 | 7.61 h: 1e-01 | 10.73 h: 1e-01 | 14.88 h: 1e-01 | 20.46 h: 1e-01
+hmi_disc16                 [fraction of disc |B|]  2.21 h: 3e-04 | 3.66 h: 3e-04 | 6.23 h: 1e-03 | 10.39 h: 3e-04 | 17.23 h: 1e-03 | 28.46 h: 1e-03 | 50.35 h: 3e-03 | 81.83 h: 1e-02
+hmi_disc2014               [fraction of disc |B|]  2.21 h: 3e-03 | 3.66 h: 3e-03 | 6.23 h: 3e-03 | 10.39 h: 3e-03 | 17.23 h: 1e-02 | 28.46 h: 1e-02 | 50.35 h: 3e-02 | 81.83 h: 3e-02
+norp 1000 MHz              [fraction of flux]  1.28 h: 1e-04 | 1.67 h: 1e-04 | 2.15 h: 3e-04 | 2.81 h: 3e-04 | 3.64 h: 1e-03 | 4.64 h: 1e-03 | 6.23 h: 1e-03 | 7.61 h: 1e-03
+norp 2000 MHz              [fraction of flux]  1.28 h: 1e-04 | 1.67 h: 3e-04 | 2.15 h: 3e-04 | 2.81 h: 3e-04 | 3.64 h: 3e-04 | 4.64 h: 3e-04 | 6.23 h: 1e-03 | 7.61 h: 1e-03
+norp 3750 MHz              [fraction of flux]  1.28 h: 3e-04 | 1.67 h: 3e-04 | 2.15 h: 3e-04 | 2.81 h: 3e-04 | 3.64 h: 3e-04 | 4.64 h: 3e-04 | 6.23 h: 1e-03 | 7.61 h: 1e-03
+norp 9400 MHz              [fraction of flux]  1.28 h: 1e-04 | 1.67 h: 3e-04 | 2.15 h: 3e-04 | 2.81 h: 3e-04 | 3.64 h: 3e-04 | 4.64 h: 3e-04 | 6.23 h: 1e-03 | 7.61 h: 1e-03
+rstn 245 MHz               [fraction of flux]  1.28 h: 1e-03 | 1.67 h: 1e-03 | 2.15 h: 1e-03 | 2.81 h: 1e-03 | 3.64 h: 1e-03 | 4.64 h: 3e-03 | 6.23 h: 3e-03 | 7.61 h: 3e-03
+rstn 410 MHz               [fraction of flux]  1.28 h: 1e-03 | 1.67 h: 1e-03 | 2.15 h: 1e-03 | 2.81 h: 1e-03 | 3.64 h: 3e-03 | 4.64 h: 3e-03 | 6.23 h: 3e-03 | 7.61 h: 1e-02
+rstn 610 MHz               [fraction of flux]  1.28 h: 1e-03 | 1.67 h: 1e-03 | 2.15 h: 1e-03 | 2.81 h: 1e-03 | 3.64 h: 3e-03 | 4.64 h: 3e-03 | 6.23 h: 3e-03 | 7.61 h: 1e-02
+rstn 1415 MHz              [fraction of flux]  1.28 h: 3e-04 | 1.67 h: 3e-04 | 2.15 h: 3e-04 | 2.81 h: 3e-04 | 3.64 h: 1e-03 | 4.64 h: 1e-03 | 6.23 h: 1e-03 | 7.61 h: 1e-03
+rstn 2695 MHz              [fraction of flux]  1.28 h: 1e-03 | 1.67 h: 1e-03 | 2.15 h: 1e-03 | 2.81 h: 1e-03 | 3.64 h: 1e-03 | 4.64 h: 1e-03 | 6.23 h: 3e-03 | 7.61 h: 3e-03
+rstn 4995 MHz              [fraction of flux]  1.28 h: 3e-04 | 1.67 h: 3e-04 | 2.15 h: 3e-04 | 2.81 h: 1e-03 | 3.64 h: 1e-03 | 4.64 h: 1e-03 | 6.23 h: 1e-03 | 7.61 h: 1e-03
+rstn 8800 MHz              [fraction of flux]  1.28 h: 3e-04 | 1.67 h: 3e-04 | 2.15 h: 1e-03 | 2.81 h: 1e-03 | 3.64 h: 1e-03 | 4.64 h: 1e-03 | 6.23 h: 1e-03 | 7.61 h: 1e-03
+rstn 15400 MHz             [fraction of flux]  1.28 h: 3e-04 | 1.67 h: 3e-04 | 2.15 h: 1e-03 | 2.81 h: 1e-03 | 3.64 h: 1e-03 | 4.64 h: 1e-03 | 6.23 h: 1e-03 | 7.61 h: 3e-03
+e74392f42ef5ab0aed4b36c1ef9825bad61d2de1600f7c6ec09027de227467f1  aia_disc16.txt
+0fcd2b09b68874aaaf8a0f9c34294af2e50d19a565b8295da12f6abe532d61bc  colour.txt
+e4fcddb4faf185ade33d1a03ec9a41adcc8b872628290782de762ba25d96f42d  golf_vel.txt
+75bd34b4772c5ecb6b115f8fe4f7d444ab17e92a4f12f106a61976e73e1f3b58  harps_ccf.txt
+092efeda0b55bedff329f97cb3181b928808f45a5c92e9d723f3b945454222fe  hmi_cells2014.txt
+5c846470a04c6a7a93648889a6f732fd3c028436f9c4c37dbf5a4c7671d128f1  hmi_disc16.txt
+68b4821b13cf2c21dc8a27ab5b43fe23390b4a06dcef3e48ea6dbd0f24466ac3  hmi_disc2014.txt
+8ddb866ed29d778adcdb4566a5e7201db55a90a9c40b42b3d9e20e82c8297553  norp.txt
+22138881deb2da0fb694318a45a910aed81d9637254cd90c3337f79bddb5b57f  rstn.txt

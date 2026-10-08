@@ -1,0 +1,7 @@
+[R] series per band [62, 54, 33, 28]; 2502553 60-s bins [DRYRUN]
+Traceback (most recent call last):
+  File "/home/dxtra/eovsa/eovsa_scale.py", line 189, in <module>
+    if "R" in PARTS: part_r()
+  File "/home/dxtra/eovsa/eovsa_scale.py", line 165, in part_r
+    kept = counted(0, lines(None)); thr = 0.01 / len(kept); Pv = np.array([x[3] for x in kept])
+ZeroDivisionError: float division by zero

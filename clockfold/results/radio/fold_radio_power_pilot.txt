@@ -1,0 +1,19 @@
+norp1min_test.npz: frequencies ['1000', '2000', '3750', '9400'] MHz; periods 1.28-8.0 h; harmonics carr [ 82 511], eq [ 79 491], core [ 88 512]
+tests counted 4000 (after solar/sidereal-day notches and wrong-clock lines); Bonferroni p < 2.50e-06
+null check: p<0.01 0.68%  p<1e-3 0.100%
+    1000 MHz  eq   k=332  period   1.90 h  p 3.65e-04  
+    2000 MHz  core k=456  period   1.53 h  p 3.94e-04  
+    1000 MHz  core k=330  period   2.11 h  p 4.48e-04  
+    2000 MHz  eq   k=161  period   3.91 h  p 7.48e-04  
+    2000 MHz  carr k=394  period   1.66 h  p 1.01e-03  
+    1000 MHz  eq   k=257  period   2.45 h  p 1.33e-03  
+    2000 MHz  eq   k=348  period   1.81 h  p 1.35e-03  
+    1000 MHz  carr k= 89  period   7.36 h  p 1.58e-03  
+    by site, 1000 MHz eq k=332: nobeyama 4.7e-01
+    by site, 2000 MHz core k=456: nobeyama 3.9e-01
+    by site, 1000 MHz core k=330: nobeyama 8.7e-01
+leave-one-out calibration: 0/40 wrong clocks fire; wrong-clock minima (lowest 3): 8.1e-05, 1.0e-04, 1.5e-04
+  injection eps 1e-02 at carr k=128 (5.1 h): recovered 1000:0/5, 2000:0/5, 3750:0/5, 9400:0/5
+  injection eps 3e-02 at carr k=128 (5.1 h): recovered 1000:0/5, 2000:0/5, 3750:0/5, 9400:0/5
+  injection eps 1e-01 at carr k=128 (5.1 h): recovered 1000:5/5, 2000:0/5, 3750:0/5, 9400:0/5
+  injection eps 3e-01 at carr k=128 (5.1 h): recovered 1000:5/5, 2000:4/5, 3750:5/5, 9400:5/5

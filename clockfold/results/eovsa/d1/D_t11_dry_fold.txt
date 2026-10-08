@@ -1,0 +1,2 @@
+backend NumPy; keys 1581 real + 2000 random; 156045 minutes; antennas 14; dry=True
+  pol 0 keys 0-1199 done (1269 s)

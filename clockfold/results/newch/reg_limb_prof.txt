@@ -1,0 +1,24 @@
+Test 22 limb darkening: 667778 frames (1.000 of all) 2010-2025; mean b 0.6326 (|b| 0.6326), mean c -0.9978; rms b 6.33e-02, c 1.01e-01; dry=False
+tests counted 5404 (b and c); Bonferroni p < 1.85e-06; null check p<0.01 1.04%  p<1e-3 0.093%
+leave-one-out: 0/40 wrong clocks fire; lowest 1.0e-05, 2.1e-05, 3.0e-05
+  2.20e-04  c  eqS    k= 87  period   6.75 h  
+  4.00e-04  c  eq     k=143  period   4.40 h  
+  4.80e-04  b  eq     k=143  period   4.40 h  
+  6.28e-04  b  eqS    k= 87  period   6.75 h  
+  6.88e-04  b  carrS  k=190  period   3.21 h  
+  1.16e-03  c  carrS  k=190  period   3.21 h  
+  1.18e-03  c  core   k=457  period   1.53 h  
+  1.21e-03  c  eqS    k=431  period   1.36 h  
+  1.23e-03  c  carr   k=453  period   1.45 h  
+  1.72e-03  c  eqS    k=349  period   1.68 h  
+MASKED (Test 26): 0 true tests below the threshold removed by line masks; masked candidates: 0
+Holm step-down (alpha 0.01): 0 tests pass; Bonferroni: 0
+final threshold 1.85e-06; tests passing 0; candidates surviving halves 0
+INJECTIONS (square wave, 5 phases; eps as a fraction of mean |b|; smallest eps with 5/5 below the final threshold):
+  b carr k=128: 3e-05 of |b| = 1.9e-05 in b
+  b eq k=123: 3e-05 of |b| = 1.9e-05 in b
+  b eqS k=115: 3e-05 of |b| = 1.9e-05 in b
+  c carr k=128: 3e-05 of |b| = 1.9e-05 in b
+  c eq k=123: 3e-05 of |b| = 1.9e-05 in b
+  c eqS k=115: 3e-05 of |b| = 1.9e-05 in b
+DONE runs/reg_limb_prof.txt

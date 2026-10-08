@@ -1,0 +1,36 @@
+  norp_1996.npz: 1346499 10-s bins
+  norp_1997.npz: 1333067 10-s bins
+  norp_1998.npz: 1341565 10-s bins
+  norp_1999.npz: 1343456 10-s bins
+  norp_2000.npz: 1348575 10-s bins
+  norp_2001.npz: 1339966 10-s bins
+  norp_2002.npz: 1341878 10-s bins
+  norp_2003.npz: 1338068 10-s bins
+  norp_2004.npz: 1341813 10-s bins
+  norp_2005.npz: 1270689 10-s bins
+  norp_2006.npz: 1279663 10-s bins
+  norp_2007.npz: 1305519 10-s bins
+  norp_2008.npz: 1346115 10-s bins
+  norp_2009.npz: 1342158 10-s bins
+  norp_2010.npz: 1339515 10-s bins
+  norp_2011.npz: 1352319 10-s bins
+  norp_2012.npz: 1349762 10-s bins
+  norp_2013.npz: 1305056 10-s bins
+  norp_2014.npz: 1353981 10-s bins
+  norp_2015.npz: 1342259 10-s bins
+  norp_2016.npz: 1335946 10-s bins
+  norp_2017.npz: 1334879 10-s bins
+  norp_2018.npz: 1309650 10-s bins
+  norp_2019.npz: 1330809 10-s bins
+  norp_2020.npz: 1346022 10-s bins
+  norp_2021.npz: 1335957 10-s bins
+  norp_2022.npz: 1321601 10-s bins
+row                    amp  phase |z|/sig_white sig_slide/sig_white |z|/sig_slide Rayleigh p slides >=
+NoRP    1000 MHz  1.22e-05   117d          3.04                1.12          2.71    2.5e-02    22/1000
+NoRP    2000 MHz  3.77e-06   152d          1.02                1.20          0.85    7.0e-01   678/1000
+NoRP    3750 MHz  1.52e-05   132d          2.74                1.16          2.37    6.0e-02    57/1000
+NoRP    9400 MHz  1.26e-05   129d          3.98                0.95          4.20    1.5e-04     0/1000
+RSTN    2695 MHz  9.19e-06    89d          1.36                1.10          1.24    4.7e-01   431/1000
+RSTN    4995 MHz  1.01e-05   115d          1.61                0.91          1.77    2.1e-01   199/1000
+RSTN    8800 MHz  1.87e-05    93d          2.93                0.95          3.09    8.5e-03     7/1000
+RSTN   15400 MHz  1.61e-05   145d          3.05                1.05          2.90    1.5e-02    19/1000

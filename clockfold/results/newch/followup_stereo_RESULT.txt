@@ -1,0 +1,22 @@
+STEREO-A: 6926 days, 9973440 minutes (-1162.0..6117.0 d since 2010); channels per band [40, 55, 75]; masked minutes of day: [1439] (+-4); finite per band [0.971, 0.971, 0.971]
+light-time correction: -26.0 .. +4.9 s  (= -0.0028 .. +0.0005 cycles)
+  rank 5305-7300 kHz: full span ratio   0.79 p 4.55e-01, amplitude 1.445e-03 +- 4.2e-04, phase +0.235; overlap with Wind (to 2021-11): amplitude 1.235e-03, phase +0.398 +- 0.063   [Wind: phase +0.289]
+  rank 7300-10046 kHz: full span ratio   0.43 p 6.48e-01, amplitude 1.150e-03 +- 4.2e-04, phase -0.480; overlap with Wind (to 2021-11): amplitude 2.830e-03, phase -0.433 +- 0.028   [Wind: phase +0.301]
+  rank 10046-13825 kHz: full span ratio   2.46 p 8.81e-02, amplitude 2.351e-03 +- 4.3e-04, phase -0.465; overlap with Wind (to 2021-11): amplitude 4.236e-03, phase -0.444 +- 0.019   [Wind: phase +0.308]
+  ln   5305-7300 kHz: full span ratio   0.87 p 4.19e-01, amplitude 4.593e-05 +- 1.2e-05, phase +0.067; overlap with Wind (to 2021-11): amplitude 2.859e-05, phase -0.154 +- 0.068   [Wind: phase +0.289, ln amp 2.49e-05]
+  ln   7300-10046 kHz: full span ratio   0.12 p 8.88e-01, amplitude 2.027e-05 +- 1.3e-05, phase -0.283; overlap with Wind (to 2021-11): amplitude 7.545e-05, phase -0.331 +- 0.030   [Wind: phase +0.301, ln amp 3.50e-05]
+  ln   10046-13825 kHz: full span ratio   0.85 p 4.30e-01, amplitude 5.404e-05 +- 1.6e-05, phase -0.441; overlap with Wind (to 2021-11): amplitude 1.187e-04, phase -0.395 +- 0.023   [Wind: phase +0.308, ln amp 4.54e-05]
+COMBINED (rank, Fisher): p = 2.94e-01; overlap phase -0.462 vs Wind +0.302 -> difference +0.236 cycles; ln amplitude / Wind = 1.97
+INJECTIONS at Wind's ln amplitude (sine, raw series, 5 phases): combined p 1.1e-219, 1.2e-222, 9.6e-223, 2.0e-224, 5.3e-219 -> recovered 5/5 at p < 1e-3
+OUTCOME (STEREO-A): REJECTED: the Wind line is instrumental (registered criteria)
+STEREO-B: 2893 days, 4165920 minutes (-1162.0..1732.0 d since 2010); channels per band [40, 55, 75]; masked minutes of day: [1439] (+-4); finite per band [0.979, 0.979, 0.979]
+light-time correction: -3.4 .. +56.1 s  (= -0.0004 .. +0.0060 cycles)
+  rank 5305-7300 kHz: full span ratio  12.76 p 5.63e-06, amplitude 7.839e-03 +- 6.2e-04, phase -0.434; overlap with Wind (to 2021-11): amplitude 7.839e-03, phase -0.434 +- 0.013   [Wind: phase +0.289]
+  rank 7300-10046 kHz: full span ratio  14.19 p 1.58e-06, amplitude 8.969e-03 +- 6.4e-04, phase -0.446; overlap with Wind (to 2021-11): amplitude 8.969e-03, phase -0.446 +- 0.011   [Wind: phase +0.301]
+  rank 10046-13825 kHz: full span ratio  16.71 p 1.72e-07, amplitude 8.517e-03 +- 6.5e-04, phase +0.495; overlap with Wind (to 2021-11): amplitude 8.517e-03, phase +0.495 +- 0.012   [Wind: phase +0.308]
+  ln   5305-7300 kHz: full span ratio  18.28 p 4.44e-08, amplitude 2.375e-04 +- 1.7e-05, phase -0.421; overlap with Wind (to 2021-11): amplitude 2.375e-04, phase -0.421 +- 0.011   [Wind: phase +0.289, ln amp 2.49e-05]
+  ln   7300-10046 kHz: full span ratio  16.29 p 2.49e-07, amplitude 2.679e-04 +- 1.9e-05, phase -0.432; overlap with Wind (to 2021-11): amplitude 2.679e-04, phase -0.432 +- 0.011   [Wind: phase +0.301, ln amp 3.50e-05]
+  ln   10046-13825 kHz: full span ratio  17.27 p 1.06e-07, amplitude 3.090e-04 +- 2.3e-05, phase +0.492; overlap with Wind (to 2021-11): amplitude 3.090e-04, phase +0.492 +- 0.012   [Wind: phase +0.308, ln amp 4.54e-05]
+COMBINED (rank, Fisher): p = 1.35e-15; overlap phase -0.461 vs Wind +0.302 -> difference +0.237 cycles; ln amplitude / Wind = 7.99
+INJECTIONS at Wind's ln amplitude (sine, raw series, 5 phases): combined p 1.7e-209, 7.1e-196, 1.0e-192, 1.4e-208, 7.0e-227 -> recovered 5/5 at p < 1e-3
+OUTCOME (STEREO-B): INCONCLUSIVE under the registered criteria

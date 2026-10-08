@@ -7,6 +7,13 @@ solar and heliospheric archives* (R. Griffin, Dxtra Inc.) and its companion,
 Every number in the papers is produced by a script here. **The table below is the audit trail**:
 paper claim → script → result file. Nothing is quoted in the papers that is not regenerable.
 
+## Clock-folding searches (clockfold/)
+
+The searches added after 2026-09-16 (solar images, radio flux and EOVSA data folded on the
+measured rotation and p-mode clocks, with wrong-rate controls, sensitivity sweeps, ten blind
+rounds and the full-2019 EOVSA record) are in `clockfold/`, with every pre-registration and
+result file and their own audit trail: see [clockfold/README.md](clockfold/README.md).
+
 ## Requirements
 
     pip install -r requirements.txt        # numpy, scipy, pyhdf

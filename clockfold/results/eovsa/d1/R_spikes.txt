@@ -1,0 +1,6 @@
+164 series, 19945401 bins, 17219 scans
+band 2.98 GHz (56 series): top-0.1% share median 0.069 max 0.232; rms/robust sigma median 1.85; max|z| median 29; frac>5sig median 2.92%
+band 5.51 GHz (54 series): top-0.1% share median 0.055 max 0.129; rms/robust sigma median 1.60; max|z| median 23; frac>5sig median 1.72%
+band 9.49 GHz (28 series): top-0.1% share median 0.088 max 0.229; rms/robust sigma median 1.54; max|z| median 29; frac>5sig median 1.26%
+band 15.50 GHz (26 series): top-0.1% share median 0.046 max 0.090; rms/robust sigma median 1.32; max|z| median 18; frac>5sig median 0.46%
+compare: AIA disc 0.93 / 6.1 / 2700 / 1.5% (spike-dominated); AIA cells 0.017 / 1.02

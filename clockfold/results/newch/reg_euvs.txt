@@ -1,0 +1,52 @@
+ser_euvs.npz: 4252320 samples, 2594.0-5575.0 d since 2010; series 15 (goes); clocks rotation (true synodic + sidereal) + p-mode; dry=False
+  harmonics: carr k=8-3927 (M=131072), eq k=8-3776 (M=131072), core k=9-4184 (M=131072), carrS k=8-3654 (M=131072), eqS k=7-3523 (M=131072), coreS k=8-3875 (M=131072); p-mode: 2607658 samples in GOLF span, mean period 5.19 min, 16 bins/cycle; sampling 60 s
+  [0] log irr_256 n: n {'short': 4140707, 'long': 4140707, 'pm': 2525818}  2824 s
+  [1] log irr_284 n: n {'short': 4140707, 'long': 4140707, 'pm': 2524390}  2826 s
+  [2] log irr_304 n: n {'short': 4140707, 'long': 4140707, 'pm': 2524622}  2833 s
+  [3] log irr_1175 n: n {'short': 4140707, 'long': 4140707, 'pm': 2531827}  2822 s
+  [4] log irr_1216 n: n {'short': 4140707, 'long': 4140707, 'pm': 2522555}  2815 s
+  [5] log irr_1335 n: n {'short': 4140707, 'long': 4140707, 'pm': 2526013}  2842 s
+  [6] log irr_1405 n: n {'short': 4140707, 'long': 4140707, 'pm': 2526837}  2296 s
+  [7] log MgII_EXIS n: n {'short': 4140706, 'long': 4140706, 'pm': 2532747}  2269 s
+  [8] log irr_256/Ly-a n: n {'short': 4140707, 'long': 4140707, 'pm': 2526855}  2815 s
+  [9] log irr_284/Ly-a n: n {'short': 4140707, 'long': 4140707, 'pm': 2524974}  2792 s
+  [10] log irr_304/Ly-a n: n {'short': 4140707, 'long': 4140707, 'pm': 2518721}  2823 s
+  [11] log irr_1175/Ly-a n: n {'short': 4140707, 'long': 4140707, 'pm': 2532455}  2778 s
+  [12] log irr_1335/Ly-a n: n {'short': 4140707, 'long': 4140707, 'pm': 2522910}  2834 s
+  [13] log irr_1405/Ly-a n: n {'short': 4140707, 'long': 4140707, 'pm': 2527665}  2792 s
+  [14] log MgII_EXIS/Ly-a n: n {'short': 4140706, 'long': 4140706, 'pm': 2519253}  2823 s
+  p-mode k=1 (reported, not counted) log irr_256 n: p 1.8e-13
+  p-mode k=1 (reported, not counted) log irr_304 n: p 3.8e-123
+  p-mode k=1 (reported, not counted) log irr_1175 n: p 2.5e-34
+  p-mode k=1 (reported, not counted) log irr_1216 n: p 6.9e-190
+  p-mode k=1 (reported, not counted) log irr_1335 n: p 3.1e-143
+  p-mode k=1 (reported, not counted) log irr_1405 n: p 1.9e-114
+  p-mode k=1 (reported, not counted) log MgII_EXIS n: p 7.3e-219
+  p-mode k=1 (reported, not counted) log irr_256/Ly-a n: p 1.2e-111
+  p-mode k=1 (reported, not counted) log irr_284/Ly-a n: p 4.4e-18
+  p-mode k=1 (reported, not counted) log irr_304/Ly-a n: p 4.2e-126
+  p-mode k=1 (reported, not counted) log irr_1175/Ly-a n: p 3.9e-14
+  p-mode k=1 (reported, not counted) log irr_1335/Ly-a n: p 9.8e-100
+  p-mode k=1 (reported, not counted) log irr_1405/Ly-a n: p 7.5e-132
+  p-mode k=1 (reported, not counted) log MgII_EXIS/Ly-a n: p 1.3e-208
+tests counted 231530 (rotation/constant + p-mode); Bonferroni p < 4.32e-08; null check p<0.01 1.05%  p<1e-3 0.108%
+leave-one-out: 2/40 wrong clocks fire; lowest 2.8e-10, 2.8e-09, 1.9e-07
+  -> EMPIRICAL threshold 2.77e-09 (registered rule)
+  1.17e-05  log irr_256/Ly-a n  eqS    k= 1294  period     27.23 min  
+  2.71e-05  log irr_284 n  eq     k=  964  period     39.17 min  
+  3.21e-05  log MgII_EXIS/Ly-a n  coreS  k=   24  period   1614.99 min  
+  3.34e-05  log irr_1216 n  eq     k= 1673  period     22.57 min  
+  4.78e-05  log irr_256 n  eq     k= 1123  period     33.63 min  
+  5.05e-05  log MgII_EXIS n  eqS    k= 1362  period     25.87 min  
+  5.29e-05  log irr_304 n  carr   k= 1054  period     37.26 min  
+  5.74e-05  log irr_284/Ly-a n  coreS  k= 3045  period     12.73 min  
+  5.78e-05  log irr_1335 n  coreS  k=  132  period    293.63 min  
+  5.92e-05  log irr_284 n  eq     k= 3192  period     11.83 min  
+MASKED (Test 26): 0 true tests below the threshold removed by line masks; masked candidates: 0
+final threshold 2.77e-09; tests passing 0; candidates surviving halves: 0
+INJECTIONS (5 random phases each; recovered = p < final threshold; smallest eps with 5/5 per series):
+  carr k=128: per series 1e-04 3e-04 1e-04 3e-04 1e-04 1e-04 1e-04 3e-05 1e-04 3e-04 1e-04 1e-04 1e-04 1e-04 3e-05; median 1e-04, best 3e-05
+  eq k=123: per series 1e-04 3e-04 1e-04 3e-04 3e-05 1e-04 1e-04 3e-05 1e-04 3e-04 1e-04 1e-04 1e-04 1e-04 3e-05; median 1e-04, best 3e-05
+  eqS k=115: per series 1e-04 3e-04 1e-04 3e-04 3e-05 1e-04 1e-04 1e-05 1e-04 3e-04 1e-04 1e-04 1e-04 1e-04 3e-05; median 1e-04, best 1e-05
+  pmode k=4: per series 1e-05 3e-05 1e-05 3e-05 1e-05 1e-05 1e-05 1e-05 1e-05 3e-05 1e-05 3e-05 1e-05 1e-05 1e-05; median 1e-05, best 1e-05
+DONE runs/reg_euvs.txt

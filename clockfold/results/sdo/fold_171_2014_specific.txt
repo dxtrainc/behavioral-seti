@@ -1,0 +1,18 @@
+clock-specific mode: 40 wrong clocks; clock-independent lines: 1578 in 373 series; tolerance 0.0055 c/d
+   cell11_26   29 hits at periods (h): [np.float64(1.5), np.float64(1.51), np.float64(3.5), np.float64(3.52), np.float64(5.69), np.float64(5.7)]
+   cell09_13   18 hits at periods (h): [np.float64(1.36), np.float64(2.33), np.float64(3.16), np.float64(3.66), np.float64(3.68), np.float64(4.01)]
+   cell11_01   17 hits at periods (h): [np.float64(1.73), np.float64(1.74), np.float64(4.3), np.float64(6.11)]
+   cell08_13   17 hits at periods (h): [np.float64(1.36), np.float64(1.5), np.float64(7.64), np.float64(7.65), np.float64(7.73), np.float64(7.74)]
+   cell05_20   15 hits at periods (h): [np.float64(2.47), np.float64(2.53), np.float64(11.25)]
+   cell06_34   14 hits at periods (h): [np.float64(1.48), np.float64(1.65), np.float64(2.04), np.float64(2.65), np.float64(2.66), np.float64(5.24), np.float64(6.34)]
+leave-one-out calibration: family-wise false-positive rate 0/40 (target <= 1%)
+true clocks: 618350 of 624890 counted tests kept after masking; Bonferroni p < 1.62e-08
+null check: p<0.01 0.88% (1%), p<1e-3 0.065% (0.1%)
+  cell06_11  carr  k= 449  period    1.46 h  ratio   12.7  p 6.46e-06  
+  cell00_10  eq    k= 486  period    1.30 h  ratio   11.7  p 1.57e-05  
+  cell10_06  eq    k= 329  period    1.91 h  ratio   11.2  p 2.32e-05  
+  cell05_02  eq    k= 510  period    1.23 h  ratio   11.1  p 2.65e-05  
+  cell07_19  eq    k= 227  period    2.77 h  ratio   11.0  p 2.99e-05  
+  cell10_23  eq    k= 394  period    1.60 h  ratio   10.7  p 3.61e-05  
+  cell06_04  carr  k= 408  period    1.60 h  ratio   10.5  p 4.53e-05  
+  cell10_20  core  k= 348  period    2.00 h  ratio   10.5  p 4.70e-05  

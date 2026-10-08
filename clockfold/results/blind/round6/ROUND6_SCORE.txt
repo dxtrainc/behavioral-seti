@@ -1,0 +1,16 @@
+BLIND ROUND 6 - SCORE (written 2026-10-03 15:15 EDT, after the PI ran unblind.py ~/blind/round6: commitment matches True; analyst report
+unchanged since sealing True; report sha256 957b919e...0f85b83).
+TRUTH: B1 NoRP coreS k=289 (2.235 h), SINE 1.289e-3 (4.30 x sens); B2 HARPS-N bisector, coreS k=1177 (32.93 min), SQUARE
+0.0937 (3.12 x); B3 none; B4 AIA 1700 disc carrS k=438 (1.391 h), SINE 1.22e-4 (3.43 x sens 3.55e-5 at period). All three:
+sidereal clock, coincidence-prone, 3k out of range.
+SCORE: B1 CANDIDATE coreS k=289 -> HIT (exact, all four frequencies; sine amplitude 1.23e-3 vs 1.289e-3, -5%); route: 1e3.
+       B2 CANDIDATE bisector coreS k=1177 -> HIT (exact; square 0.091 vs 0.0937, -2%); route: 1e3.
+       B3 NULL -> correct.
+       B4 CANDIDATE carrS k=438 -> HIT (exact; sine 1.32e-4 vs 1.22e-4, +8%); route: AMENDMENT 3 (peak rule) ONLY - masked by a
+          stronger wrong-clock line (1e3 rule cannot fire), 3k out of range (family rule cannot act). This is the case that
+          failed round 4, now recovered blind, and a sine, which no earlier rule could rescue.
+       False alarms: none (B1 eq k=281 leakage and B2's 2 c/d sidelobe eqS k=1021 were not reported as candidates).
+       Exemptions used: none.
+ROUND 6 RESULT: PASSES (every injection a hit; no false alarm). The peak rule was needed for one injection (B4) and rescued
+it blind; its rescue side is now tested blind once, its false-alarm side in rounds 5 and 6 (one leakage and one sidelobe
+correctly set aside).

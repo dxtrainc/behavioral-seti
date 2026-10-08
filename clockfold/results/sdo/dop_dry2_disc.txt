@@ -1,0 +1,39 @@
+orbital-fit windows: t27
+orbital fit: 11 rotations, residual rms 2.25e+00 vs raw-detrended
+DRYRUN: every clock gets a random phase per UT day (null by construction)
+Dopplergram disc mean, orbital signal removed: 5744 frames; 1561 tests counted; Bonferroni p < 6.41e-06; null p<0.01 1.09%
+  carr  k=153  period    4.28 h  p 4.62e-04  
+  eq    k=143  period    4.40 h  p 5.86e-04  
+  core  k=111  period    6.28 h  p 8.03e-04  
+  core  k=121  period    5.76 h  p 1.16e-03  
+  eq    k=195  period    3.23 h  p 1.24e-03  
+  carrS k= 13  period   46.86 h  p 2.18e-03  
+leave-one-out calibration: 0/40 wrong clocks fire
+  injection 0.03 m/s square wave (before the orbital fit) at carr k=128 (5.1 h): recovered 0/10
+  injection 0.1 m/s square wave (before the orbital fit) at carr k=128 (5.1 h): recovered 10/10
+  injection 0.3 m/s square wave (before the orbital fit) at carr k=128 (5.1 h): recovered 10/10
+  injection 1 m/s square wave (before the orbital fit) at carr k=128 (5.1 h): recovered 10/10
+  injection 0.03 m/s square wave (before the orbital fit) at carr k=250 (2.6 h): recovered 0/10
+  injection 0.1 m/s square wave (before the orbital fit) at carr k=250 (2.6 h): recovered 9/10
+  injection 0.3 m/s square wave (before the orbital fit) at carr k=250 (2.6 h): recovered 10/10
+  injection 1 m/s square wave (before the orbital fit) at carr k=250 (2.6 h): recovered 10/10
+  injection 0.03 m/s square wave (before the orbital fit) at eq k=123 (5.1 h): recovered 0/10
+  injection 0.1 m/s square wave (before the orbital fit) at eq k=123 (5.1 h): recovered 10/10
+  injection 0.3 m/s square wave (before the orbital fit) at eq k=123 (5.1 h): recovered 10/10
+  injection 1 m/s square wave (before the orbital fit) at eq k=123 (5.1 h): recovered 10/10
+  injection 0.03 m/s square wave (before the orbital fit) at core k=137 (5.1 h): recovered 0/10
+  injection 0.1 m/s square wave (before the orbital fit) at core k=137 (5.1 h): recovered 10/10
+  injection 0.3 m/s square wave (before the orbital fit) at core k=137 (5.1 h): recovered 10/10
+  injection 1 m/s square wave (before the orbital fit) at core k=137 (5.1 h): recovered 10/10
+  injection 0.03 m/s square wave (before the orbital fit) at carrS k=119 (5.1 h): recovered 0/10
+  injection 0.1 m/s square wave (before the orbital fit) at carrS k=119 (5.1 h): recovered 10/10
+  injection 0.3 m/s square wave (before the orbital fit) at carrS k=119 (5.1 h): recovered 10/10
+  injection 1 m/s square wave (before the orbital fit) at carrS k=119 (5.1 h): recovered 10/10
+  injection 0.03 m/s square wave (before the orbital fit) at eqS k=115 (5.1 h): recovered 0/10
+  injection 0.1 m/s square wave (before the orbital fit) at eqS k=115 (5.1 h): recovered 10/10
+  injection 0.3 m/s square wave (before the orbital fit) at eqS k=115 (5.1 h): recovered 10/10
+  injection 1 m/s square wave (before the orbital fit) at eqS k=115 (5.1 h): recovered 10/10
+  injection 0.03 m/s square wave (before the orbital fit) at coreS k=127 (5.1 h): recovered 0/10
+  injection 0.1 m/s square wave (before the orbital fit) at coreS k=127 (5.1 h): recovered 10/10
+  injection 0.3 m/s square wave (before the orbital fit) at coreS k=127 (5.1 h): recovered 10/10
+  injection 1 m/s square wave (before the orbital fit) at coreS k=127 (5.1 h): recovered 10/10

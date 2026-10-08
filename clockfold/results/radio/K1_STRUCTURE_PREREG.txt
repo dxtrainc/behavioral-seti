@@ -1,0 +1,61 @@
+PRE-REGISTRATION: structure tests on the k = 1 (p-mode) carrier in whole-Sun microwave flux
+Written 2026-09-27, BEFORE any structure of the carrier has been examined, and before the time-slide control
+(control_k1_slides.py, 1000 slides) has finished. At the time of writing that control stood at 500/1000 slides:
+NoRP 9.4 GHz exceeded in 0/500, RSTN 4995+8800 pair exceeded in 3/500.
+
+BACKGROUND
+NoRP whole-Sun flux folded on the GOLF p-mode phase at k = 1 (the oscillation itself): 9.4 GHz p = 1.7e-4, amplitude
+1.3e-5 of the flux (0.2 K), phase ~129 deg, stable across halves and activity terciles. RSTN (4 sites), weighted by
+site noise and projected on 129 deg: 4995+8800 MHz Z = +2.77. k = 1 was declared "reported, not counted" before the
+search: it is where solar physics puts power. The carrier is therefore NOT a candidate under CONFIRMATION_CRITERIA.txt.
+These tests ask whether it carries STRUCTURE that physics would not produce. A constant carrier carries no information.
+
+GATE
+The tests run only if the final time-slide false-alarm fraction for NoRP 9.4 GHz is <= 1% (<= 10 of 1000 slides).
+If not, the carrier is not established and the tests are not run.
+
+STATISTICAL POWER (stated in advance)
+The carrier itself is ~4 sigma (NoRP) / ~4.5 sigma (with RSTN). Structure tests analyse that carrier, so only STRONG
+structure (modulation depth >~ 50-100%: on/off or phase-flip keying) is detectable. A null does not exclude weak
+structure. Sensitivity is measured by injection for every test.
+
+DATA
+Primary: NoRP 9.4 GHz, 1996-2022, 10-s bins, cleaned as check_norp_k1.py (0.25-d running mean, 5-sigma clip per 27-d
+window, detrend again). Confirmation: RSTN 8800 + 4995 MHz, 4 sites, cleaned as check_rstn_k1.py, sites combined by
+inverse-variance weights. Clock: GOLF MEAN p-mode phase (as fold_norp_pmode.py); bins within 15 min of a GOLF gap dropped.
+
+T1 (PRIMARY SEARCH): is the carrier modulated by a rotation clock?
+  Demodulate: u(t) = y(t) exp(-2 pi i phi_p(t)). Fold the complex u on the Carrington (ephemeris), equatorial and
+  interior clocks; M = 2048 bins per cycle; harmonics m with rotation-clock period < 3.5 d (m >= 8) up to m = 512
+  (bits 3.5 d down to 1.3 h). Modulation of the carrier by keying at clock harmonic m puts power at +m and -m;
+  statistic = power at +m plus power at -m, over the mean of local off-harmonic decoys at the same offsets
+  (5 <= |j| <= 60, other harmonics excluded). r = (P+ + P-) / mean over the n decoy offsets of (P+ + P-);
+  null F(4, 4n); p = scipy.stats.f.sf(r, 4, 4n).
+  Masks: solar- and sidereal-day harmonics notched +-2.5/27 c/d (ground sessions put sidebands on the carrier);
+  clock-independent lines found by 40 wrong rotation clocks (p < 1e-4) masked; leave-one-out calibration.
+  Significance: Bonferroni over all counted T1 tests (NoRP 9.4 GHz), alpha = 0.01; calibration target <= 1/40.
+  Extra control: 20 time slides of the GOLF phase (destroying the carrier): T1 must be null on them.
+  Sensitivity: inject a carrier of the measured amplitude (1.3e-5, phase 129 deg) keyed 100% on/off, and one 50%
+  amplitude-modulated, at Carrington m = 128 (5.1 h); report recovery (5 trials each).
+  Anomalous only if: a T1 test passes the threshold, survives both controls, AND RSTN 8800+4995 shows the same
+  clock and m at p < 1e-2 with a consistent phase. Otherwise reported as null with the measured sensitivity.
+
+T2 (CONSISTENCY): is the carrier constant in time?
+  Carrier amplitude and phase per Carrington rotation (NoRP 9.4 GHz). Tests: chi-square of a constant complex
+  amplitude; Rayleigh-type test for phase bimodality (flips of 180 deg); linear dependence on the rotation's mean
+  9.4 GHz flux (activity). Physics expects: constant phase; fractional amplitude diluted at high activity.
+
+T3 (CONSISTENCY): is the spectrum physical?
+  Carrier amplitude and phase at NoRP 1, 2, 3.75, 9.4 GHz and RSTN 2695, 4995, 8800, 15400 MHz (weighted).
+  Physics expects a smooth dependence on frequency. Anomalous: power confined to one frequency, or phase jumps
+  between neighbouring frequencies inconsistent with their errors.
+
+T4 (CONSISTENCY): is it in the polarization?
+  The k = 1 fold of NoRP vfrac = V/I at 1-9.4 GHz, and the time-slide false-alarm fraction for it (200 slides).
+  Physics expects little or nothing (quiet-Sun free-free emission is weakly polarized). Anomalous: a V signal
+  without a comparable I signal.
+
+ORDER: T4, then T1 on NoRP, then T1 confirmation on RSTN, then T2, T3.
+T2-T4 are fixed small test sets, declared as consistency checks, not searches; they are reported in full whatever
+they show. Nothing in this file is to be edited after the first test result is seen; amendments are appended below,
+dated, with the reason.

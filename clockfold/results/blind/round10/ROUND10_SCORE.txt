@@ -1,0 +1,18 @@
+BLIND ROUND 10 - SCORE (written 2026-10-04 13:23 EDT, after the PI ran unblind.py ~/blind/round10: commitment matches True; analyst report
+unchanged since sealing True; report sha256 3ded55e2...16b732).
+TRUTH: B1 NoRP eqS k=83 (7.075 h), SQUARE 3.77e-3 (3.77 x sens); B2 HARPS-N contrast carr k=170 (231.0 min), SQUARE 1.34e-3
+(4.47 x); B3 HMI 2010-2025 CELL (9,15) lat +35 lon 155, eqS k=163 (3.603 h), SINE 2.66e-2 (2.66 x), sidereal, coincidence-
+prone, 3k out of range; B4 AIA disc eq k=35 (17.98 h), SINE 2.35e-4 (2.35 x), coincidence-prone.
+SCORE: B1 CANDIDATE eqS k=83 -> HIT (exact, all four frequencies; square identified; amplitude 2.56e-3 vs 3.77e-3, -32%
+          (1 GHz reads lower still)); routes family + 1e3.
+       B2 CANDIDATE contrast carr k=170 -> HIT (exact; square identified; 9.0e-4 vs 1.34e-3, -33%); routes 1e3 + family.
+       B3 CANDIDATE cell (9,15) eqS k=163 -> HIT (exact cell, clock and harmonic; sine 2.68e-2 vs 2.66e-2, +1%); route: 1e3
+          rule (masking line 1e3 weaker). AMENDMENT 4 (cell peak rule) was NOT needed.
+       B4 NULL -> MISS, EXEMPT under the registered objective exemption: in the blinded pipeline output the injected test is
+          masked and its nearest masking line lies 0.0601 res from the harmonic, inside 4 sigma (0.086). The sealed note named
+          eq k=35 exactly and called it a probable sine (sine amplitude 2.69e-4 vs 2.35e-4, +14%).
+       False alarms: none.
+ROUND 10 RESULT: PASSES (every non-exempt injection a hit; no false alarm).
+WHAT IT SAYS: the guaranteed HMI cell injection was found, but by the 1e3 rule, so the cell peak rule's RESCUE side is still
+untested blind (it rests on the known-injection validation: 21/24 recovered, 3/200 false alarms). Amplitudes of the two
+square waves were 1/3 low (rounds 5-9: within 15%), noted for the record. Record over ten rounds: F P F F P P P P(meas.) P P.

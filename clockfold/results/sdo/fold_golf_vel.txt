@@ -1,0 +1,21 @@
+GOLF: 13395584 1-min bins (9302 d of 9455); rms 1.259 m/s
+folds done 266 s
+tests counted 11978; Bonferroni p < 8.35e-07; null check p<0.01 0.98%  p<1e-3 0.100%
+  eq   k=3202  period    11.8 min  p 1.19e-06  
+  core k=2740  period    15.3 min  p 4.56e-05  
+  eq   k=2682  period    14.1 min  p 2.36e-04  
+  eq   k=1743  period    21.7 min  p 3.96e-04  
+  core k=2396  period    17.5 min  p 4.07e-04  
+  eq   k=3629  period    10.4 min  p 4.31e-04  
+  carr k=3402  period    11.5 min  p 4.52e-04  
+  core k=2972  period    14.1 min  p 4.89e-04  
+leave-one-out calibration: 2/40 wrong clocks fire; lowest wrong-clock minima 3.8e-07, 5.0e-07, 1.4e-06
+  injection k=128 (period 306.8 min): 3e-04 m/s -> recovered 0/5   [= delay swing 2.93 ns]
+  injection k=128 (period 306.8 min): 1e-03 m/s -> recovered 0/5   [= delay swing 9.77 ns]
+  injection k=128 (period 306.8 min): 3e-03 m/s -> recovered 0/5   [= delay swing 29.3 ns]
+  injection k=128 (period 306.8 min): 1e-02 m/s -> recovered 5/5   [= delay swing 97.7 ns]
+  injection k=2000 (period 19.6 min): 3e-04 m/s -> recovered 0/5   [= delay swing 0.188 ns]
+  injection k=2000 (period 19.6 min): 1e-03 m/s -> recovered 0/5   [= delay swing 0.626 ns]
+  injection k=2000 (period 19.6 min): 3e-03 m/s -> recovered 5/5   [= delay swing 1.88 ns]
+  injection k=2000 (period 19.6 min): 1e-02 m/s -> recovered 5/5   [= delay swing 6.26 ns]
+total 462 s

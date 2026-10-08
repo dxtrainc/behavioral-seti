@@ -1,0 +1,42 @@
+2026-10-04 09:16:43 stage 1 start
+2026-10-04 09:16:57 C series built
+2026-10-04 09:23:16 C dry (Test 2) done
+2026-10-04 09:34:39 D clock-free characterisation done
+2026-10-04 11:05:14 C registered (Test 2) done
+2026-10-04 13:16:15 B dry (wobble) done
+2026-10-04 13:45:59 B dry gate PASSED (C margin 11.0; WR null 1.00%, 0/40; WP min rank p 0.08 vs 2e-3); B registered started
+2026-10-04 13:46:30 A: Part P dry FAILED (dry clock coverage 25-31%); Amendment 2 registered; Part P dry rerun started (eovsa_scale_d1.py)
+2026-10-04 13:46:47 A dry (delays P+R) done
+2026-10-04 13:46:47 STAGE1_DONE
+2026-10-04 13:46:51 A: original dry process stopped (it was running the failed P configuration); Part R dry restarted on eovsa_scale_d1.py
+2026-10-04 13:59:25 NOTE: the 13:46:47 line "A dry (delays P+R) done" was written by stage1s.sh when the stale process was stopped by hand; that dry run did NOT complete (its Part P failed on coverage). See Amendment 2 and A_dryP_a2.txt / A_dryR_a2.txt.
+2026-10-04 17:21:02 D1 Amendment 3 registered (sha 5ab28a5d); Part R dry rerun on eovsa_scale_d1r.py -> d1/A_dryR_a3.txt
+2026-10-04 18:34:21 D1-A gates PASSED (P: coverage 1.00, lowest rank p 3.9e-2 of 24; R/A3: calibrated null 1.10%, 0/40); registered Part P started
+2026-10-04 18:45:21 Part R dry (A3) complete; registered Part R started
+2026-10-04 19:49:32 POST-HOC even/odd check of the Part R lead started (user request; not registered) -> d1/POSTHOC_evenodd.txt
+2026-10-04 20:36:13 registered Part R finished
+2026-10-04 23:07:43 registered Part P finished (null); Part R SWEEP (raw injection, calibrated, thr 1.0e-6) started -> d1/A_sweepR.txt
+2026-10-04 23:08:14 CORRECTION: the previous line's "registered Part P finished" was premature (its decision lines were final and null; injections were still running). The chain script logs the actual finish.
+2026-10-04 23:10:05 registered Part P finished
+2026-10-05 13:11:24 D1-D started: kf_prep on y2019s/auto (dry + registered preps), CPU backend
+2026-10-05 13:31:54 D1-D preps done
+2026-10-05 14:01:31 D1-D dry stage STOPPED by hand (script + both dry folds): dry prep p-mode coverage 0.309 (GOLF +1000.3 d shift, same defect as Part P / Amendment 2); see D1 Amendment 4
+2026-10-05 14:02:03 D1-D dry prep (Amendment 4, kf_prep_d1.py) started
+2026-10-05 14:21:50 D1-D dry prep (A4) done, p-mode coverage 1.000; dry folds started
+2026-10-05 18:08:46 D1-D Test 11 DRY gate PASSED (random keys 0.00% <= 2.5%, 0/40 wrong clocks, null 0.70%); registered Test 11 fold started (prep_2019.npz)
+2026-10-05 21:42:21 D1-D registered Test 11 done -> d1/D_t11_reg.txt
+2026-10-05 22:40:59 POST-HOC wrong-clock frequency diagnostic of registered Test 11 (user request) -> d1/POSTHOC_t11_wrongclock.txt
+2026-10-05 22:46:54 POST-HOC Test 11 finding: kf_analyze.py places the day notch at the TRUE-clock frequency when scoring WRONG-clock tests, so daily instrumental harmonics (5..19 c/d, median 0.009 cycles from integer) leak into the leave-one-out: 21/40 fire (lowest 1.9e-16) -> empirical threshold 3.47e-15. With the notch at each wrong clock own frequency: 7/40 (lowest ~5e-12). Conservative only; registered null unchanged (best 3.4e-7). d1/POSTHOC_t11_wrongclock*.txt
+2026-10-06 01:24:48 D1-D DRY (A4) folds done (T11 -> d1/D_t11_dry_a4.txt, T10 -> d1/D_t10_dry_a4.txt)
+2026-10-06 01:24:54 D1-D Test 10 DRY gate PASSED (null check 1.91%, 0/40 wrong clocks fire); registered Test 10 started (prep_2019.npz)
+2026-10-06 11:24:25 D1-D registered Test 10 done -> d1/D_t10_reg.txt
+2026-10-06 11:48:12 D1-D registered injections started (T11 24 runs, then T10 12 runs; CPU) -> d1/D_inject.log
+2026-10-06 16:15:57 POST-HOC p-mode injection per quarter started (user request) -> d1/POSTHOC_pm_quarters.txt
+2026-10-06 18:52:31 POST-HOC p-mode noise vs solar elevation (user request) -> d1/POSTHOC_pm_noise_elev.txt
+2026-10-06 20:08:18 D1-D Test 11 injections done
+2026-10-06 22:17:56 POST-HOC p-mode decoy diagnostic (key 1305 k=4; Q4 inj, Q4 clean, Q2 inj) started, nice 10 -> d1/qcheck/fpd_*
+2026-10-07 07:13:35 D1-D Test 10 injections: schedule switched (user request) - old driver stopped after batch 1 (3 folds still running), 9 runs: serial preps, parallel folds (d1/d1d_inj10b.sh)
+2026-10-08 09:59:03 D1-D Test 10 injections done
+2026-10-08 10:02:52 D1-D INJECTIONS COMPLETE (24 T11 + 12 T10). T10 p-mode 1e-3 now DETECTED (3e-8/1e-9 vs thr 2.5e-6; Q2 1e-3 not detected), 1e-4 not; T10 Carrington not detected at <= 1e-3 (p 0.14-0.26; Q2 0.55). T11 limits: p-mode 1e-4 (key 1305) / 1e-3 (key 40); Carrington 1e-3 (key 1305). D1 A-D all NULL.
+2026-10-08 10:05:15 D1_RESULT.txt written and sealed (sha256 in D1_PREREG.sha256)
+2026-10-08 10:08:44 D1 write-up done: methods v3.0, paper + PDF deployed

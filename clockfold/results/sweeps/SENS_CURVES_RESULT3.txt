@@ -1,0 +1,7 @@
+SENSITIVITY CURVES, EOVSA key families (Test 11) and Test 10 - SENS_CURVES_IMPL2.txt Addendum 2
+written 2026-10-03 11:11:12 EDT; runs ~/eovsa/kf/kf_sweep.sh, log kf_sweep.log
+entry: smallest eps (fraction of per-channel power) recovered for BOTH seeds in BOTH polarizations (Test 11 thr 1.58e-9, Test 10 2.50e-6); periods approximate
+T11 key 1305 7.6h:1e-03 6.3h:1e-03 4.7h:1e-03 3.6h:1e-03 2.8h:1e-03 2.2h:1e-03 1.7h:1e-03 1.3h:1e-03
+T11 key 40 7.6h:1e-02 6.3h:1e-02 4.7h:1e-02 3.6h:1e-02 2.8h:1e-02 2.2h:1e-02 1.7h:1e-02 1.3h:1e-02
+T10 7.6h:1e-01 6.3h:1e-01 4.7h:1e-01 3.6h:1e-01 2.8h:1e-01 2.2h:1e-01 1.7h:1e-02 1.3h:1e-02
+56c0af308ea6165a74b914226aebc1b5416c0e536c6c0db776a1ecee564f3f66  kf_sweep.log

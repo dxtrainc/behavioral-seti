@@ -1,0 +1,93 @@
+SENSITIVITY CURVES, later scope - result of SENS_CURVES_PREREG.txt + SENS_CURVES_IMPL2.txt (sha 7c86b3e2... before Addendum 3; Addendum 3 corrects Part R)
+written 2026-10-03 00:49:42 EDT; chain ~/sweep_chain2.sh 2026-10-02 21:02 - 2026-10-03 00:48; Part R rerun after Addendum 3
+fold_newch rows: smallest eps (fraction of the series; WAVES normal-score units) with 5/5 below the registered threshold, per series -> median/best/worst
+
+== t20_waves
+SWEEP harmonics carr [8, 19, 47, 114, 277, 669, 1620, 3925]; periods (h) [81.83, 34.45, 13.93, 5.74, 2.36, 0.98, 0.4, 0.17]; threshold 4.96e-14 (registered run)
+  SWEEP carr k=8 (81.83 h): median 1e-03, best 1e-04, worst 1e-02
+  SWEEP carr k=19 (34.45 h): median 3e-04, best 1e-04, worst 1e-02
+  SWEEP carr k=47 (13.93 h): median 1e-04, best 3e-05, worst 1e-02
+  SWEEP carr k=114 (5.74 h): median 1e-04, best 3e-05, worst 1e-02
+  SWEEP carr k=277 (2.36 h): median 1e-04, best 1e-05, worst 3e-03
+  SWEEP carr k=669 (0.98 h): median 7e-05, best 1e-05, worst 1e-03
+  SWEEP carr k=1620 (0.40 h): median 3e-05, best 1e-05, worst 1e-03
+  SWEEP carr k=3925 (0.17 h): median 3e-05, best 1e-05, worst 1e-03
+== t21_xrs
+SWEEP harmonics carr [8, 24, 74, 227, 692, 2111, 6440, 19634]; periods (h) [81.83, 27.28, 8.85, 2.88, 0.95, 0.31, 0.1, 0.03]; threshold 4.39e-08 (registered run)
+  SWEEP carr k=8 (81.83 h): median 3e-02, best 3e-02, worst 3e-02
+  SWEEP carr k=24 (27.28 h): median 1e-02, best 1e-02, worst 1e-02
+  SWEEP carr k=74 (8.85 h): median 1e-02, best 3e-03, worst 1e-02
+  SWEEP carr k=227 (2.88 h): median 3e-03, best 3e-03, worst 3e-03
+  SWEEP carr k=692 (0.95 h): median 1e-03, best 1e-03, worst 3e-03
+  SWEEP carr k=2111 (0.31 h): median 1e-03, best 3e-04, worst 1e-03
+  SWEEP carr k=6440 (0.10 h): median 3e-04, best 1e-04, worst 3e-04
+  SWEEP carr k=19634 (0.03 h): median 3e-04, best 1e-04, worst 3e-04
+== t23_euvs
+SWEEP harmonics carr [8, 19, 47, 114, 277, 669, 1620, 3925]; periods (h) [81.83, 34.45, 13.93, 5.74, 2.36, 0.98, 0.4, 0.17]; threshold 2.77e-09 (registered run)
+  SWEEP carr k=8 (81.83 h): median 1e-03, best 3e-04, worst 3e-03
+  SWEEP carr k=19 (34.45 h): median 3e-04, best 1e-04, worst 1e-03
+  SWEEP carr k=47 (13.93 h): median 3e-04, best 3e-05, worst 1e-03
+  SWEEP carr k=114 (5.74 h): median 1e-04, best 3e-05, worst 3e-04
+  SWEEP carr k=277 (2.36 h): median 1e-04, best 1e-05, worst 1e-04
+  SWEEP carr k=669 (0.98 h): median 3e-05, best 1e-05, worst 1e-04
+  SWEEP carr k=1620 (0.40 h): median 3e-05, best 1e-05, worst 1e-04
+  SWEEP carr k=3925 (0.17 h): median 1e-05, best 1e-05, worst 3e-05
+== t4_ratio
+SWEEP harmonics carr [85, 143, 249, 430, 748, 1300, 2260, 3925]; periods (h) [7.7, 4.58, 2.63, 1.52, 0.88, 0.5, 0.29, 0.17]; threshold 5.53e-08 (registered run)
+  SWEEP carr k=85 (7.70 h): median 1e-02, best 3e-03, worst 3e-02
+  SWEEP carr k=143 (4.58 h): median 7e-03, best 3e-03, worst 3e-02
+  SWEEP carr k=249 (2.63 h): median 7e-03, best 3e-03, worst 1e-02
+  SWEEP carr k=430 (1.52 h): median 7e-03, best 1e-03, worst 1e-02
+  SWEEP carr k=748 (0.88 h): median 2e-03, best 1e-03, worst 3e-03
+  SWEEP carr k=1300 (0.50 h): median 2e-03, best 1e-03, worst 3e-03
+  SWEEP carr k=2260 (0.29 h): median 1e-03, best 3e-04, worst 3e-03
+  SWEEP carr k=3925 (0.17 h): median 6e-04, best 3e-04, worst 1e-03
+== t2_eovsa_xh
+SWEEP harmonics carr [85, 179, 392, 858, 1877, 4106, 8978, 19634]; periods (h) [7.7, 3.66, 1.67, 0.76, 0.35, 0.16, 0.07, 0.03]; threshold 8.36e-09 (registered run)
+  SWEEP carr k=85 (7.70 h): median 3e-02, best 1e-02, worst 3e-02
+  SWEEP carr k=179 (3.66 h): median 1e-02, best 1e-02, worst 3e-02
+  SWEEP carr k=392 (1.67 h): median 1e-02, best 1e-02, worst 1e-02
+  SWEEP carr k=858 (0.76 h): median 1e-02, best 3e-03, worst 1e-02
+  SWEEP carr k=1877 (0.35 h): median 3e-03, best 3e-03, worst 1e-02
+  SWEEP carr k=4106 (0.16 h): median 3e-03, best 3e-03, worst 1e-02
+  SWEEP carr k=8978 (0.07 h): median 3e-03, best 3e-03, worst 3e-03
+  SWEEP carr k=19634 (0.03 h): median 3e-03, best 3e-03, worst 3e-03
+== t22_limb
+  SWEEP b carr k=8 (81.83 h): 1e-03 of |b| = 6.3e-04 in b
+  SWEEP b carr k=14 (46.76 h): 3e-04 of |b| = 1.9e-04 in b
+  SWEEP b carr k=24 (27.28 h): 3e-04 of |b| = 1.9e-04 in b
+  SWEEP b carr k=48 (13.64 h): 1e-04 of |b| = 6.3e-05 in b
+  SWEEP b carr k=86 (7.61 h): 1e-04 of |b| = 6.3e-05 in b
+  SWEEP b carr k=156 (4.20 h): 3e-05 of |b| = 1.9e-05 in b
+  SWEEP b carr k=283 (2.31 h): 3e-05 of |b| = 1.9e-05 in b
+  SWEEP b carr k=512 (1.28 h): 3e-05 of |b| = 1.9e-05 in b
+  SWEEP c carr k=8 (81.83 h): 1e-03 of |b| = 6.3e-04 in b
+  SWEEP c carr k=14 (46.76 h): 3e-04 of |b| = 1.9e-04 in b
+  SWEEP c carr k=24 (27.28 h): 3e-04 of |b| = 1.9e-04 in b
+  SWEEP c carr k=48 (13.64 h): 1e-04 of |b| = 6.3e-05 in b
+  SWEEP c carr k=86 (7.61 h): 3e-05 of |b| = 1.9e-05 in b
+  SWEEP c carr k=156 (4.20 h): 3e-05 of |b| = 1.9e-05 in b
+  SWEEP c carr k=283 (2.31 h): 3e-05 of |b| = 1.9e-05 in b
+  SWEEP c carr k=512 (1.28 h): 3e-05 of |b| = 1.9e-05 in b
+== Dopplergram disc 2014 (m/s, 10 trials) and cells (m/s, 12 cells); EOVSA Part R (ps, 3 trials)
+2.98 GHz ps: 1.3h:0.3 1.7h:1.0 2.2h:1.0 2.8h:3.0 3.6h:3.0 4.7h:10.0 6.2h:30.0 7.7h:>30
+5.51 GHz ps: 1.3h:0.3 1.7h:1.0 2.2h:1.0 2.8h:3.0 3.6h:3.0 4.7h:10.0 6.2h:30.0 7.7h:>30
+9.49 GHz ps: 1.3h:0.3 1.7h:1.0 2.2h:1.0 2.8h:3.0 3.6h:3.0 4.7h:10.0 6.2h:>30 7.7h:>30
+15.50 GHz ps: 1.3h:0.3 1.7h:1.0 2.2h:1.0 2.8h:1.0 3.6h:3.0 4.7h:10.0 6.2h:>30 7.7h:>30
+all GHz ps: 1.3h:0.3 1.7h:0.3 2.2h:1.0 2.8h:1.0 3.6h:3.0 4.7h:3.0 6.2h:10.0 7.7h:>30
+Doppler cells m/s: 2.21h:10.0 3.06h:10.0 4.14h:10.0 5.69h:10.0 7.61h:10.0 10.73h:10.0 14.88h:10.0 20.46h:30.0
+leave-one-out calibration: 0/40 wrong clocks fire at the true threshold (target <= 1%)
+wrong-clock minima (sorted, first 5): 2.4e-08, 2.2e-06, 2.5e-06, 3.3e-06, 3.4e-06; EMPIRICAL threshold 1.31e-08 (Bonferroni 1.31e-08)
+MASKED (Test 26): 0 true tests below the threshold (1.3e-08) were removed by the line mask; masked candidates (>= 1e3 stronger than the masking line): 0
+tests below the empirical threshold (band = cells in the same latitude row with the same clock and k at p < 1e-6):
+Doppler disc m/s: 2.2h:0.1 3.7h:0.1 6.2h:0.1 10.4h:0.1 17.2h:0.1 28.5h:0.3 50.4h:0.3 81.8h:1.0
+WAVES: 0 series NOT REACHED at any period (the registered run's - entries came from its 1e-12 early exit)
+ff3608f01c5a05753f26584dd20f043d7a08dfba68139512508212d0716a6eb7  t20_waves.txt
+923a3fafa2c80d87b590ebb990d5e88bd86c40be45e55fccd7427d0cd6e0bfc3  t21_xrs.txt
+72c65962c3c18e4719b1a10fea3c10205bdab33e5fabc666c3e696ec5cf6dffd  t23_euvs.txt
+0d106308da25806cfcd106a198ab4f69f4e0c3eeac37209c7530d5cd389f0fa0  t4_ratio.txt
+e1d368a5c0f807d1efd49ae355d1fd91a76b7df9a8079675969546eb6b4ef258  t2_eovsa_xh.txt
+acc0dfea09e7cc0f3c5560c3eede1287063ac127191c97ec8663618a02b9754d  t22_limb.txt
+33258f3a5298a7fca9f426151d99a203e13f6e5b7a55591d5d6476ff02dfd161  dop_disc2014.txt
+0f9f43fdeadc0b427728ea50c4e070a6ef3b5f7918af4057efe8799ca9cd67c1  dop_cells2014.txt
+d571b41e411a0630db1f59dff4c770ae349a66f89bad733e68ffcfec48111e74  eovsa_partR.txt

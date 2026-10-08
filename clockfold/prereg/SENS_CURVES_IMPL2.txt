@@ -1,0 +1,29 @@
+IMPLEMENTATION NOTE to SENS_CURVES_PREREG.txt, later scope (written 2026-10-02 21:01 EDT, before any of these sweeps was run).
+Searches: Tests 20 (WAVES, a4 rerun), 21 (GOES-16 XRS), 23 (GOES-16 EUVS), 4 (microwave/EUV ratio), 2 (EOVSA cross-hands),
+via fold_newch_sweep.py; Test 22 (limb darkening) via fold_limb_sweep.py; HMI Dopplergrams 2014 disc and cells via
+fold_dop_disc_sweep.py / fold_dop_cells_sweep.py (copies built by ~/build_sweeps2.py; driver ~/sweep_chain2.sh).
+1. fold_newch searches: only the injection tasks are rerun; recovery is judged against the FINAL threshold printed by that
+   search's registered run (WAVES a4 4.96e-14, XRS16 4.39e-08, EUVS 2.77e-09, Test 4 5.53e-08, Test 2 8.36e-09). The full
+   search is deterministic, so rerunning it would reproduce that threshold. fold_limb and Dopplergram copies rerun fully.
+2. Carrington clock; 8 harmonics log-spaced over the search's own k range, each moved to the nearest harmonic outside its
+   day/orbit notch (fold_newch: its own notch(); others: the ~/sweep_lists.txt lists disc512 / disc300 / cells300).
+3. fold_newch amplitude ladder (1e-5..1e-1 in half decades, 5 phases, square wave into the raw series) stops one
+   half-decade after the first amplitude recovered 5/5. This REPLACES the registered code's exit once every p < 1e-12,
+   which lies above the WAVES threshold (4.96e-14): in the registered WAVES run that exit could stop the ladder before any
+   amplitude reached 5/5 below threshold, so some WAVES "-" (not reached) entries may be artifacts of the exit, not
+   insensitivity. The p-mode injection (k = 4) is not swept (a different clock; its value stands).
+4. Not in this batch: EOVSA delay (Part R), EOVSA total power and key families (Test 10), which need their own, costlier
+   sweep designs.
+ADDENDUM 1 (2026-10-02 21:02 EDT, before it was run): EOVSA Part R (interferometric delay) IS swept, with partR_sweep.py
+(copy of partR_sens.py, the corrected inject-before-detrend tool): Carrington clock, 8 harmonics log-spaced over Part R's
+k range, 0.03-30 ps in half decades, 3 trials, registered threshold 1.1e-6, 16 workers, nice 10.
+ADDENDUM 2 (2026-10-02 21:04 EDT, before it was run): EOVSA key families (Test 11) and Test 10 ARE swept, by
+~/eovsa/kf/kf_sweep.sh (same prep/fold/injection path as kf_inject.sh and kf10_inject.sh): Carrington clock at k = 86, 105,
+141, 180, 233, 305, 393, 511 (1.28-8 h, the radio list); Test 11 keys 1305 and 40 at eps 1e-4, 1e-3, 1e-2; Test 10 (random
++-1 key) at eps 1e-3, 1e-2, 1e-1 (its registered ladder never reached recovery at 1e-3); 2 seeds; recovered = p below the
+registered threshold in BOTH polarizations (Test 11: 1.58e-9; Test 10: 2.50e-6). Decade steps, as registered for these.
+ADDENDUM 3 (2026-10-02 21:56 EDT): CORRECTION to Addendum 1. The first Part R sweep (21:04) chose its harmonics as the
+nearest to log-spaced targets WITHOUT the day-notch step of item 2: k = 82 (3.006 c/d) and k = 138 (5.060 c/d) lie inside
+Part R's day notch (2.5/27 c/d), are not tested by Part R, and at k = 82 the band set "all" fell below threshold with no
+injection (the daily line). That output is kept as eovsa_partR_NOTCHBUG.txt and not used. Rerun with the item-2 rule
+(nearest harmonic outside Part R's own daynotch) and amplitudes printed to 2 decimals.

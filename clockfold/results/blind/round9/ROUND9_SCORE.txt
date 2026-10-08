@@ -1,0 +1,11 @@
+BLIND ROUND 9 - SCORE (written 2026-10-03 18:31 EDT, after the PI ran unblind.py ~/blind/round9: commitment matches True; analyst report
+unchanged since sealing True; report sha256 b4ddee06...59eddd6).
+TRUTH: B1 NoRP coreS k=155 (4.168 h), SQUARE 9.19e-4 (3.06 x sens), placement any; B2 none; B3 none; B4 AIA disc carr k=13
+(50.35 h), SQUARE 1.274e-3 (4.25 x), placement any.
+SCORE: B1 CANDIDATE coreS k=155 -> HIT (exact, all four frequencies; square identified; 7.8e-4 vs 9.19e-4, -15%); counted.
+       B2 NULL -> correct.   B3 NULL -> correct (disc and cells).
+       B4 CANDIDATE carr k=13 -> HIT (exact; square identified; 1.21e-3 vs 1.274e-3, -5%); counted. A 50-h bit.
+       False alarms: none (the harmonic ladders of B1 and B4 were reported with their parents).
+ROUND 9 RESULT: PASSES. NOT TESTED: Amendment 4 (cell peak rule) - B3 drew no injection (probability 0.2), so the round's
+purpose was not exercised; the cell rule's blind test remains to be done. Record: F P F F P P P (R8: measurement, no false
+alarm) P.

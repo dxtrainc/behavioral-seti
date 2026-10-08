@@ -1,0 +1,11 @@
+
+AMENDMENT 4 (2026-10-05 14:01 EDT), D1-D only, before any D1-D fold statistic was seen and before any registered D1-D fold: the
+D1-D dry prep (kf_prep.py with KF_DRY=1 on y2019s/auto) reported p-mode coverage 0.309 against 0.996 for the registered prep.
+kf_prep.py's dry p-mode null shifts the GOLF clock by +1000.3 d, which from 2019-02-23..12-31 runs mostly past the end of
+GOLF's record - the same defect Amendment 2 fixed for Part P. The rotation-clock dry null (random phase per observing day) is
+unaffected. The dry folds were stopped by hand at 14:01 before writing any statistic (only progress lines existed).
+FIX (copy ~/eovsa/kf/kf_prep_d1.py, built by ~/eovsa/kf/mk_kf_prep_d1.py from kf_prep.py; nothing else changed): the dry p-mode
+null shifts GOLF by -1000.3 d (into 2016-05 .. 2017-04, inside GOLF, as Part P's dry run, which had coverage 1.00). The
+registered and injection preps never use the shift; the registered prep (prep_2019.npz, built 13:31 with kf_prep.py) stands.
+Gate for the new dry run as registered (Test 11: random keys <= 2.5%, <= 1/40 wrong clocks; Test 10: Amendment 3 fitted-Gamma
+null check), plus: dry p-mode coverage >= 0.80.

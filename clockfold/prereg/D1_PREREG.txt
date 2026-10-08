@@ -1,0 +1,90 @@
+PRE-REGISTRATION: D1 - the EOVSA searches on the FULL 2019 year (written 2026-10-04 09:01 EDT, before any of them has been run on more
+than 2019 Q2).
+WHY: the EOVSA searches (interferometric delays Parts P/R, wobble matched filter + rate scan, Test 2 cross-hand ratios,
+Tests 10/11 total-power key families) used 2019 Q2 only (91 observing days). Q1-Q4 2019 are downloaded and reduced with the
+same reduction (358 days; ~/eovsa/q{1..4}_2019/{red,auto}). Expected gain ~2x in amplitude (record x4, sqrt).
+DATA: ~/eovsa/y2019/{red,auto}: symlinks to every IDB2019*.npz of the four quarters (one stray IDB2020 file in q1 excluded).
+PARTS, each with its registered pipeline and settings unchanged, only the data span changed:
+ D1-A delays: ~/eovsa/eovsa_scale_aud.py y2019/red ~/radio/red PR (EOVSA_SCALEUP_PREREG + Amendments 1-4; Part R
+   sensitivity by the corrected tool ~/eovsa/partR_sens.py and the period sweep partR_sweep.py on the same data).
+ D1-B wobble: ~/eovsa/wobble_aud.py y2019/red C,WR,WP (WOBBLE_SCAN_PREREG + Amendments 1-2); part S (all frequencies, 200
+   surrogates) if its run time allows, else stated as not run.
+ D1-C Test 2: series built by ~/newch/prep_t2_2019.py (= prep_t2.py with the year's file list) -> ser_t2_2019.npz, folded by
+   ~/newch/fold_newch.py (TEST2_PREREG + COMMON_20_24 amendments).
+ D1-D Tests 10/11: clock-free characterisation ~/eovsa/eovsa_auto_char.py y2019/auto -> auto_char_2019.npz FIRST (as
+   KEY_FAMILY_PREREG requires), then kf_prep.py with keys_Q2.npz (same 451 channels) and the kf folds (kf10_fold_gpu.py,
+   kf_fold_gpu.py; CPU backend on zeus or the GPU on hercules, identical maths) - run after A-C.
+DRY RUNS (gates, each before its registered run, each pipeline's own DRYRUN / --dry / KF_DRY convention): <= 1 of 40 wrong
+ clocks fire (or the pipeline's registered calibration passes) and the null check is 0.5-2%. A failure is fixed by a dated
+ amendment before the registered run.
+DECISION RULES: each part's registered rule plus MASKED_CANDIDATE Amendments 1-3 (Amendment 3 applied by the peak-rule tools
+ where a masked test past the threshold appears). Any candidate is checked in each quarter separately (a real clock signal
+ should be present in all four) before any statement.
+SENSITIVITY: each part's registered injections on the full year; reported against the Q2 values.
+
+AMENDMENT 1 (2026-10-04 09:16 EDT), before any D1 registered run and before any D1 dry-run result was read (the dry runs were stopped
+while still loading): EOVSA's SOLAR observing setup changed on 2019-02-23 ~15:29 UT. Before it, solar scans used band centres
+3.16 / 5.68 / 9.68 / 15.68 GHz (2,111 scans) and 167-channel total-power spectra; from then on the Q2 setup (2.98 / 5.51 /
+9.49 / 15.50 GHz; 451 channels on one grid; 17,219 scans). The registered pipelines assume the Q2 setup (fixed band sets,
+451-channel key families), and one scan (IDB20190222193048) has a corrupt time (Oct 2018). D1 is therefore run on the solar
+scans of 2019 in the standard setup only: ~/eovsa/y2019s/{red,auto}, built by ~/eovsa/mk_y2019s.py (band centres within
+0.01 GHz of the standard, all four finite; 451 channels with the standard grid; times inside 2019): 2019-02-23 .. 12-31,
+about 311 days (3.4 x Q2). The dry runs are restarted on y2019s.
+
+AMENDMENT 2 (2026-10-04 13:46 EDT), D1-A only, after the Part P DRY RUN failed and before any registered D1-A run: the Part P dry run
+shifts the GOLF clock by +1000.3 d; from 2019-02-23..12-31 that lands in 2021-11 .. 2022-09, much of it past the end of
+GOLF's record, so the dry "true" clock covered only 25-31% of the data while every slide must cover >= 80%. Comparing a 30%
+coverage test with 80% coverage slides is meaningless and produced spurious passes (rank p 2e-4 at k = 2-6). In Q2 alone the
+same shift stayed inside GOLF's record. Also the halves split TSPLIT = 2019-05-16 is Q2-specific. FIX (copy
+~/eovsa/eovsa_scale_d1.py, built by ~/eovsa/mk_scale_d1.py from the audited eovsa_scale_aud.py; nothing else changed):
+the dry run shifts GOLF by -1000.3 d (into 2016-05 .. 2017-04, fully covered by GOLF); TSPLIT = 2019-07-28, the midpoint
+of the D1 data span. Part R's dry run (random clock phase per UT day) is unaffected and stands. Gate for the new Part P dry
+run as registered, plus: the dry clock's coverage must be >= 0.80 like the slides'.
+
+AMENDMENT 3 (2026-10-04 17:20 EDT), D1-A Part R only, after the Part R DRY RUN failed its gate and before any registered D1-A run
+(approved by the PI): the Part R dry run on y2019s (random clock phase per UT day; d1/A_dryR_a2.txt) gave a null check of
+2.52% of counted tests at p < 0.01 (gate 0.5-2%; per band set 2.35 / 2.55 / 2.03 / 2.34%, all-band 3.45%; p < 1e-3 0.48%),
+1/40 wrong clocks firing (lowest 1.1e-6, 1.2e-6, 2.9e-6 against the 1.1e-6 Bonferroni threshold). The Q2 dry runs were
+1.80-1.88%. Diagnosis (d1/r_spikes.py, d1/R_spikes.txt): the delay series are heavy-tailed but NOT spike-dominated (top
+0.1% of samples carry 5-9% of the variance per band, vs 93% for the AIA disc), so a clip is not the fix. The excess is
+consistent with correlation between the 164 series (shared antennas / atmosphere within a band; worst for the all-band
+sum), which the gamma p-value (independent series) ignores and which grows with the 3.4x longer span.
+FIX (copy ~/eovsa/eovsa_scale_d1r.py, built by ~/eovsa/mk_scale_d1r.py from eovsa_scale_d1.py; Part P unchanged and still
+run from eovsa_scale_d1.py): every Part R p-value is CALIBRATED against the pooled wrong-clock tests of the same band set.
+The pool is the 40 wrong clocks' counted tests (each wrong clock with its own leave-one-out line mask, exactly the tests the
+registered leave-one-out calibration already uses; ~1,800 per band set per clock, ~72,000 per band set). The calibrated
+value q(p) = fraction of pooled tests with p_wrong <= p; where fewer than 10 pooled tests lie at or below p, q follows a power
+law anchored at the 10th-lowest pooled value p10 with the log-log slope fitted over [p10, 1e-2]; q is never below p
+(calibration can only make a test less significant). The decision rule is unchanged on the calibrated scale: Bonferroni
+0.01 / (counted tests); leave-one-out: each wrong clock is calibrated against the other 39 and fires if its lowest calibrated
+p passes; if more than 1 of 40 fire, the registered empirical threshold applies. MASKED_CANDIDATE: a true test enters if its
+CALIBRATED p passes; the 1e3 ratio to the masking line stays on the nominal scale (both nominal). Injections (registered and
+the Part R sweep) are scored on the calibrated scale using the registered run's calibration (saved to d1/R_calib.npz).
+Even/odd-day splits are reported nominal (no half-span calibration exists). Rationale: wrong clocks are nulls on the SAME data,
+so correlation and heavy tails affect them exactly as the true clock; the leave-one-out rule already used them at the tail,
+this extends it to the whole distribution. Cost: the tail beyond the pool is extrapolated; a synthetic check (uniform^1.25
+nulls) gave a calibrated null of 1.00% and an extrapolated tail ~2x conservative.
+GATE for the new Part R dry run (DRYRUN=1, same random-phase-per-UT-day null): CALIBRATED null check 0.5-2% and <= 1/40 wrong
+clocks firing on the calibrated scale. Note the calibrated null check is close to 1% by construction when the true and wrong
+clocks share the noise; its real content is that the true clock behaves like the wrong clocks, and the leave-one-out count
+remains the binding test. If this dry run fails, no registered Part R run is made without a further amendment.
+
+NOTE 1 (2026-10-04 19:50 EDT), written AFTER the registered Part R result (d1/A_reg_R.txt; null: best calibrated p 1.5e-4 vs 1.0e-6,
+0/40): on the REAL data the wrong-clock pool is not inflated (nominal null check 0.70%, per band 0.57-0.88%), so every
+calibrated p equals its nominal p and Amendment 3 changed nothing in the registered result. The dry-run excess (2.52%
+here; 1.80-1.88% in the Q2 dry runs vs 0.73% registered) therefore comes from the dry-run CONSTRUCTION (an independent
+random clock phase per UT day), not from correlation between the series as Amendment 3's diagnosis supposed. Amendment 3
+stands as registered (it can only make tests less significant); its diagnosis paragraph is superseded by this note.
+A POST-HOC (unregistered) even/odd-day check of the leading test (even days nominal p 2.8e-7, odd 3.0e-2) was run at the
+PI's request: d1/posthoc_evenodd.py -> d1/POSTHOC_evenodd.txt. It cannot change the registered null.
+
+AMENDMENT 4 (2026-10-05 14:01 EDT), D1-D only, before any D1-D fold statistic was seen and before any registered D1-D fold: the
+D1-D dry prep (kf_prep.py with KF_DRY=1 on y2019s/auto) reported p-mode coverage 0.309 against 0.996 for the registered prep.
+kf_prep.py's dry p-mode null shifts the GOLF clock by +1000.3 d, which from 2019-02-23..12-31 runs mostly past the end of
+GOLF's record - the same defect Amendment 2 fixed for Part P. The rotation-clock dry null (random phase per observing day) is
+unaffected. The dry folds were stopped by hand at 14:01 before writing any statistic (only progress lines existed).
+FIX (copy ~/eovsa/kf/kf_prep_d1.py, built by ~/eovsa/kf/mk_kf_prep_d1.py from kf_prep.py; nothing else changed): the dry p-mode
+null shifts GOLF by -1000.3 d (into 2016-05 .. 2017-04, inside GOLF, as Part P's dry run, which had coverage 1.00). The
+registered and injection preps never use the shift; the registered prep (prep_2019.npz, built 13:31 with kf_prep.py) stands.
+Gate for the new dry run as registered (Test 11: random keys <= 2.5%, <= 1/40 wrong clocks; Test 10: Amendment 3 fitted-Gamma
+null check), plus: dry p-mode coverage >= 0.80.

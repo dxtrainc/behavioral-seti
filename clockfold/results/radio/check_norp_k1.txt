@@ -1,0 +1,59 @@
+  norp_1996.npz: 1346499 10-s bins
+  norp_1997.npz: 1333067 10-s bins
+  norp_1998.npz: 1341565 10-s bins
+  norp_1999.npz: 1343456 10-s bins
+  norp_2000.npz: 1348575 10-s bins
+  norp_2001.npz: 1339966 10-s bins
+  norp_2002.npz: 1341878 10-s bins
+  norp_2003.npz: 1338068 10-s bins
+  norp_2004.npz: 1341813 10-s bins
+  norp_2005.npz: 1270689 10-s bins
+  norp_2006.npz: 1279663 10-s bins
+  norp_2007.npz: 1305519 10-s bins
+  norp_2008.npz: 1346115 10-s bins
+  norp_2009.npz: 1342158 10-s bins
+  norp_2010.npz: 1339515 10-s bins
+  norp_2011.npz: 1352319 10-s bins
+  norp_2012.npz: 1349762 10-s bins
+  norp_2013.npz: 1305056 10-s bins
+  norp_2014.npz: 1353981 10-s bins
+  norp_2015.npz: 1342259 10-s bins
+  norp_2016.npz: 1335946 10-s bins
+  norp_2017.npz: 1334879 10-s bins
+  norp_2018.npz: 1309650 10-s bins
+  norp_2019.npz: 1330809 10-s bins
+  norp_2020.npz: 1346022 10-s bins
+  norp_2021.npz: 1335957 10-s bins
+  norp_2022.npz: 1321601 10-s bins
+== 1.0 GHz: median flux 64 SFU, disc-average T_b 307160 K
+   all            n  23324914  p(k=1) 3.1e-02  amplitude 1.22e-05 (= 3.73 K)  phase   117 deg
+   1996-2008      n  11635950  p(k=1) 1.5e-01  amplitude 1.36e-05 (= 4.19 K)  phase    82 deg
+   2009-2022      n  11688964  p(k=1) 2.6e-02  amplitude 1.54e-05 (= 4.72 K)  phase   148 deg
+   low activity   n   7688242  p(k=1) 6.3e-01  amplitude 8.30e-06 (= 2.55 K)  phase    90 deg
+   mid activity   n   7484111  p(k=1) 6.2e-02  amplitude 1.90e-05 (= 5.84 K)  phase   134 deg
+   high activity  n   7260295  p(k=1) 5.4e-01  amplitude 9.24e-06 (= 2.84 K)  phase   106 deg
+   wrong clocks at k=1: 1 of 40 reach p <= 3.1e-02 (lowest 2.8e-02)
+== 2.0 GHz: median flux 81 SFU, disc-average T_b 97073 K
+   all            n  27032114  p(k=1) 6.8e-01  amplitude 3.73e-06 (= 0.36 K)  phase   151 deg
+   1996-2008      n  14765042  p(k=1) 9.2e-01  amplitude 2.25e-06 (= 0.22 K)  phase   143 deg
+   2009-2022      n  12267072  p(k=1) 6.8e-01  amplitude 5.54e-06 (= 0.54 K)  phase   154 deg
+   low activity   n   8092581  p(k=1) 1.3e-01  amplitude 1.67e-05 (= 1.62 K)  phase   151 deg
+   mid activity   n   9469553  p(k=1) 9.5e-01  amplitude 2.70e-06 (= 0.26 K)  phase   281 deg
+   high activity  n   9357049  p(k=1) 9.2e-01  amplitude 2.32e-06 (= 0.23 K)  phase    21 deg
+   wrong clocks at k=1: 26 of 40 reach p <= 6.8e-01 (lowest 5.6e-03)
+== 3.75 GHz: median flux 91 SFU, disc-average T_b 30894 K
+   all            n  30416126  p(k=1) 4.4e-02  amplitude 1.52e-05 (= 0.47 K)  phase   132 deg
+   1996-2008      n  14696638  p(k=1) 8.5e-01  amplitude 6.17e-06 (= 0.19 K)  phase   159 deg
+   2009-2022      n  15719488  p(k=1) 3.3e-03  amplitude 2.43e-05 (= 0.75 K)  phase   125 deg
+   low activity   n  10352977  p(k=1) 3.5e-05  amplitude 3.73e-05 (= 1.15 K)  phase   120 deg
+   mid activity   n   9643174  p(k=1) 8.6e-01  amplitude 5.09e-06 (= 0.16 K)  phase   159 deg
+   high activity  n   9339816  p(k=1) 8.6e-01  amplitude 4.83e-06 (= 0.15 K)  phase   306 deg
+   wrong clocks at k=1: 0 of 40 reach p <= 4.4e-02 (lowest 6.0e-02)
+== 9.4 GHz: median flux 295 SFU, disc-average T_b 15962 K
+   all            n  28559848  p(k=1) 1.7e-04  amplitude 1.27e-05 (= 0.20 K)  phase   129 deg
+   1996-2008      n  14812829  p(k=1) 3.0e-03  amplitude 1.35e-05 (= 0.22 K)  phase   134 deg
+   2009-2022      n  13747019  p(k=1) 5.2e-02  amplitude 1.21e-05 (= 0.19 K)  phase   123 deg
+   low activity   n   9808856  p(k=1) 2.6e-05  amplitude 2.01e-05 (= 0.32 K)  phase   126 deg
+   mid activity   n   9443288  p(k=1) 2.1e-01  amplitude 9.31e-06 (= 0.15 K)  phase   117 deg
+   high activity  n   9307704  p(k=1) 1.3e-01  amplitude 9.27e-06 (= 0.15 K)  phase   149 deg
+   wrong clocks at k=1: 0 of 40 reach p <= 1.7e-04 (lowest 1.2e-02)

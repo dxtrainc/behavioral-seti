@@ -1,0 +1,69 @@
+D1 RESULT - the EOVSA searches on the full 2019 record (D1_PREREG.txt + Amendments 1-4 + Note 1)
+Written 2026-10-08 after every D1 registered run and injection set finished. Plain ASCII.
+
+DATA: EOVSA solar scans of 2019 in the standard observing setup (Amendment 1): 2019-02-23 .. 2019-12-31, 17,219 scans
+(delays, ~/eovsa/y2019s/red) / 17,220 (total power, y2019s/auto), 305 observing days, 3.4x the Q2 record.
+Delay series: 164 baseline x polarization x band series [56, 54, 28, 26 at 2.98 / 5.51 / 9.49 / 15.50 GHz], 19,945,401 60-s bins.
+
+OVERALL: NULL in every part. No registered test passed its threshold; no wrong-clock calibration failed in a registered run;
+no masked candidate (MASKED_CANDIDATE_PREREG) in any part.
+
+D1-A  Interferometric delays (eovsa_scale_d1.py Part P; eovsa_scale_d1r.py Part R)
+  Part P, p-mode (GOLF) clock: 24 counted tests (bits k = 2..6 x 5 band sets); 5,000 slides; true-clock coverage 0.99-1.00.
+    Best rank p 1.1e-2 (9.49 GHz, k=2); no test below the Bonferroni bar (~4e-4). Noise-subtracted amplitude 0.011-0.051 ps
+    per band (Q2 0.032-0.098). Injections (raw delays): 0.03 ps detected 5/5 at 15.5 GHz and all-band (k=4) and in three
+    bands (k=2); Q2 needed ~0.1 ps. Limit ~0.03 ps (~3x Q2).
+    Dry run (Amendment 2, GOLF shifted -1000.3 d): coverage 1.00, lowest rank p 3.9e-2 of 24 - passed.
+  Part R, six rotation clocks: 9,710 counted tests; Bonferroni 1.0e-6; calibrated null check 0.70% (p<0.01), 0.031% (p<1e-3);
+    0/40 wrong clocks fire (lowest 1.8e-6). Best calibrated p 1.5e-4 (5.51 GHz, core k=451, 1.55 h).
+    Amendment 3 calibration: on the real data the wrong-clock pool is not inflated, so every calibrated p equals its nominal
+    p (Note 1: the dry-run excess, 2.52%, came from the dry-run construction, not from the data).
+    Sensitivity (raw-injection sweep, partR_sweep_d1.py, calibrated scale, thr 1.0e-6; smallest amplitude with 3/3 all-band):
+      bit 7.7 h 30 ps | 6.2 h 10 ps | 4.7 h 3 ps | 3.6 h 1 ps | 2.8 h 1 ps | 2.2 h 1 ps | 1.7 h 0.3 ps | 1.3 h 0.3 ps (2/3 at 0.1).
+      Versus Q2: 7.7 h newly reached; 3.6 h 3x deeper; otherwise the same grid step. The per-segment quadratic detrend, not
+      the record length, sets the limit at multi-hour bits. (The registered post-detrend injections, 3/3 at 0.1 ps everywhere,
+      overstate sensitivity by 3 to >100x and are not quoted.)
+D1-B  Wobble (centroid shift; wobble_aud.py C,WR,WP)
+  C (convention fit): 305 days; per-day chi2 margin 11.0 (rule >= 10); median centroid offset 180 arcsec.
+  WR (rotation clocks): 2,635 counted tests; Bonferroni 3.8e-6; null check 0.61%; 0/40 wrong clocks fire (lowest 1.7e-4);
+    best p 9.1e-4 (core k=185); halves 0.17 / 0.20; non-dispersive check p 0.16. Injections: partial recovery only at
+    3,000 mas (wobble filter 2-4 of 5 per clock), none at <= 1,000 mas - rotation-clock wobble limit > 3,000 mas.
+  WP (p-mode clock): 5,000 slides; threshold rank p 2.0e-3; best rank p 5.5e-2 (k=2). Injections (k=4, ~21-min bits):
+    100 mas (72 km at the Sun) 5/5, 30 mas 3/5, 10 mas 0/5 - limit ~100 mas.
+D1-C  Test 2, cross-hand ratios (ser_t2_2019.npz, fold_newch.py)
+  16 series, 872,143 samples; 1,204,039 counted tests; Bonferroni 8.3e-9; null check 0.88%; 0/40 wrong clocks fire
+  (lowest 7.0e-7); best p 3.5e-5. Injections 5/5 per series: rotation clocks 1e-2, p-mode 3e-3 (rotation ~3x Q2).
+D1-D  Tests 10/11, total-power key families (kf_prep.py / kf_prep_d1.py, kf_fold_gpu.py, kf10_fold_gpu.py, kf_analyze.py; CPU)
+  Dry runs (Amendment 4: dry p-mode GOLF shift -1000.3 d; coverage 1.000):
+    Test 11 random keys crossing 0.00% (<= 2.5%), 0/40, null check 0.70% - passed.
+    Test 10 null check 1.91% (0.5-2%), 0/40 - passed.
+  Test 11 registered: 1,581 real keys (14 families) + 2,000 random; 6,321,334 counted tests; Bonferroni 1.58e-9; random keys
+    crossing 0.00%; null check 0.36%. Leave-one-out 21/40 wrong clocks fire (lowest 1.9e-16) -> registered empirical
+    threshold 3.47e-15. Best p 3.4e-7 (carrS k=449, 17.69 c/d, polX; ten keys share that frequency). Tests passing: 0.
+    POST-HOC (Note in d1.log 2026-10-05 22:46): the 21/40 is a kf_analyze.py defect - wrong-clock tests are notched at the
+    TRUE-clock frequency, so integer-c/d instrumental lines (5..19 c/d) leak in; notched correctly, 7/40 fire (~5e-12). The
+    defect is conservative only (the null stands) and is to be fixed by amendment before any rerun.
+  Test 10 registered: 3,998 counted tests; Bonferroni 2.5e-6; null check 0.05%; 0/40 (lowest 4.0e-5); best p 4.6e-3
+    (p-mode k=9, polX). Tests passing: 0.
+  Injections (registered set; raw log power before cleaning; detected = below the registered final threshold):
+    Test 11 (thr 3.47e-15): key 1305 p-mode k=4: 1e-4 detected (6e-23 .. 3e-25), 1e-5 not; Carrington k=128: 1e-3 detected
+      (2e-39 / 4e-30), 1e-4 not. Key 40: p-mode 1e-3 detected, 1e-4 not (best 3e-6); Carrington not detected at 1e-3
+      (best 2e-8). Detection limits equal Q2's; above them the full year is stronger, except key 1305 p-mode (below).
+    Test 10 (thr 2.5e-6): p-mode k=4 1e-3 detected (3e-8 / 1e-9; Q2 was not detected at 1e-3), 1e-4 not;
+      Carrington not detected at <= 1e-3 (p 0.14-0.26; Q2 0.55).
+  POST-HOC p-mode finding (POSTHOC_pm_*.txt): the key-1305 p-mode 1e-4 injection is ~1e-22 on the full year vs 1e-36 in
+    Q2. Per quarter: Q1 4e-9, Q2 1e-36, Q3 6e-18, Q4 0.055 (GOLF coverage ~1.00 in all). Not GOLF (rate 0.192-0.194 cyc/min
+    every month), not decoy inflation or leakage, not missing data; p-mode-band noise rises at low solar elevation
+    (Spearman -0.59; Q4 ~2.5x Q2 in variance) but that explains only ~1.6x of a ~12x amplitude loss of the injected signal
+    in Q4. Remaining ~5x unexplained, somewhere in the prep chain. Registered results unaffected; backlog item.
+
+LIMITATIONS STATED
+  1. Even/odd UT-day halves alias integer-c/d instrumental lines onto n+0.5 c/d (13/40 wrong clocks had a half p <= 2.8e-7);
+     the Part R leading test's even-day p 2.8e-7 (15.52 c/d) is such an alias. Follow-ups use contiguous blocks.
+  2. Part R sensitivity is limited by the per-segment detrend, not the record length.
+  3. Tests 10/11: the wrong-clock notch defect (conservative) and the unexplained Q4 p-mode signal loss.
+
+AMENDMENTS (D1_PREREG.txt): 1 standard setup only (2026-10-04 09:16); 2 Part P dry GOLF -1000.3 d + TSPLIT 2019-07-28
+(13:46); 3 Part R p-values calibrated on the pooled wrong-clock tests (17:20); Note 1 correcting Amendment 3's diagnosis
+(after the registered result); 4 Tests 10/11 dry GOLF -1000.3 d (2026-10-05 14:01).
+FILES: ~/eovsa/d1/ (A_reg_P/R, A_sweepR, B_reg, D_t10/t11_*, D_inject.log, POSTHOC_*, d1.log), ~/newch/runs/reg_t2_2019.txt.

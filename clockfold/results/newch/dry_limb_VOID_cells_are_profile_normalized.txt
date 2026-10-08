@@ -1,0 +1,16 @@
+Test 22 limb darkening: 428572 frames (0.642 of all) 2010-2025; mean b -0.4290 (|b| 0.5101), mean c 0.6127; rms b 4.33e-01, c 6.77e-01; dry=True
+tests counted 5406 (b and c); Bonferroni p < 1.85e-06; null check p<0.01 0.87%  p<1e-3 0.129%
+leave-one-out: 0/40 wrong clocks fire; lowest 1.2e-05, 1.4e-05, 6.0e-05
+  1.61e-04  c  carrS  k=156  period   3.90 h  
+  2.59e-04  b  carrS  k=156  period   3.90 h  
+  2.89e-04  c  carr   k=291  period   2.25 h  
+  4.71e-04  b  carr   k=291  period   2.25 h  
+  8.66e-04  c  carr   k=118  period   5.55 h  
+  8.85e-04  c  eqS    k= 27  period  21.75 h  
+  9.97e-04  b  eq     k= 32  period  19.67 h  
+  1.14e-03  b  eqS    k= 27  period  21.75 h  
+  1.17e-03  b  carr   k=118  period   5.55 h  
+  1.51e-03  b  core   k=359  period   1.94 h  
+MASKED (Test 26): 0 true tests below the threshold removed by line masks; masked candidates: 0
+final threshold 1.85e-06; tests passing 0; candidates surviving halves 0
+DONE runs/dry_limb.txt

@@ -1,0 +1,53 @@
+AIA frames 502699 over 4308.0 d; usable with GOLF (no gap within 15 min): 501081
+clock: 1195129 p-mode cycles, mean period 311.2 s
+clock noise: PM1-PM2 phase difference rms 53.8 deg (14.9% of a cycle)
+valid cells 432; picked [(0, 23), (3, 21), (9, 31), (10, 20), (8, 1), (10, 17), (9, 6), (7, 11), (2, 24), (6, 29), (11, 1), (3, 14)]; threshold 9.35e-08; mean p-mode period 311.2 s
+  SWEEP pmode k=10 (bit 51.9 min) eps 1e-04 (fraction of the cell's brightness): recovered in 0/12
+  SWEEP pmode k=10 (bit 51.9 min) eps 3e-04 (fraction of the cell's brightness): recovered in 12/12
+  SWEEP pmode k=10 (bit 51.9 min) eps 1e-03 (fraction of the cell's brightness): recovered in 12/12
+  SWEEP pmode k=10 (bit 51.9 min) eps 3e-03 (fraction of the cell's brightness): recovered in 12/12
+  SWEEP pmode k=10 (bit 51.9 min) eps 1e-02 (fraction of the cell's brightness): recovered in 12/12
+  SWEEP pmode k=10 (bit 51.9 min) eps 3e-02 (fraction of the cell's brightness): recovered in 12/12
+  SWEEP pmode k=16 (bit 83.0 min) eps 1e-04 (fraction of the cell's brightness): recovered in 0/12
+  SWEEP pmode k=16 (bit 83.0 min) eps 3e-04 (fraction of the cell's brightness): recovered in 12/12
+  SWEEP pmode k=16 (bit 83.0 min) eps 1e-03 (fraction of the cell's brightness): recovered in 12/12
+  SWEEP pmode k=16 (bit 83.0 min) eps 3e-03 (fraction of the cell's brightness): recovered in 12/12
+  SWEEP pmode k=16 (bit 83.0 min) eps 1e-02 (fraction of the cell's brightness): recovered in 12/12
+  SWEEP pmode k=16 (bit 83.0 min) eps 3e-02 (fraction of the cell's brightness): recovered in 12/12
+  SWEEP pmode k=25 (bit 129.7 min) eps 1e-04 (fraction of the cell's brightness): recovered in 0/12
+  SWEEP pmode k=25 (bit 129.7 min) eps 3e-04 (fraction of the cell's brightness): recovered in 12/12
+  SWEEP pmode k=25 (bit 129.7 min) eps 1e-03 (fraction of the cell's brightness): recovered in 12/12
+  SWEEP pmode k=25 (bit 129.7 min) eps 3e-03 (fraction of the cell's brightness): recovered in 12/12
+  SWEEP pmode k=25 (bit 129.7 min) eps 1e-02 (fraction of the cell's brightness): recovered in 12/12
+  SWEEP pmode k=25 (bit 129.7 min) eps 3e-02 (fraction of the cell's brightness): recovered in 12/12
+  SWEEP pmode k=40 (bit 207.5 min) eps 1e-04 (fraction of the cell's brightness): recovered in 0/12
+  SWEEP pmode k=40 (bit 207.5 min) eps 3e-04 (fraction of the cell's brightness): recovered in 12/12
+  SWEEP pmode k=40 (bit 207.5 min) eps 1e-03 (fraction of the cell's brightness): recovered in 12/12
+  SWEEP pmode k=40 (bit 207.5 min) eps 3e-03 (fraction of the cell's brightness): recovered in 12/12
+  SWEEP pmode k=40 (bit 207.5 min) eps 1e-02 (fraction of the cell's brightness): recovered in 12/12
+  SWEEP pmode k=40 (bit 207.5 min) eps 3e-02 (fraction of the cell's brightness): recovered in 12/12
+  SWEEP pmode k=64 (bit 331.9 min) eps 1e-04 (fraction of the cell's brightness): recovered in 0/12
+  SWEEP pmode k=64 (bit 331.9 min) eps 3e-04 (fraction of the cell's brightness): recovered in 10/12
+  SWEEP pmode k=64 (bit 331.9 min) eps 1e-03 (fraction of the cell's brightness): recovered in 12/12
+  SWEEP pmode k=64 (bit 331.9 min) eps 3e-03 (fraction of the cell's brightness): recovered in 12/12
+  SWEEP pmode k=64 (bit 331.9 min) eps 1e-02 (fraction of the cell's brightness): recovered in 12/12
+  SWEEP pmode k=64 (bit 331.9 min) eps 3e-02 (fraction of the cell's brightness): recovered in 12/12
+  SWEEP pmode k=101 (bit 523.8 min) eps 1e-04 (fraction of the cell's brightness): recovered in 0/12
+  SWEEP pmode k=101 (bit 523.8 min) eps 3e-04 (fraction of the cell's brightness): recovered in 5/12
+  SWEEP pmode k=101 (bit 523.8 min) eps 1e-03 (fraction of the cell's brightness): recovered in 12/12
+  SWEEP pmode k=101 (bit 523.8 min) eps 3e-03 (fraction of the cell's brightness): recovered in 12/12
+  SWEEP pmode k=101 (bit 523.8 min) eps 1e-02 (fraction of the cell's brightness): recovered in 12/12
+  SWEEP pmode k=101 (bit 523.8 min) eps 3e-02 (fraction of the cell's brightness): recovered in 12/12
+  SWEEP pmode k=161 (bit 835.0 min) eps 1e-04 (fraction of the cell's brightness): recovered in 0/12
+  SWEEP pmode k=161 (bit 835.0 min) eps 3e-04 (fraction of the cell's brightness): recovered in 1/12
+  SWEEP pmode k=161 (bit 835.0 min) eps 1e-03 (fraction of the cell's brightness): recovered in 12/12
+  SWEEP pmode k=161 (bit 835.0 min) eps 3e-03 (fraction of the cell's brightness): recovered in 12/12
+  SWEEP pmode k=161 (bit 835.0 min) eps 1e-02 (fraction of the cell's brightness): recovered in 12/12
+  SWEEP pmode k=161 (bit 835.0 min) eps 3e-02 (fraction of the cell's brightness): recovered in 12/12
+  SWEEP pmode k=256 (bit 1327.8 min) eps 1e-04 (fraction of the cell's brightness): recovered in 0/12
+  SWEEP pmode k=256 (bit 1327.8 min) eps 3e-04 (fraction of the cell's brightness): recovered in 0/12
+  SWEEP pmode k=256 (bit 1327.8 min) eps 1e-03 (fraction of the cell's brightness): recovered in 12/12
+  SWEEP pmode k=256 (bit 1327.8 min) eps 3e-03 (fraction of the cell's brightness): recovered in 12/12
+  SWEEP pmode k=256 (bit 1327.8 min) eps 1e-02 (fraction of the cell's brightness): recovered in 12/12
+  SWEEP pmode k=256 (bit 1327.8 min) eps 3e-02 (fraction of the cell's brightness): recovered in 12/12
+DONE

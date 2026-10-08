@@ -1,0 +1,13 @@
+orbital fit: 14 rotations, residual rms 1.51e-01 vs raw-detrended
+disc, 16 yr, orbital signal removed: 7617 frames; 784 tests counted; Bonferroni p < 1.28e-05; null p<0.01 14.03%
+  carr  k= 43  period   15.22 h  p 8.57e-05  
+  carr  k= 38  period   17.23 h  p 8.83e-05  
+  carr  k= 36  period   18.18 h  p 9.48e-05  
+  carr  k= 33  period   19.84 h  p 9.67e-05  
+  carr  k= 14  period   46.76 h  p 1.04e-04  
+  carr  k= 32  period   20.46 h  p 1.17e-04  
+leave-one-out calibration: 0/40 wrong clocks fire
+  injection eps 3e-06 of disc brightness at carr k=128 (5.1 h): recovered 0/10
+  injection eps 1e-05 of disc brightness at carr k=128 (5.1 h): recovered 0/10
+  injection eps 3e-05 of disc brightness at carr k=128 (5.1 h): recovered 0/10
+  injection eps 1e-04 of disc brightness at carr k=128 (5.1 h): recovered 0/10

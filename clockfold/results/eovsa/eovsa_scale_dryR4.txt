@@ -1,0 +1,43 @@
+[R] series per band [58, 54, 34, 28]; 4543297 60-s bins [DRYRUN]
+[R] series usable per clock (>= 2 cycles): carr 174/174, eq 174/174, core 174/174, carrS 174/174, eqS 174/174, coreS 174/174
+[R] tests counted 7930; Bonferroni p < 1.3e-06; null check p<0.01 1.80%  p<1e-3 0.252%
+    null check  2.98: 1811 tests, p<0.01 1.49%  p<1e-3 0.110%
+    null check  5.51: 1558 tests, p<0.01 2.31%  p<1e-3 0.257%
+    null check  9.49: 1675 tests, p<0.01 1.31%  p<1e-3 0.239%
+    null check 15.50: 1609 tests, p<0.01 1.37%  p<1e-3 0.186%
+    null check   all: 1277 tests, p<0.01 2.82%  p<1e-3 0.548%
+      all GHz coreS k=400 period 1.61 h  p 5.7e-05  
+      all GHz coreS k=338 period 1.91 h  p 6.4e-05  
+      all GHz eqS  k=226 period 2.60 h  p 1.5e-04  
+     5.51 GHz coreS k=359 period 1.80 h  p 2.2e-04  
+     5.51 GHz coreS k= 94 period 6.87 h  p 2.6e-04  
+    15.50 GHz eqS  k=337 period 1.74 h  p 3.3e-04  
+[R] leave-one-out calibration: 0/40 wrong clocks fire; lowest 6.1e-06, 7.9e-06, 1.0e-05
+[R] leading all GHz coreS k=400, even UT days: p 2.9e-03
+[R] leading all GHz coreS k=400, odd UT days: p 5.1e-01
+[R] injection carr k=128 (5.1 h) 0.1 ps: 2.98:3/3, 5.51:3/3, 9.49:3/3, 15.50:3/3, all:3/3
+[R] injection carr k=128 (5.1 h) 0.3 ps: 2.98:3/3, 5.51:3/3, 9.49:3/3, 15.50:3/3, all:3/3
+[R] injection carr k=128 (5.1 h) 1.0 ps: 2.98:3/3, 5.51:3/3, 9.49:3/3, 15.50:3/3, all:3/3
+[R] injection carr k=128 (5.1 h) 3.0 ps: 2.98:3/3, 5.51:3/3, 9.49:3/3, 15.50:3/3, all:3/3
+[R] injection eq k=123 (5.1 h) 0.1 ps: 2.98:3/3, 5.51:3/3, 9.49:3/3, 15.50:3/3, all:3/3
+[R] injection eq k=123 (5.1 h) 0.3 ps: 2.98:3/3, 5.51:3/3, 9.49:3/3, 15.50:3/3, all:3/3
+[R] injection eq k=123 (5.1 h) 1.0 ps: 2.98:3/3, 5.51:3/3, 9.49:3/3, 15.50:3/3, all:3/3
+[R] injection eq k=123 (5.1 h) 3.0 ps: 2.98:3/3, 5.51:3/3, 9.49:3/3, 15.50:3/3, all:3/3
+[R] injection core k=137 (5.1 h) 0.1 ps: 2.98:3/3, 5.51:3/3, 9.49:3/3, 15.50:3/3, all:3/3
+[R] injection core k=137 (5.1 h) 0.3 ps: 2.98:3/3, 5.51:3/3, 9.49:3/3, 15.50:3/3, all:3/3
+[R] injection core k=137 (5.1 h) 1.0 ps: 2.98:3/3, 5.51:3/3, 9.49:3/3, 15.50:3/3, all:3/3
+[R] injection core k=137 (5.1 h) 3.0 ps: 2.98:3/3, 5.51:3/3, 9.49:3/3, 15.50:3/3, all:3/3
+[R] injection carrS k=119 (5.1 h) 0.1 ps: 2.98:3/3, 5.51:3/3, 9.49:3/3, 15.50:3/3, all:3/3
+[R] injection carrS k=119 (5.1 h) 0.3 ps: 2.98:3/3, 5.51:3/3, 9.49:3/3, 15.50:3/3, all:3/3
+[R] injection carrS k=119 (5.1 h) 1.0 ps: 2.98:3/3, 5.51:3/3, 9.49:3/3, 15.50:3/3, all:3/3
+[R] injection carrS k=119 (5.1 h) 3.0 ps: 2.98:3/3, 5.51:3/3, 9.49:3/3, 15.50:3/3, all:3/3
+[R] injection eqS k=115 (5.1 h) 0.1 ps: 2.98:3/3, 5.51:3/3, 9.49:3/3, 15.50:3/3, all:3/3
+[R] injection eqS k=115 (5.1 h) 0.3 ps: 2.98:3/3, 5.51:3/3, 9.49:3/3, 15.50:3/3, all:3/3
+[R] injection eqS k=115 (5.1 h) 1.0 ps: 2.98:3/3, 5.51:3/3, 9.49:3/3, 15.50:3/3, all:3/3
+[R] injection eqS k=115 (5.1 h) 3.0 ps: 2.98:3/3, 5.51:3/3, 9.49:3/3, 15.50:3/3, all:3/3
+[R] injection coreS k=127 (5.1 h) 0.1 ps: 2.98:3/3, 5.51:3/3, 9.49:3/3, 15.50:3/3, all:3/3
+[R] injection coreS k=127 (5.1 h) 0.3 ps: 2.98:3/3, 5.51:3/3, 9.49:3/3, 15.50:3/3, all:3/3
+[R] injection coreS k=127 (5.1 h) 1.0 ps: 2.98:3/3, 5.51:3/3, 9.49:3/3, 15.50:3/3, all:3/3
+[R] injection coreS k=127 (5.1 h) 3.0 ps: 2.98:3/3, 5.51:3/3, 9.49:3/3, 15.50:3/3, all:3/3
+[R] done 876 s
+DONE

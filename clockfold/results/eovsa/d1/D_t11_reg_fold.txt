@@ -1,0 +1,8 @@
+backend NumPy; keys 1581 real + 2000 random; 156045 minutes; antennas 14; dry=False
+  pol 0 keys 0-1199 done (1985 s)
+  pol 0 keys 1200-2399 done (3851 s)
+  pol 0 keys 2400-3580 done (5714 s)
+  pol 1 keys 0-1199 done (7635 s)
+  pol 1 keys 1200-2399 done (9521 s)
+  pol 1 keys 2400-3580 done (12094 s)
+DONE 12283 s -> fold_2019.npz

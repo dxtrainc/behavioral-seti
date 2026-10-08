@@ -1,0 +1,24 @@
+AIA frames 21268 over 31.0 d; usable with GOLF (no gap within 15 min): 21224
+clock: 8594 p-mode cycles, mean period 311.6 s
+clock noise: PM1-PM2 phase difference rms 49.6 deg (13.8% of a cycle)
+  clock x 0.9813: min p 6.71e-08 (Bonferroni 4.27e-07) FIRES
+  clock x 0.9799: min p 6.75e-06 (Bonferroni 4.27e-07) 
+  clock x 1.0216: min p 2.10e-06 (Bonferroni 4.10e-07) 
+  clock x 0.9822: min p 6.64e-08 (Bonferroni 4.27e-07) FIRES
+  clock x 1.0164: min p 5.88e-07 (Bonferroni 4.12e-07) 
+  clock x 1.0229: min p 2.21e-06 (Bonferroni 4.09e-07) 
+  clock x 1.0217: min p 2.00e-06 (Bonferroni 4.10e-07) 
+  clock x 0.9799: min p 7.15e-06 (Bonferroni 4.27e-07) 
+  clock x 0.9768: min p 5.27e-05 (Bonferroni 4.30e-07) 
+  clock x 0.9795: min p 6.13e-06 (Bonferroni 4.27e-07) 
+  clock x 0.9752: min p 1.02e-07 (Bonferroni 4.31e-07) FIRES
+  clock x 1.0170: min p 6.85e-07 (Bonferroni 4.12e-07) 
+  clock x 1.0205: min p 6.46e-08 (Bonferroni 4.11e-07) FIRES
+  clock x 0.9802: min p 6.18e-06 (Bonferroni 4.27e-07) 
+  clock x 1.0185: min p 6.60e-08 (Bonferroni 4.12e-07) FIRES
+  clock x 0.9791: min p 5.93e-06 (Bonferroni 4.28e-07) 
+  clock x 1.0174: min p 3.15e-07 (Bonferroni 4.12e-07) FIRES
+  clock x 1.0230: min p 2.24e-06 (Bonferroni 4.09e-07) 
+  clock x 1.0237: min p 1.25e-06 (Bonferroni 4.09e-07) 
+  clock x 1.0163: min p 7.77e-07 (Bonferroni 4.12e-07) 
+family-wise false-positive rate on wrong clocks: 6/20 (target <= 1%)

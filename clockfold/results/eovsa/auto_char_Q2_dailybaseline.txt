@@ -1,0 +1,20 @@
+5547 solar scans of 8430 files; 50461 60-s spectra; (50461, 16, 2, 451)
+days 92; channels 451 (1.11-17.98 GHz)
+  ant  0: completeness 1.00; usable channels (comp>0.5, rfi<1%) XX  38 YY 420; median 60-s noise 0.0039 (log); daily drift 0.496
+  ant  1: completeness 1.00; usable channels (comp>0.5, rfi<1%) XX   1 YY   0; median 60-s noise 0.0016 (log); daily drift 0.773
+  ant  2: completeness 1.00; usable channels (comp>0.5, rfi<1%) XX   0 YY  10; median 60-s noise 0.0029 (log); daily drift 0.511
+  ant  3: completeness 1.00; usable channels (comp>0.5, rfi<1%) XX   0 YY   0; median 60-s noise 0.0019 (log); daily drift 0.905
+  ant  4: completeness 1.00; usable channels (comp>0.5, rfi<1%) XX   0 YY   0; median 60-s noise 0.0016 (log); daily drift 0.762
+  ant  5: completeness 1.00; usable channels (comp>0.5, rfi<1%) XX 286 YY 427; median 60-s noise 0.0036 (log); daily drift 0.558
+  ant  6: completeness 1.00; usable channels (comp>0.5, rfi<1%) XX   0 YY 394; median 60-s noise 0.0033 (log); daily drift 0.521
+  ant  7: completeness 1.00; usable channels (comp>0.5, rfi<1%) XX   0 YY   2; median 60-s noise 0.0021 (log); daily drift 0.553
+  ant  8: completeness 1.00; usable channels (comp>0.5, rfi<1%) XX   2 YY  31; median 60-s noise 0.0018 (log); daily drift 0.850
+  ant  9: completeness 1.00; usable channels (comp>0.5, rfi<1%) XX   2 YY 138; median 60-s noise 0.0017 (log); daily drift 0.702
+  ant 10: completeness 1.00; usable channels (comp>0.5, rfi<1%) XX 230 YY 406; median 60-s noise 0.0033 (log); daily drift 0.525
+  ant 11: completeness 1.00; usable channels (comp>0.5, rfi<1%) XX   1 YY   0; median 60-s noise 0.0018 (log); daily drift 0.670
+  ant 12: completeness 1.00; usable channels (comp>0.5, rfi<1%) XX  62 YY  86; median 60-s noise 0.0023 (log); daily drift 0.764
+  ant 13: completeness 1.00; usable channels (comp>0.5, rfi<1%) XX   0 YY   0; median 60-s noise 0.0020 (log); daily drift 0.670
+  ant 14: completeness 0.71; usable channels (comp>0.5, rfi<1%) XX 216 YY 252; median 60-s noise 0.2019 (log); daily drift 1.656
+  ant 15: completeness 0.20; usable channels (comp>0.5, rfi<1%) XX 150 YY  24; median 60-s noise 0.5242 (log); daily drift 0.011
+channels with interference (median rfi > 1% across antennas): 451: 1.105, 1.116, 1.127, 1.138, 1.148, 1.159, 1.170, 1.181, 1.191, 1.202, 1.213, 1.224, 1.234, 1.245, 1.256, 1.267, 1.277, 1.288, 1.299, 1.309, 1.320, 1.331, 1.342, 1.352, 1.363, 1.374, 1.385, 1.395, 1.406, 1.417, 1.432, 1.447, 1.462, 1.477, 1.491, 1.506, 1.521, 1.536, 1.550, 1.565
+DONE

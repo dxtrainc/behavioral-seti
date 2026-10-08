@@ -1,0 +1,78 @@
+G-R: 13199151 samples (0.920 of grid), -5092.0 to 4868.0 d since 2010, rms 152.2 ppm
+B-G: 12529696 samples (0.874 of grid), -5092.0 to 4868.0 d since 2010, rms 129.7 ppm
+B-R: 12659445 samples (0.883 of grid), -5092.0 to 4868.0 d since 2010, rms 241.0 ppm
+[A] folds done 273 s
+[A] tests counted 33920; Bonferroni p < 2.95e-07; null check p<0.01 1.03%  p<1e-3 0.080%
+    B-G eq   k=  55 period   686.6 min  p 1.19e-04  
+    B-R carrS k= 619 period    59.0 min  p 2.73e-04  
+    G-R carrS k= 759 period    48.2 min  p 3.43e-04  
+    B-R eqS  k=1300 period    27.1 min  p 3.78e-04  
+    G-R carrS k= 619 period    59.0 min  p 3.80e-04  
+    G-R eqS  k=1300 period    27.1 min  p 3.97e-04  
+    B-G eq   k=1673 period    22.6 min  p 4.23e-04  
+    G-R core k=1586 period    26.4 min  p 5.00e-04  
+[A] leave-one-out: 2/40 wrong clocks fire; lowest 8.9e-09, 1.2e-07, 8.6e-07
+[A] EMPIRICAL threshold 1.20e-07 (pre-registered rule)
+MASKED (Test 26) [A]: 0 true tests below the threshold (1.2e-07) were removed by the line mask; masked candidates (>= 1e3 stronger than the masking line): 0
+[A] leading eq k=55 in G-R: p 2.4e-01
+[A] leading eq k=55 in B-G: p 1.2e-04
+[A] leading eq k=55 in B-R: p 3.1e-02
+[A] leading ('B-G', 'eq', 55), 1996-2008: p 4.1e-02
+[A] leading ('B-G', 'eq', 55), 2009-2023: p 9.8e-04
+[A] SWEEP injection: 0.01 ppm square wave in raw GREEN at carr k=8 (4910 min), on G-R: recovered 0/5
+[A] SWEEP injection: 0.03 ppm square wave in raw GREEN at carr k=8 (4910 min), on G-R: recovered 0/5
+[A] SWEEP injection: 0.1 ppm square wave in raw GREEN at carr k=8 (4910 min), on G-R: recovered 0/5
+[A] SWEEP injection: 0.3 ppm square wave in raw GREEN at carr k=8 (4910 min), on G-R: recovered 0/5
+[A] SWEEP injection: 1 ppm square wave in raw GREEN at carr k=8 (4910 min), on G-R: recovered 0/5
+[A] SWEEP injection: 3 ppm square wave in raw GREEN at carr k=8 (4910 min), on G-R: recovered 5/5
+[A] SWEEP injection: 10 ppm square wave in raw GREEN at carr k=8 (4910 min), on G-R: recovered 5/5
+[A] SWEEP injection: 0.01 ppm square wave in raw GREEN at carr k=18 (2182 min), on G-R: recovered 0/5
+[A] SWEEP injection: 0.03 ppm square wave in raw GREEN at carr k=18 (2182 min), on G-R: recovered 0/5
+[A] SWEEP injection: 0.1 ppm square wave in raw GREEN at carr k=18 (2182 min), on G-R: recovered 0/5
+[A] SWEEP injection: 0.3 ppm square wave in raw GREEN at carr k=18 (2182 min), on G-R: recovered 0/5
+[A] SWEEP injection: 1 ppm square wave in raw GREEN at carr k=18 (2182 min), on G-R: recovered 5/5
+[A] SWEEP injection: 3 ppm square wave in raw GREEN at carr k=18 (2182 min), on G-R: recovered 5/5
+[A] SWEEP injection: 10 ppm square wave in raw GREEN at carr k=18 (2182 min), on G-R: recovered 5/5
+[A] SWEEP injection: 0.01 ppm square wave in raw GREEN at carr k=39 (1007 min), on G-R: recovered 0/5
+[A] SWEEP injection: 0.03 ppm square wave in raw GREEN at carr k=39 (1007 min), on G-R: recovered 0/5
+[A] SWEEP injection: 0.1 ppm square wave in raw GREEN at carr k=39 (1007 min), on G-R: recovered 0/5
+[A] SWEEP injection: 0.3 ppm square wave in raw GREEN at carr k=39 (1007 min), on G-R: recovered 4/5
+[A] SWEEP injection: 1 ppm square wave in raw GREEN at carr k=39 (1007 min), on G-R: recovered 5/5
+[A] SWEEP injection: 3 ppm square wave in raw GREEN at carr k=39 (1007 min), on G-R: recovered 5/5
+[A] SWEEP injection: 10 ppm square wave in raw GREEN at carr k=39 (1007 min), on G-R: recovered 5/5
+[A] SWEEP injection: 0.01 ppm square wave in raw GREEN at carr k=86 (457 min), on G-R: recovered 0/5
+[A] SWEEP injection: 0.03 ppm square wave in raw GREEN at carr k=86 (457 min), on G-R: recovered 0/5
+[A] SWEEP injection: 0.1 ppm square wave in raw GREEN at carr k=86 (457 min), on G-R: recovered 0/5
+[A] SWEEP injection: 0.3 ppm square wave in raw GREEN at carr k=86 (457 min), on G-R: recovered 5/5
+[A] SWEEP injection: 1 ppm square wave in raw GREEN at carr k=86 (457 min), on G-R: recovered 5/5
+[A] SWEEP injection: 3 ppm square wave in raw GREEN at carr k=86 (457 min), on G-R: recovered 5/5
+[A] SWEEP injection: 10 ppm square wave in raw GREEN at carr k=86 (457 min), on G-R: recovered 5/5
+[A] SWEEP injection: 0.01 ppm square wave in raw GREEN at carr k=186 (211 min), on G-R: recovered 0/5
+[A] SWEEP injection: 0.03 ppm square wave in raw GREEN at carr k=186 (211 min), on G-R: recovered 0/5
+[A] SWEEP injection: 0.1 ppm square wave in raw GREEN at carr k=186 (211 min), on G-R: recovered 2/5
+[A] SWEEP injection: 0.3 ppm square wave in raw GREEN at carr k=186 (211 min), on G-R: recovered 5/5
+[A] SWEEP injection: 1 ppm square wave in raw GREEN at carr k=186 (211 min), on G-R: recovered 5/5
+[A] SWEEP injection: 3 ppm square wave in raw GREEN at carr k=186 (211 min), on G-R: recovered 5/5
+[A] SWEEP injection: 10 ppm square wave in raw GREEN at carr k=186 (211 min), on G-R: recovered 5/5
+[A] SWEEP injection: 0.01 ppm square wave in raw GREEN at carr k=405 (97 min), on G-R: recovered 0/5
+[A] SWEEP injection: 0.03 ppm square wave in raw GREEN at carr k=405 (97 min), on G-R: recovered 0/5
+[A] SWEEP injection: 0.1 ppm square wave in raw GREEN at carr k=405 (97 min), on G-R: recovered 0/5
+[A] SWEEP injection: 0.3 ppm square wave in raw GREEN at carr k=405 (97 min), on G-R: recovered 5/5
+[A] SWEEP injection: 1 ppm square wave in raw GREEN at carr k=405 (97 min), on G-R: recovered 5/5
+[A] SWEEP injection: 3 ppm square wave in raw GREEN at carr k=405 (97 min), on G-R: recovered 5/5
+[A] SWEEP injection: 10 ppm square wave in raw GREEN at carr k=405 (97 min), on G-R: recovered 5/5
+[A] SWEEP injection: 0.01 ppm square wave in raw GREEN at carr k=894 (44 min), on G-R: recovered 0/5
+[A] SWEEP injection: 0.03 ppm square wave in raw GREEN at carr k=894 (44 min), on G-R: recovered 0/5
+[A] SWEEP injection: 0.1 ppm square wave in raw GREEN at carr k=894 (44 min), on G-R: recovered 1/5
+[A] SWEEP injection: 0.3 ppm square wave in raw GREEN at carr k=894 (44 min), on G-R: recovered 5/5
+[A] SWEEP injection: 1 ppm square wave in raw GREEN at carr k=894 (44 min), on G-R: recovered 5/5
+[A] SWEEP injection: 3 ppm square wave in raw GREEN at carr k=894 (44 min), on G-R: recovered 5/5
+[A] SWEEP injection: 10 ppm square wave in raw GREEN at carr k=894 (44 min), on G-R: recovered 5/5
+[A] SWEEP injection: 0.01 ppm square wave in raw GREEN at carr k=1960 (20 min), on G-R: recovered 0/5
+[A] SWEEP injection: 0.03 ppm square wave in raw GREEN at carr k=1960 (20 min), on G-R: recovered 0/5
+[A] SWEEP injection: 0.1 ppm square wave in raw GREEN at carr k=1960 (20 min), on G-R: recovered 5/5
+[A] SWEEP injection: 0.3 ppm square wave in raw GREEN at carr k=1960 (20 min), on G-R: recovered 5/5
+[A] SWEEP injection: 1 ppm square wave in raw GREEN at carr k=1960 (20 min), on G-R: recovered 5/5
+[A] SWEEP injection: 3 ppm square wave in raw GREEN at carr k=1960 (20 min), on G-R: recovered 5/5
+[A] SWEEP injection: 10 ppm square wave in raw GREEN at carr k=1960 (20 min), on G-R: recovered 5/5
+SWEEP: Part A only

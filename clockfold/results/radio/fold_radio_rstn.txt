@@ -1,0 +1,27 @@
+rstn1min.npz: frequencies ['245', '410', '610', '1415', '2695', '4995', '8800', '15400'] MHz; periods 1.28-8.0 h; harmonics carr [ 82 511], eq [ 79 491], core [ 88 512]
+     245 MHz: 26877275 min on 16637 d, per site [6765855, 5583734, 7827975, 6699711], residual rms 2.62e-01, 1047 s
+     410 MHz: 28635999 min on 16649 d, per site [7257612, 5980517, 8110828, 7287042], residual rms 2.62e-01, 1114 s
+     610 MHz: 28018568 min on 16648 d, per site [7261163, 6164755, 8164683, 6427967], residual rms 2.96e-01, 1045 s
+    1415 MHz: 29754433 min on 16643 d, per site [7273479, 6197009, 8426803, 7857142], residual rms 2.50e-01, 1101 s
+    2695 MHz: 29062627 min on 16665 d, per site [7326746, 5939556, 8202051, 7594274], residual rms 1.82e-01, 1132 s
+    4995 MHz: 28500726 min on 16669 d, per site [7074418, 5809008, 8007458, 7609842], residual rms 1.44e-01, 1132 s
+    8800 MHz: 27314738 min on 16670 d, per site [6822887, 5636383, 7649441, 7206027], residual rms 1.87e-01, 1077 s
+   15400 MHz: 26906017 min on 16669 d, per site [6453407, 5353323, 7646102, 7453185], residual rms 1.57e-01, 1064 s
+tests counted 8752 (after solar/sidereal-day notches and wrong-clock lines); Bonferroni p < 1.14e-06
+null check: p<0.01 0.79%  p<1e-3 0.023%
+    1415 MHz  eq   k=208  period   3.03 h  p 2.56e-04  
+    2695 MHz  carr k=100  period   6.55 h  p 4.90e-04  
+    2695 MHz  core k=448  period   1.56 h  p 1.20e-03  
+    1415 MHz  core k=390  period   1.79 h  p 1.30e-03  
+    1415 MHz  eq   k=451  period   1.40 h  p 1.32e-03  
+     245 MHz  core k=227  period   3.07 h  p 1.40e-03  
+     245 MHz  carr k=308  period   2.13 h  p 1.42e-03  
+     610 MHz  carr k=171  period   3.83 h  p 1.44e-03  
+    by site, 1415 MHz eq k=208: learmonth 7.9e-01, palehua 4.2e-02, sagamore-hill 2.2e-03, san-vito 1.5e-01
+    by site, 2695 MHz carr k=100: learmonth 3.6e-02, palehua 5.6e-01, sagamore-hill 4.5e-02, san-vito 4.2e-01
+    by site, 2695 MHz core k=448: learmonth 2.5e-02, palehua 2.2e-02, sagamore-hill 2.4e-01, san-vito 6.4e-01
+leave-one-out calibration: 0/40 wrong clocks fire; wrong-clock minima (lowest 3): 3.5e-05, 5.0e-05, 6.0e-05
+  injection eps 1e-04 at carr k=128 (5.1 h): recovered 245:0/5, 410:0/5, 610:0/5, 1415:0/5, 2695:0/5, 4995:0/5, 8800:0/5, 15400:0/5
+  injection eps 3e-04 at carr k=128 (5.1 h): recovered 245:0/5, 410:0/5, 610:0/5, 1415:0/5, 2695:0/5, 4995:0/5, 8800:0/5, 15400:0/5
+  injection eps 1e-03 at carr k=128 (5.1 h): recovered 245:0/5, 410:0/5, 610:0/5, 1415:0/5, 2695:0/5, 4995:0/5, 8800:0/5, 15400:0/5
+  injection eps 3e-03 at carr k=128 (5.1 h): recovered 245:2/5, 410:4/5, 610:4/5, 1415:4/5, 2695:5/5, 4995:5/5, 8800:5/5, 15400:5/5

@@ -1,0 +1,20 @@
+17220 solar scans of 17220 files; 156045 60-s spectra; (156045, 16, 2, 451)
+days 309; channels 451 (1.11-17.98 GHz)
+  ant  0: completeness 1.00; usable channels (comp>0.5, rfi<1%) XX 289 YY 277; median 60-s noise 0.0032 (log); scan-to-scan step 0.011; daily drift 0.735
+  ant  1: completeness 1.00; usable channels (comp>0.5, rfi<1%) XX 294 YY 314; median 60-s noise 0.0020 (log); scan-to-scan step 0.006; daily drift 0.872
+  ant  2: completeness 1.00; usable channels (comp>0.5, rfi<1%) XX 315 YY 285; median 60-s noise 0.0025 (log); scan-to-scan step 0.009; daily drift 0.830
+  ant  3: completeness 1.00; usable channels (comp>0.5, rfi<1%) XX 315 YY 315; median 60-s noise 0.0022 (log); scan-to-scan step 0.007; daily drift 0.801
+  ant  4: completeness 1.00; usable channels (comp>0.5, rfi<1%) XX 299 YY 240; median 60-s noise 0.0017 (log); scan-to-scan step 0.005; daily drift 0.699
+  ant  5: completeness 1.00; usable channels (comp>0.5, rfi<1%) XX 312 YY 298; median 60-s noise 0.0027 (log); scan-to-scan step 0.011; daily drift 0.776
+  ant  6: completeness 1.00; usable channels (comp>0.5, rfi<1%) XX 289 YY 298; median 60-s noise 0.0029 (log); scan-to-scan step 0.008; daily drift 0.776
+  ant  7: completeness 1.00; usable channels (comp>0.5, rfi<1%) XX 260 YY 307; median 60-s noise 0.0021 (log); scan-to-scan step 0.007; daily drift 0.638
+  ant  8: completeness 1.00; usable channels (comp>0.5, rfi<1%) XX 308 YY 313; median 60-s noise 0.0019 (log); scan-to-scan step 0.005; daily drift 0.797
+  ant  9: completeness 1.00; usable channels (comp>0.5, rfi<1%) XX 313 YY 315; median 60-s noise 0.0017 (log); scan-to-scan step 0.005; daily drift 0.811
+  ant 10: completeness 1.00; usable channels (comp>0.5, rfi<1%) XX 305 YY 312; median 60-s noise 0.0030 (log); scan-to-scan step 0.007; daily drift 0.749
+  ant 11: completeness 1.00; usable channels (comp>0.5, rfi<1%) XX 293 YY 320; median 60-s noise 0.0018 (log); scan-to-scan step 0.005; daily drift 0.684
+  ant 12: completeness 1.00; usable channels (comp>0.5, rfi<1%) XX 317 YY 317; median 60-s noise 0.0025 (log); scan-to-scan step 0.006; daily drift 1.356
+  ant 13: completeness 1.00; usable channels (comp>0.5, rfi<1%) XX 301 YY 302; median 60-s noise 0.0031 (log); scan-to-scan step 0.004; daily drift 0.670
+  ant 14: completeness 0.44; usable channels (comp>0.5, rfi<1%) XX   7 YY 104; median 60-s noise 0.1737 (log); scan-to-scan step 0.191; daily drift 2.497
+  ant 15: completeness 0.11; usable channels (comp>0.5, rfi<1%) XX   0 YY   0; median 60-s noise 0.4588 (log); scan-to-scan step 0.345; daily drift 0.719
+channels with interference (median rfi > 1% across antennas): 127: 1.127, 1.138, 1.148, 1.202, 1.234, 1.245, 1.256, 1.267, 1.395, 1.417, 1.432, 1.506, 1.521, 1.536, 1.550, 1.565, 1.580, 1.595, 1.609, 1.624, 1.683, 1.727, 1.742, 2.413, 2.438, 2.488, 2.513, 2.538, 2.638, 2.713, 2.739, 2.874, 3.036, 3.065, 3.360, 3.391, 3.683, 3.718, 4.006, 4.045
+DONE

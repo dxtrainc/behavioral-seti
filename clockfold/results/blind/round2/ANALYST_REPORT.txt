@@ -1,0 +1,32 @@
+BLIND ROUND 2 - ANALYST REPORT (written 2026-10-02 14:57 EDT, BEFORE unblinding)
+Commitment (PI): 8af9141276e9f4014cf0a08676d1da6997a6741a579d359c4662ddb3c7e98f86 (round2/COMMITMENT.txt, 2026-10-02T14:43:41)
+Registration: ~/blind/BLIND_TEST2_PREREG.txt (sha256 d6fdd0ca...); pipelines: the frozen family-rule copies
+(~/blind/fold_*_family.py, checksums in BLIND_TEST2_PREREG.sha256). Only the blinded files B1-B4 were read.
+Outputs: round2/analysis/{B1_norp,B2_harps,B3_disc,B3_cells,B4_aia_disc}.txt, B2_checks.txt, B4_checks.txt.
+
+B1 (NoRP; fold_radio): NULL.
+  7,811 tests, Bonferroni 1.28e-6, null check 1.02%, 0/40 wrong clocks; no masked test below the threshold.
+  Leading: 2000 MHz Carrington k = 289 (2.27 h), p 1.9e-4.
+
+B2 (HARPS-N; fold_harps): CANDIDATE (masked candidate, 1e3 rule).
+  Series 4 = RV. Sidereal interior clock k = 1362: period 28.46 min, 50.6010 c/d; p 3.0e-35. Removed by the line mask
+  (3/40 wrong clocks fired, strongest 1.2e-30), masking line p 5.6e-8 -> the true test is ~1e27 stronger: masked candidate.
+  Odd multiples outside the tested range (waveform not determinable). Halves 2.2e-28 / 7.4e-25 (criterion met). Single site.
+  Amplitude: fundamental 3.6e-2 (RV units): sine 3.6e-2, or square wave 2.8e-2. Phase -0.14 cycles.
+
+B3 (HMI |B| 2014; fold_disc16 KMAX 300 + fold_fine): NULL.
+  Disc: 1,531 tests, null check 2.55%, 3/40 wrong clocks -> empirical threshold 3.5e-6; leading coreS k = 9 (71.8 h)
+    p 2.2e-4; no masked test below the threshold; no family candidate.
+  Cells: 762,173 tests, Bonferroni 1.31e-8, 0/40 wrong clocks; leading cell (+15, 305) coreS k = 244 (2.65 h) p 5.7e-6;
+    no masked test below the threshold.
+
+B4 (AIA 1700 A disc 2010-2025; fold_disc16 KMAX 512): CANDIDATE.
+  Sidereal Carrington k = 413: period 1.4749 h, 16.2727 c/d; p 2.8e-11 against Bonferroni 3.7e-6 (counted, not masked);
+  0/40 wrong clocks. The same frequency on the sidereal interior clock, k = 438 (16.2726 c/d): p 1.6e-5.
+  Halves: 5.9e-82 / 4.3e-4 (criterion met). Amplitude over the full span: fundamental 5.7e-5 of the disc brightness
+  (sine 5.7e-5, square 4.5e-5); the far stronger first half suggests the carrier's exact frequency differs slightly from
+  carrS k = 413 (decoherence over 16 yr), so the full-span amplitude is likely an UNDERESTIMATE; the injected clock may be
+  a neighbour at the same frequency (coreS k = 438 is one). Odd multiples outside the tested range.
+
+Summary for scoring: B1 NULL; B2 CANDIDATE (RV, 50.601 c/d = coreS k = 1362, ~3e-2); B3 NULL; B4 CANDIDATE
+(AIA disc, 16.2727 c/d = carrS k = 413 / coreS k = 438, >= ~5e-5).

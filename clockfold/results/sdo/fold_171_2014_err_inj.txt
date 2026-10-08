@@ -1,0 +1,43 @@
+frames 41662  span 365.0 d  cells tested 432  tests counted 1249782  Bonferroni p < 8.00e-09
+null check: fraction of counted tests with p < 0.01: 0.90% (expect ~1%),  p < 1e-3: 0.075% (expect 0.1%)
+
+strongest counted tests (series, clock, harmonic, power/decoy-mean, p):
+  cell05_22  carr  k= 291  period    2.25 h  ratio   16.5  p 2.21e-07  
+  cell09_30  carr  k=  99  period    6.61 h  ratio   13.2  p 4.22e-06  
+  cell05_03  eqS   k= 230  period    2.55 h  ratio   13.1  p 4.25e-06  
+  cell05_03  coreS k= 253  period    2.55 h  ratio   12.8  p 5.91e-06  
+  cell06_11  carr  k= 449  period    1.46 h  ratio   12.7  p 6.46e-06  
+  cell05_22  carr  k= 290  period    2.26 h  ratio   12.5  p 7.71e-06  
+  cell11_05  coreS k= 195  period    3.31 h  ratio   12.2  p 1.01e-05  
+  cell02_26  coreS k= 395  period    1.64 h  ratio   12.2  p 1.03e-05  
+  cell11_17  coreS k= 143  period    4.52 h  ratio   11.9  p 1.30e-05  
+  cell11_13  coreS k= 361  period    1.79 h  ratio   11.9  p 1.30e-05  
+  cell00_10  eq    k= 486  period    1.30 h  ratio   11.7  p 1.57e-05  
+  cell11_03  coreS k= 453  period    1.43 h  ratio   11.6  p 1.60e-05  
+
+natural rotation band (periods > 3.5 d; positive control, not counted):
+  disc       core  k=   3  period   9.69 d  ratio    7.5  p 7.91e-04
+  disc       eqS   k=   1  period  24.47 d  ratio    5.5  p 5.15e-03
+  disc       coreS k=   2  period  13.46 d  ratio    5.2  p 6.34e-03
+  disc       coreS k=   4  period   6.73 d  ratio    5.2  p 6.58e-03
+  disc       carrS k=   1  period  25.38 d  ratio    4.3  p 1.58e-02
+  disc       carr  k=   2  period  13.64 d  ratio    4.0  p 1.99e-02
+
+earthday (confounded with SDO's orbit, not counted):
+  cell08_20  k=  8  ratio   10.6  p 4.07e-05
+  cell07_04  k= 18  ratio    9.0  p 1.69e-04
+  cell07_32  k= 31  ratio    7.9  p 4.78e-04
+  cell05_31  k= 19  ratio    7.5  p 7.25e-04
+  cell04_11  k=  8  ratio    7.2  p 9.15e-04
+
+injection, carr k=128 (period 5.11 h), disc-integrated:
+  eps 1e-04 (fraction of disc brightness): recovered at Bonferroni in 0/20
+  eps 3e-04 (fraction of disc brightness): recovered at Bonferroni in 0/20
+  eps 1e-03 (fraction of disc brightness): recovered at Bonferroni in 20/20
+  eps 3e-03 (fraction of disc brightness): recovered at Bonferroni in 20/20
+
+injection, eqS k=115 (period 5.11 h), disc-integrated:
+  eps 1e-04 (fraction of disc brightness): recovered at Bonferroni in 0/20
+  eps 3e-04 (fraction of disc brightness): recovered at Bonferroni in 0/20
+  eps 1e-03 (fraction of disc brightness): recovered at Bonferroni in 20/20
+  eps 3e-03 (fraction of disc brightness): recovered at Bonferroni in 20/20

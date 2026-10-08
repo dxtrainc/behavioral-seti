@@ -1,0 +1,21 @@
+BLIND ROUND 3 - SCORE (written 2026-10-02 16:39 EDT, after the PI ran unblind.py ~/blind/round3: commitment matches True; analyst report
+unchanged since sealing True; report sha256 a0289aff...01ef6).
+TRUTH: B1 none; B2 HARPS-N FWHM, eq k = 440 (85.83 min), square 0.406 (4.06 x sens); B3 HMI 2014 DISC, eq k = 19
+(33.13 h), square 6.13e-3 (2.04 x sens); B4 AIA 1700 disc 2010-2025, eqS k = 103 (5.70 h), square 3.53e-4 (3.53 x sens).
+All coincidence-prone with 3k in range.
+SCORE: B1 NULL -> correct.
+       B2 CANDIDATE FWHM eq k = 440 -> HIT (exact; amplitude 0.37 vs 0.406, -9%); routes: 1e3 masked rule AND family rule.
+       B3 NULL -> MISS at 2.04 x sensitivity (square) -> FAILURE of the registered rules. The sealed analyst note named the
+          disc, eq k = 19, 33.1 h (amplitude 4.2e-3 vs 6.13e-3, -32%); a note is not the registered decision and is not
+          scored as one. Why: at 33 h (10-d-detrend branch) "2 x sensitivity" (sensitivity measured at 5.1 h) gave only
+          p 3.1e-7, against an empirical threshold of 5.9e-6; the line mask removed it (line 7.3e-7), its 3k family missed
+          the 1e-4 cut (1.1e-4), and the second half failed (1.4e-2).
+       B4 CANDIDATE eqS k = 103 -> HIT (exact; 3.3e-4 vs 3.53e-4, -7%); routes: 1e3 masked rule AND family rule.
+          The registered second candidate, core k = 122 (5.716 h, 0.0111 c/d = 4.05 cycles/yr from the carrier; p 5.6e-8;
+          halves 4.1e-6 / 9.9e-4) -> FALSE ALARM at another frequency (an annual sidelobe; the analyst judged it so in the
+          sealed report, but the registered rule has no alias clause).
+ROUND 3 RESULT: FAILS (one miss at >= 2 x sensitivity; one false alarm).
+FINDINGS: (1) the family rule works blind (both strong masked injections rescued with the correct waveform and amplitude
+within 9%); (2) sensitivity is period-dependent: a single quoted number per search (measured at 5.1 h) is wrong at long
+periods and conservative at short ones (round 2: hit at 0.5 x at 1.47 h); (3) the decision rules need an alias clause
+(integer cycles/yr or /day from a much stronger candidate in the same data -> its sidelobe).

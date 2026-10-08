@@ -1,0 +1,41 @@
+GOLF: 13395584 1-min bins (9302 d of 9455); rms 1.259 m/s
+fluctuation rms after 1-d detrend 1.250 m/s
+folds done 537 s
+tests counted 23948; Bonferroni p < 4.18e-07; null check p<0.01 1.07%  p<1e-3 0.092%
+  eqS  k=2991  period    11.8 min  p 3.82e-05  
+  carrS k=3101  period    11.8 min  p 3.88e-05  
+  carrS k=1348  period    27.1 min  p 7.42e-05  
+  coreS k=2921  period    13.3 min  p 1.04e-04  
+  coreS k=2251  period    17.2 min  p 2.47e-04  
+  eq   k= 863  period    43.8 min  p 2.56e-04  
+  carrS k=1290  period    28.3 min  p 3.08e-04  
+  coreS k=1589  period    24.4 min  p 3.09e-04  
+leave-one-out calibration: 0/40 wrong clocks fire; lowest wrong-clock minima 3.7e-06, 6.2e-06, 9.6e-06
+  robust companion |r| at eqS k=2991: p 1.69e-05
+  robust companion |r| at carrS k=3101: p 1.09e-06
+  robust companion |r| at carrS k=1348: p 1.39e-04
+  variance injection carr k=128 (bit 306.8 min): eps 0.01 of fluctuation power keyed on/off -> recovered 0/5 [= noise-like signal rms 12.5 cm/s]
+  variance injection carr k=128 (bit 306.8 min): eps 0.03 of fluctuation power keyed on/off -> recovered 1/5 [= noise-like signal rms 21.7 cm/s]
+  variance injection carr k=128 (bit 306.8 min): eps 0.10 of fluctuation power keyed on/off -> recovered 5/5 [= noise-like signal rms 39.5 cm/s]
+  variance injection carr k=128 (bit 306.8 min): eps 0.30 of fluctuation power keyed on/off -> recovered 5/5 [= noise-like signal rms 68.5 cm/s]
+  variance injection carr k=2000 (bit 19.6 min): eps 0.01 of fluctuation power keyed on/off -> recovered 5/5 [= noise-like signal rms 12.5 cm/s]
+  variance injection carr k=2000 (bit 19.6 min): eps 0.03 of fluctuation power keyed on/off -> recovered 5/5 [= noise-like signal rms 21.7 cm/s]
+  variance injection carr k=2000 (bit 19.6 min): eps 0.10 of fluctuation power keyed on/off -> recovered 5/5 [= noise-like signal rms 39.5 cm/s]
+  variance injection carr k=2000 (bit 19.6 min): eps 0.30 of fluctuation power keyed on/off -> recovered 5/5 [= noise-like signal rms 68.5 cm/s]
+  variance injection eq k=123 (bit 307.0 min): eps 0.01 of fluctuation power keyed on/off -> recovered 0/5 [= noise-like signal rms 12.5 cm/s]
+  variance injection eq k=123 (bit 307.0 min): eps 0.03 of fluctuation power keyed on/off -> recovered 3/5 [= noise-like signal rms 21.7 cm/s]
+  variance injection eq k=123 (bit 307.0 min): eps 0.10 of fluctuation power keyed on/off -> recovered 5/5 [= noise-like signal rms 39.5 cm/s]
+  variance injection eq k=123 (bit 307.0 min): eps 0.30 of fluctuation power keyed on/off -> recovered 5/5 [= noise-like signal rms 68.5 cm/s]
+  variance injection eq k=1923 (bit 19.6 min): eps 0.01 of fluctuation power keyed on/off -> recovered 5/5 [= noise-like signal rms 12.5 cm/s]
+  variance injection eq k=1923 (bit 19.6 min): eps 0.03 of fluctuation power keyed on/off -> recovered 5/5 [= noise-like signal rms 21.7 cm/s]
+  variance injection eq k=1923 (bit 19.6 min): eps 0.10 of fluctuation power keyed on/off -> recovered 5/5 [= noise-like signal rms 39.5 cm/s]
+  variance injection eq k=1923 (bit 19.6 min): eps 0.30 of fluctuation power keyed on/off -> recovered 5/5 [= noise-like signal rms 68.5 cm/s]
+  variance injection eqS k=115 (bit 306.4 min): eps 0.01 of fluctuation power keyed on/off -> recovered 0/5 [= noise-like signal rms 12.5 cm/s]
+  variance injection eqS k=115 (bit 306.4 min): eps 0.03 of fluctuation power keyed on/off -> recovered 0/5 [= noise-like signal rms 21.7 cm/s]
+  variance injection eqS k=115 (bit 306.4 min): eps 0.10 of fluctuation power keyed on/off -> recovered 5/5 [= noise-like signal rms 39.5 cm/s]
+  variance injection eqS k=115 (bit 306.4 min): eps 0.30 of fluctuation power keyed on/off -> recovered 5/5 [= noise-like signal rms 68.5 cm/s]
+  variance injection eqS k=1794 (bit 19.6 min): eps 0.01 of fluctuation power keyed on/off -> recovered 5/5 [= noise-like signal rms 12.5 cm/s]
+  variance injection eqS k=1794 (bit 19.6 min): eps 0.03 of fluctuation power keyed on/off -> recovered 5/5 [= noise-like signal rms 21.7 cm/s]
+  variance injection eqS k=1794 (bit 19.6 min): eps 0.10 of fluctuation power keyed on/off -> recovered 5/5 [= noise-like signal rms 39.5 cm/s]
+  variance injection eqS k=1794 (bit 19.6 min): eps 0.30 of fluctuation power keyed on/off -> recovered 5/5 [= noise-like signal rms 68.5 cm/s]
+total 1381 s

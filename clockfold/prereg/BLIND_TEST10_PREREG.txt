@@ -1,0 +1,16 @@
+PRE-REGISTRATION: blind injection test, round 10 (written 2026-10-04 11:53 EDT, before the PI generates the round-10 data)
+Purpose: the blind test of MASKED_CANDIDATE_PREREG Amendment 4 (peak-frequency rule in single cells, multi-year records;
+sha256 4517dd43...) that round 9 did not deliver (its B3 drew no injection). Identical to round 9 except that B3 is ALWAYS
+injected (probability 1), as recorded after round 9: a round that targets one data set must inject there with certainty.
+GENERATOR: ~/blind/make_blind10.py (= make_blind9.py with round 10 paths and B3 always injected; sha256 in
+ BLIND_TEST10_PREREG.sha256), run by the PI in their own terminal. B1 NoRP, B2 HARPS-N, B4 AIA disc: P(injection) 0.8, as
+ round 5 (six clocks, weight 1/k, coincidence-prone half the time, square 0.8 / sine 0.2). B3 HMI |B| 2010-2025: ALWAYS one
+ cell at latitude -35..+35 deg, sidereal clock, coincidence-prone harmonic with 3k above k = 300, sine or square 0.5 each.
+ Amplitudes log-uniform 2-5 x the sensitivity at the injected period (measured curves).
+ANALYST: ~/blind/blind_round10.sh = round 9's script (frozen pipelines + amend34_auto.py; checksums unchanged) on the
+ blinded files only; decision rule as round 9 (counted / 1e3 / family / peak candidate incl. Amendment 4 for cells, with
+ halves; sidelobes by Amendment 2). Knowing that B3 carries an injection changes nothing: the registered decision is made by
+ the rules alone; any further remark goes in a separate sealed note.
+SCORING: as round 9. PASS if no false alarm and every injection is a hit, with the objective 4-sigma exemption of round 6
+ (from the blinded pipeline output) and no waveform exemption. Reported: the route of each hit, and in particular whether
+ B3 needed Amendment 4.

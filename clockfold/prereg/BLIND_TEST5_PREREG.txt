@@ -1,0 +1,23 @@
+PRE-REGISTRATION: blind injection test, round 5 (written 2026-10-03 13:03 EDT, before the PI generates the round-5 data)
+Purpose: test, blind, MASKED_CANDIDATE_PREREG Amendment 3 (the peak-frequency rule, registered 2026-10-03 12:38, sha256
+2bf312bd...), which was developed using round 4's data and so needs a fresh round. Everything else is round 4 unchanged.
+GENERATOR: ~/blind/make_blind5.py (= make_blind4.py with round 5 paths; sha256 in BLIND_TEST5_PREREG.sha256), run by the PI
+ in their own terminal (OS entropy; AES-256/PBKDF2 seal; commitment hash). Datasets: B1 NoRP; B2 HARPS-N (one of four
+ series); B3 HMI |B| 2014 (disc or one cell); B4 AIA 1700 A disc 2010-2025. Each independently: P(injection) = 0.8; harmonic
+ among the pipeline's tested harmonics outside the notches, weight 1/k (about log-uniform in period), restricted to
+ coincidence-prone harmonics with probability 0.5; square (0.8) or sine (0.2); amplitude log-uniform 2-5 x the sensitivity at
+ the injected period, from the measured curves (Carrington clock, used for every clock).
+ANALYST: ~/blind/blind_round5.sh: the frozen family-rule pipeline copies (BLIND_TEST2_PREREG.sha256) on the blinded files
+ only, then ~/blind/amend3_auto.py, which applies Amendment 3 AUTOMATICALLY to every masked test past the final threshold
+ that the 1e3 and family rules do not report (code checksums in BLIND_TEST5_PREREG.sha256 and AMEND3_CODE.sha256; tested on
+ round 4, where it reproduces the hand analysis). Decision rule: a counted test past the final threshold, a 1e3 masked
+ candidate, a family candidate (Amendment 1) or a peak candidate (Amendment 3), each with halves / sites / geometry; a
+ sidelobe of a stronger candidate (Amendment 2) is reported as such. No other judgement enters the registered decision;
+ any further remark goes in a separate sealed note. Report sealed (round5/ANALYST_REPORT.txt + sha256) before unblinding.
+KNOWN LIMITS (stated before the round): Amendment 3 has no implementation for single cells (B3 cells), and cannot resolve a
+ masking line closer than about 4 sigma of the true harmonic (short records, weak signals); a miss of either kind still
+ counts as a miss.
+SCORING: hit = CANDIDATE at the injected frequency (+-2 resolution elements); miss = NULL for an injected data set; false
+ alarm = a CANDIDATE where nothing was injected or at another frequency (a reported sidelobe is not a candidate). PASS if no
+ false alarm and every injection is a hit, EXCEPT a sinusoid on a coincidence-prone harmonic (exempt, as in rounds 2-4).
+ Every outcome is reported, including a failure, with each hit's route (counted / 1e3 / family / peak) and amplitude error.

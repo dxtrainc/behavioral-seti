@@ -1,0 +1,25 @@
+GOLF: 13395584 1-min bins (9302 d of 9455); rms 1.259 m/s
+fluctuation rms after 1-d detrend 1.250 m/s
+folds done 268 s
+tests counted 11976; Bonferroni p < 8.35e-07; null check p<0.01 1.03%  p<1e-3 0.075%
+  core k=2831  period    14.8 min  p 1.67e-04  
+  eq   k=3962  period     9.5 min  p 1.85e-04  
+  core k=3091  period    13.5 min  p 2.06e-04  
+  carr k=3106  period    12.6 min  p 3.27e-04  
+  carr k=1843  period    21.3 min  p 3.60e-04  
+  core k= 962  period    43.5 min  p 5.36e-04  
+  eq   k=3694  period    10.2 min  p 6.22e-04  
+  eq   k=1401  period    27.0 min  p 6.70e-04  
+leave-one-out calibration: 1/40 wrong clocks fire; lowest wrong-clock minima 2.5e-07, 4.8e-06, 8.6e-06
+  robust companion |r| at core k=2831: p 4.44e-04
+  robust companion |r| at eq k=3962: p 5.76e-03
+  robust companion |r| at core k=3091: p 1.14e-04
+  variance injection k=128 (bit 306.8 min): eps 0.01 of fluctuation power keyed on/off -> recovered 0/5 [= noise-like signal rms 12.5 cm/s]
+  variance injection k=128 (bit 306.8 min): eps 0.03 of fluctuation power keyed on/off -> recovered 1/5 [= noise-like signal rms 21.7 cm/s]
+  variance injection k=128 (bit 306.8 min): eps 0.10 of fluctuation power keyed on/off -> recovered 5/5 [= noise-like signal rms 39.5 cm/s]
+  variance injection k=128 (bit 306.8 min): eps 0.30 of fluctuation power keyed on/off -> recovered 5/5 [= noise-like signal rms 68.5 cm/s]
+  variance injection k=2000 (bit 19.6 min): eps 0.01 of fluctuation power keyed on/off -> recovered 5/5 [= noise-like signal rms 12.5 cm/s]
+  variance injection k=2000 (bit 19.6 min): eps 0.03 of fluctuation power keyed on/off -> recovered 5/5 [= noise-like signal rms 21.7 cm/s]
+  variance injection k=2000 (bit 19.6 min): eps 0.10 of fluctuation power keyed on/off -> recovered 5/5 [= noise-like signal rms 39.5 cm/s]
+  variance injection k=2000 (bit 19.6 min): eps 0.30 of fluctuation power keyed on/off -> recovered 5/5 [= noise-like signal rms 68.5 cm/s]
+total 547 s

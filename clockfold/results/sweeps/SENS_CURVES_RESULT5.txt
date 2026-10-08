@@ -1,0 +1,12 @@
+SENSITIVITY CURVES, cell searches - SENS_CURVES_IMPL3.txt (sha 08de62ec...), written 2026-10-03 19:33 EDT
+entry: smallest sine amplitude (fraction of the cell brightness) recovered in all 12 random cells at the search threshold
+pmode_cells.txt 51.9 min: 3e-04 | 83 min: 3e-04 | 129.7 min: 3e-04 | 207.5 min: 3e-04 | 331.9 min: 1e-03 | 523.8 min: 1e-03 | 835 min: 1e-03 | 1327.8 min: 1e-03
+aia_cells10.txt 20.46 h: 3e-03 | 13.64 h: 1e-03 | 9.22 h: 1e-03 | 6.23 h: 1e-03 | 4.2 h: 1e-03 | 2.82 h: 3e-04 | 1.9 h: 3e-04 | 1.28 h: 3e-04
+aia_cells2p5.txt 20.46 h: 3e-03 | 13.64 h: 3e-03 | 9.22 h: 3e-03 | 6.23 h: 1e-03 | 4.2 h: 1e-03 | 2.82 h: 1e-03 | 1.9 h: 1e-03 | 1.28 h: 1e-03
+wrong-clock minima (sorted, first 5): 3.7e-09, 8.4e-09, 5.3e-08, 6.0e-08, 7.2e-08; EMPIRICAL threshold 7.22e-09 (Bonferroni 7.22e-09)
+wrong-clock minima (sorted, first 5): 5.9e-12, 8.2e-12, 3.2e-11, 1.0e-10, 1.4e-10; EMPIRICAL threshold 8.16e-12 (Bonferroni 4.52e-10)
+p-mode cells: registered Bonferroni 9.35e-8
+NOT swept: AIA 171 / 1700 A 2014 disc + cells (one-year, superseded by the 16-yr AIA searches).
+9ee06a35b55e46891c792dfb6e7582ce7815c7a8f5a6e20591bd1d3a76210f24  aia_cells10.txt
+3f1fd24cba2ad1a3eecd78ca454338316cc534107bb70609ca594b952a10ed73  aia_cells2p5.txt
+ff53f342101262c65f4f36bc626712c6ad00d76139a34b45ec7d46a6872b8005  pmode_cells.txt

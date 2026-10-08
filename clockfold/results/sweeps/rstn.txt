@@ -1,0 +1,80 @@
+rstn1min.npz: frequencies ['245', '410', '610', '1415', '2695', '4995', '8800', '15400'] MHz; periods 1.28-8.0 h; harmonics carr [ 82 511], eq [ 79 491], core [ 88 512]
+     245 MHz: 26336009 min on 16636 d, per site [6604676, 5457829, 7677412, 6596092], residual rms 1.31e-01, 6335 s; clip {'clipped': 0.020071640447180794, 'rms_before': 0.26162856946091734, 'robust_sigma': 0.07283234115510884}
+     410 MHz: 27891287 min on 16645 d, per site [7079802, 5829025, 7886300, 7096160], residual rms 1.08e-01, 6279 s; clip {'clipped': 0.025922755479911852, 'rms_before': 0.2622530043799832, 'robust_sigma': 0.0359379924239291}
+     610 MHz: 27404958 min on 16647 d, per site [7113678, 6013492, 7931833, 6345955], residual rms 1.76e-01, 6215 s; clip {'clipped': 0.021820708324565286, 'rms_before': 0.2955777880441048, 'robust_sigma': 0.03575950805827735}
+    1415 MHz: 28852776 min on 16642 d, per site [7122652, 5997797, 8115234, 7617093], residual rms 4.41e-02, 6801 s; clip {'clipped': 0.030179973518567826, 'rms_before': 0.24975423384348716, 'robust_sigma': 0.019376960718879756}
+    2695 MHz: 28328545 min on 16664 d, per site [7186622, 5761024, 7947179, 7433720], residual rms 8.24e-02, 6729 s; clip {'clipped': 0.02515041052551792, 'rms_before': 0.18166679592725135, 'robust_sigma': 0.01912673744068087}
+    4995 MHz: 27784827 min on 16667 d, per site [6930533, 5670874, 7742144, 7441276], residual rms 4.42e-02, 6370 s; clip {'clipped': 0.025031888661362522, 'rms_before': 0.14418673162160456, 'robust_sigma': 0.02270173163755425}
+    8800 MHz: 26618903 min on 16668 d, per site [6700238, 5501009, 7401243, 7016413], residual rms 4.32e-02, 5981 s; clip {'clipped': 0.025383476129260285, 'rms_before': 0.187444516446482, 'robust_sigma': 0.025678258727419388}
+   15400 MHz: 26084307 min on 16669 d, per site [6296668, 5175923, 7383425, 7228291], residual rms 4.81e-02, 6287 s; clip {'clipped': 0.030423380762749086, 'rms_before': 0.15701266303344594, 'robust_sigma': 0.021675426381211935}
+tests counted 15622 (after solar/sidereal-day notches and wrong-clock lines); Bonferroni p < 6.40e-07
+null check: p<0.01 0.97%  p<1e-3 0.134%
+     410 MHz  carrS k=438  period   1.39 h  p 3.22e-05  
+    1415 MHz  core k=305  period   2.29 h  p 5.85e-05  
+    1415 MHz  carrS k= 92  period   6.62 h  p 1.57e-04  
+    4995 MHz  eqS  k=359  period   1.64 h  p 2.37e-04  
+    1415 MHz  coreS k=283  period   2.28 h  p 2.95e-04  
+     410 MHz  eq   k=390  period   1.61 h  p 3.64e-04  
+    1415 MHz  carrS k=259  period   2.35 h  p 3.72e-04  
+     410 MHz  coreS k=387  period   1.67 h  p 4.92e-04  
+    by site, 410 MHz carrS k=438: learmonth 7.4e-03, palehua 9.2e-01, sagamore-hill 6.1e-02, san-vito 1.0e-03
+    by site, 1415 MHz core k=305: learmonth 8.4e-01, palehua 3.0e-01, sagamore-hill 7.4e-03, san-vito 5.3e-04
+    by site, 1415 MHz carrS k=92: learmonth 2.3e-02, palehua 5.0e-01, sagamore-hill 2.5e-02, san-vito 2.2e-01
+leave-one-out calibration: 0/40 wrong clocks fire; wrong-clock minima (lowest 3): 8.6e-06, 1.1e-05, 1.1e-05
+MASKED (Test 26): 0 true tests below the threshold (6.4e-07) were removed by the line mask; masked candidates (>= 1e3 stronger than the masking line): 0
+  SWEEP injection eps 3e-05 at carr k=86 (7.61 h): recovered 245:0/5, 410:0/5, 610:0/5, 1415:0/5, 2695:0/5, 4995:0/5, 8800:0/5, 15400:0/5
+  SWEEP injection eps 1e-04 at carr k=86 (7.61 h): recovered 245:0/5, 410:0/5, 610:0/5, 1415:0/5, 2695:0/5, 4995:0/5, 8800:0/5, 15400:0/5
+  SWEEP injection eps 3e-04 at carr k=86 (7.61 h): recovered 245:0/5, 410:0/5, 610:0/5, 1415:0/5, 2695:0/5, 4995:0/5, 8800:0/5, 15400:0/5
+  SWEEP injection eps 1e-03 at carr k=86 (7.61 h): recovered 245:0/5, 410:0/5, 610:0/5, 1415:5/5, 2695:2/5, 4995:5/5, 8800:5/5, 15400:2/5
+  SWEEP injection eps 3e-03 at carr k=86 (7.61 h): recovered 245:5/5, 410:4/5, 610:4/5, 1415:5/5, 2695:5/5, 4995:5/5, 8800:5/5, 15400:5/5
+  SWEEP injection eps 1e-02 at carr k=86 (7.61 h): recovered 245:5/5, 410:5/5, 610:5/5, 1415:5/5, 2695:5/5, 4995:5/5, 8800:5/5, 15400:5/5
+  SWEEP injection eps 3e-02 at carr k=86 (7.61 h): recovered 245:5/5, 410:5/5, 610:5/5, 1415:5/5, 2695:5/5, 4995:5/5, 8800:5/5, 15400:5/5
+  SWEEP injection eps 3e-05 at carr k=105 (6.23 h): recovered 245:0/5, 410:0/5, 610:0/5, 1415:0/5, 2695:0/5, 4995:0/5, 8800:0/5, 15400:0/5
+  SWEEP injection eps 1e-04 at carr k=105 (6.23 h): recovered 245:0/5, 410:0/5, 610:0/5, 1415:0/5, 2695:0/5, 4995:0/5, 8800:0/5, 15400:0/5
+  SWEEP injection eps 3e-04 at carr k=105 (6.23 h): recovered 245:0/5, 410:0/5, 610:0/5, 1415:0/5, 2695:0/5, 4995:0/5, 8800:0/5, 15400:0/5
+  SWEEP injection eps 1e-03 at carr k=105 (6.23 h): recovered 245:0/5, 410:0/5, 610:0/5, 1415:5/5, 2695:3/5, 4995:5/5, 8800:5/5, 15400:5/5
+  SWEEP injection eps 3e-03 at carr k=105 (6.23 h): recovered 245:5/5, 410:5/5, 610:5/5, 1415:5/5, 2695:5/5, 4995:5/5, 8800:5/5, 15400:5/5
+  SWEEP injection eps 1e-02 at carr k=105 (6.23 h): recovered 245:5/5, 410:5/5, 610:5/5, 1415:5/5, 2695:5/5, 4995:5/5, 8800:5/5, 15400:5/5
+  SWEEP injection eps 3e-02 at carr k=105 (6.23 h): recovered 245:5/5, 410:5/5, 610:5/5, 1415:5/5, 2695:5/5, 4995:5/5, 8800:5/5, 15400:5/5
+  SWEEP injection eps 3e-05 at carr k=141 (4.64 h): recovered 245:0/5, 410:0/5, 610:0/5, 1415:0/5, 2695:0/5, 4995:0/5, 8800:0/5, 15400:0/5
+  SWEEP injection eps 1e-04 at carr k=141 (4.64 h): recovered 245:0/5, 410:0/5, 610:0/5, 1415:0/5, 2695:0/5, 4995:0/5, 8800:0/5, 15400:0/5
+  SWEEP injection eps 3e-04 at carr k=141 (4.64 h): recovered 245:0/5, 410:0/5, 610:0/5, 1415:0/5, 2695:0/5, 4995:0/5, 8800:0/5, 15400:0/5
+  SWEEP injection eps 1e-03 at carr k=141 (4.64 h): recovered 245:0/5, 410:0/5, 610:1/5, 1415:5/5, 2695:5/5, 4995:5/5, 8800:5/5, 15400:5/5
+  SWEEP injection eps 3e-03 at carr k=141 (4.64 h): recovered 245:5/5, 410:5/5, 610:5/5, 1415:5/5, 2695:5/5, 4995:5/5, 8800:5/5, 15400:5/5
+  SWEEP injection eps 1e-02 at carr k=141 (4.64 h): recovered 245:5/5, 410:5/5, 610:5/5, 1415:5/5, 2695:5/5, 4995:5/5, 8800:5/5, 15400:5/5
+  SWEEP injection eps 3e-02 at carr k=141 (4.64 h): recovered 245:5/5, 410:5/5, 610:5/5, 1415:5/5, 2695:5/5, 4995:5/5, 8800:5/5, 15400:5/5
+  SWEEP injection eps 3e-05 at carr k=180 (3.64 h): recovered 245:0/5, 410:0/5, 610:0/5, 1415:0/5, 2695:0/5, 4995:0/5, 8800:0/5, 15400:0/5
+  SWEEP injection eps 1e-04 at carr k=180 (3.64 h): recovered 245:0/5, 410:0/5, 610:0/5, 1415:0/5, 2695:0/5, 4995:0/5, 8800:0/5, 15400:0/5
+  SWEEP injection eps 3e-04 at carr k=180 (3.64 h): recovered 245:0/5, 410:0/5, 610:0/5, 1415:3/5, 2695:0/5, 4995:1/5, 8800:3/5, 15400:2/5
+  SWEEP injection eps 1e-03 at carr k=180 (3.64 h): recovered 245:5/5, 410:3/5, 610:0/5, 1415:5/5, 2695:5/5, 4995:5/5, 8800:5/5, 15400:5/5
+  SWEEP injection eps 3e-03 at carr k=180 (3.64 h): recovered 245:5/5, 410:5/5, 610:5/5, 1415:5/5, 2695:5/5, 4995:5/5, 8800:5/5, 15400:5/5
+  SWEEP injection eps 1e-02 at carr k=180 (3.64 h): recovered 245:5/5, 410:5/5, 610:5/5, 1415:5/5, 2695:5/5, 4995:5/5, 8800:5/5, 15400:5/5
+  SWEEP injection eps 3e-02 at carr k=180 (3.64 h): recovered 245:5/5, 410:5/5, 610:5/5, 1415:5/5, 2695:5/5, 4995:5/5, 8800:5/5, 15400:5/5
+  SWEEP injection eps 3e-05 at carr k=233 (2.81 h): recovered 245:0/5, 410:0/5, 610:0/5, 1415:0/5, 2695:0/5, 4995:0/5, 8800:0/5, 15400:0/5
+  SWEEP injection eps 1e-04 at carr k=233 (2.81 h): recovered 245:0/5, 410:0/5, 610:0/5, 1415:0/5, 2695:0/5, 4995:0/5, 8800:0/5, 15400:0/5
+  SWEEP injection eps 3e-04 at carr k=233 (2.81 h): recovered 245:0/5, 410:0/5, 610:0/5, 1415:5/5, 2695:1/5, 4995:3/5, 8800:2/5, 15400:1/5
+  SWEEP injection eps 1e-03 at carr k=233 (2.81 h): recovered 245:5/5, 410:5/5, 610:5/5, 1415:5/5, 2695:5/5, 4995:5/5, 8800:5/5, 15400:5/5
+  SWEEP injection eps 3e-03 at carr k=233 (2.81 h): recovered 245:5/5, 410:5/5, 610:5/5, 1415:5/5, 2695:5/5, 4995:5/5, 8800:5/5, 15400:5/5
+  SWEEP injection eps 1e-02 at carr k=233 (2.81 h): recovered 245:5/5, 410:5/5, 610:5/5, 1415:5/5, 2695:5/5, 4995:5/5, 8800:5/5, 15400:5/5
+  SWEEP injection eps 3e-02 at carr k=233 (2.81 h): recovered 245:5/5, 410:5/5, 610:5/5, 1415:5/5, 2695:5/5, 4995:5/5, 8800:5/5, 15400:5/5
+  SWEEP injection eps 3e-05 at carr k=305 (2.15 h): recovered 245:0/5, 410:0/5, 610:0/5, 1415:0/5, 2695:0/5, 4995:0/5, 8800:0/5, 15400:0/5
+  SWEEP injection eps 1e-04 at carr k=305 (2.15 h): recovered 245:0/5, 410:0/5, 610:0/5, 1415:0/5, 2695:0/5, 4995:0/5, 8800:0/5, 15400:0/5
+  SWEEP injection eps 3e-04 at carr k=305 (2.15 h): recovered 245:0/5, 410:0/5, 610:0/5, 1415:5/5, 2695:1/5, 4995:5/5, 8800:3/5, 15400:4/5
+  SWEEP injection eps 1e-03 at carr k=305 (2.15 h): recovered 245:5/5, 410:5/5, 610:5/5, 1415:5/5, 2695:5/5, 4995:5/5, 8800:5/5, 15400:5/5
+  SWEEP injection eps 3e-03 at carr k=305 (2.15 h): recovered 245:5/5, 410:5/5, 610:5/5, 1415:5/5, 2695:5/5, 4995:5/5, 8800:5/5, 15400:5/5
+  SWEEP injection eps 1e-02 at carr k=305 (2.15 h): recovered 245:5/5, 410:5/5, 610:5/5, 1415:5/5, 2695:5/5, 4995:5/5, 8800:5/5, 15400:5/5
+  SWEEP injection eps 3e-02 at carr k=305 (2.15 h): recovered 245:5/5, 410:5/5, 610:5/5, 1415:5/5, 2695:5/5, 4995:5/5, 8800:5/5, 15400:5/5
+  SWEEP injection eps 3e-05 at carr k=393 (1.67 h): recovered 245:0/5, 410:0/5, 610:0/5, 1415:0/5, 2695:0/5, 4995:0/5, 8800:0/5, 15400:0/5
+  SWEEP injection eps 1e-04 at carr k=393 (1.67 h): recovered 245:0/5, 410:0/5, 610:0/5, 1415:1/5, 2695:0/5, 4995:0/5, 8800:0/5, 15400:0/5
+  SWEEP injection eps 3e-04 at carr k=393 (1.67 h): recovered 245:0/5, 410:0/5, 610:0/5, 1415:5/5, 2695:1/5, 4995:5/5, 8800:5/5, 15400:5/5
+  SWEEP injection eps 1e-03 at carr k=393 (1.67 h): recovered 245:5/5, 410:5/5, 610:5/5, 1415:5/5, 2695:5/5, 4995:5/5, 8800:5/5, 15400:5/5
+  SWEEP injection eps 3e-03 at carr k=393 (1.67 h): recovered 245:5/5, 410:5/5, 610:5/5, 1415:5/5, 2695:5/5, 4995:5/5, 8800:5/5, 15400:5/5
+  SWEEP injection eps 1e-02 at carr k=393 (1.67 h): recovered 245:5/5, 410:5/5, 610:5/5, 1415:5/5, 2695:5/5, 4995:5/5, 8800:5/5, 15400:5/5
+  SWEEP injection eps 3e-02 at carr k=393 (1.67 h): recovered 245:5/5, 410:5/5, 610:5/5, 1415:5/5, 2695:5/5, 4995:5/5, 8800:5/5, 15400:5/5
+  SWEEP injection eps 3e-05 at carr k=511 (1.28 h): recovered 245:0/5, 410:0/5, 610:0/5, 1415:0/5, 2695:0/5, 4995:0/5, 8800:0/5, 15400:0/5
+  SWEEP injection eps 1e-04 at carr k=511 (1.28 h): recovered 245:0/5, 410:0/5, 610:0/5, 1415:0/5, 2695:0/5, 4995:3/5, 8800:3/5, 15400:0/5
+  SWEEP injection eps 3e-04 at carr k=511 (1.28 h): recovered 245:0/5, 410:0/5, 610:3/5, 1415:5/5, 2695:2/5, 4995:5/5, 8800:5/5, 15400:5/5
+  SWEEP injection eps 1e-03 at carr k=511 (1.28 h): recovered 245:5/5, 410:5/5, 610:5/5, 1415:5/5, 2695:5/5, 4995:5/5, 8800:5/5, 15400:5/5
+  SWEEP injection eps 3e-03 at carr k=511 (1.28 h): recovered 245:5/5, 410:5/5, 610:5/5, 1415:5/5, 2695:5/5, 4995:5/5, 8800:5/5, 15400:5/5
+  SWEEP injection eps 1e-02 at carr k=511 (1.28 h): recovered 245:5/5, 410:5/5, 610:5/5, 1415:5/5, 2695:5/5, 4995:5/5, 8800:5/5, 15400:5/5
+  SWEEP injection eps 3e-02 at carr k=511 (1.28 h): recovered 245:5/5, 410:5/5, 610:5/5, 1415:5/5, 2695:5/5, 4995:5/5, 8800:5/5, 15400:5/5

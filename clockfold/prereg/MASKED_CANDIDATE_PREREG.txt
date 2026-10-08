@@ -1,0 +1,111 @@
+PRE-REGISTRATION: masked-candidate rule and audit of every rotation-clock search (Test 26)
+Written 2026-09-29 23:25 EDT, after the blind-test rehearsal (known injection, not scored) exposed the problem, and BEFORE any past
+search has been re-examined for it.
+
+THE PROBLEM (rehearsal, ~/blind_test, NoRP, injected sidereal interior clock k = 334 at 12.40877 c/d, ~5x sensitivity)
+The true test scored p = 1e-147, but was REMOVED by the clock-independent-line mask: the strong signal leaks, through the
+daily and seasonal observing window, into sidelobes (+-1 c/d, +-n/yr), which the 40 wrong-rate clocks detect (p down to
+1e-120; 22/40 "fired"); one wrong-clock harmonic fell within two resolution elements of the true frequency, so the mask
+removed the true test, and an alias 3.011 c/d away was reported as the leading test. A strong clock-locked signal can
+therefore mask itself. (A weak one near threshold cannot: its sidelobes are below what wrong clocks detect.)
+
+THE RULE (added to every rotation-clock search; reporting, the registered decision rules are otherwise unchanged)
+A true-clock test removed by the line mask (not by a day/orbit notch) is a MASKED CANDIDATE if
+ (1) its p is below the search's registered threshold (Bonferroni, or the empirical one where calibration failed), and
+ (2) it is at least 1000 times stronger (p smaller by >= 1e3) than the strongest wrong-clock line within the mask
+     tolerance of it (i.e. the true test is the source of the line, not the other way round).
+A masked candidate goes through that search's registered criteria exactly as an ordinary candidate. Every search also
+reports the number of true tests the line mask removed with p below its threshold, flagged or not.
+
+THE AUDIT
+Every rotation-clock search is rerun with the rule (the *_err pipelines of Test 19; EOVSA Part R; the wobble WR; the
+Dopplergram), and the masked-candidate list is reported for each, alongside the unchanged result. Priority: the searches
+whose calibration failed with strong wrong-clock lines (2.5-deg grid 5.9e-12, NoRP V/I 1.8e-11, HMI 16-yr cells 2.1e-11,
+colour 8.9e-9, HMI and AIA 2014 disc), where a masked strong signal would have looked exactly like a failed calibration.
+The real blind round (BLIND_TEST_PREREG.txt) runs with the rule in place.
+Nothing here is edited after the first result; amendments are appended, dated, with the reason.
+
+AMENDMENT 1 (harmonic-family criterion), 2026-10-02 13:41 EDT, written AFTER blind round 1 was unblinded and scored
+(~/blind/round1/ROUND1_SCORE.txt) and BEFORE any search is re-examined under it.
+WHY: in round 1 the HMI 2014 disc injection (square wave, Carrington k = 42, 2.18 x sensitivity) was masked: in a one-year
+record a wrong clock 2.4% fast puts its harmonic 41 on the true 42, sees the signal at nearly the same p (1.3e-34 against
+2.0e-34), and rule (2) above can never be met because the masking line IS the signal. Frequency alone cannot separate an
+instrument line from a clock-locked carrier at coincident harmonics. A keyed carrier, however, puts power at odd multiples
+of its true-clock harmonic (square wave: 1/3, 1/5, 1/7 of the fundamental); instrument lines do not form such families
+on a solar clock. The sealed analyst note found the injection that way (k = 42, 126, 294 all below threshold).
+ADDED RULE (in addition to rule (2), not replacing it): a true-clock test (clock c, harmonic k, one series or cell) that the
+line mask removed with p below the search's final threshold is a FAMILY CANDIDATE if, on the same series and clock, at
+least one odd multiple m k (m = 3, 5 or 7) inside the search's tested harmonic range and outside its notches has p < 1e-4,
+masked or not. A family candidate goes through that search's registered criteria (halves, sites / second instrument,
+geometry) exactly as an ordinary candidate. A pure sinusoidal carrier has no family; this rule cannot rescue one, and that
+limitation is stated with every result.
+MASKED FRACTION (reported for every search from now on, and computed for the past ones): the fraction of the true-clock
+tests that lie within the line-mask tolerance (2/span) of some wrong-clock harmonic, i.e. where a strong clock-locked
+signal would be seen by a wrong clock and could mask itself. Stated sensitivities apply outside that fraction.
+RE-AUDIT: the masked-below-threshold count of every search is collected from its output; where it is zero, no strong
+signal was masked and the null stands; where it is not, the masked tests are examined under the family criterion.
+Validation: the round-1 HMI disc injection must be flagged; B2 (unmasked) and B1 (null) must be unaffected.
+
+AMENDMENT 2 (sidelobe clause), 2026-10-02 16:42 EDT, written AFTER blind round 3 was unblinded and scored (~/blind/round3/ROUND3_SCORE.txt).
+WHY: in round 3 a strong injected carrier on the AIA disc (eqS k = 103, 4.2096 c/d, p 1.5e-110) leaked, through the yearly
+observing/orbital window, into a test on another clock 0.0111 c/d away (core k = 122, p 5.6e-8) that passed every
+registered criterion and was scored a false alarm. Window sidelobes of a real carrier sit at integer multiples of the
+window's own frequencies.
+ADDED RULE (applies to every search from now on, and to how past candidates are reported): within one data set (the same
+series, cell or band set), a candidate test at frequency f2 is reported as a SIDELOBE of a stronger candidate at f1 (and
+not as a separate candidate) if
+  (a) |f2 - f1| lies within two resolution elements (2 / span) of m / 365.25 c/d (m = 1..6), m c/d or m / 0.99727 c/d
+      (m = 1..3), or m / 27 c/d (m = 1..3: the fixed-window refit sidebands), and
+  (b) p(f2) >= 1e6 x p(f1) (the sidelobe is far weaker than its parent).
+A sidelobe is listed with its parent; the parent goes through the registered criteria alone.
+VALIDATION: round 3 B4: core k = 122 vs eqS k = 103: |df| = 0.01110 c/d vs 4/365.25 = 0.01095 (difference 1.5e-4 < 2/span =
+3.4e-4); p ratio 5.6e-8 / 1.5e-110 >> 1e6 -> sidelobe. No other candidate in rounds 1-3 is affected (each had one
+parent; round 1 B3's family tests are harmonics, not window sidelobes, and are handled by the family rule).
+
+AMENDMENT 3 (peak-frequency rule), 2026-10-03 12:38 EDT, written AFTER blind round 4 was unblinded and scored
+(~/blind/round4/ROUND4_SCORE.txt), and developed using that round's data; validated and calibrated as below before use.
+WHY: in round 4 a strong square wave on the AIA disc (carrS k = 465, 1.31 h, p 1.0e-26) and a sine on NoRP (carrS k = 239)
+were masked by wrong-clock lines whose p was as strong or stronger (each fold's p is relative to its own decoys), so the 1e3
+rule could not fire, and 3k lay above k_max, so the family rule could not act. A signal on the true clock peaks AT the true
+harmonic; a wrong-clock harmonic that masks it lies a measurable fraction of a resolution element away.
+ADDED RULE: a masked true-clock test with p below the final threshold that no other route reports is a PEAK CANDIDATE if,
+on a fine scan of the true clock's scale (+-1 resolution element 1/span, step 0.01, parabolic refinement), the power peak
+d_hat satisfies |d_hat| <= 3 sigma and |d_hat - d_L| >= 4 sigma for every masking line L (p < 1e-4 within 2/span; d_L its
+offset), with sigma = 0.276 / sqrt(r) resolution elements (Cramer-Rao bound for a sinusoid's frequency), r = n (p^(-1/n) - 1)
+from the test's p and decoy count n (incoherent sums: r = summed excess). Thresholds 3 sigma / 4 sigma were fixed from the
+bound before the calibration below and were not changed after it. A peak candidate then goes through that search's
+registered criteria (halves, sites / second instrument, geometry) like any other candidate. Code: ~/blind/peakrule.py,
+peakdiag_disc.py (built by mk_peakdiag.py), peakdiag_radio.py, eovsa_peakdiag.py.
+VALIDATION (every masked test of blind rounds 1-4; ~/blind/amend3_validation/): flagged: R4 B4 carrS 465 (d_hat -0.037,
+line 13 sigma away), R4 B1 carrS 239 at all four frequencies, and the already-reported R4 B2, R3 B2, R3 B4, R2 B2 masked
+tests; not flagged: R1 B3 carr 42/126/294 (lines 0.03 res away, below the precision; the family rule reports it), R3 B3
+eq 19 (lines 0.004 res away; remains a miss); correctly rejected: R1 carrS k = 39 (not injected; leakage from carr 42).
+FALSE-ALARM CALIBRATION (peaksim_aia16.txt, real AIA 1700 16-yr disc): 400 stationary (clock-free) sinusoids, each within
+2 res of a random true harmonic, eps log-uniform 3e-5..3e-4: 35 produced a masked test past the threshold; 2 of them became
+peak candidates (lines genuinely 0.12-0.14 res from a harmonic, weak, inside 3 sigma) = 0.5% of lines near a harmonic,
+about 0.06% of strong lines overall. For comparison 28 of the 400 already produced an ordinary counted test past the
+threshold under the original rules. Stated with every result.
+RE-AUDIT (real data): the only masked tests past a threshold in the real searches are EOVSA Part R carr 461, eq 338,
+eq 364 (eovsa_partR_real.txt): peaks at +0.586, -0.200, +0.362 res (6-20 sigma from the harmonic) -> not candidates; the
+EOVSA null stands. Test 2's family candidate is a daily sidelobe (Amendment 2) and the first Test 20 run is superseded.
+Every other search had zero masked tests past its threshold, which this rule cannot change.
+LIMITS: short records and weak signals, where a wrong-clock line lies closer than ~4 sigma of the true harmonic (R1 B3,
+R3 B3), stay unreportable by this rule.
+
+AMENDMENT 4 (peak-frequency rule in single cells, MULTI-YEAR records only), 2026-10-03 17:53 EDT, written after blind round 8 and after
+the cell implementation was built and checked on known injections (below).
+WHY: round 8 missed a masked sine in one HMI 2014 cell; no rule had a cell implementation. A cell implementation
+(~/blind/cell_peakdiag.py: the frozen cell pipeline fold_fine_family.py imported, its own prep and its own per-cell masking
+lines; the Amendment-3 decision function ~/blind/peakrule.py, unchanged) cannot help in ONE-YEAR records: there the nearest
+wrong-clock harmonic lies a median 0.016 res from any true harmonic (87% within 0.05; ~/blind/CELL_PEAK_RULE_FINDING.txt),
+always inside 4 sigma. It is therefore registered for cell searches of multi-year records only (HMI 2010-2025 cells,
+AIA 1700 A cells), with exactly the Amendment-3 criteria (|d_hat| <= 3 sigma, every masking line >= 4 sigma away).
+VALIDATION (known injections, 16-yr HMI cells, FOLD_KMAX=300 as registered; ~/blind/cellrule/val16.txt): 24 signals in
+random cells on sidereal clocks (incl. localS), coincidence-prone harmonics with 3k above 300, sine or square, 2-5 x 1e-2:
+all 24 passed the threshold; 21 recovered (17 by the peak rule, 4 not masked); misses: 2 with a masking line within 4 sigma,
+1 with the peak at 3.2 sigma. (A first run with the default k range up to 512, above the hourly data's limit, was invalid
+and is kept as *_WRONG_KMAX512.txt; it is not used.)
+FALSE-ALARM CALIBRATION (~/blind/cellrule/fp16.txt): 200 clock-free sinusoids within 2 res of a random true harmonic in random
+real cells: 69 masked tests past the threshold, 3 became peak candidates (lines 0.02-0.12 res from a harmonic) = 1.5% of
+lines near a harmonic; for comparison 13 of the 200 already passed as counted tests under the original rules.
+RE-AUDIT: the registered 16-yr HMI cell run and the AIA cell runs had zero masked tests past their thresholds; nothing changes.

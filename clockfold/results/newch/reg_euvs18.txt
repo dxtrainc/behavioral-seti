@@ -1,0 +1,37 @@
+ser_euvs18.npz: 2126880 samples, 4634.0-6116.0 d since 2010; series 15 (goes); clocks rotation (true synodic + sidereal) + p-mode; dry=False
+  harmonics: carr k=8-3927 (M=131072), eq k=8-3776 (M=131072), core k=9-4184 (M=131072), carrS k=8-3654 (M=131072), eqS k=7-3523 (M=131072), coreS k=8-3875 (M=131072); p-mode clock: no data inside GOLF's span (dropped); sampling 60 s
+  [0] log irr_256 n: n {'short': 2064261, 'long': 2064261}  634 s
+  [1] log irr_284 n: n {'short': 2064261, 'long': 2064261}  648 s
+  [2] log irr_304 n: n {'short': 2064261, 'long': 2064261}  590 s
+  [3] log irr_1175 n: n {'short': 2064261, 'long': 2064261}  653 s
+  [4] log irr_1216 n: n {'short': 2064261, 'long': 2064261}  641 s
+  [5] log irr_1335 n: n {'short': 2064261, 'long': 2064261}  461 s
+  [6] log irr_1405 n: n {'short': 2064261, 'long': 2064261}  522 s
+  [7] log MgII_EXIS n: n {'short': 2064261, 'long': 2064261}  648 s
+  [8] log irr_256/Ly-a n: n {'short': 2064261, 'long': 2064261}  648 s
+  [9] log irr_284/Ly-a n: n {'short': 2064261, 'long': 2064261}  482 s
+  [10] log irr_304/Ly-a n: n {'short': 2064261, 'long': 2064261}  643 s
+  [11] log irr_1175/Ly-a n: n {'short': 2064261, 'long': 2064261}  633 s
+  [12] log irr_1335/Ly-a n: n {'short': 2064261, 'long': 2064261}  467 s
+  [13] log irr_1405/Ly-a n: n {'short': 2064261, 'long': 2064261}  647 s
+  [14] log MgII_EXIS/Ly-a n: n {'short': 2064261, 'long': 2064261}  645 s
+tests counted 231100 (rotation/constant + p-mode); Bonferroni p < 4.33e-08; null check p<0.01 0.99%  p<1e-3 0.100%
+leave-one-out: 0/40 wrong clocks fire; lowest 8.4e-07, 8.8e-07, 1.2e-06
+  1.58e-05  log irr_1216 n  eq     k=  219  period    172.44 min  
+  1.70e-05  log irr_284/Ly-a n  eqS    k=   21  period   1677.82 min  
+  2.51e-05  log irr_304 n  eq     k=  219  period    172.44 min  
+  3.34e-05  log MgII_EXIS/Ly-a n  eq     k=  219  period    172.44 min  
+  3.96e-05  log MgII_EXIS/Ly-a n  eq     k= 2625  period     14.39 min  
+  4.62e-05  log irr_1335/Ly-a n  carrS  k= 1405  period     26.01 min  
+  5.47e-05  log irr_256 n  carrS  k=  962  period     37.99 min  
+  5.55e-05  log irr_1335 n  carrS  k= 1405  period     26.01 min  
+  6.31e-05  log irr_256 n  eq     k=  646  period     58.46 min  
+  7.67e-05  log irr_256/Ly-a n  eq     k=  646  period     58.46 min  
+MASKED (Test 26): 0 true tests below the threshold removed by line masks; masked candidates: 0
+Holm step-down (alpha 0.01): 0 tests pass; Bonferroni: 0
+final threshold 4.33e-08; tests passing 0; candidates surviving halves: 0
+INJECTIONS (5 random phases each; recovered = p < final threshold; smallest eps with 5/5 per series):
+  carr k=128: per series 3e-04 3e-04 3e-04 3e-04 1e-04 3e-04 3e-04 3e-05 1e-04 3e-04 3e-04 3e-04 3e-04 3e-04 1e-04; median 3e-04, best 3e-05
+  eq k=123: per series 1e-04 3e-04 3e-04 3e-04 1e-04 3e-04 3e-04 3e-05 1e-04 3e-04 3e-04 3e-04 3e-04 3e-04 1e-04; median 3e-04, best 3e-05
+  eqS k=115: per series 1e-04 3e-04 3e-04 3e-04 1e-04 3e-04 3e-04 3e-05 1e-04 3e-04 1e-04 3e-04 3e-04 3e-04 1e-04; median 3e-04, best 3e-05
+DONE runs/reg_euvs18.txt

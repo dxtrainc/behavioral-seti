@@ -1,0 +1,23 @@
+113467 frames, 5724 d; cells valid 360 of 432; 4 clocks x 269 harmonics x 41 rates; 134 s
+tests: 387360 total, 387068 counted after masking (0.1% masked); Bonferroni p < 2.58e-08
+null check: p<0.01 0.999% (1%), p<1e-3 0.1010% (0.1%)
+strongest counted tests (central disc, mu > 0.6); geometry = the cell's viewing-angle series folded at the same clock and harmonic:
+  cell lat -15.00 lon 215.00  core  k=159  period   4.39 h  p 7.00e-07  geometry p 1.4e-02  
+  cell lat +45.00 lon 335.00  local k= 97  period   7.37 h  p 7.03e-06  geometry p 8.8e-01  
+  cell lat +25.00 lon 205.00  core  k=268  period   2.60 h  p 1.47e-05  geometry p 9.3e-01  
+  cell lat -45.00 lon 175.00  core  k=230  period   3.03 h  p 1.67e-05  geometry p 2.0e-01  
+  cell lat +35.00 lon 225.00  eq    k=146  period   4.31 h  p 2.15e-05  geometry p 5.2e-01  
+  cell lat -25.00 lon 155.00  local k=243  period   2.68 h  p 2.18e-05  geometry p 4.9e-01  
+  cell lat -35.00 lon 215.00  core  k=134  period   5.20 h  p 2.71e-05  geometry p 6.4e-01  
+  cell lat  +5.00 lon  85.00  core  k= 88  period   7.92 h  p 2.77e-05  geometry p 9.3e-01  
+  cell lat  +5.00 lon 115.00  local k=172  period   3.66 h  p 2.97e-05  geometry p 6.6e-11   (geometry-locked!)
+  cell lat +35.00 lon 355.00  local k= 66  period  10.27 h  p 3.05e-05  geometry p 5.6e-01  
+leave-one-out calibration: 1/40 wrong clocks fire at the true threshold (target <= 1%)
+wrong-clock minima (sorted, first 5): 1.0e-08, 8.0e-08, 8.4e-08, 1.4e-07, 2.6e-07; EMPIRICAL threshold 2.58e-08 (Bonferroni 2.58e-08)
+tests below the empirical threshold (band = cells in the same latitude row with the same clock and k at p < 1e-6):
+injection, Carrington k=128 (period 5.11 h), into 12 random cells:
+  eps 1e-03 (fraction of the cell's brightness): recovered in 0/12
+  eps 3e-03 (fraction of the cell's brightness): recovered in 1/12
+  eps 1e-02 (fraction of the cell's brightness): recovered in 12/12
+  eps 3e-02 (fraction of the cell's brightness): recovered in 12/12
+total 138 s

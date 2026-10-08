@@ -1,0 +1,22 @@
+PRE-REGISTRATION: blind injection test, round 6 (written 2026-10-03 14:46 EDT, before the PI generates the round-6 data)
+Purpose: test, blind, the RESCUE side of MASKED_CANDIDATE_PREREG Amendment 3 (peak-frequency rule, sha256 2bf312bd...),
+which round 5 did not exercise (all its injections were reported by the 1e3 or family rule). Every injection is placed
+where round 4's miss occurred: a sidereal clock, a coincidence-prone harmonic, 3k above the tested range.
+GENERATOR: ~/blind/make_blind6.py (sha256 in BLIND_TEST6_PREREG.sha256), run by the PI in their own terminal (OS entropy;
+ AES-256/PBKDF2 seal; commitment hash). Datasets: B1 NoRP (all four frequencies); B2 HARPS-N (one of four series); B3 HMI
+ |B| 2014 DISC (no cells: Amendment 3 has no cell implementation); B4 AIA 1700 A disc 2010-2025. Each independently:
+ P(injection) = 0.8; clock in {carrS, eqS, coreS}; harmonic outside the notches, coincidence-prone (a wrong-clock harmonic
+ within 0.25 / span) and with 3k above the pipeline's k range, drawn with weight 1/k; square or sine with probability 0.5
+ each; amplitude log-uniform 2-5 x the sensitivity at the injected period (measured curves).
+ANALYST: ~/blind/blind_round6.sh = round 5's script (frozen pipelines + amend3_auto.py, checksums unchanged) on the blinded
+ files only. Decision rule exactly as round 5 (counted / 1e3 / family / peak candidate, with halves etc.; sidelobes by
+ Amendment 2). The B3 cell search still runs: a cell candidate would be a false alarm.
+SCORING: hit = CANDIDATE at the injected frequency (+-2 resolution elements); miss = NULL for an injected data set; false
+ alarm = a CANDIDATE where nothing was injected or at another frequency (a reported sidelobe is not a candidate).
+ NO waveform exemption this round (the peak rule needs no harmonics).
+ One OBJECTIVE exemption, the rule's stated limit: a miss is exempt if, in the blinded pipeline's own output, the injected
+ test is masked and some masking line lies within 4 sigma of the injected harmonic, sigma = 0.276/sqrt(r), r from the
+ injected test's p and n = 112 as in Amendment 3 (computed by amend3_auto.py's diagnostic on the truth's clock and k, after
+ unblinding, and reported in full). Everything else that is missed is a miss.
+ PASS if no false alarm and every non-exempt injection is a hit; also reported: how many injections the peak rule (not the
+ 1e3 or family rule) was needed for. If none, the round says nothing new about the rescue side, and that is stated.

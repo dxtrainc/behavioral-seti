@@ -1,0 +1,11 @@
+disc, 16 yr: 667778 frames; 1515 tests counted; Bonferroni p < 6.60e-06; null p<0.01 0.00%
+  core  k= 18  period   38.74 h  p 1.48e-02  
+  core  k= 14  period   49.81 h  p 1.97e-02  
+  eq    k= 24  period   26.22 h  p 3.44e-02  
+  carr  k= 25  period   26.18 h  p 5.90e-02  
+  eq    k= 17  period   37.02 h  p 7.03e-02  
+  eq    k=  9  period   69.93 h  p 7.54e-02  
+leave-one-out calibration: 0/40 wrong clocks fire
+  injection eps 1e-05 of disc brightness at carr k=128 (5.1 h): recovered 0/10
+  injection eps 3e-05 of disc brightness at carr k=128 (5.1 h): recovered 0/10
+  injection eps 1e-04 of disc brightness at carr k=128 (5.1 h): recovered 10/10

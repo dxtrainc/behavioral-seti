@@ -1,0 +1,21 @@
+POST-HOC p-mode-band noise vs solar elevation; 156045 minutes, 305 observing days
+Spearman(daily median solar elevation, log noise variance) = -0.59 (p 2.4e-30), 304 days
+month    days  median elev (deg)  median noise var (rel. to year median)
+  2019-02     6    35.7               0.70
+  2019-03    31    36.5               0.64
+  2019-04    30    44.7               1.33
+  2019-05    31    47.8               0.77
+  2019-06    29    48.6               0.51
+  2019-07    31    48.4               0.43
+  2019-08    31    46.3               0.92
+  2019-09    30    36.7               1.09
+  2019-10    31    34.5               1.85
+  2019-11    28    28.6               1.80
+  2019-12    26    25.5               2.29
+  elevation  0-25 deg:   7 days, median noise var 0.76
+  elevation 25-35 deg:  84 days, median noise var 1.85
+  elevation 35-45 deg:  86 days, median noise var 0.99
+  elevation 45-55 deg: 118 days, median noise var 0.77
+  elevation 55-90 deg:   9 days, median noise var 1.08
+amplitude SNR, relative to Q2 with equal weights: full year equal weights 1.44x; full year inverse-variance-per-day 1.84x
+(a Gaussian-noise estimate; the fold's Gamma/decoy statistic is not modelled, and a heavy-tailed day can matter more than its variance)

@@ -1,0 +1,3 @@
+SENSITIVITY CURVE, HMI |B| 10-deg cells 2010-2025 (fold_fine_sweep.py on combhmiM_cells10, FOLD_KMAX=300, 12 random cells per point; threshold 3.89e-11 reproduced) - 2026-10-03 17:59 EDT
+hmi_cells16                [native units]  2.21 h: 1e-02 | 3.06 h: 1e-02 | 4.14 h: 1e-02 | 5.69 h: 1e-02 | 7.61 h: 1e-02 | 10.73 h: 1e-02 | 14.88 h: 3e-02 | 20.46 h: 3e-02
+4ccde19202ee3758108a727639a988699c4de73e36d2a1f25d50e351be39a75a  hmi_cells16.txt

@@ -1,0 +1,11 @@
+orbital-fit windows: t27
+orbital fit: 205 rotations, residual rms 1.16e-01 vs raw-detrended
+disc, 16 yr, orbital signal removed: 113467 frames; 783 tests counted; Bonferroni p < 1.28e-05; null p<0.01 1.02%
+  core  k=169  period    4.13 h  p 3.56e-04  
+  core  k=240  period    2.91 h  p 4.56e-04  
+  core  k=226  period    3.09 h  p 7.38e-04  
+  eq    k=190  period    3.31 h  p 1.63e-03  
+  eq    k= 71  period    8.86 h  p 2.55e-03  
+  core  k=158  period    4.41 h  p 7.49e-03  
+leave-one-out calibration: 1/40 wrong clocks fire
+  injection eps 3e-04 of disc brightness at carr k=128 (5.1 h): recovered 10/10

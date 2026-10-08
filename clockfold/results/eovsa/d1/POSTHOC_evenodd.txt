@@ -1,0 +1,61 @@
+POST-HOC even/odd check; 164 series, span 311.3 d, resolution 0.0032 c/d
+(1) leading test of each clock draw (si 0 = true; 1-40 = wrong clocks), full / even / odd:
+  TRUE  lead  2.98 carr  k=456 f 16.718 c/d: full 6.8e-05  even 6.8e-02  odd 2.4e-04  min-half/full 3.5
+  w01   lead  9.49 carr  k=463 f 16.554 c/d: full 1.5e-05  even 7.2e-04  odd 2.1e-02  min-half/full 47
+  w02   lead 15.50 core  k=370 f 12.516 c/d: full 2.1e-05  even 6.0e-07  odd 6.2e-04  min-half/full 0.028
+  w03   lead 15.50 eq    k=296 f 11.519 c/d: full 4.0e-05  even 6.1e-05  odd 8.3e-05  min-half/full 1.5
+  w04   lead  2.98 carrS k=450 f 17.379 c/d: full 7.1e-05  even 5.4e-01  odd 1.5e-01  min-half/full 2.1e+03
+  w05   lead   all coreS k=489 f 18.504 c/d: full 1.4e-04  even 1.9e-94  odd 1.1e-94  min-half/full 7.7e-91
+  w06   lead  5.51 carrS k= 90 f 3.620 c/d: full 4.6e-05  even 6.3e-01  odd 7.8e-01  min-half/full 1.4e+04
+  w07   lead  2.98 eq    k=431 f 16.720 c/d: full 1.1e-06  even 4.3e-03  odd 1.7e-04  min-half/full 1.6e+02
+  w08   lead  9.49 carr  k=320 f 11.462 c/d: full 8.6e-05  even 7.7e-08  odd 8.9e-03  min-half/full 0.0009
+  w09   lead 15.50 core  k=227 f 7.627 c/d: full 2.5e-04  even 2.9e-01  odd 9.2e-01  min-half/full 1.2e+03
+  w10   lead   all coreS k=343 f 12.536 c/d: full 5.8e-06  even 6.2e-05  odd 2.5e-05  min-half/full 4.3
+  w11   lead 15.50 core  k=371 f 12.517 c/d: full 1.0e-04  even 2.4e-07  odd 2.1e-05  min-half/full 0.0023
+  w12   lead  9.49 coreS k=465 f 17.583 c/d: full 1.5e-04  even 4.3e-01  odd 3.1e-01  min-half/full 2e+03
+  w13   lead 15.50 core  k=358 f 12.515 c/d: full 6.2e-06  even 9.6e-05  odd 1.7e-03  min-half/full 16
+  w14   lead   all carrS k=352 f 13.537 c/d: full 4.1e-05  even 1.7e-05  odd 1.9e-06  min-half/full 0.046
+  w15   lead  5.51 coreS k=119 f 4.506 c/d: full 1.8e-06  even 1.2e-43  odd 1.0e-40  min-half/full 6.5e-38
+  w16   lead  5.51 core  k=458 f 15.502 c/d: full 1.5e-04  even 3.3e-11  odd 3.1e-02  min-half/full 2.2e-07
+  w17   lead 15.50 core  k=356 f 12.518 c/d: full 2.2e-04  even 8.0e-06  odd 1.5e-08  min-half/full 6.6e-05
+  w18   lead  5.51 core  k=214 f 7.490 c/d: full 5.5e-05  even 1.2e-10  odd 1.1e-16  min-half/full 2e-12
+  w19   lead 15.50 eq    k=295 f 11.519 c/d: full 2.6e-05  even 1.1e-04  odd 7.7e-05  min-half/full 3
+  w20   lead 15.50 eq    k=297 f 11.520 c/d: full 1.1e-04  even 1.2e-03  odd 2.3e-04  min-half/full 2
+  w21   lead  5.51 coreS k=146 f 5.507 c/d: full 1.5e-04  even 2.1e-25  odd 1.5e-33  min-half/full 1e-29
+  w22   lead 15.50 core  k=370 f 12.517 c/d: full 8.3e-06  even 1.5e-06  odd 1.2e-03  min-half/full 0.18
+  w23   lead 15.50 coreS k=238 f 8.679 c/d: full 1.7e-05  even 9.4e-02  odd 6.4e-01  min-half/full 5.6e+03
+  w24   lead  2.98 eq    k=430 f 16.719 c/d: full 4.4e-06  even 1.3e-02  odd 1.2e-03  min-half/full 2.9e+02
+  w25   lead   all carr  k=432 f 15.457 c/d: full 6.0e-05  even 7.3e-13  odd 1.1e-08  min-half/full 1.2e-08
+  w26   lead 15.50 carr  k=414 f 15.512 c/d: full 1.3e-04  even 7.8e-05  odd 2.5e-03  min-half/full 0.6
+  w27   lead  9.49 carr  k=307 f 11.463 c/d: full 1.9e-04  even 1.4e-07  odd 1.2e-02  min-half/full 0.00077
+  w28   lead 15.50 carr  k=319 f 11.518 c/d: full 1.0e-05  even 9.8e-05  odd 1.2e-04  min-half/full 9.6
+  w29   lead 15.50 carrS k=462 f 18.505 c/d: full 3.1e-05  even 2.8e-11  odd 9.0e-08  min-half/full 9e-07
+  w30   lead 15.50 core  k=373 f 12.516 c/d: full 8.7e-05  even 1.8e-06  odd 1.2e-03  min-half/full 0.021
+  w31   lead  5.51 carr  k=381 f 13.695 c/d: full 2.3e-04  even 4.6e-01  odd 2.5e-02  min-half/full 1.1e+02
+  w32   lead   all coreS k=145 f 5.505 c/d: full 2.7e-04  even 4.0e-125  odd 5.3e-111  min-half/full 1.5e-121
+  w33   lead  2.98 carr  k=375 f 13.535 c/d: full 4.9e-05  even 4.4e-05  odd 2.0e-02  min-half/full 0.9
+  w34   lead 15.50 eqS   k= 84 f 3.486 c/d: full 5.5e-06  even 1.5e-04  odd 2.8e-05  min-half/full 5
+  w35   lead  2.98 eq    k=449 f 16.719 c/d: full 3.2e-06  even 3.1e-02  odd 9.5e-03  min-half/full 3e+03
+  w36   lead  2.98 carr  k=196 f 7.336 c/d: full 1.6e-04  even 2.7e-01  odd 6.0e-01  min-half/full 1.6e+03
+  w37   lead 15.50 eq    k=451 f 17.508 c/d: full 2.0e-05  even 4.7e-05  odd 3.0e-02  min-half/full 2.4
+  w38   lead 15.50 core  k=359 f 12.579 c/d: full 6.9e-05  even 3.0e-02  odd 2.2e-02  min-half/full 3.2e+02
+  w39   lead 15.50 core  k=358 f 12.516 c/d: full 4.5e-05  even 9.7e-06  odd 5.1e-04  min-half/full 0.21
+  w40   lead 15.50 carr  k=309 f 11.518 c/d: full 7.3e-05  even 5.4e-04  odd 1.7e-04  min-half/full 2.3
+  wrong clocks: min-half p <= true's 2.4e-04: 29/40;  min-half/full <= true's 3.5: 24/40;  median min-half/full 1.8
+(2) true lead 2.98 carr k=456 by quarter (full / even / odd):
+  Q1 Feb23-Mar31  1.0e+00 / 1.0e+00 / 1.0e+00
+  Q2              1.4e-02 / 7.5e-02 / 2.4e-01
+  Q3              5.9e-01 / 7.4e-01 / 4.5e-01
+  Q4              8.7e-01 / 9.7e-01 / 8.5e-01
+(3) even days only, whole true-clock scan:
+  9765 even-day tests; Bonferroni 0.01/N = 1.0e-06; fraction p<0.01 7.62%
+      all eq    k=144 f 5.4910 c/d (4.371 h)  p 6.0e-131  |f - nearest half-integer| = 2.8 res
+      all coreS k=175 f 6.5016 c/d (3.691 h)  p 1.2e-130  |f - nearest half-integer| = 0.5 res
+      all carrS k=165 f 6.5012 c/d (3.692 h)  p 1.5e-123  |f - nearest half-integer| = 0.4 res
+      all carr  k=177 f 6.4894 c/d (3.698 h)  p 2.3e-116  |f - nearest half-integer| = 3.3 res
+      all coreS k=202 f 7.5047 c/d (3.198 h)  p 7.3e-110  |f - nearest half-integer| = 1.5 res
+      all carrS k= 89 f 3.5067 c/d (6.844 h)  p 7.4e-109  |f - nearest half-integer| = 2.1 res
+      all eqS   k=257 f 10.5034 c/d (2.285 h)  p 3.8e-107  |f - nearest half-integer| = 1.1 res
+      all coreS k=148 f 5.4985 c/d (4.365 h)  p 8.4e-99  |f - nearest half-integer| = 0.5 res
+  core k=451: f 15.5208 c/d; distance to 15.5 c/d 6.5 resolution elements
+DONE

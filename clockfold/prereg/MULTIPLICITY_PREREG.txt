@@ -1,0 +1,26 @@
+PRE-REGISTRATION: multiple-comparison procedures for the whole program (written 2026-09-30 21:23 EDT)
+Applies to every search whose registered result has not been seen at the time of writing: Test 21 (GOES XRS, registered
+run in progress, no statistic printed), Test 20 (Wind/WAVES, dry run in progress), Test 22 (limb darkening, data being
+re-reduced), Test 24 on Tests 20/21 data, and every search registered later. Completed searches are NOT re-decided:
+their nulls are unchanged under every rule below (the first step of each rule is the Bonferroni test of the smallest p).
+1. DETECTION (is any clock-locked signal present?): HOLM step-down at family-wise alpha = 0.01 over the search's counted
+   tests. Sort p ascending; test i (1-based) passes if p_(j) <= alpha / (N - j + 1) for every j <= i. Where the registered
+   leave-one-out rule has set an empirical threshold, each Holm threshold is capped by it (the stricter applies). Holm's
+   first step is the registered Bonferroni test, so the existence of a first detection is decided exactly as before;
+   Holm can only add second and later detections. Every passing test still needs the registered confirmation criteria
+   (halves, second instrument, masked-candidate rule, gate controls) before it is called a candidate.
+2. DECODING (after a carrier is CONFIRMED by 1 and the confirmation criteria): which harmonics/bits of that confirmed
+   clock carry structure is decided by BENJAMINI-HOCHBERG at false-discovery rate q = 0.01 over the harmonics of that
+   clock and data set (sort p ascending; reject the largest i with p_(i) <= q i / N, and all below it); and by
+   BENJAMINI-YEKUTIELI (q / sum_{i<=N} 1/i) wherever positive dependence between the tests is not established. BH is
+   never used to decide whether a signal exists.
+3. PERMUTATION MAX-T (optional, per search, declared in that search's registration before its run): a search that runs
+   at least 1000 wrong-rate clocks (x(1 +- 1.5-2.5%), as the 40) may take as its family-wise threshold the 1st percentile
+   of the wrong clocks' minimum counted p (Westfall-Young), in place of Bonferroni; it accounts for correlated tests and
+   may be looser than Bonferroni. Searches with 40 wrong clocks keep the registered rules (the wrong clocks can only
+   tighten the threshold).
+4. GROUP COMPARISONS for a candidate (consistency of amplitude across halves, sites, bands, instruments): Cochran's Q
+   (chi-square heterogeneity of the per-group estimates with their errors); a candidate must not be inconsistent at
+   p < 0.01 where the hypothesis predicts a common amplitude. ANOVA-style post-hoc tests (Tukey HSD, Dunnett) are not used:
+   the searches compare one true clock with many wrong-clock controls, which the rank/empirical rules already do.
+Reporting: every search reports the Bonferroni and Holm counts (identical when none passes).

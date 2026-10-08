@@ -1,0 +1,46 @@
+421 solar scans; series used per band: [67, 54, 39, 28]
+threshold (Bonferroni over 25 tests, k=2..6): p < 4.0e-04
+   2.98 GHz  k=5  S   2250.9 / 134 dof  p 0.00e+00  PASSES
+   2.98 GHz  k=6  S   3151.8 / 134 dof  p 0.00e+00  PASSES
+   5.51 GHz  k=5  S   2035.4 / 108 dof  p 0.00e+00  PASSES
+   5.51 GHz  k=6  S   2243.0 / 108 dof  p 0.00e+00  PASSES
+    all GHz  k=3  S   3083.3 / 376 dof  p 0.00e+00  PASSES
+    all GHz  k=4  S   2823.6 / 376 dof  p 0.00e+00  PASSES
+    all GHz  k=5  S   5883.9 / 376 dof  p 0.00e+00  PASSES
+    all GHz  k=6  S   8176.1 / 376 dof  p 0.00e+00  PASSES
+   9.49 GHz  k=6  S   1482.6 / 78 dof  p 2.61e-258  PASSES
+  15.50 GHz  k=6  S   1298.6 / 56 dof  p 8.66e-235  PASSES
+    all GHz  k=2  S   1776.5 / 376 dof  p 3.67e-180  PASSES
+   2.98 GHz  k=4  S   1115.3 / 134 dof  p 2.44e-154  PASSES
+   9.49 GHz  k=5  S    964.6 / 78 dof  p 6.59e-153  PASSES
+   2.98 GHz  k=3  S   1052.7 / 134 dof  p 2.18e-142  PASSES
+   5.51 GHz  k=3  S    940.4 / 108 dof  p 7.02e-133  PASSES
+  15.50 GHz  k=5  S    633.0 / 56 dof  p 1.16e-98  PASSES
+  15.50 GHz  k=3  S    588.5 / 56 dof  p 7.45e-90  PASSES
+  15.50 GHz  k=4  S    555.3 / 56 dof  p 2.57e-83  PASSES
+   5.51 GHz  k=4  S    628.2 / 108 dof  p 2.36e-74  PASSES
+   9.49 GHz  k=4  S    524.8 / 78 dof  p 2.08e-67  PASSES
+   9.49 GHz  k=3  S    501.7 / 78 dof  p 3.82e-63  PASSES
+   9.49 GHz  k=2  S    499.4 / 78 dof  p 1.03e-62  PASSES
+  15.50 GHz  k=2  S    413.0 / 56 dof  p 6.94e-56  PASSES
+   5.51 GHz  k=2  S    468.0 / 108 dof  p 2.64e-46  PASSES
+   2.98 GHz  k=2  S    396.1 / 134 dof  p 1.05e-27  PASSES
+  k=1 (not counted)  2.98 GHz: p 9.98e-01
+  k=1 (not counted)  5.51 GHz: p 9.98e-01
+  k=1 (not counted)  9.49 GHz: p 2.57e-01
+  k=1 (not counted) 15.50 GHz: p 7.26e-03
+  k=1 (not counted)   all GHz: p 9.43e-01
+slides (200): fraction of slide p < 0.01: 78.30% (expect 1%); slides with any test < threshold: 157/200; 99th percentile of per-slide minimum p: nan
+  analytic null NOT reproduced: EMPIRICAL threshold 4.0e-04 (pre-registered rule)
+  leading test 2.98 GHz k=5, Apr 15-18: p 0.00e+00
+  leading test 2.98 GHz k=5, Apr 19-21: p 3.40e-299
+  leading k=5: median |z| per band (ps): 3.0 GHz 0.924, 5.5 GHz 0.680, 9.5 GHz 0.288, 15.5 GHz 0.170
+  injection k=4 square-wave delay 0.03 ps (random sign per baseline): recovered 2.98:5/5, 5.51:5/5, 9.49:5/5, 15.50:5/5, all:5/5
+  injection k=4 square-wave delay 0.10 ps (random sign per baseline): recovered 2.98:5/5, 5.51:5/5, 9.49:5/5, 15.50:5/5, all:5/5
+  injection k=4 square-wave delay 0.30 ps (random sign per baseline): recovered 2.98:5/5, 5.51:5/5, 9.49:5/5, 15.50:5/5, all:5/5
+  injection k=4 square-wave delay 1.00 ps (random sign per baseline): recovered 2.98:5/5, 5.51:5/5, 9.49:5/5, 15.50:5/5, all:5/5
+  injection k=2 square-wave delay 0.03 ps (random sign per baseline): recovered 2.98:5/5, 5.51:5/5, 9.49:5/5, 15.50:5/5, all:5/5
+  injection k=2 square-wave delay 0.10 ps (random sign per baseline): recovered 2.98:5/5, 5.51:5/5, 9.49:5/5, 15.50:5/5, all:5/5
+  injection k=2 square-wave delay 0.30 ps (random sign per baseline): recovered 2.98:5/5, 5.51:5/5, 9.49:5/5, 15.50:5/5, all:5/5
+  injection k=2 square-wave delay 1.00 ps (random sign per baseline): recovered 2.98:5/5, 5.51:5/5, 9.49:5/5, 15.50:5/5, all:5/5
+DONE

@@ -1,0 +1,18 @@
+Test 11: 1581 real keys (14 families) + 2000 random keys; counted tests 6323792; Bonferroni p < 1.58e-09; null check p<0.01 0.059%  p<1e-3 0.0009%
+random keys with a counted test below Bonferroni: 0.00% (target <= 2.5%)
+leave-one-out over 40 wrong clocks (real keys): 0/40 fire; lowest 1.3e-08, 5.7e-08, 1.1e-07
+leading counted tests (real keys):
+  6.11e-05  pmode polY   k=   2  F6 Legendre p=83 w=0.125 shift=72  
+  1.14e-04  core polX    k= 462  F6 Legendre p=61 w=0.125 shift=12  
+  1.62e-04  pmode polY   k=   2  F5 m=4 mod 5  
+  2.11e-04  pmode polY   k=  21  F5 m=2 mod 6  
+  2.18e-04  pmode polY   k=   5  F6 Legendre p=19 w=0.25 shift=6  
+  2.63e-04  eq polX      k=  83  F6 Legendre p=37 w=0.125 shift=23  
+  2.93e-04  carr polY    k= 141  F6 Legendre p=47 w=0.125 shift=35  
+  3.01e-04  coreS polY   k=  86  F6 Legendre p=67 w=0.125 shift=7  
+  3.02e-04  coreS polX   k= 141  F6 Legendre p=11 w=0.5 shift=3  
+  3.09e-04  pmode polY   k=  20  F6 Legendre p=37 w=0.125 shift=29  
+  3.60e-04  carrS polY   k= 199  F6 Legendre p=17 w=0.25 shift=8  
+  3.97e-04  core polY    k= 433  F6 Legendre p=13 w=0.5 shift=1  
+MASKED (Test 26): 0 true tests below the threshold removed by line masks; masked candidates: 0
+final threshold 1.58e-09; tests passing: 0

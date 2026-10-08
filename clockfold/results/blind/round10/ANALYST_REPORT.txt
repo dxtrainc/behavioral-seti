@@ -1,0 +1,28 @@
+BLIND ROUND 10 - ANALYST REPORT (BLIND_TEST10_PREREG.txt), sealed 2026-10-04 13:16 EDT BEFORE unblinding.
+Commitment: 51c315c4dfb23e221e08783a0d29e8cac89f3fc4f9d94f7dda8a2ae75f461eae (2026-10-04T12:13:03).
+Analysis: ~/blind/blind_round10.sh (frozen pipelines + amend34_auto.py; checksums OK) on the blinded files only; checks on
+the blinded files only (analysis/B1_checks.txt, B2_checks.txt, B3_cell_checks.txt, B4_checks.txt).
+
+REGISTERED DECISIONS
+B1 NoRP:      CANDIDATE eqS k=83 (7.0751 h). Masked at all four frequencies (p 4e-82 .. 3e-96; final threshold 1.3e-50,
+              empirical: 33/40 wrong clocks fire on it) and reported by the FAMILY rule (3k = 249: p 3e-122 .. 3e-109) and the
+              1e3 rule. Halves pass everywhere (1e-62 .. 1e-96). Waveform SQUARE (3rd harmonic 0.45 of the fundamental at
+              2-9.4 GHz). Amplitude: square 2.56e-3 of the flux (median of 2, 3.75, 9.4 GHz; 1 GHz reads 1.37e-3). Phase -0.15.
+B2 HARPS-N:   CANDIDATE series 1 (CCF contrast), carr k=170 (3.8506 h, 6.2327 c/d), p 2.0e-52 (final threshold 4.3e-10,
+              empirical: 3/40), masked and reported by the 1e3 rule and the FAMILY rule (3k = 510 p 1.3e-41; 7k = 1190 and
+              11k = 1870 are counted tests past the threshold - its harmonics, reported with it). Halves 1.8e-44 / 2.2e-45.
+              Waveform SQUARE (3rd harmonic 0.45 of the fundamental). Amplitude: square 9.0e-4 (% of continuum). Phase -0.34.
+B3 HMI 2010-2025: CANDIDATE CELL row 9 col 15 (lat +35, lon 155), eqS k=163 (3.603 h), p 1.0e-98 (final threshold 2.07e-11,
+              empirical: 6/40), masked (line 5.4e-95) and reported by the 1e3 rule; Amendment 4 not needed. Halves 1.9e-83 /
+              1.9e-73. Waveform not determinable (3k = 489 outside the range). Amplitude |z| 2.68e-2 of the cell (sine 2.68e-2
+              or square 2.10e-2). Phase -0.34. Disc: NULL (no test past 2.4e-6, no masked test).
+B4 AIA disc:  NULL (registered). One masked test past the threshold (8.8e-12, empirical: 2/40): eq k=35 (17.983 h), p 1.1e-44,
+              masking line 3.2e-45 (stronger; 1e3 rule cannot fire), no odd harmonics (5k 0.42, 7k 0.33; family rule cannot
+              act), and Amendment 3 rejects it on the registered criteria: peak +0.0005 res (sigma 0.0215) but the nearest
+              masking line is 0.0601 res away, < 4 sigma (0.086) - the rule's stated limit.
+Routes: B1 family + 1e3; B2 1e3 + family; B3 1e3. No sidelobe reported.
+
+SEALED NOTE (not a registered decision; scored as nothing)
+- B4: the analyst believes eq k=35 (17.98 h) is an injection (halves 5.1e-52 / 2.1e-22; |z| 2.69e-4: sine 2.7e-4 or square
+  2.1e-4; no odd harmonics -> probably a sine). If so, it falls under the registered objective exemption (masking line within
+  4 sigma of the harmonic in the blinded pipeline output).

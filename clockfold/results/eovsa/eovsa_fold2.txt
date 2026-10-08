@@ -1,0 +1,47 @@
+421 solar scans; series per band [67, 54, 39, 28]; 3442512 delay samples
+  1000 slides used (1000 tried), 4641 s
+  2000 slides used (2000 tried), 8992 s
+  3000 slides used (3000 tried), 13346 s
+  4000 slides used (4000 tried), 17697 s
+  5000 slides used (5000 tried), 22096 s
+threshold p < 4.0e-04; minimum attainable p 2.0e-04
+   5.51 GHz  k=3  S/E[S_slides]  1.565  rank p 4.6e-02  
+  15.50 GHz  k=3  S/E[S_slides]  1.465  rank p 6.8e-02  
+   5.51 GHz  k=5  S/E[S_slides]  1.414  rank p 7.0e-02  
+    all GHz  k=3  S/E[S_slides]  1.368  rank p 7.2e-02  
+   9.49 GHz  k=2  S/E[S_slides]  1.432  rank p 7.2e-02  
+   2.98 GHz  k=3  S/E[S_slides]  1.428  rank p 8.4e-02  
+   2.98 GHz  k=5  S/E[S_slides]  1.312  rank p 1.2e-01  
+    all GHz  k=2  S/E[S_slides]  1.276  rank p 1.3e-01  
+   5.51 GHz  k=2  S/E[S_slides]  1.331  rank p 1.3e-01  
+    all GHz  k=5  S/E[S_slides]  1.165  rank p 1.9e-01  
+  15.50 GHz  k=2  S/E[S_slides]  1.197  rank p 2.3e-01  
+   2.98 GHz  k=2  S/E[S_slides]  1.177  rank p 2.3e-01  
+   2.98 GHz  k=4  S/E[S_slides]  1.113  rank p 2.8e-01  
+   2.98 GHz  k=6  S/E[S_slides]  1.003  rank p 4.2e-01  
+   5.51 GHz  k=6  S/E[S_slides]  0.960  rank p 4.7e-01  
+   9.49 GHz  k=3  S/E[S_slides]  0.943  rank p 5.4e-01  
+  15.50 GHz  k=4  S/E[S_slides]  0.939  rank p 5.6e-01  
+    all GHz  k=6  S/E[S_slides]  0.890  rank p 6.5e-01  
+    all GHz  k=4  S/E[S_slides]  0.890  rank p 6.7e-01  
+   9.49 GHz  k=5  S/E[S_slides]  0.836  rank p 7.5e-01  
+  15.50 GHz  k=6  S/E[S_slides]  0.754  rank p 8.6e-01  
+  15.50 GHz  k=5  S/E[S_slides]  0.727  rank p 9.0e-01  
+   5.51 GHz  k=4  S/E[S_slides]  0.702  rank p 9.1e-01  
+   9.49 GHz  k=4  S/E[S_slides]  0.697  rank p 9.4e-01  
+   9.49 GHz  k=6  S/E[S_slides]  0.666  rank p 9.6e-01  
+  k=1 (not counted): 2.98 9.84e-01, 5.51 7.93e-01, 9.49 2.52e-01, 15.50 1.82e-01, all 7.23e-01
+  leading test all-bands-combined analogue k=3, Apr 15-18: rank p 1.6e-02
+  leading test all-bands-combined analogue k=3, Apr 19-21: rank p 2.3e-01
+  leading 5.51 GHz k=3: noise-subtracted amplitude per band (ps): 3.0 GHz 0.646, 5.5 GHz 0.446, 9.5 GHz 0.210, 15.5 GHz 0.194
+  injection k=4 square-wave delay 0.03 ps: recovered 2.98:0/5, 5.51:0/5, 9.49:0/5, 15.50:0/5, all:0/5
+  injection k=4 square-wave delay 0.10 ps: recovered 2.98:0/5, 5.51:0/5, 9.49:0/5, 15.50:0/5, all:0/5
+  injection k=4 square-wave delay 0.30 ps: recovered 2.98:0/5, 5.51:0/5, 9.49:5/5, 15.50:5/5, all:5/5
+  injection k=4 square-wave delay 1.00 ps: recovered 2.98:5/5, 5.51:5/5, 9.49:5/5, 15.50:5/5, all:5/5
+  injection k=4 square-wave delay 3.00 ps: recovered 2.98:5/5, 5.51:5/5, 9.49:5/5, 15.50:5/5, all:5/5
+  injection k=2 square-wave delay 0.03 ps: recovered 2.98:0/5, 5.51:0/5, 9.49:0/5, 15.50:0/5, all:0/5
+  injection k=2 square-wave delay 0.10 ps: recovered 2.98:0/5, 5.51:0/5, 9.49:0/5, 15.50:0/5, all:0/5
+  injection k=2 square-wave delay 0.30 ps: recovered 2.98:5/5, 5.51:5/5, 9.49:5/5, 15.50:5/5, all:5/5
+  injection k=2 square-wave delay 1.00 ps: recovered 2.98:5/5, 5.51:5/5, 9.49:5/5, 15.50:5/5, all:5/5
+  injection k=2 square-wave delay 3.00 ps: recovered 2.98:5/5, 5.51:5/5, 9.49:5/5, 15.50:5/5, all:5/5
+DONE 22182 s

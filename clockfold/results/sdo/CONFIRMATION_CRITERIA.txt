@@ -1,0 +1,28 @@
+CONFIRMATION CRITERIA for the resolved SDO clock searches -- written 2026-09-25, BEFORE the multi-year and fine-grid runs.
+A test result is NOT a candidate unless it meets criterion 1. It is not reported as a candidate signal unless it meets ALL of 1-6.
+
+1. Significance. p below the family-wise Bonferroni threshold (alpha = 0.01) of its search, with clock-specific masking
+   (clock-independent lines found by 40 wrong-rate clocks, and SDO orbital harmonics, removed), in a search whose
+   leave-one-out wrong-clock calibration fires at most 1 time in 40.
+2. Both halves. The same cell (or disc), clock and harmonic reaches p < 1e-3 separately in 2010-2017 and in 2018-2025,
+   with consistent phase (the modulation's phase at that harmonic agrees between halves within 45 degrees).
+3. Independent channel. The same cell, clock and harmonic reaches p < 1e-3 in a second AIA channel (1600 A first, then
+   171 or 304 A), with consistent phase. A modulator in one line but no neighbour is possible, but then the claim is weaker
+   and reported as single-channel.
+4. Not the instrument (Gate 2). No significant power at the same frequency when the same pixels are followed in the
+   DETECTOR frame (fixed CCD position) or folded on SDO's orbital and eclipse-season phases.
+5. Persistent, not an event. Power accumulates roughly linearly with time across the years (a steady modulation),
+   rather than coming from one short interval (a flare, a long-lived active region, a data artifact); checked by
+   repeating the test on each year separately.
+6. Recoverable at the claimed amplitude. An injected signal of the measured amplitude, at the same cell, clock and
+   harmonic, is recovered by the same pipeline at the same significance.
+Only after 1-6: an external check in an independent instrument (SOHO/EIT before 2010, STEREO/EUVI from another vantage).
+
+AMENDMENT, 2026-09-25 (added AFTER the first 16-year 10-deg run flagged Carrington k=45 at p = 4e-12 in the equatorial band,
+and BEFORE the fine-grid run). The flag was diagnosed as viewing geometry: the cell's viewing angle itself carries k=45
+(p = 1e-19), the flag is band-wide (11 of 36 cells at +5 deg, none beyond +-5 deg), it vanishes for mu > 0.6, and it
+fails criterion 2 (2010-2017 p = 2.6e-3). Wrong-clock calibration cannot catch this class of artifact, because it is
+locked to the true clock. Added:
+7. Geometric control. The result must survive a central-disc-only analysis (mu > 0.6, now the default for cell
+   searches), and the cell's viewing-angle series folded at the same clock and harmonic must show no significant power
+   (p > 1e-4). A result that is band-wide in latitude is presumed geometric until shown otherwise.

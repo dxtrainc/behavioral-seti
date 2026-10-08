@@ -1,0 +1,12 @@
+ser_t2.npz: 281922 samples, 3377.0-3468.0 d since 2010; series 16 (waves); clocks rotation (true synodic + sidereal) + p-mode; dry=False
+  harmonics: carr k=82-19638 (M=524288), eq k=79-18881 (M=524288), core k=88-20921 (M=524288), carrS k=77-18273 (M=524288), eqS k=74-17617 (M=524288), coreS k=81-19379 (M=524288); p-mode: 279628 samples in GOLF span, mean period 5.20 min, 64 bins/cycle; sampling 10 s
+SWEEP harmonics carr [85, 179, 392, 858, 1877, 4106, 8978, 19634]; periods (h) [7.7, 3.66, 1.67, 0.76, 0.35, 0.16, 0.07, 0.03]; threshold 8.36e-09 (registered run)
+  SWEEP carr k=85 (7.70 h): per series 3e-02 3e-02 3e-02 3e-02 3e-02 3e-02 3e-02 1e-02 3e-02 3e-02 3e-02 3e-02 3e-02 3e-02 1e-02 1e-02; median 3e-02, best 1e-02, worst 3e-02
+  SWEEP carr k=179 (3.66 h): per series 3e-02 3e-02 3e-02 3e-02 3e-02 1e-02 1e-02 1e-02 3e-02 3e-02 1e-02 1e-02 1e-02 1e-02 1e-02 1e-02; median 1e-02, best 1e-02, worst 3e-02
+  SWEEP carr k=392 (1.67 h): per series 1e-02 1e-02 1e-02 1e-02 1e-02 1e-02 1e-02 1e-02 1e-02 1e-02 1e-02 1e-02 1e-02 1e-02 1e-02 1e-02; median 1e-02, best 1e-02, worst 1e-02
+  SWEEP carr k=858 (0.76 h): per series 1e-02 1e-02 1e-02 1e-02 1e-02 1e-02 1e-02 1e-02 1e-02 1e-02 1e-02 1e-02 1e-02 1e-02 3e-03 3e-03; median 1e-02, best 3e-03, worst 1e-02
+  SWEEP carr k=1877 (0.35 h): per series 3e-03 3e-03 1e-02 3e-03 1e-02 1e-02 3e-03 3e-03 3e-03 3e-03 1e-02 1e-02 1e-02 1e-02 3e-03 3e-03; median 3e-03, best 3e-03, worst 1e-02
+  SWEEP carr k=4106 (0.16 h): per series 3e-03 3e-03 3e-03 3e-03 1e-02 3e-03 3e-03 3e-03 3e-03 3e-03 3e-03 3e-03 3e-03 3e-03 3e-03 3e-03; median 3e-03, best 3e-03, worst 1e-02
+  SWEEP carr k=8978 (0.07 h): per series 3e-03 3e-03 3e-03 3e-03 3e-03 3e-03 3e-03 3e-03 3e-03 3e-03 3e-03 3e-03 3e-03 3e-03 3e-03 3e-03; median 3e-03, best 3e-03, worst 3e-03
+  SWEEP carr k=19634 (0.03 h): per series 3e-03 3e-03 3e-03 3e-03 3e-03 3e-03 3e-03 3e-03 3e-03 3e-03 3e-03 3e-03 3e-03 3e-03 3e-03 3e-03; median 3e-03, best 3e-03, worst 3e-03
+DONE /home/dxtra/sweeps/t2_eovsa_xh.txt

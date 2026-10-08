@@ -1,0 +1,12 @@
+BLIND ROUND 7 - SCORE (written 2026-10-03 15:59 EDT, after the PI ran unblind.py ~/blind/round7: commitment matches True; analyst report
+unchanged since sealing True; report sha256 624d5568...7abcea).
+TRUTH: B1 none; B2 none; B3 none; B4 AIA 1700 disc eqS k=94 (6.247 h), SINE 2.05e-4 (2.05 x sens 1.0e-4 at period),
+coincidence-prone.
+SCORE: B1 NULL -> correct.  B2 NULL -> correct.  B3 NULL -> correct (disc and cells).
+       B4 CANDIDATE eqS k=94 -> HIT (exact; SINE identified; 2.09e-4 vs 2.05e-4, +2%); route: AMENDMENT 3 (peak rule) ONLY -
+          masked by a line of equal strength (1e3 rule cannot fire), no odd harmonics (family rule cannot act).
+       False alarms: none (three empty data sets, all reported null). Exemptions used: none.
+ROUND 7 RESULT: PASSES. Not tested this round: detection at 1-2 x the sensitivity (no injection was drawn below 2.05 x),
+and single-cell injections (none drawn).
+RECORD: rounds 1-7 = fail, pass, fail, fail, pass, pass, pass. The peak rule has now rescued two masked sines blind
+(round 6 B4, round 7 B4) with no false alarm in rounds 5-7.

@@ -1,0 +1,39 @@
+ser_t2.npz: 281922 samples, 3377.0-3468.0 d since 2010; series 16 (waves); clocks rotation (true synodic + sidereal) + p-mode; dry=False
+  harmonics: carr k=82-19638 (M=524288), eq k=79-18881 (M=524288), core k=88-20921 (M=524288), carrS k=77-18273 (M=524288), eqS k=74-17617 (M=524288), coreS k=81-19379 (M=524288); p-mode: 279628 samples in GOLF span, mean period 5.20 min, 64 bins/cycle; sampling 10 s
+  [0] XY 2.98 GHz a: n {'short': 281386, 'long': 281386, 'pm': 279045}  75 s
+  [1] XY 2.98 GHz b: n {'short': 281907, 'long': 281907, 'pm': 279612}  104 s
+  [2] XY 5.51 GHz a: n {'short': 281304, 'long': 281304, 'pm': 278947}  109 s
+  [3] XY 5.51 GHz b: n {'short': 281893, 'long': 281893, 'pm': 279597}  114 s
+  [4] XY 9.49 GHz a: n {'short': 281538, 'long': 281538, 'pm': 279228}  109 s
+  [5] XY 9.49 GHz b: n {'short': 281882, 'long': 281882, 'pm': 279587}  115 s
+  [6] XY 15.50 GHz a: n {'short': 281671, 'long': 281671, 'pm': 279374}  111 s
+  [7] XY 15.50 GHz b: n {'short': 281845, 'long': 281845, 'pm': 279554}  114 s
+  [8] YX 2.98 GHz a: n {'short': 281401, 'long': 281401, 'pm': 279056}  112 s
+  [9] YX 2.98 GHz b: n {'short': 281907, 'long': 281907, 'pm': 279600}  107 s
+  [10] YX 5.51 GHz a: n {'short': 281647, 'long': 281647, 'pm': 279325}  115 s
+  [11] YX 5.51 GHz b: n {'short': 281893, 'long': 281893, 'pm': 279592}  115 s
+  [12] YX 9.49 GHz a: n {'short': 281787, 'long': 281787, 'pm': 279471}  87 s
+  [13] YX 9.49 GHz b: n {'short': 281882, 'long': 281882, 'pm': 279581}  98 s
+  [14] YX 15.50 GHz a: n {'short': 281786, 'long': 281786, 'pm': 279492}  107 s
+  [15] YX 15.50 GHz b: n {'short': 281845, 'long': 281845, 'pm': 279553}  83 s
+tests counted 1196050 (rotation/constant + p-mode); Bonferroni p < 8.36e-09; null check p<0.01 0.81%  p<1e-3 0.063%
+leave-one-out: 0/40 wrong clocks fire; lowest 3.9e-06, 1.5e-05, 1.7e-05
+  1.20e-05  YX 5.51 GHz a  core   k= 4200  period      9.96 min  
+  2.76e-05  XY 2.98 GHz a  core   k= 2317  period     18.06 min  
+  2.99e-05  XY 2.98 GHz b  carr   k= 5738  period      6.84 min  
+  4.88e-05  YX 9.49 GHz b  eq     k= 4373  period      8.64 min  
+  5.24e-05  XY 5.51 GHz a  eq     k= 6666  period      5.67 min  
+  5.79e-05  YX 2.98 GHz a  eq     k= 9324  period      4.05 min  
+  5.82e-05  XY 2.98 GHz a  carr   k= 5738  period      6.84 min  
+  6.52e-05  XY 5.51 GHz a  carr   k= 3346  period     11.74 min  
+  7.17e-05  XY 5.51 GHz b  eq     k= 7780  period      4.85 min  
+  7.23e-05  YX 9.49 GHz a  eq     k= 4373  period      8.64 min  
+MASKED (Test 26): 17 true tests below the threshold removed by line masks; masked candidates: 0
+Holm step-down (alpha 0.01): 0 tests pass; Bonferroni: 0
+final threshold 8.36e-09; tests passing 0; candidates surviving halves: 0
+INJECTIONS (5 random phases each; recovered = p < final threshold; smallest eps with 5/5 per series):
+  carr k=128: per series 3e-02 3e-02 3e-02 3e-02 3e-02 3e-02 3e-02 1e-02 3e-02 3e-02 3e-02 3e-02 3e-02 3e-02 1e-02 1e-02; median 3e-02, best 1e-02
+  eq k=123: per series 3e-02 3e-02 3e-02 3e-02 3e-02 3e-02 3e-02 3e-02 3e-02 3e-02 3e-02 3e-02 3e-02 3e-02 1e-02 1e-02; median 3e-02, best 1e-02
+  eqS k=115: per series 3e-02 3e-02 3e-02 3e-02 3e-02 3e-02 3e-02 3e-02 3e-02 3e-02 3e-02 3e-02 3e-02 3e-02 1e-02 1e-02; median 3e-02, best 1e-02
+  pmode k=4: per series 3e-03 3e-03 1e-02 3e-03 1e-02 1e-02 3e-03 3e-03 3e-03 3e-03 3e-03 3e-03 1e-02 1e-02 3e-03 3e-03; median 3e-03, best 3e-03
+DONE runs/reg_t2.txt

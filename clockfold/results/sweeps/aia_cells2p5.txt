@@ -1,0 +1,67 @@
+667799 frames, 5712 d; cells valid 5760 of 6912; 8 clocks x 481 harmonics x 41 rates; 3151 s
+tests: 22164480 total, 22137419 counted after masking (0.1% masked); Bonferroni p < 4.52e-10
+null check: p<0.01 1.093% (1%), p<1e-3 0.1294% (0.1%)
+strongest counted tests (central disc, mu > 0.6); geometry = the cell's viewing-angle series folded at the same clock and harmonic:
+  cell lat +43.75 lon 341.25  carr  k= 75  period   8.73 h  p 2.82e-11  geometry p 1.6e-02  DETECTION
+  cell lat +48.75 lon 133.75  carr  k= 58  period  11.29 h  p 3.79e-10  geometry p 3.7e-05  DETECTION (geometry-locked!)
+  cell lat +48.75 lon 133.75  carr  k= 57  period  11.48 h  p 5.48e-10  geometry p 2.7e-03  
+  cell lat +43.75 lon 341.25  carr  k= 74  period   8.85 h  p 8.64e-10  geometry p 7.6e-01  
+  cell lat +43.75 lon 308.75  carr  k= 40  period  16.37 h  p 2.00e-09  geometry p 1.7e-09   (geometry-locked!)
+  cell lat +48.75 lon 256.25  carr  k= 58  period  11.29 h  p 5.96e-09  geometry p 1.0e-04  
+  cell lat +38.75 lon 146.25  carr  k= 35  period  18.70 h  p 6.15e-09  geometry p 3.6e-03  
+  cell lat +43.75 lon 288.75  carr  k= 74  period   8.85 h  p 9.60e-09  geometry p 6.9e-01  
+  cell lat  +6.25 lon  48.75  carr  k= 40  period  16.37 h  p 9.81e-09  geometry p 4.8e-59   (geometry-locked!)
+  cell lat +38.75 lon 146.25  carr  k= 34  period  19.25 h  p 1.03e-08  geometry p 4.3e-02  
+leave-one-out calibration: 6/40 wrong clocks fire at the true threshold (target <= 1%)
+wrong-clock minima (sorted, first 5): 5.9e-12, 8.2e-12, 3.2e-11, 1.0e-10, 1.4e-10; EMPIRICAL threshold 8.16e-12 (Bonferroni 4.52e-10)
+MASKED (Test 26): 0 true tests below the threshold (8.2e-12) were removed by the line mask; masked candidates (>= 1e3 stronger than the masking line): 0
+tests below the empirical threshold (band = cells in the same latitude row with the same clock and k at p < 1e-6):
+injection, carr k=32 (period 20.46 h), into 12 random cells:
+  SWEEP k=32 (20.46 h) eps 1e-04 (fraction of the cell's brightness): recovered in 0/12
+  SWEEP k=32 (20.46 h) eps 3e-04 (fraction of the cell's brightness): recovered in 0/12
+  SWEEP k=32 (20.46 h) eps 1e-03 (fraction of the cell's brightness): recovered in 1/12
+  SWEEP k=32 (20.46 h) eps 3e-03 (fraction of the cell's brightness): recovered in 12/12
+  SWEEP k=32 (20.46 h) eps 1e-02 (fraction of the cell's brightness): recovered in 12/12
+injection, carr k=48 (period 13.64 h), into 12 random cells:
+  SWEEP k=48 (13.64 h) eps 1e-04 (fraction of the cell's brightness): recovered in 0/12
+  SWEEP k=48 (13.64 h) eps 3e-04 (fraction of the cell's brightness): recovered in 0/12
+  SWEEP k=48 (13.64 h) eps 1e-03 (fraction of the cell's brightness): recovered in 2/12
+  SWEEP k=48 (13.64 h) eps 3e-03 (fraction of the cell's brightness): recovered in 12/12
+  SWEEP k=48 (13.64 h) eps 1e-02 (fraction of the cell's brightness): recovered in 12/12
+injection, carr k=71 (period 9.22 h), into 12 random cells:
+  SWEEP k=71 (9.22 h) eps 1e-04 (fraction of the cell's brightness): recovered in 0/12
+  SWEEP k=71 (9.22 h) eps 3e-04 (fraction of the cell's brightness): recovered in 0/12
+  SWEEP k=71 (9.22 h) eps 1e-03 (fraction of the cell's brightness): recovered in 10/12
+  SWEEP k=71 (9.22 h) eps 3e-03 (fraction of the cell's brightness): recovered in 12/12
+  SWEEP k=71 (9.22 h) eps 1e-02 (fraction of the cell's brightness): recovered in 12/12
+injection, carr k=105 (period 6.23 h), into 12 random cells:
+  SWEEP k=105 (6.23 h) eps 1e-04 (fraction of the cell's brightness): recovered in 0/12
+  SWEEP k=105 (6.23 h) eps 3e-04 (fraction of the cell's brightness): recovered in 0/12
+  SWEEP k=105 (6.23 h) eps 1e-03 (fraction of the cell's brightness): recovered in 12/12
+  SWEEP k=105 (6.23 h) eps 3e-03 (fraction of the cell's brightness): recovered in 12/12
+  SWEEP k=105 (6.23 h) eps 1e-02 (fraction of the cell's brightness): recovered in 12/12
+injection, carr k=156 (period 4.20 h), into 12 random cells:
+  SWEEP k=156 (4.20 h) eps 1e-04 (fraction of the cell's brightness): recovered in 0/12
+  SWEEP k=156 (4.20 h) eps 3e-04 (fraction of the cell's brightness): recovered in 0/12
+  SWEEP k=156 (4.20 h) eps 1e-03 (fraction of the cell's brightness): recovered in 12/12
+  SWEEP k=156 (4.20 h) eps 3e-03 (fraction of the cell's brightness): recovered in 12/12
+  SWEEP k=156 (4.20 h) eps 1e-02 (fraction of the cell's brightness): recovered in 12/12
+injection, carr k=232 (period 2.82 h), into 12 random cells:
+  SWEEP k=232 (2.82 h) eps 1e-04 (fraction of the cell's brightness): recovered in 0/12
+  SWEEP k=232 (2.82 h) eps 3e-04 (fraction of the cell's brightness): recovered in 0/12
+  SWEEP k=232 (2.82 h) eps 1e-03 (fraction of the cell's brightness): recovered in 12/12
+  SWEEP k=232 (2.82 h) eps 3e-03 (fraction of the cell's brightness): recovered in 12/12
+  SWEEP k=232 (2.82 h) eps 1e-02 (fraction of the cell's brightness): recovered in 12/12
+injection, carr k=345 (period 1.90 h), into 12 random cells:
+  SWEEP k=345 (1.90 h) eps 1e-04 (fraction of the cell's brightness): recovered in 0/12
+  SWEEP k=345 (1.90 h) eps 3e-04 (fraction of the cell's brightness): recovered in 0/12
+  SWEEP k=345 (1.90 h) eps 1e-03 (fraction of the cell's brightness): recovered in 12/12
+  SWEEP k=345 (1.90 h) eps 3e-03 (fraction of the cell's brightness): recovered in 12/12
+  SWEEP k=345 (1.90 h) eps 1e-02 (fraction of the cell's brightness): recovered in 12/12
+injection, carr k=512 (period 1.28 h), into 12 random cells:
+  SWEEP k=512 (1.28 h) eps 1e-04 (fraction of the cell's brightness): recovered in 0/12
+  SWEEP k=512 (1.28 h) eps 3e-04 (fraction of the cell's brightness): recovered in 0/12
+  SWEEP k=512 (1.28 h) eps 1e-03 (fraction of the cell's brightness): recovered in 12/12
+  SWEEP k=512 (1.28 h) eps 3e-03 (fraction of the cell's brightness): recovered in 12/12
+  SWEEP k=512 (1.28 h) eps 1e-02 (fraction of the cell's brightness): recovered in 12/12
+total 3295 s

@@ -1,0 +1,4 @@
+ 1000 MHz (23324914 bins): M= 8: ratio   3.53 p 3.1e-02   M=64: ratio   1.57 p 2.1e-01   exact sum |z|/sigma 3.04, amplitude 1.22e-05, phase 243 deg
+ 2000 MHz (27032114 bins): M= 8: ratio   0.38 p 6.8e-01   M=64: ratio   0.57 p 5.7e-01   exact sum |z|/sigma 1.01, amplitude 3.73e-06, phase 209 deg
+ 3750 MHz (30416126 bins): M= 8: ratio   3.16 p 4.4e-02   M=64: ratio   3.17 p 4.4e-02   exact sum |z|/sigma 2.73, amplitude 1.52e-05, phase 228 deg
+ 9400 MHz (28559848 bins): M= 8: ratio   9.06 p 1.7e-04   M=64: ratio  10.40 p 4.8e-05   exact sum |z|/sigma 4.01, amplitude 1.27e-05, phase 231 deg

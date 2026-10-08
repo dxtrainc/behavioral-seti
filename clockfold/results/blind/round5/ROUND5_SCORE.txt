@@ -1,0 +1,18 @@
+BLIND ROUND 5 - SCORE (written 2026-10-03 14:36 EDT, after the PI ran unblind.py ~/blind/round5: commitment matches True; analyst report
+unchanged since sealing True; report sha256 22f449ca...96e3cd).
+TRUTH: B1 NoRP coreS k=247 (2.615 h), SQUARE 6.72e-4 (2.24 x sens at period), coincidence-prone; B2 HARPS-N contrast, eq
+k=1351 (27.95 min), SQUARE 7.12e-4 (2.59 x), coincidence-prone; B3 HMI 2014 DISC, eqS k=12 (48.94 h), SQUARE 0.1118 (3.94 x
+sens 2.84e-2 at period), placement "any" (coincidence-prone True); B4 none.
+SCORE: B1 CANDIDATE coreS k=247 -> HIT (exact, all four frequencies; square amplitude 6.2e-4 vs 6.72e-4, -8%; waveform
+          stated as not determinable); route: 1e3 rule. Its daily sidelobe eqS k=249 (+1.0000 c/d), including a counted
+          test past the threshold at 3750 MHz, was reported as a sidelobe under Amendment 2 -> not a false alarm.
+       B2 CANDIDATE contrast eq k=1351 -> HIT (exact; square 7.0e-4 vs 7.12e-4, -2%); route: 1e3 rule.
+       B3 CANDIDATE disc eqS k=12 -> HIT (exact; SQUARE identified; 0.109 vs 0.1118, -2%); routes: 1e3 rule AND family
+          rule. A 49-h bit (the long-period regime where round 3 failed), at 3.9 x the period-scaled sensitivity.
+       B4 NULL -> correct.
+       False alarms: none.
+ROUND 5 RESULT: PASSES (every injection a hit, all square waves at >= 2.2 x the period-scaled sensitivity; no false alarm).
+WHAT IT DID AND DID NOT TEST: the sidelobe clause (Amendment 2) was needed and worked (B1). Amendment 3 (peak rule) was not
+needed to report any injection (all were rescued by the 1e3 or family rule); it acted once, correctly rejecting a leakage
+test (B3 carrS k=112), so this round tests its false-alarm side, not its rescue side. The disc check script's detrend
+branch was corrected before its output was read (it does not enter the registered decision).

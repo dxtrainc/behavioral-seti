@@ -1,0 +1,13 @@
+Wind/WAVES reference for the STEREO follow-up: f0 = eqS k=225 = 9.195625 c/d; phase = arg <y exp(-2 pi i f0 t)>, t in days since 2010-01-01 UTC
+  RAD2 5305-7300 kHz (40 ch)     rank 1995-2021: amplitude 5.921e-03 +- 3.6e-04 (normal-score), |z|/sigma  16.5, phase +0.298 cyc +- 0.010
+  RAD2 5305-7300 kHz (40 ch)     rank 2007-2021: amplitude 7.352e-03 +- 5.0e-04 (normal-score), |z|/sigma  14.7, phase +0.289 cyc +- 0.011
+  RAD2 5305-7300 kHz (40 ch)     ln   1995-2021: amplitude 2.342e-05 +- 2.3e-06 (ln power), |z|/sigma  10.3, phase +0.298 cyc +- 0.015
+  RAD2 5305-7300 kHz (40 ch)     ln   2007-2021: amplitude 2.492e-05 +- 1.9e-06 (ln power), |z|/sigma  13.3, phase +0.282 cyc +- 0.012
+  RAD2 7300-10046 kHz (55 ch)    rank 1995-2021: amplitude 7.949e-03 +- 3.6e-04 (normal-score), |z|/sigma  22.3, phase +0.297 cyc +- 0.007
+  RAD2 7300-10046 kHz (55 ch)    rank 2007-2021: amplitude 9.250e-03 +- 5.0e-04 (normal-score), |z|/sigma  18.5, phase +0.301 cyc +- 0.009
+  RAD2 7300-10046 kHz (55 ch)    ln   1995-2021: amplitude 4.261e-05 +- 3.1e-06 (ln power), |z|/sigma  13.9, phase +0.284 cyc +- 0.011
+  RAD2 7300-10046 kHz (55 ch)    ln   2007-2021: amplitude 3.503e-05 +- 2.1e-06 (ln power), |z|/sigma  16.7, phase +0.292 cyc +- 0.010
+  RAD2 10046-13825 kHz (76 ch)   rank 1995-2021: amplitude 9.077e-03 +- 3.6e-04 (normal-score), |z|/sigma  25.2, phase +0.301 cyc +- 0.006
+  RAD2 10046-13825 kHz (76 ch)   rank 2007-2021: amplitude 1.085e-02 +- 5.0e-04 (normal-score), |z|/sigma  21.6, phase +0.308 cyc +- 0.007
+  RAD2 10046-13825 kHz (76 ch)   ln   1995-2021: amplitude 5.095e-05 +- 6.0e-06 (ln power), |z|/sigma   8.5, phase +0.313 cyc +- 0.019
+  RAD2 10046-13825 kHz (76 ch)   ln   2007-2021: amplitude 4.544e-05 +- 2.3e-06 (ln power), |z|/sigma  19.6, phase +0.310 cyc +- 0.008

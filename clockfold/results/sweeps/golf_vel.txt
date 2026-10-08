@@ -1,0 +1,70 @@
+GOLF: 13395584 1-min bins (9302 d of 9455); rms 1.259 m/s
+folds done 766 s
+tests counted 23954; Bonferroni p < 4.17e-07; null check p<0.01 1.09%  p<1e-3 0.109%
+  eq   k=2887  period    13.1 min  p 8.97e-05  
+  carrS k= 109  period   335.3 min  p 1.66e-04  
+  carrS k=2851  period    12.8 min  p 2.50e-04  
+  eq   k=2941  period    12.8 min  p 2.69e-04  
+  core k=3984  period    10.5 min  p 3.54e-04  
+  coreS k= 644  period    60.2 min  p 3.58e-04  
+  eqS  k=1748  period    20.2 min  p 4.13e-04  
+  core k=1505  period    27.8 min  p 4.24e-04  
+leave-one-out calibration: 0/40 wrong clocks fire; lowest wrong-clock minima 5.0e-07, 1.3e-06, 1.4e-06
+MASKED (Test 26): 0 true tests below the threshold (4.2e-07) were removed by the line mask; masked candidates (>= 1e3 stronger than the masking line): 0
+  SWEEP injection carr k=8 (period 4909.6 min): 1e-03 m/s -> recovered 0/5   [= delay swing 156 ns]
+  SWEEP injection carr k=8 (period 4909.6 min): 3e-03 m/s -> recovered 0/5   [= delay swing 469 ns]
+  SWEEP injection carr k=8 (period 4909.6 min): 1e-02 m/s -> recovered 0/5   [= delay swing 1.56e+03 ns]
+  SWEEP injection carr k=8 (period 4909.6 min): 3e-02 m/s -> recovered 5/5   [= delay swing 4.69e+03 ns]
+  SWEEP injection carr k=8 (period 4909.6 min): 1e-01 m/s -> recovered 5/5   [= delay swing 1.56e+04 ns]
+  SWEEP injection carr k=8 (period 4909.6 min): 3e-01 m/s -> recovered 5/5   [= delay swing 4.69e+04 ns]
+  SWEEP injection carr k=8 (period 4909.6 min): 1e+00 m/s -> recovered 5/5   [= delay swing 1.56e+05 ns]
+  SWEEP injection carr k=19 (period 2067.2 min): 1e-03 m/s -> recovered 0/5   [= delay swing 65.8 ns]
+  SWEEP injection carr k=19 (period 2067.2 min): 3e-03 m/s -> recovered 0/5   [= delay swing 198 ns]
+  SWEEP injection carr k=19 (period 2067.2 min): 1e-02 m/s -> recovered 0/5   [= delay swing 658 ns]
+  SWEEP injection carr k=19 (period 2067.2 min): 3e-02 m/s -> recovered 5/5   [= delay swing 1.98e+03 ns]
+  SWEEP injection carr k=19 (period 2067.2 min): 1e-01 m/s -> recovered 5/5   [= delay swing 6.58e+03 ns]
+  SWEEP injection carr k=19 (period 2067.2 min): 3e-01 m/s -> recovered 5/5   [= delay swing 1.98e+04 ns]
+  SWEEP injection carr k=19 (period 2067.2 min): 1e+00 m/s -> recovered 5/5   [= delay swing 6.58e+04 ns]
+  SWEEP injection carr k=47 (period 835.7 min): 1e-03 m/s -> recovered 0/5   [= delay swing 26.6 ns]
+  SWEEP injection carr k=47 (period 835.7 min): 3e-03 m/s -> recovered 0/5   [= delay swing 79.9 ns]
+  SWEEP injection carr k=47 (period 835.7 min): 1e-02 m/s -> recovered 2/5   [= delay swing 266 ns]
+  SWEEP injection carr k=47 (period 835.7 min): 3e-02 m/s -> recovered 5/5   [= delay swing 799 ns]
+  SWEEP injection carr k=47 (period 835.7 min): 1e-01 m/s -> recovered 5/5   [= delay swing 2.66e+03 ns]
+  SWEEP injection carr k=47 (period 835.7 min): 3e-01 m/s -> recovered 5/5   [= delay swing 7.99e+03 ns]
+  SWEEP injection carr k=47 (period 835.7 min): 1e+00 m/s -> recovered 5/5   [= delay swing 2.66e+04 ns]
+  SWEEP injection carr k=115 (period 341.5 min): 1e-03 m/s -> recovered 0/5   [= delay swing 10.9 ns]
+  SWEEP injection carr k=115 (period 341.5 min): 3e-03 m/s -> recovered 0/5   [= delay swing 32.6 ns]
+  SWEEP injection carr k=115 (period 341.5 min): 1e-02 m/s -> recovered 5/5   [= delay swing 109 ns]
+  SWEEP injection carr k=115 (period 341.5 min): 3e-02 m/s -> recovered 5/5   [= delay swing 326 ns]
+  SWEEP injection carr k=115 (period 341.5 min): 1e-01 m/s -> recovered 5/5   [= delay swing 1.09e+03 ns]
+  SWEEP injection carr k=115 (period 341.5 min): 3e-01 m/s -> recovered 5/5   [= delay swing 3.26e+03 ns]
+  SWEEP injection carr k=115 (period 341.5 min): 1e+00 m/s -> recovered 5/5   [= delay swing 1.09e+04 ns]
+  SWEEP injection carr k=279 (period 140.8 min): 1e-03 m/s -> recovered 0/5   [= delay swing 4.48 ns]
+  SWEEP injection carr k=279 (period 140.8 min): 3e-03 m/s -> recovered 0/5   [= delay swing 13.5 ns]
+  SWEEP injection carr k=279 (period 140.8 min): 1e-02 m/s -> recovered 5/5   [= delay swing 44.8 ns]
+  SWEEP injection carr k=279 (period 140.8 min): 3e-02 m/s -> recovered 5/5   [= delay swing 135 ns]
+  SWEEP injection carr k=279 (period 140.8 min): 1e-01 m/s -> recovered 5/5   [= delay swing 448 ns]
+  SWEEP injection carr k=279 (period 140.8 min): 3e-01 m/s -> recovered 5/5   [= delay swing 1.35e+03 ns]
+  SWEEP injection carr k=279 (period 140.8 min): 1e+00 m/s -> recovered 5/5   [= delay swing 4.48e+03 ns]
+  SWEEP injection carr k=678 (period 57.9 min): 1e-03 m/s -> recovered 0/5   [= delay swing 1.85 ns]
+  SWEEP injection carr k=678 (period 57.9 min): 3e-03 m/s -> recovered 4/5   [= delay swing 5.54 ns]
+  SWEEP injection carr k=678 (period 57.9 min): 1e-02 m/s -> recovered 5/5   [= delay swing 18.5 ns]
+  SWEEP injection carr k=678 (period 57.9 min): 3e-02 m/s -> recovered 5/5   [= delay swing 55.4 ns]
+  SWEEP injection carr k=678 (period 57.9 min): 1e-01 m/s -> recovered 5/5   [= delay swing 185 ns]
+  SWEEP injection carr k=678 (period 57.9 min): 3e-01 m/s -> recovered 5/5   [= delay swing 554 ns]
+  SWEEP injection carr k=678 (period 57.9 min): 1e+00 m/s -> recovered 5/5   [= delay swing 1.85e+03 ns]
+  SWEEP injection carr k=1646 (period 23.9 min): 1e-03 m/s -> recovered 0/5   [= delay swing 0.76 ns]
+  SWEEP injection carr k=1646 (period 23.9 min): 3e-03 m/s -> recovered 5/5   [= delay swing 2.28 ns]
+  SWEEP injection carr k=1646 (period 23.9 min): 1e-02 m/s -> recovered 5/5   [= delay swing 7.6 ns]
+  SWEEP injection carr k=1646 (period 23.9 min): 3e-02 m/s -> recovered 5/5   [= delay swing 22.8 ns]
+  SWEEP injection carr k=1646 (period 23.9 min): 1e-01 m/s -> recovered 5/5   [= delay swing 76 ns]
+  SWEEP injection carr k=1646 (period 23.9 min): 3e-01 m/s -> recovered 5/5   [= delay swing 228 ns]
+  SWEEP injection carr k=1646 (period 23.9 min): 1e+00 m/s -> recovered 5/5   [= delay swing 760 ns]
+  SWEEP injection carr k=4000 (period 9.8 min): 1e-03 m/s -> recovered 0/5   [= delay swing 0.313 ns]
+  SWEEP injection carr k=4000 (period 9.8 min): 3e-03 m/s -> recovered 5/5   [= delay swing 0.938 ns]
+  SWEEP injection carr k=4000 (period 9.8 min): 1e-02 m/s -> recovered 5/5   [= delay swing 3.13 ns]
+  SWEEP injection carr k=4000 (period 9.8 min): 3e-02 m/s -> recovered 5/5   [= delay swing 9.38 ns]
+  SWEEP injection carr k=4000 (period 9.8 min): 1e-01 m/s -> recovered 5/5   [= delay swing 31.3 ns]
+  SWEEP injection carr k=4000 (period 9.8 min): 3e-01 m/s -> recovered 5/5   [= delay swing 93.8 ns]
+  SWEEP injection carr k=4000 (period 9.8 min): 1e+00 m/s -> recovered 5/5   [= delay swing 313 ns]
+total 2484 s

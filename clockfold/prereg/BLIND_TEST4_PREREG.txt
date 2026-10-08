@@ -1,0 +1,26 @@
+PRE-REGISTRATION: blind injection test, round 4 (written 2026-10-03 11:20 EDT, before the PI generates the round-4 data)
+Purpose: test, blind, the two fixes adopted after round 3: (a) sensitivity is quoted as a curve against period
+(SENS_CURVES_PREREG; SENS_CURVES_RESULT.txt), so injections are scaled to the sensitivity AT THEIR OWN PERIOD and are spread
+across the whole tested range, including the long bits where round 3 failed; (b) the sidelobe clause (MASKED_CANDIDATE_PREREG
+Amendment 2). The harmonic-family rule (Amendment 1) stays in force.
+GENERATOR: ~/blind/make_blind4.py (sha256 in BLIND_TEST4_PREREG.sha256), run by the PI in their own terminal (OS entropy;
+ AES-256/PBKDF2 seal; commitment hash). Datasets as rounds 2-3: B1 NoRP (all four frequencies, fractional); B2 HARPS-N (one
+ of four series); B3 HMI |B| 2014 (disc, or one cell); B4 AIA 1700 A disc 2010-2025. Each independently: P(injection) = 0.8;
+ clock uniform among the six rotation clocks through the harmonic draw; harmonic among the pipeline's tested harmonics outside
+ the day/orbit notches, drawn with weight 1/k (about log-uniform in period), restricted to coincidence-prone harmonics with
+ probability 0.5; waveform square (0.8) or sine (0.2); amplitude log-uniform 2-5 x the sensitivity at the injected period,
+ interpolated log-log (clamped at the ends) from the measured curves: NoRP best frequency; HARPS-N per series; HMI 2014 disc;
+ HMI 2014 cells; AIA 16-yr disc. The curves were measured on the Carrington clock; the same curve is used for every clock.
+ANALYST: unchanged from rounds 2-3: the frozen family-rule pipeline copies (checksums in BLIND_TEST2_PREREG.sha256), run by
+ ~/blind/blind_round4.sh with the round-3 settings, on the blinded files only, without comparing them to the originals.
+ Decision rule: a counted test past the final threshold, a masked candidate by the 1e3 rule, or a family candidate
+ (Amendment 1), each checked by halves / sites / geometry as before; a candidate that Amendment 2 identifies as the
+ sidelobe of a stronger candidate in the same data set is reported as that sidelobe, not as a separate candidate.
+ The report (CANDIDATE with clock, k, waveform, amplitude; or NULL, per data set) is sealed (round4/ANALYST_REPORT.txt +
+ sha256) before the PI runs unblind.py ~/blind/round4.
+SCORING: hit = CANDIDATE at the injected frequency (+-2 resolution elements); miss = NULL for an injected data set;
+ false alarm = a CANDIDATE where nothing was injected or at another frequency (a reported Amendment-2 sidelobe is not a
+ candidate). PASS if there is no false alarm and every injection is a hit, EXCEPT a sinusoid on a coincidence-prone harmonic
+ (exempt, as registered in round 2: the family rule cannot rescue a masked sine). Every outcome is reported, including a
+ failure, with each hit's route (counted / 1e3 rule / family rule), amplitude error, and, for any miss, the injected
+ clock and period, since the curves were measured on the Carrington clock only.

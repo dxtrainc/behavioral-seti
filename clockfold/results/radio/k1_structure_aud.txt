@@ -1,0 +1,54 @@
+NoRP loaded
+
+=== T4: k=1 in circular polarization V/I (NoRP), 200 time slides ===
+    1.0 GHz  V/I: |z|/sigma 1.33 (amp 1.61e-06, phase 124 deg; slides >= : 102/200)   I: |z|/sigma 3.04
+    2.0 GHz  V/I: |z|/sigma 2.58 (amp 2.01e-06, phase 18 deg; slides >= : 56/200)   I: |z|/sigma 1.02
+   3.75 GHz  V/I: |z|/sigma 0.24 (amp 2.44e-07, phase 247 deg; slides >= : 197/200)   I: |z|/sigma 2.74
+    9.4 GHz  V/I: |z|/sigma 1.81 (amp 5.60e-07, phase 171 deg; slides >= : 40/200)   I: |z|/sigma 3.98
+
+=== T1: carrier modulated by a rotation clock? (NoRP 9.4 GHz) ===
+  tests counted 2399; Bonferroni p < 4.17e-06; null check p<0.01 0.71%  p<1e-3 0.000%
+    carr m=334  period   1.96 h  p 1.97e-03  
+    carrS m=112  period   5.44 h  p 2.90e-03  
+    eq   m=335  period   1.88 h  p 3.99e-03  
+    core m=460  period   1.52 h  p 4.33e-03  
+    core m=472  period   1.48 h  p 4.90e-03  
+    core m=135  period   5.17 h  p 5.27e-03  
+  leave-one-out calibration: 0/40 wrong clocks fire
+  MASKED (Test 26): 0 true tests below the threshold (4.2e-06) removed by the line mask; masked candidates: 0
+  time-slide control (carrier destroyed): 0/20 slides pass the threshold; lowest 1.2e-05
+  injection 100% on/off keyed carrier (amp 1.3e-05) at carr m=128 (5.1 h): recovered 0/5
+  injection 50% amplitude-modulated carrier (amp 1.3e-05) at carr m=128 (5.1 h): recovered 0/5
+  injection 100% on/off keyed carrier (amp 1.3e-05) at eq m=123 (5.1 h): recovered 0/5
+  injection 50% amplitude-modulated carrier (amp 1.3e-05) at eq m=123 (5.1 h): recovered 0/5
+  injection 100% on/off keyed carrier (amp 1.3e-05) at eqS m=115 (5.1 h): recovered 0/5
+  injection 50% amplitude-modulated carrier (amp 1.3e-05) at eqS m=115 (5.1 h): recovered 0/5
+RSTN loaded
+
+=== T1 confirmation: RSTN 8800 + 4995 MHz (sites and frequencies inverse-variance weighted), at NoRP's leading tests ===
+    carr m=334: NoRP p 2.0e-03; RSTN p 7.1e-01
+    carrS m=112: NoRP p 2.9e-03; RSTN p 8.3e-02
+    eq   m=335: NoRP p 4.0e-03; RSTN p 7.2e-01
+
+=== T2: is the carrier constant in time? (NoRP 9.4 GHz) ===
+  331 rotations; weighted carrier 1.20e-05 at 135 deg; chi2 of constant model 553 / 660 dof (p 1.00); per-rotation SNR ~0.23
+  phase-flip check: fraction of rotations with negative projection on the mean phase 0.39 (noise alone ~0.5 at this SNR; a coherent carrier lowers it slightly)
+  per year (amp x1e-5, phase deg, sigma x1e-5):
+    1995: 4.7,38,5.3   1996: 1.3,195,1.6   1997: 2.3,180,1.6   1998: 1.9,117,2.2   1999: 0.9,56,1.6
+    2000: 1.9,173,1.7   2001: 1.6,51,1.6   2002: 1.6,91,1.6   2003: 0.9,294,1.5   2004: 0.6,95,1.7
+    2005: 2.5,140,1.8   2006: 2.9,159,1.8   2007: 3.0,140,1.2   2008: 2.6,108,1.3   2009: 1.6,222,1.4
+    2010: 0.7,142,1.3   2011: 1.7,98,1.3   2012: 1.3,137,1.2   2013: 0.2,273,1.4   2014: 3.0,161,1.5
+    2015: 3.1,124,1.2   2016: 1.0,117,1.2   2017: 1.8,159,2.1   2018: 1.9,97,1.4   2019: 2.0,24,3.7
+    2020: 1.3,101,1.4   2021: 3.6,95,1.5
+
+=== T3: carrier spectrum across frequency ===
+  NoRP   1000 MHz: amp 1.22e-05 +- 4.0e-06  phase  117 deg  (3.0 sigma)
+  NoRP   2000 MHz: amp 3.77e-06 +- 3.7e-06  phase  152 deg  (1.0 sigma)
+  NoRP   3750 MHz: amp 1.52e-05 +- 5.6e-06  phase  132 deg  (2.7 sigma)
+  NoRP   9400 MHz: amp 1.26e-05 +- 3.2e-06  phase  129 deg  (4.0 sigma)
+  RSTN   2695 MHz: amp 9.19e-06 +- 6.7e-06  phase   89 deg  (1.4 sigma)
+  RSTN   4995 MHz: amp 1.01e-05 +- 6.2e-06  phase  115 deg  (1.6 sigma)
+  RSTN   8800 MHz: amp 1.87e-05 +- 6.4e-06  phase   93 deg  (2.9 sigma)
+  RSTN  15400 MHz: amp 1.61e-05 +- 5.3e-06  phase  145 deg  (3.0 sigma)
+
+DONE

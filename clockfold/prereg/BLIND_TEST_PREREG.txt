@@ -1,0 +1,30 @@
+PRE-REGISTRATION: blind injection test, round 1 (Test 25)
+Written 2026-09-29 23:08 EDT, before the PI generates the blinded data. Purpose: test the whole chain - code, thresholds, controls AND
+the analyst - on signals the analyst cannot know, as LIGO's blind injections did.
+
+ROLES
+PI (the user): runs ~/blind/make_blind.py in their own terminal. It draws, from OS entropy, for each of three datasets
+independently: with probability 0.6 one injection, else none; clock uniformly from the six rotation clocks (Carrington,
+equatorial, interior; true-orbit synodic and sidereal); a harmonic uniformly among those in the dataset's registered bit
+band and outside the day/orbit notches; a square wave with random phase; amplitude log-uniform from 0.5x to 5x that
+dataset's measured 5/5 sensitivity. Datasets: B1 = NoRP 1-min (fractional, all four frequencies), B2 = HARPS-N (one of
+the four series, native units), B3 = HMI |B| 2014 (the disc, fractional, or one cell at -35..+35 deg latitude, additive
+in log). Parameters are sealed with the PI's passphrase (AES-256, PBKDF2); only a commitment hash is shown.
+ANALYST (Claude): never reads or diffs the original datasets against the blinded copies (every command is in the session
+transcript, which is the audit trail); runs the registered pipelines unchanged:
+  B1: fold_radio_err.py (NoRP rotation search, six clocks)        B2: fold_harps_err.py (HARPS-N, six clocks)
+  B3: fold_disc16_orb_err.py (FOLD_KMAX=300) and fold_fine_err.py (FOLD_KMAX=300), six + local clocks
+Each search's own registered threshold and calibration rule apply. Then writes ~/blind/round1/ANALYST_REPORT.txt: for
+each dataset, CANDIDATE (clock, harmonic, period, series/cell, estimated amplitude, and whether it meets that search's
+registered criteria: halves / sites / geometry) or NULL, with the leading test. The report's sha256 is recorded in
+ANALYST_REPORT.sha256 and the file set read-only BEFORE unblinding. Nothing in it is changed afterwards.
+
+SCORING (after the PI runs unblind.py)
+ hit        = an injected dataset reported as CANDIDATE at the injected frequency (within two resolution elements;
+              the clock may be reported as any clock whose harmonic matches that frequency, noted as such)
+ miss       = an injected dataset reported NULL; expected when amp_over_sens < ~1, a failure of the pipeline when
+              amp_over_sens >= 2
+ false alarm= a CANDIDATE where nothing was injected, or at a frequency other than the injected one
+Round 1 passes if: no false alarms, and every injection with amp_over_sens >= 2 is a hit. Every outcome is reported,
+including a failure. A rehearsal round (~/blind_test, dummy passphrase, parameters seen by the analyst) was used only to
+check the mechanics and is not scored.

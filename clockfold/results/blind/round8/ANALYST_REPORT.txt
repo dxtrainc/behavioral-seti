@@ -1,0 +1,26 @@
+BLIND ROUND 8 - ANALYST REPORT (BLIND_TEST8_PREREG.txt), sealed 2026-10-03 17:41 EDT BEFORE unblinding.
+Commitment: 9885a167e10c54adcb98f275f33b559c66bb448f9800723ea3fc6d0423bd8fca (2026-10-03T17:13:27).
+Analysis: ~/blind/blind_round8.sh (frozen pipelines + amend3_auto.py; checksums OK) on the blinded files only; candidate
+checks on the blinded files only (analysis/B1_checks.txt, B2_checks.txt, B4_checks.txt).
+
+REGISTERED DECISIONS
+B1 NoRP:      CANDIDATE eq k=241 (2.6116 h). Masked at all four frequencies (p 1.4e-64 / 5.7e-57 / 1.6e-40 / 9.2e-67; final
+              threshold 3.7e-10, empirical: 6/40 firing) and reported by the 1e3 rule. Halves pass at every frequency
+              (1e-21 .. 1e-62). |z| 6.2-6.8e-4 of the flux (sine 6.5e-4 or square 5.1e-4, mean of four); waveform not
+              determinable (3k out of range). Phase 0.00 +- 0.01 cyc.
+B2 HARPS-N:   CANDIDATE series 2 (CCF FWHM), eqS k=281 (2.0898 h, 11.4843 c/d), p 1.0e-22 (final threshold 8.5e-20,
+              empirical), masked and reported by the FAMILY rule (3k = 843 p 1.9e-5). Halves 4.5e-16 / 7.9e-11. Waveform
+              SQUARE (3rd harmonic 0.35 of the fundamental). Amplitude 0.042 m/s (square). Phase -0.05 cyc.
+B3 HMI 2014:  NULL (registered). Disc: no test past 3.5e-6, no masked test. Cells: no counted test past 1.31e-8; one
+              masked test, cell row 6 col 10 (lat +5, lon 105), core k=50 (13.948 h), p 1.1e-17, masking line 7.2e-34
+              (far stronger; the 1e3 rule cannot fire), odd harmonics absent (3k 0.12, 5k 0.31; the family rule cannot
+              act); Amendment 3 has no cell implementation. No registered route reports it.
+B4 AIA disc:  CANDIDATE eqS k=129 (4.5522 h, 5.2722 c/d), p 5.4e-56 (final threshold 3.7e-13, empirical: 3/40), masked
+              (line 2.2e-56) and reported by the FAMILY rule (3k = 387 p 1.1e-8). Halves 1.1e-138 / 5.6e-22. Waveform
+              SQUARE (3rd harmonic 0.28 of the fundamental). Amplitude 1.54e-4 of disc brightness (square). Phase -0.02.
+Routes: B1 1e3 rule; B2 family rule; B4 family rule; peak rule not needed. No sidelobe reported.
+
+SEALED NOTE (not a registered decision; scored as nothing)
+- B3 cell (+5, 105): the masked test core k=50 at p 1.1e-17 is the analyst's guess for an injection in that cell, but the
+  masking line is 1e16 stronger, so the injected frequency may be the masking line's rather than core k=50's; with no
+  cell implementation of the peak rule the analyst cannot locate it. Expected miss if B3 was injected.

@@ -1,0 +1,13 @@
+IMPLEMENTATION NOTE 3 to SENS_CURVES_PREREG.txt: the CELL searches (written 2026-10-03 18:36 EDT, before any of these sweeps was run).
+Already swept: HMI |B| cells 2014 (SENS_CURVES_RESULT.txt) and 2010-2025 (SENS_CURVES_RESULT4.txt).
+(a) AIA 1700 A 10-deg cells 2010-2025: ~/sdo/fold_fine_sweep.py comb1700_cells10 (the registered fold_fine_aud run's data and
+    settings, KS 32-512), full rerun (own threshold), sine injections into 12 random cells at Carrington k = 32, 48, 71, 105,
+    156, 232, 345, 512 (20.5 h .. 1.28 h; nearest to log-spaced, outside the day/orbit notches), eps 1e-4 .. 1e-2.
+(b) AIA 1700 A 2.5-deg cells 2010-2025: the same on combfine1700.
+(c) The p-mode-clock 10-deg cell search (fold_pmode_multi_fast.py, comb1700_golf.npz, PMODE_KMIN=10, 2010-2022), which never
+    measured a sensitivity: ~/blind/pmode_cells_sweep.py loads that pipeline's own definitions (not rerunning the search),
+    injects a sine at bits of k = 10, 16, 25, 40, 64, 101, 161, 256 p-mode cycles (52 min .. 22 h) into 12 random valid cells,
+    eps 1e-4 .. 3e-2, recovered at the registered Bonferroni threshold 9.35e-8.
+(d) NOT swept: the 2014 AIA 171 / 1700 A disc + cell searches (one-year; superseded by the 16-yr AIA searches of the same
+    channel; their cells never had an injection harness). Stated as such.
+Quantity: as before, the smallest amplitude recovered in every trial (12 cells) at each period.

@@ -1,0 +1,27 @@
+rstn1min.npz: frequencies ['245', '410', '610', '1415', '2695', '4995', '8800', '15400'] MHz; periods 1.28-8.0 h; harmonics carr [ 82 511], eq [ 79 491], core [ 88 512]
+     245 MHz: 26336009 min on 16636 d, per site [6604676, 5457829, 7677412, 6596092], residual rms 1.31e-01, 1229 s; clip {'clipped': 0.020071640447180794, 'rms_before': 0.26162856946091734, 'robust_sigma': 0.07283234115510884}
+     410 MHz: 27891287 min on 16645 d, per site [7079802, 5829025, 7886300, 7096160], residual rms 1.08e-01, 1247 s; clip {'clipped': 0.025922755479911852, 'rms_before': 0.2622530043799832, 'robust_sigma': 0.0359379924239291}
+     610 MHz: 27404958 min on 16647 d, per site [7113678, 6013492, 7931833, 6345955], residual rms 1.76e-01, 1266 s; clip {'clipped': 0.021820708324565286, 'rms_before': 0.2955777880441048, 'robust_sigma': 0.03575950805827735}
+    1415 MHz: 28852776 min on 16642 d, per site [7122652, 5997797, 8115234, 7617093], residual rms 4.41e-02, 1327 s; clip {'clipped': 0.030179973518567826, 'rms_before': 0.24975423384348716, 'robust_sigma': 0.019376960718879756}
+    2695 MHz: 28328545 min on 16664 d, per site [7186622, 5761024, 7947179, 7433720], residual rms 8.24e-02, 1316 s; clip {'clipped': 0.02515041052551792, 'rms_before': 0.18166679592725135, 'robust_sigma': 0.01912673744068087}
+    4995 MHz: 27784827 min on 16667 d, per site [6930533, 5670874, 7742144, 7441276], residual rms 4.42e-02, 1279 s; clip {'clipped': 0.025031888661362522, 'rms_before': 0.14418673162160456, 'robust_sigma': 0.02270173163755425}
+    8800 MHz: 26618903 min on 16668 d, per site [6700238, 5501009, 7401243, 7016413], residual rms 4.32e-02, 1230 s; clip {'clipped': 0.025383476129260285, 'rms_before': 0.187444516446482, 'robust_sigma': 0.025678258727419388}
+   15400 MHz: 26084307 min on 16669 d, per site [6296668, 5175923, 7383425, 7228291], residual rms 4.81e-02, 1209 s; clip {'clipped': 0.030423380762749086, 'rms_before': 0.15701266303344594, 'robust_sigma': 0.021675426381211935}
+tests counted 8751 (after solar/sidereal-day notches and wrong-clock lines); Bonferroni p < 1.14e-06
+null check: p<0.01 1.03%  p<1e-3 0.069%
+    8800 MHz  core k=468  period   1.49 h  p 1.27e-04  
+     245 MHz  carr k=496  period   1.32 h  p 5.57e-04  
+     410 MHz  core k=222  period   3.14 h  p 5.83e-04  
+     245 MHz  carr k=308  period   2.13 h  p 6.43e-04  
+     245 MHz  core k=462  period   1.51 h  p 7.62e-04  
+   15400 MHz  eq   k=470  period   1.34 h  p 8.80e-04  
+    4995 MHz  core k=199  period   3.50 h  p 1.02e-03  
+    4995 MHz  core k=387  period   1.80 h  p 1.05e-03  
+    by site, 8800 MHz core k=468: learmonth 4.1e-01, palehua 2.1e-02, sagamore-hill 9.9e-03, san-vito 2.5e-01
+    by site, 245 MHz carr k=496: learmonth 3.7e-01, palehua 2.3e-04, sagamore-hill 1.1e-01, san-vito 4.1e-01
+    by site, 410 MHz core k=222: learmonth 7.2e-01, palehua 1.3e-01, sagamore-hill 6.0e-02, san-vito 1.4e-03
+leave-one-out calibration: 1/40 wrong clocks fire; wrong-clock minima (lowest 3): 9.4e-08, 2.0e-06, 6.2e-06
+  injection eps 1e-04 at carr k=128 (5.1 h): recovered 245:0/5, 410:0/5, 610:0/5, 1415:0/5, 2695:0/5, 4995:0/5, 8800:0/5, 15400:0/5
+  injection eps 3e-04 at carr k=128 (5.1 h): recovered 245:0/5, 410:0/5, 610:0/5, 1415:0/5, 2695:0/5, 4995:0/5, 8800:0/5, 15400:0/5
+  injection eps 1e-03 at carr k=128 (5.1 h): recovered 245:0/5, 410:1/5, 610:0/5, 1415:5/5, 2695:5/5, 4995:5/5, 8800:5/5, 15400:5/5
+  injection eps 3e-03 at carr k=128 (5.1 h): recovered 245:5/5, 410:5/5, 610:5/5, 1415:5/5, 2695:5/5, 4995:5/5, 8800:5/5, 15400:5/5

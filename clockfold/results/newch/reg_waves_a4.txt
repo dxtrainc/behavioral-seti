@@ -1,0 +1,56 @@
+ser_waves_a4.npz: 14212800 samples, -5531.0-4352.0 d since 2010; series 32 (waves); clocks rotation (true synodic + sidereal) + p-mode; dry=False
+  harmonics: carr k=8-3927 (M=131072), eq k=8-3776 (M=131072), core k=9-4184 (M=131072), carrS k=8-3654 (M=131072), eqS k=7-3523 (M=131072), coreS k=8-3875 (M=131072); p-mode: 13214792 samples in GOLF span, mean period 5.19 min, 16 bins/cycle; sampling 60 s
+  [0] RAD1 50-73 kHz (6 ch) a: n {'short': 12655607, 'long': 12655607, 'pm': 11571973}  10124 s
+  [1] RAD1 50-73 kHz (6 ch) b: n {'short': 13425607, 'long': 13425607, 'pm': 12381982}  10107 s
+  [2] RAD1 73-107 kHz (8 ch) a: n {'short': 12472850, 'long': 12472850, 'pm': 11375835}  10124 s
+  [3] RAD1 73-107 kHz (8 ch) b: n {'short': 13415768, 'long': 13415768, 'pm': 12364121}  9932 s
+  [4] RAD1 107-156 kHz (13 ch) a: n {'short': 12259174, 'long': 12259174, 'pm': 11147895}  9856 s
+  [5] RAD1 107-156 kHz (13 ch) b: n {'short': 13425694, 'long': 13425694, 'pm': 12416501}  10107 s
+  [6] RAD1 156-228 kHz (18 ch) a: n {'short': 12047096, 'long': 12047096, 'pm': 10872223}  9834 s
+  [7] RAD1 156-228 kHz (18 ch) b: n {'short': 13421153, 'long': 13421153, 'pm': 12423618}  9893 s
+  [8] RAD1 228-333 kHz (26 ch) a: n {'short': 12059218, 'long': 12059218, 'pm': 10893315}  10049 s
+  [9] RAD1 228-333 kHz (26 ch) b: n {'short': 13429770, 'long': 13429770, 'pm': 12444006}  10175 s
+  [10] RAD1 333-487 kHz (38 ch) a: n {'short': 12001431, 'long': 12001431, 'pm': 10912374}  9763 s
+  [11] RAD1 333-487 kHz (38 ch) b: n {'short': 13435033, 'long': 13435033, 'pm': 12453682}  9932 s
+  [12] RAD1 487-712 kHz (56 ch) a: n {'short': 12220441, 'long': 12220441, 'pm': 11189347}  10049 s
+  [13] RAD1 487-712 kHz (56 ch) b: n {'short': 13450038, 'long': 13450038, 'pm': 12465876}  10361 s
+  [14] RAD1 712-1040 kHz (83 ch) a: n {'short': 12436988, 'long': 12436988, 'pm': 11420931}  9788 s
+  [15] RAD1 712-1040 kHz (83 ch) b: n {'short': 13470475, 'long': 13470475, 'pm': 12485779}  9892 s
+  [16] RAD2 1075-1479 kHz (9 ch) a: n {'short': 13114615, 'long': 13114615, 'pm': 12139903}  9931 s
+  [17] RAD2 1075-1479 kHz (9 ch) b: n {'short': 13650427, 'long': 13650427, 'pm': 12674455}  9924 s
+  [18] RAD2 1479-2036 kHz (11 ch) a: n {'short': 13080155, 'long': 13080155, 'pm': 12101231}  10197 s
+  [19] RAD2 1479-2036 kHz (11 ch) b: n {'short': 13649776, 'long': 13649776, 'pm': 12672032}  10368 s
+  [20] RAD2 2036-2801 kHz (15 ch) a: n {'short': 13080787, 'long': 13080787, 'pm': 12102334}  10195 s
+  [21] RAD2 2036-2801 kHz (15 ch) b: n {'short': 13651222, 'long': 13651222, 'pm': 12674765}  9890 s
+  [22] RAD2 2801-3855 kHz (21 ch) a: n {'short': 13095425, 'long': 13095425, 'pm': 12115547}  10049 s
+  [23] RAD2 2801-3855 kHz (21 ch) b: n {'short': 13652495, 'long': 13652495, 'pm': 12676318}  10198 s
+  [24] RAD2 3855-5305 kHz (29 ch) a: n {'short': 13093572, 'long': 13093572, 'pm': 12122440}  6330 s
+  [25] RAD2 3855-5305 kHz (29 ch) b: n {'short': 13660516, 'long': 13660516, 'pm': 12682342}  5216 s
+  [26] RAD2 5305-7300 kHz (40 ch) a: n {'short': 13162412, 'long': 13162412, 'pm': 12210056}  6265 s
+  [27] RAD2 5305-7300 kHz (40 ch) b: n {'short': 13656969, 'long': 13656969, 'pm': 12676160}  6242 s
+  [28] RAD2 7300-10046 kHz (55 ch) a: n {'short': 13172905, 'long': 13172905, 'pm': 12228915}  6299 s
+  [29] RAD2 7300-10046 kHz (55 ch) b: n {'short': 13679895, 'long': 13679895, 'pm': 12692350}  6199 s
+  [30] RAD2 10046-13825 kHz (76 ch) a: n {'short': 13306031, 'long': 13306031, 'pm': 12350310}  6315 s
+  [31] RAD2 10046-13825 kHz (76 ch) b: n {'short': 13654093, 'long': 13654093, 'pm': 12672614}  6318 s
+tests counted 494206 (rotation/constant + p-mode); Bonferroni p < 2.02e-08; null check p<0.01 0.94%  p<1e-3 0.084%
+leave-one-out: 11/40 wrong clocks fire; lowest 8.6e-21, 5.0e-14, 8.3e-13
+  -> EMPIRICAL threshold 4.96e-14 (registered rule)
+  4.47e-12  RAD2 10046-13825 kHz (76 ch) b  eqS    k=  225  period    156.60 min  
+  3.83e-11  RAD2 7300-10046 kHz (55 ch) b  eqS    k=  225  period    156.60 min  
+  2.42e-09  RAD2 5305-7300 kHz (40 ch) b  eqS    k=  225  period    156.60 min  
+  6.57e-06  RAD2 1479-2036 kHz (11 ch) b  eq     k= 3430  period     11.01 min  
+  6.82e-06  RAD2 2036-2801 kHz (15 ch) a  eq     k= 3282  period     11.51 min  
+  8.21e-06  RAD2 3855-5305 kHz (29 ch) a  carrS  k=  232  period    157.53 min  
+  1.16e-05  RAD1 333-487 kHz (38 ch) b  coreS  k= 1899  period     20.41 min  
+  1.39e-05  RAD2 2036-2801 kHz (15 ch) b  eqS    k= 3381  period     10.42 min  
+  1.52e-05  RAD2 1479-2036 kHz (11 ch) a  eq     k= 3430  period     11.01 min  
+  1.76e-05  RAD2 2036-2801 kHz (15 ch) a  core   k=  968  period     43.23 min  
+MASKED (Test 26): 0 true tests below the threshold removed by line masks; masked candidates: 0
+Holm step-down (alpha 0.01, capped by the empirical threshold): 0 tests pass; Bonferroni: 0
+final threshold 4.96e-14; tests passing 0; candidates surviving halves: 0
+INJECTIONS (5 random phases each; recovered = p < final threshold; smallest eps with 5/5 per series):
+  carr k=128: per series 3e-03 1e-03 3e-03 1e-03 3e-03 1e-03 3e-03 1e-03 3e-03 1e-03 3e-03 3e-04 - 1e-04 3e-04 1e-04 1e-04 3e-05 1e-04 3e-05 1e-04 3e-05 - 3e-05 3e-05 3e-05 - 3e-05 1e-04 3e-05 1e-04 3e-05; median 1e-04, best 3e-05
+  eq k=123: per series 3e-03 1e-03 3e-03 1e-03 3e-03 1e-03 3e-03 1e-03 3e-03 1e-03 3e-03 3e-04 1e-03 1e-04 3e-04 1e-04 1e-04 3e-05 1e-04 3e-05 - 3e-05 3e-05 3e-05 3e-05 3e-05 1e-04 3e-05 1e-04 3e-05 1e-04 3e-05; median 1e-04, best 3e-05
+  eqS k=115: per series 3e-03 1e-03 3e-03 1e-03 3e-03 1e-03 3e-03 1e-03 3e-03 1e-03 3e-03 3e-04 - 3e-04 3e-04 1e-04 1e-04 3e-05 1e-04 3e-05 1e-04 3e-05 3e-05 3e-05 - 3e-05 1e-04 3e-05 1e-04 3e-05 1e-04 3e-05; median 1e-04, best 3e-05
+  pmode k=4: per series 3e-04 1e-04 3e-04 1e-04 1e-03 1e-04 1e-03 1e-04 1e-03 1e-04 1e-03 1e-04 3e-04 3e-05 1e-04 3e-05 3e-05 1e-05 3e-05 1e-05 3e-05 1e-05 1e-05 1e-05 1e-05 1e-05 1e-05 1e-05 1e-05 1e-05 1e-05 1e-05; median 3e-05, best 1e-05
+DONE runs/reg_waves_a4.txt

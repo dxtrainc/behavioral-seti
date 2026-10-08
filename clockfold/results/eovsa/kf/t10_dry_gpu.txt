@@ -1,0 +1,18 @@
+Test 10: backend CuPy; 50461 minutes; antennas 14; used series per pol 4141 / 4135; dry=True
+  pol X folded (77 s)
+  pol Y folded (135 s)
+tests counted 212; Bonferroni p < 4.72e-05; null check p<0.01 12.26%  p<1e-3 11.321%
+leave-one-out: 35/40 wrong clocks fire; lowest 0.0e+00, 0.0e+00, 0.0e+00
+  -> EMPIRICAL threshold 0.00e+00 (pre-registered rule)
+  5.62e-85  pmode  polY k=   1  
+  2.03e-73  pmode  polY k=   8  
+  9.72e-63  pmode  polX k=   2  
+  6.71e-60  pmode  polX k=   8  
+  4.59e-58  pmode  polY k=  20  
+  1.74e-51  pmode  polX k=   1  
+  3.67e-51  pmode  polX k=  15  
+  6.04e-51  pmode  polY k=  11  
+  1.20e-50  pmode  polX k=  20  
+  7.74e-46  pmode  polY k=  15  
+MASKED (Test 26): 0 true tests below the threshold removed by line masks; masked candidates: 0
+final threshold 0.00e+00; tests passing: 0; DONE 146 s

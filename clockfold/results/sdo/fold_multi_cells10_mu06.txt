@@ -1,0 +1,20 @@
+667799 frames, 5712 d; cells valid 216 of 432; 4 clocks x 481 harmonics x 41 rates; 234 s
+tests: 415584 total, 415301 counted after masking (0.1% masked); Bonferroni p < 2.41e-08
+null check: p<0.01 1.196% (1%), p<1e-3 0.1452% (0.1%)
+strongest counted tests (central disc, mu > 0.6); geometry = the cell's viewing-angle series folded at the same clock and harmonic:
+  cell lat  +5.00 lon  45.00  carr  k=347  period   1.89 h  p 2.77e-07  geometry p 3.2e-10   (geometry-locked!)
+  cell lat  +5.00 lon  55.00  carr  k=337  period   1.94 h  p 1.01e-06  geometry p 1.7e-14   (geometry-locked!)
+  cell lat  +5.00 lon  65.00  carr  k=345  period   1.90 h  p 1.61e-06  geometry p 8.0e-04  
+  cell lat  -5.00 lon 315.00  carr  k=354  period   1.85 h  p 1.64e-06  geometry p 4.1e-06   (geometry-locked!)
+  cell lat  -5.00 lon 255.00  carr  k=356  period   1.84 h  p 3.96e-06  geometry p 1.8e-01  
+  cell lat  +5.00 lon 205.00  carr  k= 46  period  14.23 h  p 4.39e-06  geometry p 5.4e-161   (geometry-locked!)
+  cell lat  +5.00 lon 245.00  carr  k=362  period   1.81 h  p 5.25e-06  geometry p 5.0e-01  
+  cell lat  +5.00 lon  55.00  carr  k=338  period   1.94 h  p 6.90e-06  geometry p 2.1e-07   (geometry-locked!)
+  cell lat -15.00 lon 305.00  carr  k=345  period   1.90 h  p 8.10e-06  geometry p 9.1e-01  
+  cell lat  +5.00 lon 295.00  core  k=460  period   1.52 h  p 8.13e-06  geometry p 3.8e-02  
+leave-one-out calibration: 0/40 wrong clocks fire at the true threshold (target <= 1%)
+injection, Carrington k=128 (period 5.11 h), into 12 random cells:
+  eps 3e-04 (fraction of the cell's brightness): recovered in 8/12
+  eps 1e-03 (fraction of the cell's brightness): recovered in 12/12
+  eps 3e-03 (fraction of the cell's brightness): recovered in 12/12
+total 239 s

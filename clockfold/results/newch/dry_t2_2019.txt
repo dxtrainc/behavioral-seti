@@ -1,0 +1,34 @@
+ser_t2_2019.npz: 872143 samples, 3340.6-3652.0 d since 2010; series 16 (waves); clocks rotation (true synodic + sidereal) + p-mode; dry=True
+  harmonics: carr k=82-19638 (M=524288), eq k=79-18881 (M=524288), core k=88-20921 (M=524288), carrS k=77-18273 (M=524288), eqS k=74-17617 (M=524288), coreS k=81-19379 (M=524288); p-mode: 869033 samples in GOLF span, mean period 5.19 min, 64 bins/cycle; sampling 10 s
+  [0] XY 2.98 GHz a: n {'short': 866948, 'long': 866948, 'pm': 863367}  271 s
+  [1] XY 2.98 GHz b: n {'short': 872103, 'long': 872103, 'pm': 868985}  273 s
+  [2] XY 5.51 GHz a: n {'short': 868824, 'long': 868824, 'pm': 865541}  272 s
+  [3] XY 5.51 GHz b: n {'short': 872063, 'long': 872063, 'pm': 868939}  277 s
+  [4] XY 9.49 GHz a: n {'short': 871269, 'long': 871269, 'pm': 868123}  272 s
+  [5] XY 9.49 GHz b: n {'short': 872026, 'long': 872026, 'pm': 868906}  271 s
+  [6] XY 15.50 GHz a: n {'short': 871237, 'long': 871237, 'pm': 868116}  271 s
+  [7] XY 15.50 GHz b: n {'short': 871947, 'long': 871947, 'pm': 868838}  272 s
+  [8] YX 2.98 GHz a: n {'short': 867668, 'long': 867668, 'pm': 864198}  274 s
+  [9] YX 2.98 GHz b: n {'short': 872103, 'long': 872103, 'pm': 868948}  272 s
+  [10] YX 5.51 GHz a: n {'short': 869856, 'long': 869856, 'pm': 866632}  274 s
+  [11] YX 5.51 GHz b: n {'short': 872063, 'long': 872063, 'pm': 868926}  273 s
+  [12] YX 9.49 GHz a: n {'short': 871789, 'long': 871789, 'pm': 868650}  275 s
+  [13] YX 9.49 GHz b: n {'short': 872026, 'long': 872026, 'pm': 868904}  272 s
+  [14] YX 15.50 GHz a: n {'short': 871547, 'long': 871547, 'pm': 868431}  267 s
+  [15] YX 15.50 GHz b: n {'short': 871947, 'long': 871947, 'pm': 868837}  267 s
+tests counted 1203527 (rotation/constant + p-mode); Bonferroni p < 8.31e-09; null check p<0.01 0.96%  p<1e-3 0.074%
+leave-one-out: 0/40 wrong clocks fire; lowest 9.2e-08, 2.9e-07, 1.6e-06
+  5.87e-06  XY 5.51 GHz b  coreS  k= 1474  period     26.30 min  
+  1.06e-05  YX 9.49 GHz b  eq     k=12880  period      2.93 min  
+  1.52e-05  XY 15.50 GHz b  coreS  k= 9926  period      3.90 min  
+  1.59e-05  XY 5.51 GHz b  core   k=19596  period      2.14 min  
+  1.73e-05  XY 9.49 GHz b  eq     k= 1881  period     20.08 min  
+  1.82e-05  YX 9.49 GHz a  eq     k=12880  period      2.93 min  
+  2.01e-05  XY 2.98 GHz b  coreS  k= 8892  period      4.36 min  
+  2.31e-05  XY 15.50 GHz a  coreS  k= 9926  period      3.90 min  
+  2.33e-05  YX 5.51 GHz b  coreS  k=   87  period    445.51 min  
+  3.31e-05  YX 5.51 GHz a  coreS  k= 9704  period      3.99 min  
+MASKED (Test 26): 0 true tests below the threshold removed by line masks; masked candidates: 0
+Holm step-down (alpha 0.01): 0 tests pass; Bonferroni: 0
+final threshold 8.31e-09; tests passing 0; candidates surviving halves: 0
+DONE runs/dry_t2_2019.txt

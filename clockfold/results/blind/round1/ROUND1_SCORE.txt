@@ -1,0 +1,22 @@
+BLIND ROUND 1 - SCORE (written 2026-10-02 13:40 EDT, after the PI ran unblind.py: commitment matches True; the sealed report's
+sha256 c6d41efc...e510 unchanged).
+TRUTH (PI's unblind output): B1 none; B2 HARPS-N contrast, eqS k = 550 (64.06 min), amp 5.64e-4 (1.88 x sensitivity);
+B3 HMI 2014 disc, Carrington k = 42 (15.59 h), amp 6.55e-3 (2.18 x sensitivity).
+SCORE (registered criteria):
+  B1: NULL reported, nothing injected -> correct; no false alarm.
+  B2: CANDIDATE at contrast eqS k = 550 -> HIT (series, clock, harmonic exact; amplitude 6.0e-4 vs 5.64e-4, +6%).
+  B3: NULL reported -> MISS at amp_over_sens 2.18 (>= 2) -> a failure of the registered pipeline.
+      The sealed ANALYST NOTE named disc, Carrington k = 42, 15.59 h, ~7.6e-3 (+16%): a hit of the note, not of the
+      registered decision rule, and not scored as one.
+  No false alarms.
+ROUND 1 RESULT: FAILS the registered pass criterion (one miss at >= 2 x sensitivity).
+CAUSE: wrong-clock self-masking in a short record. In one year (~13 rotations) a wrong clock 2.4% fast puts its 41st
+harmonic within the 2/span tolerance of the true clock's 42nd; the injected carrier then appears as a "clock-independent
+line" (p 1.3e-34 against the true test's 2.0e-34), the line mask removes the true test, and the 1e3 margin of the
+masked-candidate rule cannot be met because the masking line IS the signal. Frequency alone cannot separate an instrument
+line from a clock-locked signal at coincident harmonics; the odd-harmonic family (k, 3k, 5k, 7k with ~1/n amplitudes)
+does, and that is what the analyst note used.
+CONSEQUENCES: searches on short records (HMI 2014, Dopplergram 2014, AIA 2014, EOVSA one quarter) may be blind at harmonics
+where wrong-clock harmonics coincide; their stated sensitivities (measured at k = 128 only) are optimistic there.
+NEXT (proposed): amendment to MASKED_CANDIDATE_PREREG adding a harmonic-family criterion; re-audit of every search's masked
+tests; per-search "masked fraction" of harmonics; blind round 2 with injections placed at coincidence-prone harmonics.

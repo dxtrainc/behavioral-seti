@@ -1,0 +1,24 @@
+TEST 11 (natural spreading codes / key families) - RESULTS, KEY_FAMILY_PREREG.txt + Amendments 1-2 (sha256 c494d17c...)
+Data: EOVSA Q2 2019 per-antenna total power, 451 channels (303 used per antenna/pol median), 50,461 minutes, 91 days,
+antennas 0-13. Keys: 1,581 real (14 families, after de-duplication of 1,610) + 2,000 random. GPU fold on hercules (CuPy,
+validated vs CPU: max |dlog10 p| = 5.8e-6); fold 6.6 min; code kf_keys.py, kf_prep.py, kf_fold_gpu.py, kf_analyze.py.
+DRY RUN (random clock phase per observing day): null; 6,320,279 counted tests, Bonferroni 1.58e-9; null check 0.50% /
+0.030%; random keys 0% cross; 0/40 wrong clocks; best 2.5e-5.
+REGISTERED RUN (2026-09-30 09:12): NULL. 6,323,792 counted tests (six rotation clocks + p-mode clock, XX and YY);
+Bonferroni 1.58e-9; random keys crossing it: 0.00% (target <= 2.5%); leave-one-out 0/40 (lowest wrong-clock minimum
+1.3e-8); masked candidates (Test 26): 0; best 6.1e-5 (Legendre p=83 w=1/8 shift 72, p-mode clock k=2, YY).
+NULL CHECK is strongly conservative on the real clocks (0.059% below 0.01, 0.0009% below 1e-3) vs the dry run (0.50%):
+hypothesis - daily structure in the despread series falls in the decoy bins when the clocks are day-coherent (it is
+scrambled by the dry run's per-day random phase); it cannot create false positives but lowers sensitivity, which the
+injections below measure through the same pipeline.
+INJECTIONS (key code pattern x square wave, into raw log power before cleaning; 2 seeds; recovered = p < 1.58e-9 in XX
+and YY):                                  1e-5      1e-4                1e-3
+  Legendre p=83 (broadband), p-mode k=4    no        YES (1e-31..1e-38)  YES
+  Legendre p=83,             carr k=128    no        no                  YES (1e-14..1e-22)
+  F5 m=4 mod 5 (2 windows),  p-mode k=4    no        no                  YES
+  F5 m=4 mod 5,              carr k=128    no        no                  no (1e-2..1e-3)
+SENSITIVITY: broadband codes 1e-4 of per-channel power on the p-mode clock (~21-min bits), 1e-3 on the rotation clocks
+(5.1-h bits); narrow harmonic keys 1e-3 (p-mode), > 1e-3 (rotation, not reached). Breadth gives the coherent gain
+(~sqrt of the channels a key touches); slow bits lose to the per-day cleaning (as for the EOVSA delays).
+First injection batch returned empty p-values (4 concurrent 5-GB folds exhausted hercules' RAM); rerun with the hercules
+step serialised (flock). Test 10 (incoherent 451-channel fold) is still to run under the same amendment.

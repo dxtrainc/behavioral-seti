@@ -1,0 +1,22 @@
+PRE-REGISTRATION: CLIPPED RERUN of the AIA 1700 A disc rotation-clock search, 2010-2025 (written 2026-10-03 20:59 EDT, before the
+clipped pipeline has been run on any data).
+WHY: the rotation-rate scan (RATE_SCAN_PREREG Amendment 1) found the AIA disc residual dominated by flare spikes (0.1% of the
+samples carry 93% of the variance; to 2,700 robust sigma), which flatten the spectrum; the registered disc clock search
+(fold_disc16_orb_aud.py, comb1700_all.npz) ran on that residual (null check 0.11%, sensitivity 1e-4 at 5.1 h). Clipped, the
+rate scan reached 1e-5 on the same data. This rerun asks whether the clock search, clipped, finds anything at the deeper
+level. The original result stands as registered; this is a new, separately registered search.
+PIPELINE: ~/sdo/fold_disc16_clip.py (built by ~/build_clip.py from the audited fold_disc16_orb_aud.py; sha256 in
+ CLIPPED_AIA_PREREG.sha256), identical except: after the orbital fit and detrend, each branch (10-d detrend for f < 1 c/d, 1-d
+ above) is clipped at 5 robust sigma (1.4826 MAD) about the median in fixed 27-d windows, clipped samples replaced by the
+ window median; every injected series is clipped the same way after its own fit and detrend. Six clocks (true synodic +
+ sidereal), k = 8..512 (periods 1.28 h .. 3.5 d), 40 wrong clocks, line masks, leave-one-out, Bonferroni at 0.01 (empirical
+ threshold if > 1 of 40 wrong clocks fire), as registered.
+DRY RUN (gate): DRYRUN=1 gives every clock an independent random phase per UT day. Gate: <= 1 of 40 wrong clocks fire and the
+ null check (fraction of counted tests below p = 0.01) is 0.5-2%. If it fails, the cause is found and fixed by a dated
+ amendment before the registered run.
+DECISION RULE: the current rule set: a counted test past the final threshold, a masked candidate by the 1e3 rule, a family
+ candidate (MASKED_CANDIDATE Amendment 1), or a peak candidate (Amendment 3, by ~/blind/peakdiag_disc.py on the clipped
+ series), each with halves (p < 1e-3 in both); sidelobes by Amendment 2. Any candidate is followed up (HMI disc, the
+ unclipped series, 2014 AIA) before any statement.
+SENSITIVITY: the registered injections (carr, eq, eqS at 5.1 h; eps 1e-6 .. 1e-4) and a sweep across period (SWEEP_K =
+ 8,14,24,48,86,156,283,512 on the Carrington clock, as SENS_CURVES), both through the clip.

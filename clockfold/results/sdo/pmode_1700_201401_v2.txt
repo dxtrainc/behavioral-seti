@@ -1,0 +1,23 @@
+AIA frames 21268 over 31.0 d; usable with GOLF (no gap within 15 min): 21224
+clock: 8594 p-mode cycles, mean period 311.6 s
+clock noise: PM1-PM2 phase difference rms 49.6 deg (13.8% of a cycle)
+
+GATE P1 (AIA 1700 disc brightness folded on GOLF phase at k=1): ratio 2053.0  p 8.74e-145  -> PASS
+clock-independent lines found by 40 wrong clocks: 256 in 36 series; tolerance 0.747 uHz
+   cell02_10   75 hits at periods (h): [np.float64(6.79), np.float64(6.8), np.float64(6.81), np.float64(6.82), np.float64(6.83), np.float64(6.84), np.float64(6.85), np.float64(6.86)]
+   cell00_15   24 hits at periods (h): [np.float64(6.33), np.float64(6.34), np.float64(6.35), np.float64(6.39), np.float64(6.42), np.float64(6.46), np.float64(6.47)]
+   cell11_15   23 hits at periods (h): [np.float64(7.89), np.float64(7.9), np.float64(7.91), np.float64(7.92)]
+   cell05_03   21 hits at periods (h): [np.float64(2.54), np.float64(2.55)]
+   cell00_24   20 hits at periods (h): [np.float64(1.86), np.float64(1.87), np.float64(1.88)]
+   cell00_03   12 hits at periods (h): [np.float64(1.44), np.float64(1.45)]
+leave-one-out calibration: family-wise false-positive rate 0/40 (target <= 1%)
+true clock: 21387 of 23868 tests counted after masking; Bonferroni p < 4.68e-07
+null check: p<0.01 1.22% (1%), p<1e-3 0.117% (0.1%)
+  cell01_35  k=  24  bit  124.7 min  ratio   12.7  p 3.31e-05  
+  cell02_11  k=  18  bit   93.5 min  ratio   10.3  p 5.03e-05  
+  cell06_26  k=   2  bit   10.4 min  ratio    9.9  p 7.35e-05  
+  cell09_13  k=  21  bit  109.1 min  ratio    9.3  p 1.33e-04  
+  cell05_13  k=  48  bit  249.3 min  ratio    9.7  p 1.59e-04  
+  cell06_09  k=  13  bit   67.5 min  ratio    8.6  p 2.42e-04  
+  cell06_30  k=  15  bit   77.9 min  ratio    9.0  p 2.55e-04  
+  cell10_24  k=   2  bit   10.4 min  ratio    8.6  p 2.61e-04  

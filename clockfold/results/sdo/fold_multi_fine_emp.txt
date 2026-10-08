@@ -1,0 +1,22 @@
+667799 frames, 5712 d; cells valid 5760 of 6912; 4 clocks x 481 harmonics x 41 rates; 2209 s
+tests: 11082240 total, 11071334 counted after masking (0.1% masked); Bonferroni p < 9.03e-10
+null check: p<0.01 1.230% (1%), p<1e-3 0.1761% (0.1%)
+strongest counted tests (central disc, mu > 0.6); geometry = the cell's viewing-angle series folded at the same clock and harmonic:
+  cell lat +43.75 lon 341.25  carr  k= 75  period   8.73 h  p 2.82e-11  geometry p 1.6e-02  DETECTION
+  cell lat +48.75 lon 133.75  carr  k= 58  period  11.29 h  p 3.79e-10  geometry p 3.7e-05  DETECTION (geometry-locked!)
+  cell lat +36.25 lon 148.75  core  k= 35  period  19.93 h  p 4.51e-10  geometry p 7.0e-04  DETECTION
+  cell lat +48.75 lon 133.75  carr  k= 57  period  11.48 h  p 5.48e-10  geometry p 2.7e-03  DETECTION
+  cell lat +43.75 lon 341.25  carr  k= 76  period   8.61 h  p 6.09e-10  geometry p 4.1e-03  DETECTION
+  cell lat +36.25 lon 223.75  core  k= 35  period  19.93 h  p 6.87e-10  geometry p 1.9e-04  DETECTION
+  cell lat +43.75 lon 341.25  carr  k= 74  period   8.85 h  p 8.64e-10  geometry p 7.6e-01  DETECTION
+  cell lat +36.25 lon  76.25  core  k= 35  period  19.93 h  p 8.76e-10  geometry p 2.1e-04  DETECTION
+  cell lat +43.75 lon 308.75  carr  k= 40  period  16.37 h  p 2.00e-09  geometry p 1.7e-09   (geometry-locked!)
+  cell lat +43.75 lon 288.75  carr  k= 75  period   8.73 h  p 2.14e-09  geometry p 1.3e-02  
+leave-one-out calibration: 9/40 wrong clocks fire at the true threshold (target <= 1%)
+wrong-clock minima (sorted, first 5): 3.3e-12, 1.1e-11, 1.3e-10, 1.4e-10, 1.9e-10; EMPIRICAL threshold 1.15e-11 (Bonferroni 9.03e-10)
+tests below the empirical threshold (band = cells in the same latitude row with the same clock and k at p < 1e-6):
+injection, Carrington k=128 (period 5.11 h), into 12 random cells:
+  eps 3e-04 (fraction of the cell's brightness): recovered in 0/12
+  eps 1e-03 (fraction of the cell's brightness): recovered in 12/12
+  eps 3e-03 (fraction of the cell's brightness): recovered in 12/12
+total 2269 s

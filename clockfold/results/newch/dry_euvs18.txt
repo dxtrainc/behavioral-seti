@@ -1,0 +1,33 @@
+ser_euvs18.npz: 2126880 samples, 4634.0-6116.0 d since 2010; series 15 (goes); clocks rotation (true synodic + sidereal) + p-mode; dry=True
+  harmonics: carr k=8-3927 (M=131072), eq k=8-3776 (M=131072), core k=9-4184 (M=131072), carrS k=8-3654 (M=131072), eqS k=7-3523 (M=131072), coreS k=8-3875 (M=131072); p-mode clock: no data inside GOLF's span (dropped); sampling 60 s
+  [0] log irr_256 n: n {'short': 2064261, 'long': 2064261}  484 s
+  [1] log irr_284 n: n {'short': 2064261, 'long': 2064261}  385 s
+  [2] log irr_304 n: n {'short': 2064261, 'long': 2064261}  482 s
+  [3] log irr_1175 n: n {'short': 2064261, 'long': 2064261}  416 s
+  [4] log irr_1216 n: n {'short': 2064261, 'long': 2064261}  390 s
+  [5] log irr_1335 n: n {'short': 2064261, 'long': 2064261}  485 s
+  [6] log irr_1405 n: n {'short': 2064261, 'long': 2064261}  485 s
+  [7] log MgII_EXIS n: n {'short': 2064261, 'long': 2064261}  476 s
+  [8] log irr_256/Ly-a n: n {'short': 2064261, 'long': 2064261}  411 s
+  [9] log irr_284/Ly-a n: n {'short': 2064261, 'long': 2064261}  482 s
+  [10] log irr_304/Ly-a n: n {'short': 2064261, 'long': 2064261}  485 s
+  [11] log irr_1175/Ly-a n: n {'short': 2064261, 'long': 2064261}  482 s
+  [12] log irr_1335/Ly-a n: n {'short': 2064261, 'long': 2064261}  480 s
+  [13] log irr_1405/Ly-a n: n {'short': 2064261, 'long': 2064261}  486 s
+  [14] log MgII_EXIS/Ly-a n: n {'short': 2064261, 'long': 2064261}  390 s
+tests counted 231097 (rotation/constant + p-mode); Bonferroni p < 4.33e-08; null check p<0.01 1.00%  p<1e-3 0.107%
+leave-one-out: 0/40 wrong clocks fire; lowest 1.2e-07, 1.3e-07, 3.0e-07
+  1.43e-05  log MgII_EXIS/Ly-a n  eq     k= 1543  period     24.47 min  
+  2.89e-05  log irr_1216 n  eq     k= 1543  period     24.47 min  
+  3.37e-05  log irr_1335 n  coreS  k= 2903  period     13.35 min  
+  4.36e-05  log irr_1175/Ly-a n  eq     k= 2146  period     17.60 min  
+  5.25e-05  log irr_304 n  coreS  k=  480  period     80.75 min  
+  5.35e-05  log irr_1175 n  eq     k= 2146  period     17.60 min  
+  5.89e-05  log MgII_EXIS n  carr   k= 2634  period     14.91 min  
+  6.89e-05  log irr_1335/Ly-a n  coreS  k= 2903  period     13.35 min  
+  7.15e-05  log irr_1175 n  carr   k= 2040  period     19.25 min  
+  7.72e-05  log irr_1175/Ly-a n  carr   k= 2040  period     19.25 min  
+MASKED (Test 26): 0 true tests below the threshold removed by line masks; masked candidates: 0
+Holm step-down (alpha 0.01): 0 tests pass; Bonferroni: 0
+final threshold 4.33e-08; tests passing 0; candidates surviving halves: 0
+DONE runs/dry_euvs18.txt

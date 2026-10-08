@@ -1,0 +1,38 @@
+GOLF: 13395584 1-min bins (9302 d of 9455); rms 1.259 m/s
+folds done 551 s
+tests counted 23954; Bonferroni p < 4.17e-07; null check p<0.01 1.09%  p<1e-3 0.109%
+  eq   k=2887  period    13.1 min  p 8.97e-05  
+  carrS k= 109  period   335.3 min  p 1.66e-04  
+  carrS k=2851  period    12.8 min  p 2.50e-04  
+  eq   k=2941  period    12.8 min  p 2.69e-04  
+  core k=3984  period    10.5 min  p 3.54e-04  
+  coreS k= 644  period    60.2 min  p 3.58e-04  
+  eqS  k=1748  period    20.2 min  p 4.13e-04  
+  core k=1505  period    27.8 min  p 4.24e-04  
+leave-one-out calibration: 0/40 wrong clocks fire; lowest wrong-clock minima 5.0e-07, 1.3e-06, 1.4e-06
+MASKED (Test 26): 0 true tests below the threshold (4.2e-07) were removed by the line mask; masked candidates (>= 1e3 stronger than the masking line): 0
+  injection carr k=128 (period 306.8 min): 3e-04 m/s -> recovered 0/5   [= delay swing 2.93 ns]
+  injection carr k=128 (period 306.8 min): 1e-03 m/s -> recovered 0/5   [= delay swing 9.77 ns]
+  injection carr k=128 (period 306.8 min): 3e-03 m/s -> recovered 0/5   [= delay swing 29.3 ns]
+  injection carr k=128 (period 306.8 min): 1e-02 m/s -> recovered 5/5   [= delay swing 97.7 ns]
+  injection carr k=2000 (period 19.6 min): 3e-04 m/s -> recovered 0/5   [= delay swing 0.188 ns]
+  injection carr k=2000 (period 19.6 min): 1e-03 m/s -> recovered 0/5   [= delay swing 0.626 ns]
+  injection carr k=2000 (period 19.6 min): 3e-03 m/s -> recovered 5/5   [= delay swing 1.88 ns]
+  injection carr k=2000 (period 19.6 min): 1e-02 m/s -> recovered 5/5   [= delay swing 6.26 ns]
+  injection eq k=123 (period 307.0 min): 3e-04 m/s -> recovered 0/5   [= delay swing 2.93 ns]
+  injection eq k=123 (period 307.0 min): 1e-03 m/s -> recovered 0/5   [= delay swing 9.78 ns]
+  injection eq k=123 (period 307.0 min): 3e-03 m/s -> recovered 0/5   [= delay swing 29.3 ns]
+  injection eq k=123 (period 307.0 min): 1e-02 m/s -> recovered 5/5   [= delay swing 97.8 ns]
+  injection eq k=1923 (period 19.6 min): 3e-04 m/s -> recovered 0/5   [= delay swing 0.188 ns]
+  injection eq k=1923 (period 19.6 min): 1e-03 m/s -> recovered 0/5   [= delay swing 0.626 ns]
+  injection eq k=1923 (period 19.6 min): 3e-03 m/s -> recovered 5/5   [= delay swing 1.88 ns]
+  injection eq k=1923 (period 19.6 min): 1e-02 m/s -> recovered 5/5   [= delay swing 6.26 ns]
+  injection eqS k=115 (period 306.4 min): 3e-04 m/s -> recovered 0/5   [= delay swing 2.93 ns]
+  injection eqS k=115 (period 306.4 min): 1e-03 m/s -> recovered 0/5   [= delay swing 9.76 ns]
+  injection eqS k=115 (period 306.4 min): 3e-03 m/s -> recovered 0/5   [= delay swing 29.3 ns]
+  injection eqS k=115 (period 306.4 min): 1e-02 m/s -> recovered 5/5   [= delay swing 97.6 ns]
+  injection eqS k=1794 (period 19.6 min): 3e-04 m/s -> recovered 0/5   [= delay swing 0.188 ns]
+  injection eqS k=1794 (period 19.6 min): 1e-03 m/s -> recovered 0/5   [= delay swing 0.626 ns]
+  injection eqS k=1794 (period 19.6 min): 3e-03 m/s -> recovered 5/5   [= delay swing 1.88 ns]
+  injection eqS k=1794 (period 19.6 min): 1e-02 m/s -> recovered 5/5   [= delay swing 6.26 ns]
+total 1113 s

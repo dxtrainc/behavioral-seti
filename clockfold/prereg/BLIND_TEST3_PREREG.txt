@@ -1,0 +1,18 @@
+PRE-REGISTRATION: blind injection test, round 3 (written 2026-10-02 15:56 EDT, before the PI generates the round-3 data)
+Purpose: exercise the harmonic-family rule (MASKED_CANDIDATE_PREREG Amendment 1), which no injection in round 2 required:
+every injection is a square wave at 2-5 x sensitivity on a coincidence-prone harmonic (where round 1's self-masking
+happens) whose third harmonic is inside the tested range.
+GENERATOR: ~/blind/make_blind3.py, run by the PI in their own terminal (OS entropy; AES-256/PBKDF2 seal; commitment hash).
+ Datasets as round 2: B1 NoRP (all four frequencies, fractional); B2 HARPS-N (one of four series); B3 HMI |B| 2014 (disc,
+ or one cell at -35..+35 deg); B4 AIA 1700 A disc 2010-2025. Each independently: P(injection) = 0.8; clock uniform among
+ the six rotation clocks; harmonic k chosen uniformly among the pipeline's tested harmonics that are (a) outside the
+ day/orbit notches, (b) coincidence-prone (a wrong-clock harmonic within 0.25 / span), and (c) have 3k inside the tested
+ range and outside the notches; SQUARE wave; amplitude log-uniform 2-5 x the measured sensitivity (as round 2).
+ANALYST: as round 2, unchanged: the frozen family-rule pipeline copies (checksums in BLIND_TEST2_PREREG.sha256), the same
+ settings, decision rule (counted test past the final threshold, masked candidate by the 1e3 rule, or family candidate,
+ plus halves / sites / geometry), report sealed before unblinding (round3/ANALYST_REPORT.txt + sha256).
+SCORING (after unblind.py ~/blind/round3): hit = CANDIDATE at the injected frequency (+-2 resolution elements);
+ miss = NULL for an injected dataset; false alarm = a CANDIDATE where nothing was injected or at another frequency.
+ PASS if: no false alarm, and EVERY injection is a hit (all are square waves at >= 2 x sensitivity, the case the amended
+ rule claims to handle). The report also states, for each hit, which route found it (counted / 1e3 rule / family rule).
+ Every outcome is reported, including a failure.

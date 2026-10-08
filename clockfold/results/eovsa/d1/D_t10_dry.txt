@@ -1,0 +1,1 @@
+Test 10: backend NumPy; 156045 minutes; antennas 14; used series per pol 4149 / 4163; dry=True

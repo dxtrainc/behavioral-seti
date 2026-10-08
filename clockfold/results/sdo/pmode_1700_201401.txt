@@ -1,0 +1,17 @@
+AIA frames 21268 over 31.0 d; usable with GOLF (no gap within 15 min): 21224
+clock: 8594 p-mode cycles, mean period 311.6 s
+clock noise: PM1-PM2 phase difference rms 49.6 deg (13.8% of a cycle)
+
+GATE P1 (AIA 1700 disc brightness folded on GOLF phase at k=1): ratio 2053.0  p 8.74e-145  -> PASS
+tests counted 23868  Bonferroni p < 4.19e-07
+null check: p<0.01 1.25% (1%), p<1e-3 0.159% (0.1%)
+  cell02_18  k=  41  bit  205.0 min  ratio   15.6  p 1.15e-06  
+  cell00_15  k=  74  bit  370.0 min  ratio   15.5  p 5.41e-06  
+  cell01_35  k=  24  bit  120.0 min  ratio   12.7  p 3.31e-05  
+  cell02_11  k=  18  bit   90.0 min  ratio   10.3  p 5.03e-05  
+  cell06_14  k=  88  bit  440.0 min  ratio   12.5  p 6.01e-05  
+  cell02_10  k=  79  bit  395.0 min  ratio   12.2  p 6.04e-05  
+  cell06_26  k=   2  bit   10.0 min  ratio    9.9  p 7.35e-05  
+  cell09_13  k=  21  bit  105.0 min  ratio    9.3  p 1.33e-04  
+  cell05_13  k=  48  bit  240.0 min  ratio    9.7  p 1.59e-04  
+  cell02_10  k=  80  bit  400.0 min  ratio   10.7  p 1.64e-04  

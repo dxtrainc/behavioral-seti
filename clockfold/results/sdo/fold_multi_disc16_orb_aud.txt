@@ -1,0 +1,23 @@
+orbital-fit windows: t27
+orbital fit: 212 rotations, residual rms 8.19e-03 vs raw-detrended
+disc, 16 yr, orbital signal removed: 667778 frames; 2703 tests counted; Bonferroni p < 3.70e-06; null p<0.01 0.11%
+  carrS k= 16  period   38.07 h  p 4.20e-04  
+  core  k= 14  period   49.81 h  p 4.64e-03  
+  core  k= 18  period   38.74 h  p 8.86e-03  
+  eq    k= 24  period   26.22 h  p 1.43e-02  
+  carr  k= 25  period   26.18 h  p 1.58e-02  
+  carrS k= 17  period   35.83 h  p 2.94e-02  
+leave-one-out calibration: 0/40 wrong clocks fire
+MASKED (Test 26): 0 true tests below the threshold (3.7e-06) were removed by the line mask; masked candidates (>= 1e3 stronger than the masking line): 0; wrong-clock minima (lowest 3) 6.6e-04, 9.0e-04, 1.5e-03
+  injection eps 3e-06 of disc brightness at carr k=128 (5.1 h): recovered 0/10
+  injection eps 1e-05 of disc brightness at carr k=128 (5.1 h): recovered 0/10
+  injection eps 3e-05 of disc brightness at carr k=128 (5.1 h): recovered 0/10
+  injection eps 1e-04 of disc brightness at carr k=128 (5.1 h): recovered 10/10
+  injection eps 3e-06 of disc brightness at eq k=123 (5.1 h): recovered 0/10
+  injection eps 1e-05 of disc brightness at eq k=123 (5.1 h): recovered 0/10
+  injection eps 3e-05 of disc brightness at eq k=123 (5.1 h): recovered 0/10
+  injection eps 1e-04 of disc brightness at eq k=123 (5.1 h): recovered 10/10
+  injection eps 3e-06 of disc brightness at eqS k=115 (5.1 h): recovered 0/10
+  injection eps 1e-05 of disc brightness at eqS k=115 (5.1 h): recovered 0/10
+  injection eps 3e-05 of disc brightness at eqS k=115 (5.1 h): recovered 0/10
+  injection eps 1e-04 of disc brightness at eqS k=115 (5.1 h): recovered 10/10

@@ -1,0 +1,30 @@
+ser_t4.npz: 2256890 samples, 2594.0-5575.0 d since 2010; series 12 (goes); clocks rotation (true synodic + sidereal) + p-mode; dry=True
+  harmonics: carr k=82-3927 (M=131072), eq k=79-3776 (M=131072), core k=88-4184 (M=131072), carrS k=77-3654 (M=131072), eqS k=74-3523 (M=131072), coreS k=81-3875 (M=131072); p-mode: 1353184 samples in GOLF span, mean period 5.19 min, 16 bins/cycle; sampling 60 s
+  [0] NoRP 9.4/3.75 - HeII304/Lya n: n {'short': 728658, 'long': 728744, 'pm': 415377}  788 s
+  [1] NoRP 9.4/3.75 - CII1335/Lya n: n {'short': 728658, 'long': 728744, 'pm': 415395}  793 s
+  [2] NoRP 9.4/3.75 - SiIV1405/Lya n: n {'short': 728658, 'long': 728744, 'pm': 415646}  788 s
+  [3] NoRP 3.75/1.0 - HeII304/Lya n: n {'short': 661529, 'long': 661655, 'pm': 415106}  902 s
+  [4] NoRP 3.75/1.0 - CII1335/Lya n: n {'short': 661529, 'long': 661655, 'pm': 415180}  896 s
+  [5] NoRP 3.75/1.0 - SiIV1405/Lya n: n {'short': 661529, 'long': 661655, 'pm': 415296}  902 s
+  [6] RSTN 8800/4995 - HeII304/Lya n: n {'short': 1981932, 'long': 1982000, 'pm': 1163129}  938 s
+  [7] RSTN 8800/4995 - CII1335/Lya n: n {'short': 1981932, 'long': 1982000, 'pm': 1162974}  862 s
+  [8] RSTN 8800/4995 - SiIV1405/Lya n: n {'short': 1981932, 'long': 1982000, 'pm': 1163490}  934 s
+  [9] RSTN 15400/8800 - HeII304/Lya n: n {'short': 1860057, 'long': 1860116, 'pm': 1139953}  941 s
+  [10] RSTN 15400/8800 - CII1335/Lya n: n {'short': 1860057, 'long': 1860116, 'pm': 1140007}  816 s
+  [11] RSTN 15400/8800 - SiIV1405/Lya n: n {'short': 1860057, 'long': 1860116, 'pm': 1140487}  921 s
+tests counted 180988 (rotation/constant + p-mode); Bonferroni p < 5.53e-08; null check p<0.01 0.85%  p<1e-3 0.080%
+leave-one-out: 0/40 wrong clocks fire; lowest 6.0e-06, 6.2e-06, 7.6e-06
+  1.27e-05  RSTN 8800/4995 - SiIV1405/Lya n  core   k= 2365  period     17.69 min  
+  1.39e-05  RSTN 8800/4995 - CII1335/Lya n  core   k= 2365  period     17.69 min  
+  1.40e-05  RSTN 8800/4995 - HeII304/Lya n  core   k= 2365  period     17.69 min  
+  3.80e-05  NoRP 9.4/3.75 - CII1335/Lya n  carrS  k= 1406  period     25.99 min  
+  4.06e-05  NoRP 9.4/3.75 - SiIV1405/Lya n  carrS  k= 1406  period     25.99 min  
+  6.97e-05  NoRP 9.4/3.75 - HeII304/Lya n  carrS  k= 1406  period     25.99 min  
+  1.00e-04  RSTN 15400/8800 - HeII304/Lya n  carr   k=  840  period     46.76 min  
+  1.02e-04  RSTN 15400/8800 - CII1335/Lya n  carr   k=  840  period     46.76 min  
+  1.05e-04  RSTN 15400/8800 - SiIV1405/Lya n  carr   k=  840  period     46.76 min  
+  1.44e-04  NoRP 3.75/1.0 - SiIV1405/Lya n  core   k= 3215  period     13.01 min  
+MASKED (Test 26): 0 true tests below the threshold removed by line masks; masked candidates: 0
+Holm step-down (alpha 0.01): 0 tests pass; Bonferroni: 0
+final threshold 5.53e-08; tests passing 0; candidates surviving halves: 0
+DONE runs/dry_t4.txt

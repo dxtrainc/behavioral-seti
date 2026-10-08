@@ -1,0 +1,1 @@
+prepared: 156045 minutes, 305 observing days, antennas [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]; used channels per ant/pol median 300 (min 242, max 315); p-mode coverage 0.309  [DRYRUN]

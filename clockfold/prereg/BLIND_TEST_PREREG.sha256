@@ -1,0 +1,2 @@
+2026-09-29T23:08:07-04:00 fe369ed8ebbb751276be14e2966e98aaed3c0c96fa4421bc449bc4101fc86b53  BLIND_TEST_PREREG.txt
+2026-09-29T23:24:36-04:00 make_blind.py fixed after rehearsal (NoRP log flux: additive, was multiplicative): c5ba56df5819806b129ab014281c1f8064a2a6aa6499ca0673e21ba701ff1ec5

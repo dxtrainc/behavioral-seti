@@ -1,0 +1,33 @@
+113467 frames, 5724 d; cells valid 360 of 432; 8 clocks x 269 harmonics x 41 rates; 167 s
+tests: 774720 total, 774182 counted after masking (0.1% masked); Bonferroni p < 1.29e-08
+null check: p<0.01 0.998% (1%), p<1e-3 0.0944% (0.1%)
+strongest counted tests (central disc, mu > 0.6); geometry = the cell's viewing-angle series folded at the same clock and harmonic:
+  cell lat +25.00 lon 295.00  localS k= 46  period  13.20 h  p 2.25e-06  geometry p 9.8e-01  
+  cell lat +15.00 lon  25.00  localS k=144  period   4.13 h  p 2.30e-06  geometry p 2.7e-01  
+  cell lat -15.00 lon 285.00  eqS   k=291  period   2.02 h  p 3.98e-06  geometry p 9.3e-01  
+  cell lat  -5.00 lon 315.00  carrS k=235  period   2.59 h  p 7.17e-06  geometry p 7.9e-01  
+  cell lat -25.00 lon 175.00  eqS   k=106  period   5.54 h  p 8.87e-06  geometry p 7.4e-01  
+  cell lat -45.00 lon  85.00  coreS k=198  period   3.26 h  p 8.95e-06  geometry p 6.2e-01  
+  cell lat -35.00 lon  35.00  eqS   k=120  period   4.89 h  p 1.00e-05  geometry p 5.9e-01  
+  cell lat  +5.00 lon 125.00  localS k=202  period   2.91 h  p 1.01e-05  geometry p 1.9e-01  
+  cell lat  -5.00 lon 145.00  carrS k= 78  period   7.81 h  p 1.58e-05  geometry p 1.5e-07   (geometry-locked!)
+  cell lat -15.00 lon 135.00  core  k=219  period   3.18 h  p 1.75e-05  geometry p 4.3e-01  
+leave-one-out calibration: 3/40 wrong clocks fire at the true threshold (target <= 1%)
+wrong-clock minima (sorted, first 5): 2.1e-11, 3.9e-11, 1.2e-08, 2.2e-08, 4.9e-08; EMPIRICAL threshold 3.89e-11 (Bonferroni 1.29e-08)
+tests below the empirical threshold (band = cells in the same latitude row with the same clock and k at p < 1e-6):
+injection, carr k=128 (period 5.11 h), into 12 random cells:
+  eps 1e-03 (fraction of the cell's brightness): recovered in 0/12
+  eps 3e-03 (fraction of the cell's brightness): recovered in 0/12
+  eps 1e-02 (fraction of the cell's brightness): recovered in 12/12
+  eps 3e-02 (fraction of the cell's brightness): recovered in 12/12
+injection, eq k=123 (period 5.12 h), into 12 random cells:
+  eps 1e-03 (fraction of the cell's brightness): recovered in 0/12
+  eps 3e-03 (fraction of the cell's brightness): recovered in 0/12
+  eps 1e-02 (fraction of the cell's brightness): recovered in 12/12
+  eps 3e-02 (fraction of the cell's brightness): recovered in 12/12
+injection, eqS k=115 (period 5.11 h), into 12 random cells:
+  eps 1e-03 (fraction of the cell's brightness): recovered in 0/12
+  eps 3e-03 (fraction of the cell's brightness): recovered in 1/12
+  eps 1e-02 (fraction of the cell's brightness): recovered in 12/12
+  eps 3e-02 (fraction of the cell's brightness): recovered in 12/12
+total 174 s

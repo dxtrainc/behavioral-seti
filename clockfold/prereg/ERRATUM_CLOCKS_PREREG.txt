@@ -1,0 +1,38 @@
+PRE-REGISTRATION: clock erratum reruns (Test 19)
+Written 2026-09-29 15:48 EDT. The original results of every search listed below HAVE been seen (all null); this is a correction,
+not a blind search, and is reported as such.
+
+THE ERROR
+The equatorial, interior and local-latitude clocks were built as uniform synodic rates with Earth's MEAN orbital motion,
+phase = t (W - 0.9856) / 360 (W sidereal, deg/d). The rotation phase seen from Earth follows Earth's TRUE orbit, which
+departs from uniform by up to 2.06 deg of solar longitude over a year (Carrington ephemeris), i.e. up to 0.22 / 0.86 /
+2.0 cycles at harmonics k = 32 / 128 / 300: signals truly locked to those clocks were smeared at k above ~50. The
+Carrington clock (ephemeris) was never affected; all quoted depths were measured on it. The 2014 AIA searches
+(fold_clock_specific.py) scaled the MEASURED Carrington phase to the other rates, which carries the true orbit to within
+4-6% of the wobble; they are not affected by the error.
+
+THE RERUNS (each an unmodified copy of the original script, *_err.py, same data, same cleaning, statistic, masks,
+calibration and threshold rules), with three changes only:
+ (a) synodic clocks from the true orbit: phase = phic + (W - 14.1844) t / 360, phic the ephemeris Carrington phase
+     used by that search (CRLN_OBS for SDO; carrington.py L0 for everything else); local clock likewise with the
+     Snodgrass-Ulrich sidereal rate of the cell's latitude;
+ (b) SIDEREAL twins of every rotation clock (Carrington 14.1844, equatorial 14.713, interior 430 nHz, local),
+     phase = W t / 360, each with the same 40 wrong-rate scalings; all clocks enter the Bonferroni count and the
+     leave-one-out calibration, so thresholds are stricter than in the originals;
+ (c) injections repeated on one corrected synodic clock (equatorial) and one sidereal clock (sidereal equatorial) at the
+     original harmonic, in addition to Carrington, with the injection placed where the original placed it (whether
+     before or after cleaning is audited separately; the audit may add re-measured sensitivities, not change results).
+Searches: AIA 1700 A 16-yr 10-deg cells (mu > 0.6) and 2.5-deg fine grid (fold_fine), 16-yr disc (fold_disc16_orb, t27
+windows); HMI |B| 2014 and 16-yr cells (fold_fine) and disc (fold_disc16_orb, t27 windows; the 2014 disc original
+predates the window fix and is superseded either way); RSTN, NoRP, NoRP V/I rotation (fold_radio); radio variance pilot
+(fold_radio_power); k=1 carrier keying test T1 (k1_structure); GOLF velocity (fold_golf_vel) and variance
+(fold_golf_power); VIRGO transfer function Part A (tf_test) and colour Part A (colour_test); HARPS-N CCF and S-index
+(fold_harps); and, sidereal twins only, the 2014 AIA 171 A and 1700 A searches (fold_clock_specific).
+Not rerun: every p-mode-clock search (the measured GOLF phase is not a rate), EOVSA and the Dopplergrams (built with the
+corrected clocks).
+
+REPORTING
+For each search: the corrected result (tests, threshold, best p, calibration, null check, injections on the three
+clocks), next to the original. A corrected result that passes its threshold is a candidate and goes through that
+search's registered criteria; otherwise the search's null is restated with the corrected clocks.
+Nothing here is edited after the first result; amendments are appended, dated, with the reason.

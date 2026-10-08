@@ -1,0 +1,37 @@
+frames 41662  span 365.0 d  cells tested 432  tests counted 624890  Bonferroni p < 1.60e-08
+null check: fraction of counted tests with p < 0.01: 0.90% (expect ~1%),  p < 1e-3: 0.077% (expect 0.1%)
+
+strongest counted tests (series, clock, harmonic, power/decoy-mean, p):
+  cell05_22  carr  k= 291  period    2.25 h  ratio   16.5  p 2.21e-07  
+  cell09_30  carr  k=  99  period    6.61 h  ratio   13.2  p 4.22e-06  
+  cell06_11  carr  k= 449  period    1.46 h  ratio   12.7  p 6.46e-06  
+  cell05_22  carr  k= 290  period    2.26 h  ratio   12.5  p 7.71e-06  
+  cell00_10  eq    k= 486  period    1.30 h  ratio   11.7  p 1.57e-05  
+  cell06_34  core  k= 263  period    2.65 h  ratio   11.5  p 1.80e-05  
+  cell10_06  eq    k= 329  period    1.91 h  ratio   11.2  p 2.32e-05  
+  cell05_02  eq    k= 510  period    1.23 h  ratio   11.1  p 2.65e-05  
+  cell02_08  core  k= 439  period    1.59 h  ratio   11.0  p 2.79e-05  
+  cell07_19  eq    k= 227  period    2.77 h  ratio   11.0  p 2.99e-05  
+  cell10_23  eq    k= 394  period    1.60 h  ratio   10.7  p 3.61e-05  
+  cell04_14  core  k= 327  period    2.13 h  ratio   10.6  p 4.14e-05  
+
+natural rotation band (periods > 3.5 d; positive control, not counted):
+  disc       core  k=   3  period   9.69 d  ratio    7.5  p 7.91e-04
+  disc       carr  k=   2  period  13.64 d  ratio    4.0  p 1.99e-02
+  disc       eq    k=   1  period  26.22 d  ratio    2.9  p 6.06e-02
+  disc       core  k=   4  period   7.26 d  ratio    2.2  p 1.15e-01
+  disc       eq    k=   4  period   6.56 d  ratio    2.0  p 1.42e-01
+  disc       eq    k=   2  period  13.11 d  ratio    1.9  p 1.48e-01
+
+earthday (confounded with SDO's orbit, not counted):
+  cell08_20  k=  8  ratio   10.6  p 4.07e-05
+  cell07_04  k= 18  ratio    9.0  p 1.69e-04
+  cell07_32  k= 31  ratio    7.9  p 4.78e-04
+  cell05_31  k= 19  ratio    7.5  p 7.25e-04
+  cell04_11  k=  8  ratio    7.2  p 9.15e-04
+
+injection, carr k=128 (period 5.11 h), disc-integrated:
+  eps 1e-04 (fraction of disc brightness): recovered at Bonferroni in 0/20
+  eps 3e-04 (fraction of disc brightness): recovered at Bonferroni in 0/20
+  eps 1e-03 (fraction of disc brightness): recovered at Bonferroni in 20/20
+  eps 3e-03 (fraction of disc brightness): recovered at Bonferroni in 20/20

@@ -1,0 +1,52 @@
+GOLF phase (26-yr, computed once)...
+NoRP 10-s bins 1996-2022...
+  norp_1996.npz: 1346499 10-s bins
+  norp_1997.npz: 1333067 10-s bins
+  norp_1998.npz: 1341565 10-s bins
+  norp_1999.npz: 1343456 10-s bins
+  norp_2000.npz: 1348575 10-s bins
+  norp_2001.npz: 1339966 10-s bins
+  norp_2002.npz: 1341878 10-s bins
+  norp_2003.npz: 1338068 10-s bins
+  norp_2004.npz: 1341813 10-s bins
+  norp_2005.npz: 1270689 10-s bins
+  norp_2006.npz: 1279663 10-s bins
+  norp_2007.npz: 1305519 10-s bins
+  norp_2008.npz: 1346115 10-s bins
+  norp_2009.npz: 1342158 10-s bins
+  norp_2010.npz: 1339515 10-s bins
+  norp_2011.npz: 1352319 10-s bins
+  norp_2012.npz: 1349762 10-s bins
+  norp_2013.npz: 1305056 10-s bins
+  norp_2014.npz: 1353981 10-s bins
+  norp_2015.npz: 1342259 10-s bins
+  norp_2016.npz: 1335946 10-s bins
+  norp_2017.npz: 1334879 10-s bins
+  norp_2018.npz: 1309650 10-s bins
+  norp_2019.npz: 1330809 10-s bins
+  norp_2020.npz: 1346022 10-s bins
+  norp_2021.npz: 1335957 10-s bins
+  norp_2022.npz: 1321601 10-s bins
+bins 34492623, with GOLF clock 33778804 (3910 d); clock 2620057 cycles, mean period 311.6 s; PM1-PM2 phase rms 43.8 deg
+  1000 MHz: 23324914 bins (2700 d), clipped 1.61%, residual rms 1.37e-02
+  2000 MHz: 27032114 bins (3129 d), clipped 3.25%, residual rms 1.36e-02
+  3750 MHz: 30416126 bins (3520 d), clipped 2.52%, residual rms 2.17e-02
+  9400 MHz: 28559848 bins (3306 d), clipped 3.35%, residual rms 1.20e-02
+  k=1 (the oscillation itself, not counted) 1000 MHz: ratio 3.5  p 3.1e-02
+  k=1 (the oscillation itself, not counted) 2000 MHz: ratio 0.4  p 6.8e-01
+  k=1 (the oscillation itself, not counted) 3750 MHz: ratio 3.2  p 4.4e-02
+  k=1 (the oscillation itself, not counted) 9400 MHz: ratio 9.1  p 1.7e-04
+clock-independent lines: 1; tests counted 76; Bonferroni p < 1.32e-04
+null check: p<0.01 1.32%  p<1e-3 0.000%
+   1000 MHz  k= 3  bit   15.6 min  ratio    5.6  p 4.31e-03  
+   3750 MHz  k=19  bit   98.7 min  ratio    4.6  p 1.05e-02  
+   9400 MHz  k=16  bit   83.1 min  ratio    4.5  p 1.17e-02  
+   1000 MHz  k= 8  bit   41.5 min  ratio    4.2  p 1.63e-02  
+   9400 MHz  k= 8  bit   41.5 min  ratio    3.2  p 4.38e-02  
+   3750 MHz  k= 4  bit   20.8 min  ratio    2.9  p 5.91e-02  
+   1000 MHz  k= 7  bit   36.4 min  ratio    2.7  p 6.77e-02  
+   3750 MHz  k=21  bit  109.1 min  ratio    2.6  p 7.79e-02  
+leave-one-out calibration: 1/40 wrong clocks fire; lowest wrong-clock minima 6.6e-05, 6.1e-04, 1.6e-03
+  injection eps 3e-04 at k=4 (~21 min): recovered 1000:5/5, 2000:5/5, 3750:5/5, 9400:5/5
+  injection eps 1e-03 at k=4 (~21 min): recovered 1000:5/5, 2000:5/5, 3750:5/5, 9400:5/5
+  injection eps 3e-03 at k=4 (~21 min): recovered 1000:5/5, 2000:5/5, 3750:5/5, 9400:5/5

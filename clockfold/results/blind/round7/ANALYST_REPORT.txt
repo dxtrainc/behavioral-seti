@@ -1,0 +1,16 @@
+BLIND ROUND 7 - ANALYST REPORT (BLIND_TEST7_PREREG.txt), sealed 2026-10-03 15:43 EDT BEFORE unblinding.
+Commitment: 2e2ec50000da8417f1f05dbab88e14796614f59c1712d33f6f8e69b57ef4d707 (2026-10-03T15:23:12).
+Analysis: ~/blind/blind_round7.sh (frozen pipelines + amend3_auto.py; checksums OK) on the blinded files only; candidate
+check on the blinded file only (analysis/B4_checks.txt).
+
+REGISTERED DECISIONS
+B1 NoRP:      NULL. No counted test past 1.28e-6 (0/40 wrong clocks fire; null 1.02%); best 1.9e-4; no masked test.
+B2 HARPS-N:   NULL. No counted test past 3.35e-7 (0/40; null 0.95%); best 4.8e-5; no masked test.
+B3 HMI 2014:  NULL. Disc: no test past 3.5e-6 (3/40 firing, empirical; null 2.55%), best 2.2e-4, no masked test. Cells:
+              no test past 1.31e-8 (0/40), best 5.7e-6, no masked test.
+B4 AIA disc:  CANDIDATE eqS k=94 (6.2472 h, 3.8417 c/d), p 1.8e-57, masked (line 1.3e-56, so the 1e3 rule cannot fire;
+              odd harmonics absent: 3k p 0.37, 5k p 0.35, so the family rule cannot act); reported by AMENDMENT 3 (peak
+              +0.023 res from the harmonic, sigma 0.0175; nearest masking line 0.097 res = 5.5 sigma). Halves 1.1e-111 /
+              5.9e-23. Waveform SINE (3rd-harmonic amplitude 0.05 of the fundamental; a square wave gives 0.33). Amplitude
+              2.09e-4 of disc brightness. Phase -0.04 cyc.
+Routes: B4 peak rule only. No sidelobe or other test reported.

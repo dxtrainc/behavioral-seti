@@ -1,0 +1,18 @@
+PRE-REGISTRATION: sensitivity curves against bit period for every search (written 2026-10-02 16:43 EDT, after blind rounds 2 and 3 showed
+that one quoted sensitivity per search, measured at 5.1-h bits, is conservative at short periods and wrong at long ones;
+before any sweep has been run).
+METHOD: each search's own audited pipeline (the *_aud copies; fold_newch / fold_limb for Tests 2, 4, 20-23), unchanged
+except that its injection loop runs over a list of Carrington harmonics spanning its tested bit range instead of the one
+harmonic near 5.1 h: about 8 harmonics, log-spaced in period from the shortest to the longest tested bit, each moved to the
+nearest harmonic outside that pipeline's day/orbit notches. Each pipeline's own injection form (sine or square, into the
+raw series before cleaning), number of trials (5, 10 or 12) and FINAL threshold from its own run. Amplitudes: half-decades
+covering at least one decade below and above the previously quoted sensitivity.
+QUANTITY: for each search and period, the smallest amplitude recovered in every trial (p below the search's final threshold
+at the injected harmonic). As registered for the earlier sensitivities, the line mask is not applied in this statistic;
+each curve is quoted with the search's masked fraction (MASKED_CANDIDATE_PREREG Amendment 1) and, for short records, the
+note that a strong signal at a coincident harmonic could be masked (it would still appear in the masked count).
+SCOPE (in this order; the rest follow): NoRP and RSTN (fold_radio); HARPS-N CCF (fold_harps); AIA 1700 A and HMI |B| disc
+16-yr and HMI |B| 2014 disc (fold_disc16); HMI |B| 2014 cells (fold_fine); GOLF velocity (fold_golf_vel); VIRGO colour
+(colour_test). Later: Tests 2, 4, 20-23 (fold_newch), 22 (fold_limb), EOVSA, Dopplergrams, key families.
+REPORTING: the paper's single sensitivities become curves (a table of period vs amplitude per search); where a curve shows a
+period at which the quoted number overstated the sensitivity, that is stated as a correction.

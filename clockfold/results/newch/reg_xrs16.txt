@@ -1,0 +1,25 @@
+ser_xrs16.npz: 25755840 samples, 2594.0-5575.0 d since 2010; series 3 (goes); clocks rotation (true synodic + sidereal) + p-mode; dry=False
+  harmonics: carr k=8-19638 (M=524288), eq k=8-18881 (M=524288), core k=9-20921 (M=524288), carrS k=8-18273 (M=524288), eqS k=7-17617 (M=524288), coreS k=8-19379 (M=524288); p-mode: 15887775 samples in GOLF span, mean period 5.19 min, 64 bins/cycle; sampling 10 s
+  [0] log xrsb 1-8 A n: n {'short': 14802633, 'long': 14802633, 'pm': 8844064}  6971 s
+  [1] log xrsa 0.5-4 A n: n {'short': 14800322, 'long': 14800322, 'pm': 8838629}  7010 s
+  [2] log xrsa/xrsb n: n {'short': 14799993, 'long': 14799993, 'pm': 8840670}  6236 s
+tests counted 227568 (rotation/constant + p-mode); Bonferroni p < 4.39e-08; null check p<0.01 0.99%  p<1e-3 0.097%
+leave-one-out: 0/40 wrong clocks fire; lowest 1.1e-07, 1.9e-07, 1.9e-07
+  3.28e-06  log xrsb 1-8 A n  eq     k= 3088  period     12.23 min  
+  1.79e-05  log xrsa/xrsb n  carrS  k= 3814  period      9.58 min  
+  2.09e-05  log xrsa/xrsb n  eq     k= 9786  period      3.86 min  
+  3.96e-05  log xrsa/xrsb n  eq     k= 9697  period      3.89 min  
+  4.01e-05  log xrsa 0.5-4 A n  eqS    k= 2263  period     15.57 min  
+  4.09e-05  log xrsb 1-8 A n  eq     k=14445  period      2.61 min  
+  4.34e-05  log xrsa 0.5-4 A n  carr   k= 4781  period      8.22 min  
+  4.44e-05  log xrsa/xrsb n  eqS    k= 2263  period     15.57 min  
+  5.94e-05  log xrsa/xrsb n  eqS    k= 7149  period      4.93 min  
+  5.96e-05  log xrsa 0.5-4 A n  eqS    k= 7149  period      4.93 min  
+MASKED (Test 26): 0 true tests below the threshold removed by line masks; masked candidates: 0
+final threshold 4.39e-08; tests passing 0; candidates surviving halves: 0
+INJECTIONS (5 random phases each; recovered = p < final threshold; smallest eps with 5/5 per series):
+  carr k=128: per series 3e-03 1e-02 3e-03; median 3e-03, best 3e-03
+  eq k=123: per series 3e-03 3e-03 3e-03; median 3e-03, best 3e-03
+  eqS k=115: per series 3e-03 3e-03 3e-03; median 3e-03, best 3e-03
+  pmode k=4: per series 3e-04 1e-03 1e-03; median 1e-03, best 3e-04
+DONE runs/reg_xrs16.txt

@@ -1,0 +1,16 @@
+orbital-fit windows: t27
+orbital fit: 212 rotations, residual rms 8.19e-03 vs raw-detrended
+DRY RUN: random clock phase per UT day
+CLIP: samples replaced by the window median: 10-d branch 2013, 1-d branch 8393 of 667778
+disc, 16 yr, orbital signal removed: 667778 frames; 2703 tests counted; Bonferroni p < 3.70e-06; null p<0.01 1.00%
+  carrS k=412  period    1.48 h  p 7.66e-05  
+  eq    k= 13  period   48.42 h  p 2.16e-04  
+  carrS k=498  period    1.22 h  p 5.11e-04  
+  eqS   k= 26  period   22.59 h  p 6.69e-04  
+  eq    k=432  period    1.46 h  p 8.45e-04  
+  coreS k= 40  period   16.15 h  p 1.04e-03  
+leave-one-out calibration: 1/40 wrong clocks fire
+MASKED (Test 26): 0 true tests below the threshold (3.7e-06) were removed by the line mask; masked candidates (>= 1e3 stronger than the masking line): 0; wrong-clock minima (lowest 3) 3.7e-07, 4.8e-05, 4.8e-05
+  injection eps 1e-06 of disc brightness at carr k=128 (5.11 h): recovered 0/10
+  injection eps 1e-06 of disc brightness at eq k=123 (5.12 h): recovered 0/10
+  injection eps 1e-06 of disc brightness at eqS k=115 (5.11 h): recovered 0/10

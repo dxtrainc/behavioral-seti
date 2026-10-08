@@ -1,0 +1,117 @@
+PRE-REGISTRATION: EOVSA wobble matched filter and rotation-rate scan, Q2 2019 (Test 18)
+Written 2026-09-29 10:16 EDT, BEFORE the registered EOVSA scale-up Parts P and R (EOVSA_SCALEUP_PREREG.txt) have produced any result,
+and before any of these statistics has been computed on any data. Their results will be seen before this test runs;
+that is stated here so the order is on record.
+
+IDEA
+The scale-up statistic adds power from ~170 delay series without regard to sign or geometry (gain ~N^(1/4) across
+series). A physically specific signal has a known pattern across baselines. By the shift theorem, a displacement
+(dl, dm) of the Sun's whole microwave brightness distribution changes every visibility's delay by exactly
+  dtau_b(t) = u_b(t) dl + v_b(t) dm        (u, v: projected baseline in light-ns; dl, dm in radians; dtau in ns)
+whatever the source structure. Fitting that pattern (2 complex unknowns per tested frequency, all baselines, both
+polarizations and all bands jointly) is the matched filter for a clock-locked "wobble", with coherent gain across
+series, and it rejects antenna-based instrumental delays by construction. Because a displacement is non-dispersive, the
+joint fit across bands also encodes the registered "same in picoseconds" criterion. Separately, the processing gain of a
+clock fold is narrowband (over 91 d a harmonic k ~ 100 needs the rate to ~1e-4), so a signal keyed to a rotation rate
+between the three registered clocks gains nothing; the rate scan covers the Sun's whole range of rotation rates.
+
+DATA
+As EOVSA_SCALEUP_PREREG.txt (with its Amendments 1-3): Q2 2019 (2019-04-01 to 2019-06-30), reduced by eovsa_pilot.py,
+parallel hands XX and YY, 4 bands, the same series selection (30-deg phase rms rule), delay tau in ps, 60-s bins.
+Detrending: Part W-P as Part P (1-h running mean per segment); Parts W-R and S as Part R (quadratic per segment).
+Series weights 1/sigma_s^2, sigma_s the robust (MAD) rms of the series' detrended 60-s delays.
+
+GEOMETRY
+Antenna positions: the IDB 'antpos' (48 values = 16 antennas x 3, light-ns, equatorial XYZ). Sun apparent RA/Dec per
+60-s bin from astropy (get_body 'sun'); EOVSA at 37.2339 N, 118.2817 W; hour angle from local apparent sidereal time.
+(u, v) per baseline and bin by the standard equatorial rotation (Thompson, Moran & Swenson, eq. 4.1).
+CONVENTION CHECK (clock-free, done first, before any fold): the axis order and sign conventions of antpos are not
+documented in the file. Eight variants (sign of H, X/Y order, sign of Z) are compared by how well a per-UT-day fit of
+[per-series constant + u dl + v dm] explains the RAW (undetrended) delays; the best variant (lowest weighted chi^2) is
+used, and the margin to the next is reported. A real sky offset is non-dispersive: the per-day (dl, dm) fitted
+separately per band must agree (reported: rms difference between bands vs rms day-to-day spread). If no variant wins by
+a clear margin (chi^2 difference < 10 on a typical day), the wobble parts are reported as not calibrated and not run.
+
+STATISTIC (for a tested frequency f, clock phase theta(t) = 2 pi f t for a rate, or the clock's own phase)
+Joint weighted least squares over every used series and bin of
+  tau_s(t) = Re{ (u_b(t) A_l + v_b(t) A_m) e^{i theta(t)} } + noise
+for the complex amplitudes A_l, A_m (4 real parameters). The normal equations are accumulated with the phase-binned FFT
+machinery of the other folds (binned sums of w u tau, w v tau at f; w u^2, w u v, w v^2 at 0 and 2f), so no test is
+approximated by dropping the 2f terms. Test statistic Q(f) = the weighted chi^2 reduction. Null from local off-harmonic
+decoys (the 5 <= |j| <= 60 grid of the other rotation folds): r = Q(f) / mean Q(decoys), n decoys, p = the exact
+tail of the ratio of Gamma(2) to the mean of n Gamma(2): p = betaprime(2, 2n).sf(r / n). Reported with each result: the
+fitted displacement amplitude |A| in milliarcseconds and as km at the Sun (1 arcsec = 725 km), and its direction.
+
+PART W-R (wobble, named rotation clocks): Carrington (ephemeris), equatorial magnetic (14.713 deg/d sidereal), interior
+(430 nHz), and PLASMA (the Doppler rotation of the surface gas, Snodgrass & Ulrich 1990 equatorial rate 2.851 urad/s =
+14.114 deg/d sidereal; added because the Dopplergram positive control measured it, 1.84 km/s, while this was being
+designed). Harmonics with 1.28 h <= period <= 8 h; 40 wrong-rate clocks each; clock-independent line masks (p < 1e-4);
+solar/sidereal-day notches +-2.5/27 c/d; leave-one-out calibration; Bonferroni at 0.01 over the counted tests of the four
+clocks; empirical threshold rule if > 1/40 fire, as in every search.
+PART W-P (wobble, p-mode clock): bits k = 2..6 (k = 1 reported), significance by rank among 5000 GOLF time slides as in
+Part P; threshold 0.01 / 5.
+PART S (rate scan): Q(f) at every frequency on a grid of step 1/(2T) (T = data span) from 3.0 to 18.75 c/d (periods
+1.28-8 h), i.e. every harmonic of every rotation rate. Family-wise threshold from 200 surrogates in which every UT day
+gets its own random clock phase (the genuine null of the dry runs): the threshold is the 1st percentile of the surrogate
+minimum p (alpha = 0.01). Day notches as above. Any frequency is SOME harmonic of SOME rate in the solar range, so a
+rate attribution (listing the (k, rate) pairs a frequency matches among synodic rates 9-14.5 deg/d) is reported but is
+not evidence.
+
+SENSITIVITY (injection into the RAW delays, before every detrend): a square-wave displacement dtau_b = u_b dl + v_b dm in
+a random sky direction, keyed on Carrington k = 128 (5.1 h) for W-R and S, and on the p-mode clock at k = 4 (~21 min)
+for W-P; amplitudes 1, 3, 10, 30 mas; 5 trials each; smallest amplitude recovered 5 of 5, in mas and km at the Sun.
+For comparison, the same injections are judged by the scale-up (sign-blind) statistic, to measure the gain of the filter.
+
+DRY RUN: every part is first run with a random clock phase per UT day (a null), on the full quarter; its statistics are
+code checks, not results. The convention check is not a dry-run item (it uses no clock).
+
+WHAT WOULD COUNT
+A test past its threshold in a calibrated search, whose per-band displacements agree (non-dispersive: chi^2 of the four
+band estimates about their mean, p > 0.01), present in both interleaved halves (even and odd UT days) at p < 1e-2, and
+the same in XX and YY. A dispersive excess (per-band estimates scaling as 1/f^2) is reported as plasma, not as a wobble.
+Otherwise a null with the measured sensitivity. Nothing here is edited after the first result; amendments are appended,
+dated, with the reason.
+
+AMENDMENT 1, 2026-09-29 10:35 EDT, before any code for this test exists and before any statistic has been computed. Part W-R's named
+clocks (Carrington, equatorial, interior, plasma) are built as TRUE synodic phases, phase = phic + (W - 14.1844) t / 360
+(W sidereal deg/d; phic the ephemeris Carrington phase), not with Earth's mean orbital motion, which leaves an annual
++-2.06 deg error (found the same morning; EOVSA_SCALEUP_PREREG Amendment 4). SIDEREAL twins of all four are added
+(phase = W t / 360): 8 named clocks, each with 40 wrong-rate clocks, all in the Bonferroni count. Injection on every clock
+family. Part S (all frequencies) already covers sidereal harmonics and is unchanged.
+
+AMENDMENT 2, 2026-09-29 13:21 EDT, before any wobble or scan statistic has been computed (code being written). Inspection of the IDB
+'antpos' (16 antennas x 3 values, light-ns) shows (a) antennas 13-15 (0-based) carry an exact 0.0 in the third
+coordinate, i.e. incomplete positions: every antenna with an exactly-zero coordinate is excluded from the geometric parts
+(its baselines are dropped from W-R, W-P and S), and the number of baselines used is reported; (b) the axis order is not
+evidently X, Y, Z. The clock-free convention check therefore compares all 6 orderings of the three columns x 2 signs of
+the hour angle x 2 signs of the third axis (24 variants; an overall sign of the baseline vector only flips the sign of
+the fitted offset and cannot be tested), keeping the same decision rule. Implementation details fixed now: delays are
+unwrapped per segment and averaged to 60-s bins BEFORE detrending (so injections can go into the raw 60-s delays);
+the per-day convention fit has one free constant per (series, segment), since unwrapping leaves an arbitrary offset per
+segment; detrends are the registered ones (quadratic per segment for W-R and S, 1-h running mean for W-P) applied at 60 s.
+Sign-blind comparison for the W-R injections: the scale-up Part R statistic (per-series decoy ratios, Gamma sum) at the
+injected clock and harmonic, judged against the registered scale-up Part R threshold (1.1e-6).
+
+AMENDMENT 3, 2026-09-29 13:33 EDT, before any wobble or scan statistic has been computed on any clock (the only run so far was a code
+test in DRYRUN mode on partial data, which stopped at the convention check). CORRECTION to Amendment 2: the IDB 'antpos'
+is stored as one (X, Y, Z) triplet per antenna (48 = 16 x 3, in that order), not as all X then all Y then all Z; reading
+it the wrong way scrambled every antenna, which is why the per-day chi^2 convention fit could not discriminate (margin
+-233). Verified against EOVSA's own array definition (eovsapy/dgary50 eovsa_array0, EOVSA-13 era): antenna 1 E 187.86 m,
+N 71.74 m gives X -144.8, Y 626.6, Z 190.5 ns, exactly the file's first triplet. Only antenna 16 (index 15, the test
+input at 0,0,0) has no position and is excluded; antennas 14-15 (indices 13-14) are the 27-m dishes and are kept.
+CONVENTION, now fixed from metadata instead of the per-day fit: each raw visibility record's preamble carries EOVSA's own
+(u, v, w) in ns. On one raw scan (IDB20190514154020, 400 records) the canonical form (X, Y, Z as stored; hour angle
+H = LST - RA; u = sin H X + cos H Y; v = -sin d cos H X + sin d sin H Y + cos d Z) reproduces the file's (u, v) to a median
+2.7 ns on ~1,077-ns baselines; the next variant is off by 107 ns. astropy's apparent LST agrees with the file's LST to
+0.0004 rad. This canonical convention is used; the site coordinates are EOVSA's (37.233170 N, 118.286953 W). The per-day
+fit of Part C is still run and reported (daily centroid offsets, non-dispersive check), as information, not as a gate.
+No delay data were used to choose the convention.
+
+AMENDMENT 4, 2026-09-29 13:54 EDT, after a code test in DRYRUN mode on partial data (nulls only; no registered statistic computed).
+The registered injection amplitudes (1, 3, 10, 30 mas) were chosen with km-long baselines in mind. The 30-deg phase rule
+keeps mostly SHORT baselines (the median projected |(u,v)| of the used series is 128 ns = 38 m; long baselines decorrelate
+on the resolved Sun), so 30 mas is only ~0.02 ps of delay, below the ~0.1 ps floor: every injection returned 0/5 for
+both the wobble filter and the sign-blind statistic, and the fitted shifts of pure noise are 20-70 mas. Changed: the
+injection grid is 10, 30, 100, 300, 1000, 3000 mas (all parts), and the smallest amplitude recovered in every trial is
+reported. The full-quarter dry run uses 500 time slides for Part W-P (a code check; the registered run keeps 5000) and
+the registered 200 surrogates for Part S.

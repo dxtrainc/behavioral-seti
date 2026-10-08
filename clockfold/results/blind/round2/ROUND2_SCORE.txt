@@ -1,0 +1,20 @@
+BLIND ROUND 2 - SCORE (written 2026-10-02 15:38 EDT, after the PI ran unblind.py ~/blind/round2: commitment matches True; analyst report
+unchanged since sealing True; report sha256 bcc5c659...5a2c).
+TRUTH: B1 none; B2 HARPS-N RV, coreS k = 1362 (28.46 min), SQUARE, 2.92e-2 (0.97 x sens), coincidence-prone;
+B3 HMI 2014 cell (+25, 25), eq k = 41 (15.35 h), SINE, 1.11 x sens, coincidence-prone; B4 AIA 1700 disc 2010-2025,
+carrS k = 413 (1.4749 h), SINE, 5.04e-5 (0.50 x sens), coincidence-prone.
+SCORE: B1 NULL -> correct (no false alarm).
+       B2 CANDIDATE RV coreS k = 1362 -> HIT (exact; amplitude 2.83e-2 as a square wave, -3%); it was removed by the line
+          mask and rescued by the masked-candidate 1e3 rule (masking line 5.6e-8 vs 3.0e-35).
+       B3 NULL -> MISS, EXEMPT (sine on a coincidence-prone harmonic; and only 1.11 x sensitivity).
+       B4 CANDIDATE carrS k = 413 -> HIT (exact; amplitude 5.7e-5 as a sine, +13%) at 0.50 x the stated sensitivity.
+       No false alarms.
+ROUND 2 RESULT: PASSES the registered rule (no false alarm; no required injection: none was drawn at >= 2 x sensitivity).
+LIMITS OF THIS ROUND: the draw contained no injection at >= 2 x sensitivity, so the pass is not demanding, and the family
+rule (Amendment 1) never fired; its only test remains the round-1 validation. The sealed report's remark that B4's
+full-span amplitude was an UNDERESTIMATE and that the carrier might sit on a neighbouring clock was WRONG (it was carrS
+k = 413 exactly, amplitude overestimated by 13%); the asymmetric halves (5.9e-82 / 4.3e-4) were noise, not decoherence.
+FINDING: the AIA disc search recovered a sinusoid at 0.5 x its stated sensitivity at 1.47-h bits: the stated limits
+(measured at 5.1-h bits) are conservative at shorter bits.
+NEXT (proposed): round 3 drawn only from square waves at 2-5 x sensitivity on coincidence-prone harmonics, so the family
+rule is exercised; and sensitivity curves across bit length rather than one quoted number.

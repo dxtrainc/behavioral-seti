@@ -1,0 +1,9 @@
+
+NOTE 1 (2026-10-04 19:50 EDT), written AFTER the registered Part R result (d1/A_reg_R.txt; null: best calibrated p 1.5e-4 vs 1.0e-6,
+0/40): on the REAL data the wrong-clock pool is not inflated (nominal null check 0.70%, per band 0.57-0.88%), so every
+calibrated p equals its nominal p and Amendment 3 changed nothing in the registered result. The dry-run excess (2.52%
+here; 1.80-1.88% in the Q2 dry runs vs 0.73% registered) therefore comes from the dry-run CONSTRUCTION (an independent
+random clock phase per UT day), not from correlation between the series as Amendment 3's diagnosis supposed. Amendment 3
+stands as registered (it can only make tests less significant); its diagnosis paragraph is superseded by this note.
+A POST-HOC (unregistered) even/odd-day check of the leading test (even days nominal p 2.8e-7, odd 3.0e-2) was run at the
+PI's request: d1/posthoc_evenodd.py -> d1/POSTHOC_evenodd.txt. It cannot change the registered null.
