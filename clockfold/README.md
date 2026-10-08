@@ -13,8 +13,8 @@ with a measured sensitivity.
     results/     sealed result files (top level) and the text output of every run, by area
     results/blind/roundN/  sealed analyst report + sha256, commitment hash, score
 
-`<area>` is one of `sdo` (AIA / HMI images, Dopplergrams), `radio` (NoRP, RSTN, GOLF and
-p-mode tools), `eovsa` (delays, wobble, total power; `kf/` key families; `d1/` the full-2019
+`<area>` is one of `sdo` (AIA / HMI images, Dopplergrams), `radio` (NoRP, RSTN, HARPS-N, GOLF and
+p-mode tools), `virgo` (VIRGO colour, transfer function), `eovsa` (delays, wobble, total power; `kf/` key families; `d1/` the full-2019
 runs), `newch` (Tests 2, 20-24: cross-hand ratios, WAVES, XRS, EUVS, limb), `blind` (blind
 rounds, peak rules), `ratescan`, `sweeps` (sensitivity curves).
 
@@ -46,7 +46,9 @@ e-mail address:
 | EOVSA delays, pilot and Q2 (Parts P, R) | `EOVSA_PILOT_PREREG`, `EOVSA_SCALEUP_PREREG` | `eovsa/eovsa_pilot.py`, `eovsa_scale*.py`, `partR_sweep.py` | `eovsa/`, `sweeps/eovsa_partR.txt` |
 | EOVSA wobble matched filter, rate scan (Test 18) | `WOBBLE_SCAN_PREREG` | `eovsa/wobble*.py` | `eovsa/` |
 | EOVSA total power, key families (Tests 10, 11) | `KEY_FAMILY_PREREG` | `eovsa/kf/` | `TEST10_RESULTS.txt`, `TEST11_RESULTS.txt`, `eovsa/kf/` |
-| New channels and constant clocks (Tests 2, 20-24) | (in `MULTIPLICITY_PREREG` and the queue rules) | `newch/` | `newch/`, `sweeps/t*` |
+| New channels and constant clocks (Tests 2, 4, 20-24); GOES-18 replication (D3); STEREO follow-up | `COMMON_20_24`, `TEST2/4/20..24_PREREG`, `D3_PREREG`, `FOLLOWUP_STEREO_*` | `newch/` | `newch/`, `sweeps/t*` |
+| HARPS-N solar line profiles | `HARPSN_PREREG` | `radio/fold_radio.py`, `radio/fold_harps.py` | `harpsn/`, `sweeps/harps_ccf.txt` |
+| Colour at the Wien peaks; helioseismic transfer function (VIRGO, GOLF) | `COLOUR_PREREG`, `TRANSFER_FN_PREREG` | `virgo/`, `sdo/fold_golf_vel.py` | `virgo/`, `sweeps/colour.txt`, `sweeps/golf_vel.txt` |
 | Masked-candidate rule, peak-frequency rule, cell rule | `MASKED_CANDIDATE_PREREG` (Amendments 1-4) | `blind/peakrule.py`, `amend3_auto.py`, `amend34_auto.py`, `cell_*` | `blind/` |
 | Sensitivity curves for every search | `SENS_CURVES_PREREG`, `SENS_CURVES_IMPL2/3` | `sweeps/`, `eovsa/partR_sweep.py` | `sweeps/SENS_CURVES_RESULT*.txt` |
 | Blind rounds 1-10 | `BLIND_TEST_PREREG`, `BLIND_TEST2..10_PREREG` | `blind/make_blind*.py`, `blind_round*.sh`, `unblind.py` | `blind/roundN/` |
