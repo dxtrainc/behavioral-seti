@@ -1,0 +1,8 @@
+PRE-REGISTRATION Test 21: soft X-rays, GOES XRS (written 2026-09-30 08:21 EDT; COMMON_20_24.txt applies)
+DATA: GOES-16 XRS 1-s science flux (2017-02 to 2025-04, 2,981 days) and GOES-18 (2022-2025, 1,536 days), reduced to 10-s
+means where the quality flags are 0 (97% good). Series: log xrsb (1-8 A), log xrsa (0.5-4 A), and their ratio
+log(xrsa/xrsb), a coronal temperature proxy (the colour logic: common-mode variation cancels).
+FLARES: the Sun's flares dominate XRS. A minute is masked when xrsb exceeds 2 x its 1-d running 10th percentile; masked
+intervals are widened by 30 min on each side. The same mask is applied to injected series.
+ORBIT: geostationary (COMMON_20_24 ORBITS). BITS: 2 min to 3.5 d; p-mode clock 2017-2022.
+PRIMARY: GOES-16 (longest record). SECOND INSTRUMENT: GOES-18, 2022-2025, at the candidate's clock and harmonic.

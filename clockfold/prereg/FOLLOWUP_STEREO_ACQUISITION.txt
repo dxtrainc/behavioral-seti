@@ -1,0 +1,5 @@
+ACQUISITION RECORD for FOLLOWUP_STEREO_WAVES_PREREG.txt (written 2026-10-01 21:55 EDT, before any STEREO series is formed or
+any frequency is examined). Product chosen by coverage alone: SPDF stereo/{ahead,behind}/swaves/one-minute/ascii/hfr/YYYY/
+stereo-{a,b}_swaves_hfr_average_YYYYMMDD_v04.txt (S/WAVES HFR one-minute averages, 125 kHz - 16 MHz, 50 kHz steps).
+STEREO-A: 6,926 daily files listed (2006-2026); STEREO-B: 2,893 (2006-2014). Mirrored with fetch_archive.py (3 connections,
+Content-Length verified). No other product was examined.

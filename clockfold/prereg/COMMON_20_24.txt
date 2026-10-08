@@ -1,0 +1,97 @@
+COMMON RULES FOR TESTS 20-24 (referenced by each registration; written 2026-09-30 08:21 EDT, before any of these data is folded)
+CLOCKS: rotation clocks Carrington (ephemeris), equatorial (14.713 deg/d sidereal), interior (430 nHz), each as the
+true-orbit synodic phase (phic + (W - 14.1844) t/360) AND as a sidereal twin (W t/360) [ERRATUM_CLOCKS_PREREG];
+p-mode clock (GOLF MEAN phase; only where the data overlap GOLF, 1996-04-11 to 2022-02-28).
+STATISTIC: phase-binned FFT, power at each clock harmonic over the mean of local off-harmonic decoys (5 <= |j| <= 60),
+p = (1 + r/n)^-n (rotation clocks; M = 16384 bins per cycle); p-mode clock as fold_norp_pmode.py (bits k = 2..22 cycles,
+k = 1 reported not counted). Bits from the data's cadence x 10 up to 3.5 d (slower = the Sun's own rotating structure).
+CONTROLS: 40 wrong-rate clocks (x(1 +- 1.5-2.5%)); clock-independent line masks (p < 1e-4) with the MASKED-CANDIDATE rule
+(MASKED_CANDIDATE_PREREG, Test 26); leave-one-out calibration; Bonferroni at alpha = 0.01 over all counted tests of the
+search, replaced by the empirical threshold (below the second-lowest wrong-clock minimum) if > 1/40 wrong clocks fire.
+ORBITS: geostationary data (GOES) carry the daily orbit: an 8-harmonic orbital-phase fit (period 0.99727 d) is removed in
+fixed 27-d windows (not tied to any clock) and orbital harmonics are notched (+-2 resolution elements), as for SDO. Data
+from L1 (Wind) have no daily orbit; no notch.
+INJECTION: square-wave modulation keyed on Carrington k (and on one corrected synodic and one sidereal clock at the same
+period), added to the RAW series before any cleaning; smallest amplitude recovered 5 of 5 is the stated sensitivity.
+WHAT WOULD COUNT (every test): past its threshold in a calibrated search (or a masked candidate), p < 1e-3 in both halves
+of the record, not within two resolution elements of a notch, AND the same frequency and phase in a second instrument or
+receiver where one exists (named in each registration). Otherwise a null with the measured sensitivity.
+Nothing is edited after the first result; amendments are appended, dated, with the reason.
+
+AMENDMENT 1 (implementation), 2026-09-30 16:27 EDT, written BEFORE any series of Tests 20-24 has been folded on any clock (only the
+clock-free reductions exist). It fixes details the registrations left open; no statistic or threshold rule changes.
+1. BINS PER CYCLE. Phase-binning at M bins per cycle attenuates harmonic k by sinc(k/M); M = 16384 cannot reach XRS's 2-min
+   bits (Carrington k up to ~19,600). M = the larger of 16384 and the smallest power of two >= 4 x (largest harmonic tested
+   on that clock) (loss <= 10% at the highest k). Constant clocks (Test 24): the smallest power of two >= 4 x k_max, >= 16.
+2. HARMONICS. Clock c's tests are its harmonics k with period in [min bit, 3.5 d]; min bit as each registration
+   (WAVES 10 min, XRS 2 min, EUVS 10 min).
+3. DETRENDING (Tests 21, 23; the registrations name only the flare masks and the orbit): as Test 20: after the orbital fit,
+   a 1-d running median is removed for tests with period < 1 d and a 10-d running median for period >= 1 d (two cleaned
+   versions of every series; each test uses the one for its period). p-mode clock (all three tests): as fold_norp_pmode.py
+   (0.25-d running mean, 5 x robust-sigma clip per 27-d window, detrend redone).
+4. WAVES BANDS: 8 log-spaced bands on RAD1 (50-1040 kHz) and 8 on RAD2 (1.075-13.825 MHz), so no band mixes receivers
+   (channel frequencies: RAD1 20 + 4 i kHz, RAD2 1075 + 50 i kHz, i = 0..255). Burst clip (version a): 5 x robust sigma
+   of the 1-d-detrended series per 27-d window, clipped points dropped and the cleaning redone. Rank version (b):
+   per fixed 27-d window, the data replaced by their normal scores (rank -> inverse normal CDF); injections are added
+   before the ranking.
+5. MASKS: flare masks (Tests 21, 23) are computed from the un-injected data and applied identically to injected series.
+6. INJECTION: square wave sign(sin(2 pi k phase + random phase)), amplitude eps in the series' own units (log10 flux, or the
+   normal-score units of version b), 5 random phases per eps, eps in {1e-5, 3e-5, ... 1e-1} (half decades), at Carrington
+   k = 128 (5.1 h) and its equal-period harmonic of the true-synodic equatorial and sidereal equatorial clocks; p-mode
+   clock k = 4. Recovered = below the search's final threshold. Every series is injected.
+7. HALVES: the first and second halves of each series' valid time span.
+8. DRY RUN: before each registered run, the same pipeline with the clock phase replaced by a random phase per UT day
+   (rotation clocks and p-mode clock). If the dry run's wrong clocks or null check show the statistic is miscalibrated,
+   the registered run waits for a dated amendment.
+9. TEST 22: ln I = a + b ln(mu) is fitted per frame with fixed weights, so an injection eps*ln(mu)*sq(t) into every cell
+   adds exactly eps*sq(t) to b (and nothing to a). It is therefore injected into b(t) directly, which is identical; eps is
+   quoted as a fraction of the mean |b|. For c(t) (ln I = a' + c(1-mu)) the projected injection is computed exactly
+   per frame from the same design.
+10. COMPUTE: zeus CPU (nice 10); per-series parallel.
+
+AMENDMENT 2 (GOES daily systematics), 2026-09-30 16:27 EDT, still BEFORE any fold. The ORBITS rule fits and notches the geostationary
+orbit at 0.99727 d. A GOES satellite's orbit is sidereal, but what it does relative to the Sun (eclipse seasons around
+local midnight, the daily thermal cycle of Sun-pointing instruments) repeats every SOLAR day; harmonics n c/d would be
+neither fitted nor notched (the registered notch, +-2 resolution elements around n/0.99727 c/d, misses n c/d by
+0.0027 n c/d). Changed, for GOES (Tests 21, 23) only: the 8-harmonic daily fit uses the solar day (1.0 d) in the fixed
+27-d windows, with a constant, as the ground-radio searches; and harmonics of BOTH the solar and the sidereal day are
+notched with the ground-radio width, +-2.5/27 c/d (it covers the +-1/27 and +-2/27 c/d sidebands that refitting in
+27-d windows leaves, found in the NoRP calibration, 2026-09-26). Wind (L1, Test 20) is unchanged: no fit, no notch.
+
+AMENDMENT 3 (phase bins finer than the samples), 2026-09-30 17:51 EDT. Written after the Test 23 registered run had been SEEN, and
+before any registered result of Tests 20 or 21 (the Test 21 registered run was stopped before it printed any statistic;
+Test 20 had only begun its dry run, which was stopped too).
+FINDING. The fold sums the samples falling in each of M phase bins per clock cycle. When a bin is wider than the sampling
+interval, bins hold unequal numbers of samples (EUVS, 1-min data, equatorial-sidereal clock: 670 bins/day, 2 or 3 samples
+each); the count pattern multiplies the series and beats with the clock's own bin rate, copying the strongest lines
+(GOES's daily harmonics, 2,000 x the median power) to clock-specific frequencies. In the Test 23 run the leading test
+(Mg II / Ly-a, sidereal equatorial k = 2197, p = 4.6e-9, below plain Bonferroni) has ratio 20.9 at M = 16384 and ratio 0.2
+(p = 0.83) at M = 131072 on the identical cleaned series, and a plain periodogram shows no line there; the same mechanism
+made 17/40 wrong clocks fire (to 3.5e-24), so the registered empirical threshold (8.5e-22) held and the run is a valid
+null, but at reduced sensitivity. The dry run could not show it (its random daily phase smears the daily lines).
+CHANGED (Tests 20, 21, 23, and Test 24 on their data): M per clock = the larger of the Amendment 1 value and the smallest
+power of two >= 2 x (samples per clock cycle), so every bin holds at most one sample and the fold equals the exact
+Fourier sum up to a time quantization of < half a sample. The p-mode fold likewise: bins per p-mode cycle = the smallest
+power of two >= 2 x (samples per cycle), at least 8 (padding x4 unchanged).
+RUNS. Tests 20 and 21 run dry and registered under this amendment. Test 23 is rerun under it; the first run is reported
+as well, labelled as run before the correction. Earlier searches used coarser bins too (e.g. M = 2048 on 1-min radio);
+their wrong-clock calibrations bounded false alarms, as here, and a separate audit of the binning across all searches is
+queued (sensitivity only).
+
+AMENDMENT 4 (Test 20 only), 2026-10-01 09:35 EDT, written AFTER the Test 20 registered run (Amendment 3) had been SEEN.
+RESULT SEEN: 40/40 wrong clocks fired (to p = 1e-114), so the registered empirical threshold was 2.8e-111 and no
+injection was recovered at any amplitude (the search had no sensitivity). Two masked candidates passed the masked-
+candidate rule and both halves: RAD1 50-73 and 73-107 kHz, rank version, sidereal Carrington k = 2538 (14.40 min),
+p ~ 1e-115; the same harmonic led six RAD2 bands. DIAGNOSIS (clock-free): k = 2538 of that clock is 100.00002 c/d, within
+2e-5 c/d of the 100th harmonic of the UTC day; the series carry equal amplitude (0.010 in normal-score units) at EVERY
+integer c/d (50, 72, 96, 99, 100, 101) and 25 x less at non-integer 102.857 c/d; the yearly phase at 100 c/d is fixed in
+UTC (drift -0.0014 cyc/yr) and drifts in the solar frame (-0.0087 cyc/yr, as the 2e-5 c/d offset predicts). The cause is
+a daily event at 00:58-01:14 UTC in every year 1995-2020 (log power +0.6 to +1.1, up to 2,900 x the typical minute-of-
+day departure), most likely an onboard calibration or mode sequence. VERDICT on the candidates: rejected, detector-frame
+(UTC) signal; this is the gate-2 control doing its job, and the result is recorded as a null with no sensitivity.
+CHANGED for a rerun of Test 20 (labelled as run after this result was seen): (a) minutes 00:55-01:20 UTC of every day are
+masked in all bands (from the clock-free minute-of-day profile: every minute departing by > 20 x its MAD in any band,
+58-74, widened by 3-6 min); (b) harmonics of the solar and sidereal day are notched +-2.5/27 c/d, as for the ground and
+GOES data (the registration's "L1, no notch" overlooked that the data are produced, calibrated and filed by the UTC
+day). Everything else unchanged; the dry run is repeated first, and the registered rerun proceeds only if the dry run
+has <= 1 wrong clock firing and a null check within 0.5-2% at p < 0.01.

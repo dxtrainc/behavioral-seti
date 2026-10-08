@@ -1,0 +1,40 @@
+/home/dxtra/harpsn/harpsn_smw.npz: frequencies ['1'] MHz; periods 0.33-4.0 h; harmonics carr [ 164 1963], eq [ 158 1888], core [ 175 2092]
+       1 MHz: 108462 min on 2080 d, per site [108462], residual rms 3.50e-04, 110 s; clip {'clipped': 0.0002212267020629266, 'rms_before': 0.0003523268861396467, 'robust_sigma': 0.00033992044212942347}
+tests counted 7454 (after solar/sidereal-day notches and wrong-clock lines); Bonferroni p < 1.34e-06
+null check: p<0.01 1.07%  p<1e-3 0.054%
+       1 MHz  coreS k=1113  period   0.58 h  p 1.07e-04  
+       1 MHz  carrS k=690  period   0.88 h  p 3.65e-04  
+       1 MHz  eqS  k=868  period   0.68 h  p 7.92e-04  
+       1 MHz  coreS k=1771  period   0.36 h  p 8.22e-04  
+       1 MHz  carr k=1727  period   0.38 h  p 1.35e-03  
+       1 MHz  eq   k=292  period   2.16 h  p 1.53e-03  
+       1 MHz  core k=941  period   0.74 h  p 1.53e-03  
+       1 MHz  eqS  k=618  period   0.95 h  p 1.65e-03  
+    by site, 1 MHz coreS k=1113: lapalma 1.1e-04
+    by site, 1 MHz carrS k=690: lapalma 3.7e-04
+    by site, 1 MHz eqS k=868: lapalma 7.9e-04
+leave-one-out calibration: 0/40 wrong clocks fire; wrong-clock minima (lowest 3): 1.2e-05, 1.3e-05, 1.4e-05
+  injection S-index  carr k=1000 (39 min) amplitude 1e-05: recovered 5/5
+  injection S-index  carr k=1000 (39 min) amplitude 3e-05: recovered 5/5
+  injection S-index  carr k=1000 (39 min) amplitude 0.0001: recovered 5/5
+  injection S-index  carr k=1000 (39 min) amplitude 0.0003: recovered 5/5
+  injection S-index  carr k=300 (131 min) amplitude 1e-05: recovered 2/5
+  injection S-index  carr k=300 (131 min) amplitude 3e-05: recovered 5/5
+  injection S-index  carr k=300 (131 min) amplitude 0.0001: recovered 5/5
+  injection S-index  carr k=300 (131 min) amplitude 0.0003: recovered 5/5
+  injection S-index  eq   k=961 (39 min) amplitude 1e-05: recovered 5/5
+  injection S-index  eq   k=961 (39 min) amplitude 3e-05: recovered 5/5
+  injection S-index  eq   k=961 (39 min) amplitude 0.0001: recovered 5/5
+  injection S-index  eq   k=961 (39 min) amplitude 0.0003: recovered 5/5
+  injection S-index  eq   k=288 (131 min) amplitude 1e-05: recovered 3/5
+  injection S-index  eq   k=288 (131 min) amplitude 3e-05: recovered 5/5
+  injection S-index  eq   k=288 (131 min) amplitude 0.0001: recovered 5/5
+  injection S-index  eq   k=288 (131 min) amplitude 0.0003: recovered 5/5
+  injection S-index  eqS  k=897 (39 min) amplitude 1e-05: recovered 5/5
+  injection S-index  eqS  k=897 (39 min) amplitude 3e-05: recovered 5/5
+  injection S-index  eqS  k=897 (39 min) amplitude 0.0001: recovered 5/5
+  injection S-index  eqS  k=897 (39 min) amplitude 0.0003: recovered 5/5
+  injection S-index  eqS  k=269 (131 min) amplitude 1e-05: recovered 0/5
+  injection S-index  eqS  k=269 (131 min) amplitude 3e-05: recovered 0/5
+  injection S-index  eqS  k=269 (131 min) amplitude 0.0001: recovered 5/5
+  injection S-index  eqS  k=269 (131 min) amplitude 0.0003: recovered 5/5

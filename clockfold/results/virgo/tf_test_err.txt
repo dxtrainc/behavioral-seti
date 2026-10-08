@@ -1,0 +1,40 @@
+grid 13615199 x 60 s, -5013.0 to 4442.0 d since 2010; GOLF valid 0.978
+POSITIVE CONTROL: transfer function GREEN |H0| = 15.351 ppm per m/s, phase -174.2 deg; daily in-phase mean 15.193 +- 0.5771 (26 sigma), 9125 days
+   RED: |H0| 7.731 ppm per m/s, phase -157.5 deg
+   BLUE: |H0| 23.133 ppm per m/s, phase -172.9 deg
+[A] folds done 1186 s
+[A] tests counted 22850; Bonferroni p < 4.38e-07; null check p<0.01 0.10%  p<1e-3 0.000%
+    q core k=1211 period    34.6 min  p 3.43e-03  
+    q core k=  27 period  1549.7 min  p 4.22e-03  
+    q core k= 431 period    97.1 min  p 4.39e-03  
+    q eqS  k= 762 period    46.2 min  p 4.41e-03  
+    q carr k=1067 period    36.8 min  p 4.64e-03  
+    q carr k=1180 period    33.3 min  p 5.04e-03  
+[A] leave-one-out: 0/40 wrong clocks fire; lowest 2.7e-04, 3.0e-04, 3.8e-04
+[A] leading ('q', 'core', 1211), 1996-2008: p 8.0e-02
+[A] leading ('q', 'core', 1211), 2009-2022: p 4.7e-02
+[A] injection: intensity response keyed on/off by 1% at carr k=128 (5.1 h): recovered 0/5
+[A] injection: intensity response keyed on/off by 3% at carr k=128 (5.1 h): recovered 0/5
+[A] injection: intensity response keyed on/off by 10% at carr k=128 (5.1 h): recovered 3/5
+[A] injection: intensity response keyed on/off by 30% at carr k=128 (5.1 h): recovered 5/5
+[A] injection: intensity response keyed on/off by 1% at eq k=123 (5.1 h): recovered 0/5
+[A] injection: intensity response keyed on/off by 3% at eq k=123 (5.1 h): recovered 0/5
+[A] injection: intensity response keyed on/off by 10% at eq k=123 (5.1 h): recovered 1/5
+[A] injection: intensity response keyed on/off by 30% at eq k=123 (5.1 h): recovered 5/5
+[A] injection: intensity response keyed on/off by 1% at eqS k=115 (5.1 h): recovered 0/5
+[A] injection: intensity response keyed on/off by 3% at eqS k=115 (5.1 h): recovered 0/5
+[A] injection: intensity response keyed on/off by 10% at eqS k=115 (5.1 h): recovered 1/5
+[A] injection: intensity response keyed on/off by 30% at eqS k=115 (5.1 h): recovered 5/5
+[B] tests counted 42; Bonferroni p < 2.38e-04; null check p<0.01 0.00%
+    a k=18 bit   93.5 min  p 1.67e-02  
+    q k= 2 bit   10.4 min  p 1.20e-01  
+    a k=17 bit   88.3 min  p 1.33e-01  
+    a k=12 bit   62.3 min  p 2.14e-01  
+    q k=19 bit   98.7 min  p 2.63e-01  
+    a k= 5 bit   26.0 min  p 2.77e-01  
+[B] leave-one-out: 0/40 wrong clocks fire; lowest 1.5e-02, 2.1e-02, 2.1e-02
+[B] injection: intensity response keyed on/off by 1% at p-mode k=4 (~21 min): recovered 0/5
+[B] injection: intensity response keyed on/off by 3% at p-mode k=4 (~21 min): recovered 0/5
+[B] injection: intensity response keyed on/off by 10% at p-mode k=4 (~21 min): recovered 5/5
+[B] injection: intensity response keyed on/off by 30% at p-mode k=4 (~21 min): recovered 5/5
+DONE 3377 s

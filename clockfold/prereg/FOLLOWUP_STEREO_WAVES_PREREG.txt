@@ -1,0 +1,35 @@
+PRE-REGISTRATION: second-spacecraft follow-up of the Test 20 leading line (written 2026-10-01 21:51 EDT, before any STEREO/WAVES data
+have been downloaded, reduced or looked at). Named in TEST20_WAVES_PREREG.txt as the second instrument "to be acquired
+if a candidate appears". MULTIPLICITY_PREREG.txt applies.
+THE LINE (Test 20, Amendment 4 rerun, seen): Wind/WAVES RAD2, the three highest bands, at f0 = 9.195625 c/d (156.60 min),
+the k = 225 harmonic of the sidereal equatorial clock (14.713 deg/d). Fold p = 4.5e-12, 3.8e-11, 2.4e-9: below plain
+Bonferroni but NOT below the run's empirical threshold (11/40 wrong clocks fired on other instrumental lines), so it is not
+a Test 20 detection. Periodogram: a line at 9.19563 c/d (resolution 1e-4), local ratio 29, in every year 1995-2021;
+weak at x2, x3 and at the +-1, +-2 c/d UTC aliases; absent from RAD1 and lower RAD2.
+WIND REFERENCE (runs/followup_wind_reference.txt; phase = arg <y exp(-2 pi i f0 t)>, t = days since 2010-01-01 UTC):
+  2007-2021, rank version (normal scores per 27 d, 1-d running median removed):
+    5.3-7.3 MHz  amp 7.4e-3 +- 0.5e-3, phase +0.289 +- 0.011 cyc;  7.3-10.0 MHz 9.3e-3 +- 0.5e-3, +0.301 +- 0.009;
+    10.0-13.8 MHz 10.9e-3 +- 0.5e-3, +0.308 +- 0.007
+  2007-2021, ln power (1-d running median removed, 5-sigma clip): 2.5e-5, 3.5e-5, 4.5e-5 (+-0.2e-5); phases +0.282, +0.292, +0.310
+WHY A SECOND SPACECRAFT DECIDES IT. A pattern fixed on the rotating Sun is seen from any orbiting observer at SYNODIC
+harmonics; a line on a SIDEREAL harmonic, if solar, is a time modulation of the whole output (the same for every observer),
+so STEREO must see the same frequency AND the same phase (after the light-time difference, < 0.003 cycles). An artifact of
+Wind or its data processing will not appear in STEREO, or not at that phase.
+DATA: STEREO-A S/WAVES HFR (0.125-16 MHz), 1-minute averaged spectra, 2007-01 to the latest available (primary); STEREO-B
+2007-01 to 2014-09 (secondary). Product: the longest-coverage 1-minute HFR product from SPDF/CDAWeb or the S/WAVES archive,
+chosen by coverage alone before any folding (name recorded at acquisition).
+SERIES: the same three bands (5305-7300, 7300-10046, 10046-13825 kHz), band median of log power per minute over channels
+finite in >= 50% of minutes; minutes of day departing > 20 x MAD in any band (clock-free minute-of-day profile, as COMMON
+Amendment 4) masked, widened 3-6 min; the rank and ln versions exactly as the Wind reference.
+STATISTIC (single, pre-specified frequency f0; no scan): exact Fourier sum z at f0 per band; p from the power ratio to local
+decoys at f0 + j/span, 5 <= |j| <= 60, p = (1 + r/n)^-n; the three bands combined by Fisher's method (rank version primary).
+Light-time correction: STEREO's and Wind's heliocentric distances from ephemerides; t_corrected = t - (r - r_Wind)/c.
+OUTCOMES (STEREO-A decides; Holm over A and B when both are used):
+  CONFIRMED as a whole-Sun modulation: combined p < 1e-3, AND the phase within 0.05 cycles of Wind's over the same dates
+    (3 x the combined error), AND the ln-power amplitude within a factor 3 of Wind's. Then STEREO-B, the gate controls, a
+    public report, and a decoding registration (BH, MULTIPLICITY item 2) before any structure is examined.
+  REJECTED (Wind instrumental): combined p > 0.01 AND injections at Wind's ln-power amplitude, square or sine at f0 in the
+    RAW STEREO band series before any cleaning (5 random phases), recovered >= 4 of 5 times at p < 1e-3.
+  INCONCLUSIVE otherwise (e.g. a line at f0 at a different phase, or injections not recovered); reported as such.
+WIND-SIDE DIAGNOSTIC (secondary, cannot confirm): aliases of Wind's spin harmonics (spin period from Wind attitude data)
+against the 1-minute sampling; a match to f0 within the resolution in most years supports an instrumental origin.

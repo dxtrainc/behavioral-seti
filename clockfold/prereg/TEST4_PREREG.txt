@@ -1,0 +1,27 @@
+PRE-REGISTRATION Test 4 (TEST_QUEUE): fast cross-regime colour ratio, microwave vs EUV (written 2026-10-01 13:12 EDT, before any of
+the series below has been formed or folded; the component series have been folded singly in earlier tests).
+COMMON_20_24.txt (with Amendments 1-4) and MULTIPLICITY_PREREG.txt apply except where stated.
+IDEA. A modulator acting on one emitting layer relative to another changes the ratio of two colour indices from
+independent radiation mechanisms and instruments (microwave free-free/gyroresonance from ground; EUV line emission from
+GOES-16 EXIS), while common-mode solar variability (rotation of active regions, the cycle, flares) largely cancels:
+   ln R(t) = ln[F_radio(nu1) / F_radio(nu2)] - ln[E(l1) / E(l2)]      (natural logs; EUV converted from log10)
+SERIES (12 = 4 radio colours x 3 EUV colours), at 1 minute, where all four components are valid in the same minute:
+  radio colours: NoRP 9.4/3.75 GHz, NoRP 3.75/1.0 GHz (NoRP 1-s data averaged to 1-min, >= 30 unflagged s);
+                 RSTN 8800/4995 MHz, RSTN 15400/8800 MHz (rstn1min; both frequencies from the SAME site in the same
+                 minute; sites merged by averaging minutes observed at more than one site)
+  EUV colours:   He II 30.4 nm / Ly-a 121.6 nm; C II 133.5 nm / Ly-a; Si IV 140.5 nm / Ly-a  (ser_euvs, GOES-16 EXIS)
+SPAN: 2017-02 to 2022-12 (NoRP) and 2017-02 to 2025-04 (RSTN), the overlap with GOES-16 EUVS.
+FLARES: minutes in the Test 21 flare mask (GOES-16 xrsb > 2 x its 1-d running 10th percentile, +-30 min) are dropped,
+  computed from the un-injected data.
+PIPELINE: fold_newch.py as for GOES (KIND goes): 8-harmonic solar-day fit + constant in fixed 27-d windows, solar- and
+  sidereal-day notch +-2.5/27 c/d; 1-d running median detrend; phase bins finer than the samples (Amendment 3); local
+  decoys, p = (1 + r/n)^-n; six rotation clocks (true synodic + sidereal Carrington, equatorial, interior) and the GOLF
+  p-mode clock (to 2022-02-28); 40 wrong clocks, leave-one-out/empirical rule, masked-candidate rule, Holm.
+BITS: 10 min to 8 h (ground sessions are <= ~12 h; the radio rule of fold_radio.py). Constant clocks are not folded here.
+INJECTION: square wave into the RAW radio colour (i.e. into ln F(nu1)), before cleaning, at Carrington k = 128 and its
+  equal-period eq/eqS harmonics and p-mode k = 4; eps half-decades 1e-5..1e-1 in ln units; 5 phases.
+DRY RUN first (random phase per UT day); the registered run proceeds only if the dry run has <= 1/40 wrong clocks firing
+  and a null check within 0.5-2% at p < 0.01.
+WHAT WOULD COUNT: COMMON_20_24 (both halves p < 1e-3; Holm detection); and the SAME clock and harmonic in the other
+  radio network's colour at a similar frequency pair (NoRP 9.4/3.75 <-> RSTN 8800/4995) with a consistent phase
+  (Cochran's Q, MULTIPLICITY item 4), and a yearly phase fixed in the clock frame, not in UTC.

@@ -1,0 +1,27 @@
+PRE-REGISTRATION Test 24: constant clocks (written 2026-09-30 08:21 EDT; COMMON_20_24.txt applies except for the clocks)
+CLOCKS (fixed family, declared 2026-09-29 in TEST_QUEUE.txt, no other powers or frequencies): uniform clocks at
+  H 21-cm hyperfine x alpha^6 (77.70 min), x alpha^7 (7.39 d); Rydberg frequency x alpha^9 (86.33 min), x alpha^10 (8.22 d);
+  electron Compton frequency x alpha^11 (43.17 min), x alpha^12 (4.11 d)   (alpha = 7.2973525693e-3, CODATA 2018)
+phase = f0 t (uniform; the Sun-Earth Doppler, ~2e-6, is negligible). A clock's tests are its harmonics n f0 with periods
+between each dataset's minimum bit and 3.5 d (the multi-day clocks are therefore tested through their harmonics n >= 2;
+their fundamentals lie in the band of the Sun's rotating structure and are NOT counted). Wrong clocks: each constant
+clock x(1 +- 1.5-2.5%), 40 per clock.
+DATASETS (each with its own registered cleaning, bits and thresholds; the constant clocks REPLACE the rotation clocks):
+AIA 1700 A disc 16-yr; HMI |B| disc 16-yr; RSTN; NoRP; NoRP V/I; GOLF velocity; VIRGO SPM colour ratios; HARPS-N CCF and
+S-index; EOVSA delays (Part R style); HMI Dopplergram disc 2014; and Tests 20, 21, 23 once their pipelines exist.
+Bonferroni per dataset over its counted constant-clock tests; the family is small, so thresholds are far looser than
+the blind scans that covered these frequencies before.
+
+AMENDMENT 1 (Test 24, implementation), 2026-09-30 16:37 EDT, BEFORE any series has been folded on a constant clock.
+1. PIPELINES. Each dataset runs through the audited copy of its own registered pipeline (the *_aud.py used for the
+   erratum reruns and the masked-candidate audit), with only the clock set changed (module clocks_const.py in place of
+   clocks_true.py): AIA 1700 disc 16-yr and HMI |B| disc 16-yr (fold_disc16_orb), RSTN, NoRP, NoRP V/I (fold_radio),
+   GOLF velocity (fold_golf_vel), VIRGO colour ratios (colour_test), HARPS-N CCF and S-index (fold_harps), EOVSA delays
+   Part R (eovsa_scale), HMI Dopplergram disc 2014 (fold_dop_disc); Tests 20, 21, 23 through fold_newch.py --const.
+2. HARMONICS: every n >= 1 whose period lies inside the pipeline's own registered bit range (never above 3.5 d).
+3. BINS PER CYCLE: COMMON Amendment 1 (smallest power of two >= 4 k_max, >= 16), per clock.
+4. INJECTIONS: each pipeline's own injection form and amplitudes, placed on the three multi-day constant clocks at the
+   harmonic whose period is nearest the pipeline's registered injection period (for 5.1 h: H a^7 n = 35, R a^10 n = 39,
+   C a^12 n = 19). The three sub-2-h clocks (77.70, 86.33, 43.17 min) are not injected; their tests are counted.
+5. CALIBRATION: each pipeline's 40 wrong clocks, leave-one-out and empirical rule, masked-candidate rule; the pipelines'
+   null calibration was established by their own dry runs, so no separate dry run is made for the clock swap.

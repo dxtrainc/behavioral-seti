@@ -1,0 +1,14 @@
+PRE-REGISTRATION Test 20: low-frequency solar radio emission, Wind/WAVES (written 2026-09-30 08:21 EDT; COMMON_20_24.txt applies)
+DATA: Wind/WAVES H1 1-minute spectra (SPDF wi_h1_wav), 1994-11 to 2021-11 (9,870 days, reduced to waves_YYYY.npz,
+log10 E_VOLTAGE). RAD2 (256 channels, 1.075-13.825 MHz) and RAD1 (256 channels, 20-1040 kHz). TNR (4-245 kHz) is NOT used:
+it measures the LOCAL plasma at L1 (quasi-thermal noise), which fails the framework (in-situ, transit-scrambled phase).
+Remote solar emission reaches L1 at light speed, so clock phase is preserved.
+SERIES: 16 bands, log-spaced across RAD1 (above 50 kHz) and RAD2; a band's series is the median over its channels of
+log power per minute (channels flagged in > 50% of minutes are dropped). Solar radio bursts are the Sun's own emission
+here; two versions are searched and both counted: (a) burst-clipped (5 x robust sigma per 27-d window, as the radio
+searches), which tests the quiet background, and (b) unclipped but rank-transformed per 27-d window (bursts kept, their
+heavy tail tamed).
+CLEANING: 1-d running-median detrend for bits < 1 d, 10-d for longer; injection before both.
+BITS: 10 min to 3.5 d (rotation clocks); p-mode clock 1996-2021.
+SECOND RECEIVER: RAD1 vs RAD2 (independent receivers) for a candidate in the overlap of their responses; STEREO/WAVES
+(2006-) to be acquired if a candidate appears.

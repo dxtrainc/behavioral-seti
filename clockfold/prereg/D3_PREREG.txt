@@ -1,0 +1,13 @@
+PRE-REGISTRATION D3: GOES-18 replication of Tests 21 and 23 (written 2026-10-02 13:27 EDT, before any GOES-18 series has been folded;
+the GOES-18 XRS reduction exists (ser_xrs18.npz, clock-free); the GOES-18 EUVS data have not yet been downloaded).
+PIPELINES: identical to the registered and amended GOES-16 runs, nothing re-tuned: fold_newch.py with COMMON_20_24.txt
+Amendments 1-3 (solar-day fit and notch; phase bins finer than the samples), MULTIPLICITY_PREREG.txt (Holm), the
+masked-candidate rule, 40 wrong clocks, dry run gating the registered run (<= 1/40 firing, null check 0.5-2%).
+  D3a XRS: GOES-18 XRS 1-s science flux 2022-2025 at 10 s; log xrsb, log xrsa, log(xrsa/xrsb); the Test 21 flare mask
+      (xrsb > 2 x 1-d running 10th percentile, +-30 min); bits 2 min-3.5 d; rotation clocks + p-mode clock (to 2022-02-28).
+  D3b EUVS: GOES-18 EXIS EUVS 1-min science irradiances (euvs-l2-avg1m_science), same 8 channels and 7 ratios to Ly-a as
+      Test 23, the Test 23 flare rule; bits 10 min-3.5 d.
+ROLE: an independent replication on a second spacecraft. A GOES-18 test passing its own threshold also has to appear at
+the same clock and harmonic in GOES-16 over the overlapping years (2022-2025) at p < 1e-3 with a consistent phase
+(Cochran's Q) before it is called a candidate; the reverse check is made for nothing, as GOES-16 found nothing.
+Note: GOLF ends 2022-02-28, so the p-mode clock has at most two months of GOES-18 data; reported but not expected to bite.

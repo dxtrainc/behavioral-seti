@@ -1,0 +1,70 @@
+G-R: 13199151 samples (0.920 of grid), -5092.0 to 4868.0 d since 2010, rms 152.2 ppm
+B-G: 12529696 samples (0.874 of grid), -5092.0 to 4868.0 d since 2010, rms 129.7 ppm
+B-R: 12659445 samples (0.883 of grid), -5092.0 to 4868.0 d since 2010, rms 241.0 ppm
+[A] folds done 261 s
+[A] tests counted 33920; Bonferroni p < 2.95e-07; null check p<0.01 1.03%  p<1e-3 0.080%
+    B-G eq   k=  55 period   686.6 min  p 1.19e-04  
+    B-R carrS k= 619 period    59.0 min  p 2.73e-04  
+    G-R carrS k= 759 period    48.2 min  p 3.43e-04  
+    B-R eqS  k=1300 period    27.1 min  p 3.78e-04  
+    G-R carrS k= 619 period    59.0 min  p 3.80e-04  
+    G-R eqS  k=1300 period    27.1 min  p 3.97e-04  
+    B-G eq   k=1673 period    22.6 min  p 4.23e-04  
+    G-R core k=1586 period    26.4 min  p 5.00e-04  
+[A] leave-one-out: 2/40 wrong clocks fire; lowest 8.9e-09, 1.2e-07, 8.6e-07
+[A] EMPIRICAL threshold 1.20e-07 (pre-registered rule)
+[A] leading eq k=55 in G-R: p 2.4e-01
+[A] leading eq k=55 in B-G: p 1.2e-04
+[A] leading eq k=55 in B-R: p 3.1e-02
+[A] leading ('B-G', 'eq', 55), 1996-2008: p 4.1e-02
+[A] leading ('B-G', 'eq', 55), 2009-2023: p 9.8e-04
+[A] injection: 0.03 ppm square wave in raw GREEN at carr k=128 (307 min), on G-R: recovered 0/5
+[A] injection: 0.1 ppm square wave in raw GREEN at carr k=128 (307 min), on G-R: recovered 0/5
+[A] injection: 0.3 ppm square wave in raw GREEN at carr k=128 (307 min), on G-R: recovered 5/5
+[A] injection: 1 ppm square wave in raw GREEN at carr k=128 (307 min), on G-R: recovered 5/5
+[A] injection: 3 ppm square wave in raw GREEN at carr k=128 (307 min), on G-R: recovered 5/5
+[A] injection: 0.03 ppm square wave in raw GREEN at carr k=1000 (39 min), on G-R: recovered 0/5
+[A] injection: 0.1 ppm square wave in raw GREEN at carr k=1000 (39 min), on G-R: recovered 3/5
+[A] injection: 0.3 ppm square wave in raw GREEN at carr k=1000 (39 min), on G-R: recovered 5/5
+[A] injection: 1 ppm square wave in raw GREEN at carr k=1000 (39 min), on G-R: recovered 5/5
+[A] injection: 3 ppm square wave in raw GREEN at carr k=1000 (39 min), on G-R: recovered 5/5
+[A] injection: 0.03 ppm square wave in raw GREEN at eq k=123 (307 min), on G-R: recovered 0/5
+[A] injection: 0.1 ppm square wave in raw GREEN at eq k=123 (307 min), on G-R: recovered 1/5
+[A] injection: 0.3 ppm square wave in raw GREEN at eq k=123 (307 min), on G-R: recovered 5/5
+[A] injection: 1 ppm square wave in raw GREEN at eq k=123 (307 min), on G-R: recovered 5/5
+[A] injection: 3 ppm square wave in raw GREEN at eq k=123 (307 min), on G-R: recovered 5/5
+[A] injection: 0.03 ppm square wave in raw GREEN at eq k=961 (39 min), on G-R: recovered 0/5
+[A] injection: 0.1 ppm square wave in raw GREEN at eq k=961 (39 min), on G-R: recovered 2/5
+[A] injection: 0.3 ppm square wave in raw GREEN at eq k=961 (39 min), on G-R: recovered 5/5
+[A] injection: 1 ppm square wave in raw GREEN at eq k=961 (39 min), on G-R: recovered 5/5
+[A] injection: 3 ppm square wave in raw GREEN at eq k=961 (39 min), on G-R: recovered 5/5
+[A] injection: 0.03 ppm square wave in raw GREEN at eqS k=115 (306 min), on G-R: recovered 0/5
+[A] injection: 0.1 ppm square wave in raw GREEN at eqS k=115 (306 min), on G-R: recovered 0/5
+[A] injection: 0.3 ppm square wave in raw GREEN at eqS k=115 (306 min), on G-R: recovered 5/5
+[A] injection: 1 ppm square wave in raw GREEN at eqS k=115 (306 min), on G-R: recovered 5/5
+[A] injection: 3 ppm square wave in raw GREEN at eqS k=115 (306 min), on G-R: recovered 5/5
+[A] injection: 0.03 ppm square wave in raw GREEN at eqS k=897 (39 min), on G-R: recovered 0/5
+[A] injection: 0.1 ppm square wave in raw GREEN at eqS k=897 (39 min), on G-R: recovered 0/5
+[A] injection: 0.3 ppm square wave in raw GREEN at eqS k=897 (39 min), on G-R: recovered 5/5
+[A] injection: 1 ppm square wave in raw GREEN at eqS k=897 (39 min), on G-R: recovered 5/5
+[A] injection: 3 ppm square wave in raw GREEN at eqS k=897 (39 min), on G-R: recovered 5/5
+[B] p-mode clock: mean cycle 311.6 s; samples G-R 12480461, B-G 11902703, B-R 12019526
+[B] POSITIVE CONTROL k=1 (the oscillation, not counted) G-R: r 6187.7, p 9.7e-197
+[B] POSITIVE CONTROL k=1 (the oscillation, not counted) B-G: r 3803.9, p 1.3e-173
+[B] POSITIVE CONTROL k=1 (the oscillation, not counted) B-R: r 5735.7, p 4.1e-193
+[B] tests counted 63; Bonferroni p < 1.59e-04; null check p<0.01 0.00%
+    B-R k= 5 bit   26.0 min  p 2.29e-02  
+    B-G k= 5 bit   26.0 min  p 2.52e-02  
+    G-R k= 6 bit   31.2 min  p 4.99e-02  
+    B-R k= 7 bit   36.4 min  p 9.23e-02  
+    G-R k= 7 bit   36.4 min  p 9.42e-02  
+    B-G k=20 bit  103.9 min  p 1.16e-01  
+[B] leave-one-out: 0/40 wrong clocks fire; lowest 8.8e-04, 9.1e-04, 1.9e-03
+[B] leading B-R k=5, 1996-2008: p 6.4e-01
+[B] leading B-R k=5, 2009-2022: p 1.7e-03
+[B] injection: 0.03 ppm square wave in raw GREEN at p-mode k=4 (~21 min), on G-R: recovered 0/5
+[B] injection: 0.1 ppm square wave in raw GREEN at p-mode k=4 (~21 min), on G-R: recovered 5/5
+[B] injection: 0.3 ppm square wave in raw GREEN at p-mode k=4 (~21 min), on G-R: recovered 5/5
+[B] injection: 1 ppm square wave in raw GREEN at p-mode k=4 (~21 min), on G-R: recovered 5/5
+[B] injection: 3 ppm square wave in raw GREEN at p-mode k=4 (~21 min), on G-R: recovered 5/5
+DONE 1954 s

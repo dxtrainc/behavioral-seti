@@ -1,0 +1,51 @@
+PRE-REGISTRATION Test 22: limb darkening from the AIA 1700 A cells (written 2026-09-30 08:21 EDT; COMMON_20_24.txt applies)
+IDEA: a change in the photosphere's temperature gradient changes the centre-to-limb brightness profile without changing
+the total brightness. Every earlier search treated limb darkening as a nuisance; here it is the carrier.
+DATA: the reduced AIA 1700 A cell series 2010-2025 (comb1700_all.npz: 10-deg cells with cell-centre mu, 667,799 frames).
+SERIES: per frame, a weighted fit over all cells with mu > 0.3 of  ln I(mu) = a + b ln(mu)  (b = the limb-darkening
+exponent), and, as a check, of  ln I = a' + c (1 - mu); the fitted b(t) (primary) and c(t) are the series. Cells are
+weighted by their count of valid pixels; frames with < 100 valid cells are dropped.
+CLEANING, BITS: the 16-yr disc machinery (fold_disc16_orb.py: SDO orbital fit in fixed 27-d windows, orbital notches,
+10-d / 1-d detrends), harmonics k = 8..512 (bits ~1.2 h to 3.5 d).
+INJECTION: into every cell's raw ln I as  eps * ln(mu) * sq(t)  before the fit, eps as a fraction of b.
+NOTE stated in advance: active regions rotating across the disc change the fitted exponent with the Sun's rotation; that
+is slower than 3.5 d and outside the searched bits, but its sidelobes are what the masked-candidate rule exists for.
+SECOND INSTRUMENT: the same fit on 171 A (2014) and, if a candidate appears, on HMI continuum intensity (to acquire).
+
+AMENDMENT 1 (Test 22), 2026-09-30 16:34 EDT, BEFORE b(t) or c(t) has been computed or folded.
+1. WEIGHTS. The registration weights each cell by its count of valid pixels; comb1700_all.npz stores each cell's mean
+   intensity and centre mu but not its pixel count. The expected count of a 10-deg cell is proportional to its projected
+   area, mu x cos(cell latitude); that is the weight used. Cells need mu > 0.3, a finite positive intensity; frames need
+   >= 100 such cells.
+2. ONE SEARCH. b(t) and c(t) are folded in one run and share one Bonferroni count (both are counted, as registered).
+3. INJECTION (COMMON Amendment 1, item 9): square wave, 5 random phases, eps in half decades from 1e-5 to 1e-1 as a
+   fraction of the mean |b|; into b(t) directly (exact) and into c(t) as eps |b| beta(t) sq(t), where beta(t) is the
+   per-frame weighted regression slope of ln(mu) on (1 - mu) (exact for the linear fit). Clocks as the 16-yr disc
+   search after the erratum (true synodic + sidereal Carrington, equatorial, interior); injections at Carrington k = 128
+   and the equal-period harmonics of eq and eqS.
+4. DRY RUN first (random clock phase per UT day), as COMMON Amendment 1 item 8.
+
+AMENDMENT 2 (Test 22), 2026-09-30 16:41 EDT, after the DRY RUN only (random clock phase per UT day; no fold on any real clock).
+The registered data cannot carry the observable. comb1700_all.npz stores, per cell, the mean of ln(I / P(r)), where P(r)
+is the SAME FRAME's median radial (centre-to-limb) profile (reduce_frames.py). The limb-darkening curve is divided out of
+every frame before it is stored, so a change in the limb-darkening exponent is removed by construction; b(t) fitted to
+these cells measures only how active regions depart from the profile (the dry run's b = -0.43 +- 0.43 is that, not limb
+darkening). The injection of Amendment 1 item 9 would add the signal AFTER that removal and report a sensitivity the
+data do not have. The raw frames were not kept.
+Changed: Test 22 runs on a NEW reduction of the same AIA 1700 A synoptic frames (2010-2025, JSOC synoptic archive) that
+stores, per frame, the 60-bin median radial profile P(r) itself (and the disc sum); b(t) and c(t) are fitted to ln P over
+the bins with mu > 0.3 (weights: the pixel count of each bin), everything else as registered and Amendment 1. An
+injection eps ln(mu) sq(t) into every pixel's ln I multiplies each narrow radial bin by a near-constant factor, so it is
+applied to ln P exactly as it would be to the pixels. The reduction streams (download, reduce, delete) and is paced
+for the mirror. Until it exists, Test 22 is not run; the dry run above is void for this purpose.
+
+AMENDMENT 3 (Test 22), 2026-10-02 08:23 EDT, after the DRY RUN on the Amendment 2 profiles (random phase per UT day) and before any
+registered statistic. The dry run returned 0 of 5,406 tests below p = 0.01 (expected ~54), wrong-clock minima ~2e-3: the
+power ratio at the harmonics had a spread of 0.24 instead of 1 (the exponential null), i.e. the periodogram is flat. Cause:
+after the 1-d detrend the series' rms is 0.0075, and three frames (day 4136.48, b = -3.04, ~400 rms) carry about half the
+total power; a few spikes give the same power at every frequency, so no harmonic can stand out. (0.26% of frames lie
+beyond 5 robust sigma; most fall in SDO's eclipse seasons.)
+Changed: the outlier clip used by the radio searches (fold_radio.py): after the orbital fit and the 1-d detrend, frames
+beyond 5 x the robust (MAD) spread of their fixed 27-d window are dropped, and the orbital fit and both detrends are redone
+on the remaining frames. Injections still go in before all cleaning, including the clip. Everything else unchanged; the
+dry run is repeated and gates the registered run as before.

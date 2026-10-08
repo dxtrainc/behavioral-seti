@@ -1,0 +1,32 @@
+grid 13615199 x 60 s, -5013.0 to 4442.0 d since 2010; GOLF valid 0.978
+POSITIVE CONTROL: transfer function GREEN |H0| = 15.351 ppm per m/s, phase -174.2 deg; daily in-phase mean 15.193 +- 0.5771 (26 sigma), 9125 days
+   RED: |H0| 7.731 ppm per m/s, phase -157.5 deg
+   BLUE: |H0| 23.133 ppm per m/s, phase -172.9 deg
+[A] folds done 534 s
+[A] tests counted 11842; Bonferroni p < 8.44e-07; null check p<0.01 0.15%  p<1e-3 0.000%
+    q core k=1175 period    35.6 min  p 1.11e-03  
+    a eq   k= 586 period    64.4 min  p 3.23e-03  
+    q eq   k=  24 period  1573.5 min  p 3.50e-03  
+    a eq   k= 166 period   227.5 min  p 3.72e-03  
+    q eq   k= 873 period    43.3 min  p 3.74e-03  
+    q carr k=1067 period    36.8 min  p 4.64e-03  
+[A] leave-one-out: 0/40 wrong clocks fire; lowest 2.3e-04, 3.7e-04, 6.9e-04
+[A] leading ('q', 'core', 1175), 1996-2008: p 8.1e-03
+[A] leading ('q', 'core', 1175), 2009-2022: p 3.9e-02
+[A] injection: intensity response keyed on/off by 1% at carr k=128 (5.1 h): recovered 0/5
+[A] injection: intensity response keyed on/off by 3% at carr k=128 (5.1 h): recovered 0/5
+[A] injection: intensity response keyed on/off by 10% at carr k=128 (5.1 h): recovered 4/5
+[A] injection: intensity response keyed on/off by 30% at carr k=128 (5.1 h): recovered 5/5
+[B] tests counted 42; Bonferroni p < 2.38e-04; null check p<0.01 0.00%
+    a k=18 bit   93.5 min  p 1.67e-02  
+    q k= 2 bit   10.4 min  p 1.20e-01  
+    a k=17 bit   88.3 min  p 1.33e-01  
+    a k=12 bit   62.3 min  p 2.14e-01  
+    q k=19 bit   98.7 min  p 2.63e-01  
+    a k= 5 bit   26.0 min  p 2.77e-01  
+[B] leave-one-out: 0/40 wrong clocks fire; lowest 1.5e-02, 2.1e-02, 2.1e-02
+[B] injection: intensity response keyed on/off by 1% at p-mode k=4 (~21 min): recovered 0/5
+[B] injection: intensity response keyed on/off by 3% at p-mode k=4 (~21 min): recovered 0/5
+[B] injection: intensity response keyed on/off by 10% at p-mode k=4 (~21 min): recovered 5/5
+[B] injection: intensity response keyed on/off by 30% at p-mode k=4 (~21 min): recovered 5/5
+DONE 1856 s

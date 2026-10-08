@@ -1,0 +1,51 @@
+/home/dxtra/harpsn/harpsn_series.npz: frequencies ['1', '2', '3', '4'] MHz; periods 0.33-4.0 h; harmonics carr [ 164 1963], eq [ 158 1888], core [ 175 2092]
+       1 MHz: 42459 min on 854 d, per site [42459], residual rms 4.71e-03, 29 s; clip {'clipped': 2.3163697852712772e-05, 'rms_before': 0.0047104699704578045, 'robust_sigma': 0.004622925795626592}
+       2 MHz: 42460 min on 854 d, per site [42460], residual rms 8.93e-01, 34 s; clip {'clipped': 0.0, 'rms_before': 0.8945170054204473, 'robust_sigma': 0.9027158677686675}
+       3 MHz: 42460 min on 854 d, per site [42460], residual rms 5.61e-01, 34 s; clip {'clipped': 0.0, 'rms_before': 0.5606426407804729, 'robust_sigma': 0.557110715271361}
+       4 MHz: 42460 min on 854 d, per site [42460], residual rms 4.35e-01, 34 s; clip {'clipped': 0.0, 'rms_before': 0.4345115283336842, 'robust_sigma': 0.44459020018355977}
+tests counted 15465 (after solar/sidereal-day notches and wrong-clock lines); Bonferroni p < 6.47e-07
+null check: p<0.01 0.92%  p<1e-3 0.097%
+       1 MHz  carr k=718  period   0.91 h  p 1.17e-04  
+       4 MHz  eq   k=1646  period   0.38 h  p 2.93e-04  
+       2 MHz  eq   k=191  period   3.30 h  p 3.26e-04  
+       3 MHz  core k=1986  period   0.35 h  p 3.66e-04  
+       1 MHz  core k=1298  period   0.54 h  p 3.76e-04  
+       4 MHz  carr k=1075  period   0.61 h  p 3.80e-04  
+       4 MHz  core k=2082  period   0.33 h  p 4.06e-04  
+       2 MHz  carr k=1051  period   0.62 h  p 4.54e-04  
+    by site, 1 MHz carr k=718: lapalma 1.2e-04
+    by site, 4 MHz eq k=1646: lapalma 2.9e-04
+    by site, 2 MHz eq k=191: lapalma 3.3e-04
+leave-one-out calibration: 0/40 wrong clocks fire; wrong-clock minima (lowest 3): 1.4e-06, 5.5e-06, 6.6e-06
+  injection contrast k=1000 (39 min) amplitude 0.0001: recovered 0/5
+  injection contrast k=1000 (39 min) amplitude 0.0003: recovered 5/5
+  injection contrast k=1000 (39 min) amplitude 0.001: recovered 5/5
+  injection contrast k=1000 (39 min) amplitude 0.003: recovered 5/5
+  injection contrast k=300 (131 min) amplitude 0.0001: recovered 0/5
+  injection contrast k=300 (131 min) amplitude 0.0003: recovered 0/5
+  injection contrast k=300 (131 min) amplitude 0.001: recovered 5/5
+  injection contrast k=300 (131 min) amplitude 0.003: recovered 5/5
+  injection FWHM     k=1000 (39 min) amplitude 0.03: recovered 4/5
+  injection FWHM     k=1000 (39 min) amplitude 0.1: recovered 5/5
+  injection FWHM     k=1000 (39 min) amplitude 0.3: recovered 5/5
+  injection FWHM     k=1000 (39 min) amplitude 1: recovered 5/5
+  injection FWHM     k=300 (131 min) amplitude 0.03: recovered 0/5
+  injection FWHM     k=300 (131 min) amplitude 0.1: recovered 5/5
+  injection FWHM     k=300 (131 min) amplitude 0.3: recovered 5/5
+  injection FWHM     k=300 (131 min) amplitude 1: recovered 5/5
+  injection bisector k=1000 (39 min) amplitude 0.03: recovered 5/5
+  injection bisector k=1000 (39 min) amplitude 0.1: recovered 5/5
+  injection bisector k=1000 (39 min) amplitude 0.3: recovered 5/5
+  injection bisector k=1000 (39 min) amplitude 1: recovered 5/5
+  injection bisector k=300 (131 min) amplitude 0.03: recovered 1/5
+  injection bisector k=300 (131 min) amplitude 0.1: recovered 5/5
+  injection bisector k=300 (131 min) amplitude 0.3: recovered 5/5
+  injection bisector k=300 (131 min) amplitude 1: recovered 5/5
+  injection RV       k=1000 (39 min) amplitude 0.03: recovered 5/5
+  injection RV       k=1000 (39 min) amplitude 0.1: recovered 5/5
+  injection RV       k=1000 (39 min) amplitude 0.3: recovered 5/5
+  injection RV       k=1000 (39 min) amplitude 1: recovered 5/5
+  injection RV       k=300 (131 min) amplitude 0.03: recovered 0/5
+  injection RV       k=300 (131 min) amplitude 0.1: recovered 5/5
+  injection RV       k=300 (131 min) amplitude 0.3: recovered 5/5
+  injection RV       k=300 (131 min) amplitude 1: recovered 5/5

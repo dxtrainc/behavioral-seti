@@ -1,0 +1,52 @@
+PRE-REGISTRATION: the Sun's colour, measured at its Wien peaks, folded on the solar clocks (Test 15)
+Written 2026-09-28, before these colour ratios are folded on any clock, and before the HARPS-N S-index is folded at all.
+
+IDEA
+A star's colour is fixed by physical constants: the Planck spectrum depends only on h, c, k and the temperature, and its
+peak sits at the universal dimensionless values x = h nu / k T = 2.8214 (per unit frequency; x = 3(1 - e^-x)) and
+4.9651 (per unit wavelength; x = 5(1 - e^-x); Wien's b = 2.898e-3 m K). For the Sun (T = 5772 K) those are 884 nm and
+502 nm. A modulation that changed the Sun's colour, i.e. its apparent temperature, in step with a clock would be a
+colour key defined by physics alone. Human primaries (RGB) are biology and are not used.
+
+DATA
+Part A/B: SOHO/VIRGO SPM L2 (60 s, relative, ppm; 1996-01-23 to 2023-04-30): BLUE 402 nm (x = 6.20), GREEN 500 nm
+(x = 4.99), RED 862 nm (x = 2.89), with T = 5772 K. That GREEN and RED sit near the two Wien peaks (4.965 and 2.821) is a
+coincidence of VIRGO's filter choice, stated here as such. Because each channel is a relative residual in ppm, the
+difference of two channels is their log colour ratio to first order. Series (each sample valid only where both channels
+are finite):
+  G-R  (PRIMARY: the ratio of the Sun's brightness at its two Wien peaks, a thermometer)
+  B-G, B-R  (secondary: the violet side, where line blanketing is)
+Part C: HARPS-N solar telescope, Mount Wilson S-index of the Ca II H and K line cores (spectro_analysis_smw), the curated
+set of HARPSN_PREREG.txt (spectro_drs_qc = True, texp = 300 s; 109,451 exposures, 2015-2025): the atomic-line
+counterpart (Ca II H 396.8 nm, K 393.4 nm).
+PRIOR SEARCH, stated so it is not mistaken for this one: the three VIRGO colour ratios were searched BLIND over all
+frequencies (paper sec. 4.15; 7.16e6 bins; null; marginal bins only at the 720.0000-min spacecraft thermal cycle, 9.1 yr
+and filter-edge periods). That search was not phase-locked to any clock. Here the rotation clocks test frequencies it
+covered with a threshold ~10^3 times less severe (far fewer tests); the p-mode clock is not a fixed frequency and is new.
+
+METHOD
+Part A (rotation clocks), each of G-R, B-G, B-R: as tf_test.py Part A. Carrington (ephemeris), equatorial, interior;
+harmonics with 20 min <= period < 3.5 d; M = 16384 bins per cycle; 10-d running-mean detrend for periods > 1 d, 1-d for
+shorter; local off-harmonic decoys (5 <= |j| <= 60), p = (1 + r/n)^-n; 40 wrong-rate clocks; clock-independent line
+masks (p < 1e-4); leave-one-out calibration. A priori notch: the spacecraft thermal cycle, every multiple of 2 c/d
+(720 min), +-0.01 c/d. Bonferroni at alpha = 0.01 over all counted tests of the three series.
+Part B (p-mode clock), each series: folded on the GOLF MEAN p-mode phase at bits k = 2..22 cycles, as tf_test.py Part B
+(0.25-d detrend, local decoys, 40 wrong clocks, line masks, leave-one-out); Bonferroni at 0.01 over the three series.
+k = 1 (the oscillation itself) is reported, not counted: its amplitude differs by colour (the transfer-function test
+measured 23, 15 and 8 ppm per m/s in blue, green and red), so it must appear in B-R and G-R. POSITIVE CONTROL.
+Part C (rotation clocks, S-index): fold_harps.py unchanged (ground-based cleaning, bits 20 min - 4 h, Amendment 1
+session minima), own Bonferroni at 0.01.
+CALIBRATION RULE (all parts): if leave-one-out fires > 1/40, the threshold is set from the wrong clocks (below the
+second-lowest wrong-clock minimum) and the failure is reported.
+
+SENSITIVITY (injection into the RAW channel before every detrend, per the queue's method rule)
+Parts A, B: a square wave of amplitude eps ppm added to the raw GREEN channel, keyed on Carrington k = 128 (5.1 h) and
+k = 1000 (39 min) (Part A), and on the p-mode clock at k = 4 (~21 min; Part B); recovered on G-R. eps = 0.03, 0.1, 0.3,
+1, 3 ppm. Part C: square wave on the raw S-index at Carrington k = 1000 and 300, eps = 1e-5, 3e-5, 1e-4, 3e-4.
+Report the smallest eps recovered 5 of 5.
+
+WHAT WOULD COUNT
+A test past its threshold in a calibrated search, reaching p < 1e-3 in both halves (VIRGO split 2009-01-01; HARPS-N
+2020-06-01), not within two resolution elements of a notch, and traced to a colour (it must appear in at least one other
+ratio that contains the same channel). Otherwise a null with the measured sensitivity.
+Nothing here is edited after the first result; amendments are appended, dated, with the reason.

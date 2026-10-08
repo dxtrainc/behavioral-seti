@@ -1,0 +1,7 @@
+PRE-REGISTRATION Test 23: Lyman-alpha and the GOES EUVS lines (written 2026-09-30 08:21 EDT; COMMON_20_24.txt applies)
+DATA: GOES-16 EXIS EUVS 1-minute science irradiances, 2017-2025 (2,953 days; flags applied, 97.4% good): Ly-alpha 121.6 nm
+(PRIMARY), He II 30.4, 25.6 and 28.4 nm, C III 117.5, C II 133.5, Si IV 140.5 nm, and the Mg II index.
+SERIES: log irradiance of each of the 8 channels, and the 7 log ratios of each channel to Ly-alpha (colour logic).
+FLARES: minutes where He II 30.4 exceeds 1.5 x its 1-d running 10th percentile are masked (+-30 min).
+ORBIT: geostationary. BITS: 10 min to 3.5 d; p-mode clock 2017-2022.
+SECOND INSTRUMENT: GOES-18 EUVS (to acquire if a candidate appears); SDO/EVE ESP for 30.4 nm where it overlaps.

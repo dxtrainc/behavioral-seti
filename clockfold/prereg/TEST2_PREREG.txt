@@ -1,0 +1,22 @@
+PRE-REGISTRATION Test 2 (TEST_QUEUE): linear polarization from EOVSA cross-hands (written 2026-10-02 09:06 EDT, before any cross-hand
+series has been formed or folded; the only look at the cross-hands was one scan's median levels, to confirm they exist).
+COMMON_20_24.txt (Amendments 1-4) and MULTIPLICITY_PREREG.txt apply except where stated.
+DATA: EOVSA 2019 Q2 reduced scans (q2_2019/red, 8,426 scans; pols XX -5, YY -6, XY -7, YX -8; bands 2.98, 5.51, 9.49,
+15.50 GHz; 10-s bins; antennas 0-13 only, 91 baselines). Solar scans only (source == "Sun").
+OBSERVABLE: per 10-s bin and band, the median over baselines of rho_XY = |V_XY| / sqrt(|V_XX| |V_YY|) and of
+rho_YX = |V_YX| / sqrt(|V_XX| |V_YY|) (dimensionless; a pure change of total intensity cancels, a change of the Sun's linear
+polarization does not). 8 series (4 bands x 2 products). STATED IN ADVANCE: the raw ratios are 0.3-0.8, dominated by
+uncalibrated instrumental leakage between the feeds, and the Sun's microwave linear polarization is expected to be near zero
+(Faraday depolarization in the corona and ionosphere); the test bounds a clock-locked modulation of these ratios, in their
+own units, whatever its origin. It cannot measure the Sun's absolute linear polarization.
+PIPELINE: fold_newch.py with the ground-session settings of Test 4 (8-harmonic solar-day fit + constant in fixed 27-d
+windows; solar- and sidereal-day notch +-2.5/27 c/d; 1-d running-median detrend), and both registered versions of Test 20:
+(a) 5 x robust-sigma clip per 27-d window, (b) normal scores per 27-d window (16 series in all). Phase bins finer than the
+10-s samples (COMMON Amendment 3). Six rotation clocks (true synodic + sidereal) and the GOLF p-mode clock.
+BITS: 2 min to 8 h (the Owens Valley day is ~10 h). The quarter spans ~3.3 Carrington rotations (>= 2 cycles needed).
+INJECTION: square wave into the raw ratio series before any cleaning, at Carrington k = 128 and its equal-period eq/eqS
+harmonics and p-mode k = 4; eps half-decades 1e-5..1e-1 in ratio units; 5 phases.
+DRY RUN first; the registered run proceeds only with <= 1/40 wrong clocks firing and a null check of 0.5-2% at p < 0.01.
+WHAT WOULD COUNT: COMMON_20_24 (Holm detection; both halves p < 1e-3, halves = first and second half of the quarter);
+the same clock and harmonic in XY and YX and in at least two bands with consistent phase (Cochran's Q); the yearly phase
+test is impossible in one quarter, so a UTC-locked origin is tested by refolding on a UTC clock at the same frequency.

@@ -1,0 +1,32 @@
+grid 13615199 x 60 s, -5013.0 to 4442.0 d since 2010; GOLF valid 0.984
+POSITIVE CONTROL: transfer function GREEN |H0| = 15.363 ppm per m/s, phase -174.2 deg; daily in-phase mean nan +- nan (nan sigma), 9178 days
+   RED: |H0| 7.736 ppm per m/s, phase -157.5 deg
+   BLUE: |H0| 23.146 ppm per m/s, phase -172.9 deg
+[A] folds done 549 s
+[A] tests counted 11842; Bonferroni p < 8.44e-07; null check p<0.01 0.00%  p<1e-3 0.000%
+    a carr k=   8 period  4909.6 min  p nan  
+    a carr k=   9 period  4364.0 min  p nan  
+    a carr k=  10 period  3927.6 min  p nan  
+    a carr k=  11 period  3570.6 min  p nan  
+    a carr k=  12 period  3273.0 min  p nan  
+    a carr k=  13 period  3021.3 min  p nan  
+[A] leave-one-out: 0/40 wrong clocks fire; lowest nan, nan, nan
+[A] leading ('a', 'carr', 8), 1996-2008: p nan
+[A] leading ('a', 'carr', 8), 2009-2022: p 4.2e-01
+[A] injection: intensity response keyed on/off by 1% at carr k=128 (5.1 h): recovered 0/5
+[A] injection: intensity response keyed on/off by 3% at carr k=128 (5.1 h): recovered 0/5
+[A] injection: intensity response keyed on/off by 10% at carr k=128 (5.1 h): recovered 0/5
+[A] injection: intensity response keyed on/off by 30% at carr k=128 (5.1 h): recovered 0/5
+[B] tests counted 42; Bonferroni p < 2.38e-04; null check p<0.01 0.00%
+    a k= 2 bit   10.4 min  p nan  
+    a k= 3 bit   15.6 min  p nan  
+    a k= 4 bit   20.8 min  p nan  
+    a k= 5 bit   26.0 min  p nan  
+    a k= 6 bit   31.2 min  p nan  
+    a k= 7 bit   36.4 min  p nan  
+[B] leave-one-out: 0/40 wrong clocks fire; lowest nan, nan, nan
+[B] injection: intensity response keyed on/off by 1% at p-mode k=4 (~21 min): recovered 0/5
+[B] injection: intensity response keyed on/off by 3% at p-mode k=4 (~21 min): recovered 0/5
+[B] injection: intensity response keyed on/off by 10% at p-mode k=4 (~21 min): recovered 0/5
+[B] injection: intensity response keyed on/off by 30% at p-mode k=4 (~21 min): recovered 0/5
+DONE 1873 s

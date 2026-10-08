@@ -1,0 +1,24 @@
+/home/dxtra/harpsn/harpsn_smw.npz: frequencies ['1'] MHz; periods 0.33-4.0 h; harmonics carr [ 164 1963], eq [ 158 1888], core [ 175 2092]
+       1 MHz: 108462 min on 2080 d, per site [108462], residual rms 3.50e-04, 48 s; clip {'clipped': 0.0002212267020629266, 'rms_before': 0.0003523268861396467, 'robust_sigma': 0.00033992044212942347}
+tests counted 3867 (after solar/sidereal-day notches and wrong-clock lines); Bonferroni p < 2.59e-06
+null check: p<0.01 1.14%  p<1e-3 0.052%
+       1 MHz  core k=1407  period   0.50 h  p 1.60e-04  
+       1 MHz  eq   k=1798  period   0.35 h  p 6.44e-04  
+       1 MHz  core k=458  period   1.52 h  p 1.32e-03  
+       1 MHz  carr k=1727  period   0.38 h  p 1.35e-03  
+       1 MHz  core k=1697  period   0.41 h  p 2.03e-03  
+       1 MHz  core k=661  period   1.06 h  p 2.58e-03  
+       1 MHz  eq   k=233  period   2.70 h  p 2.68e-03  
+       1 MHz  carr k=377  period   1.74 h  p 2.73e-03  
+    by site, 1 MHz core k=1407: lapalma 1.6e-04
+    by site, 1 MHz eq k=1798: lapalma 6.4e-04
+    by site, 1 MHz core k=458: lapalma 1.3e-03
+leave-one-out calibration: 1/40 wrong clocks fire; wrong-clock minima (lowest 3): 2.4e-06, 1.0e-05, 2.3e-05
+  injection S-index  k=1000 (39 min) amplitude 1e-05: recovered 5/5
+  injection S-index  k=1000 (39 min) amplitude 3e-05: recovered 5/5
+  injection S-index  k=1000 (39 min) amplitude 0.0001: recovered 5/5
+  injection S-index  k=1000 (39 min) amplitude 0.0003: recovered 5/5
+  injection S-index  k=300 (131 min) amplitude 1e-05: recovered 2/5
+  injection S-index  k=300 (131 min) amplitude 3e-05: recovered 5/5
+  injection S-index  k=300 (131 min) amplitude 0.0001: recovered 5/5
+  injection S-index  k=300 (131 min) amplitude 0.0003: recovered 5/5

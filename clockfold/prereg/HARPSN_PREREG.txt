@@ -1,0 +1,46 @@
+PRE-REGISTRATION: the Sun's own line list as the spreading code (HARPS-N solar CCF products), Test 12
+Written 2026-09-28, before these data are folded on any clock.
+
+IDEA
+HARPS-N measures each full-disc solar spectrum by cross-correlating it with a mask of thousands of solar absorption lines:
+a despreading with the Sun's own line list as the code. A modulation of line depths or shapes shared coherently across
+those lines would appear in the CCF parameters. The question: is any CCF parameter modulated in step with a solar clock?
+
+DATA
+HARPS-N solar telescope, public DACE release (2015-07-18 to 2025-05-05), 173,793 exposures; used: the curated set
+(spectro_drs_qc = True, 109,466) with texp = 300 s. Series: spectro_ccf_contrast_corr (%), spectro_ccf_fwhm_corr (m/s),
+spectro_ccf_bispan (m/s), spectro_ccf_rv_corr (m/s). Time: obj_date_bjd (BJD - 2400000). Site: La Palma, 17.88 deg W.
+
+METHOD (fold_radio.py with finer phase bins; ground-based cleaning)
+Cleaning, per series: each observing session (local solar day) has a quadratic in time removed; the average daily shape
+(8 harmonics of 1 c/d in local solar time, plus a trend) is fitted and removed in fixed 27-d windows; residuals beyond
+5x the robust spread of their 27-d window are dropped and the cleaning is redone.
+Clocks: Carrington (ephemeris), equatorial, interior. Bits: 20 min <= period <= 4 h (5-min exposures; ~4-h sessions).
+M = 16384 phase bins per cycle. Statistic: power at the harmonic over the mean of local off-harmonic decoys,
+p = (1 + r/n)^-n. Masks: solar- and sidereal-day harmonics notched +-2.5/27 c/d; clock-independent lines found by 40
+wrong-rate clocks (p < 1e-4) masked; leave-one-out calibration (target <= 1/40); Bonferroni at alpha = 0.01 over all
+counted tests of the four series. If the calibration fails, the threshold is set from the wrong clocks (below the
+second-lowest wrong-clock minimum) and the failure is reported.
+Injection (BEFORE cleaning): a square-wave modulation keyed on Carrington k = 1000 (~39 min) and k = 300 (~2.2 h), added
+to the raw series, then cleaned in full. Amplitudes: contrast 1e-4, 3e-4, 1e-3, 3e-3 (% of continuum); FWHM, bisector,
+RV 0.03, 0.1, 0.3, 1 m/s. Report the smallest recovered 5 of 5.
+
+WHAT WOULD COUNT
+A test past its threshold in a calibrated search, reaching p < 1e-3 in both halves (split at 2020-06-01), not within two
+resolution elements of a notch edge. Physics note stated in advance: solar activity changes all four parameters slowly
+(days to years); that is removed by the session and window cleaning and is not locked to the clocks.
+Nothing here is edited after the first result; amendments are appended, dated, with the reason.
+
+AMENDMENT 1, 2026-09-28, written AFTER the first result (a null, calibrated 0/40), because that run used only 854 of
+3,239 observing days (42,459 of 109,451 exposures): the cleaning code, inherited from the 1-minute radio searches,
+required >= 60 samples per session and >= 300 per 27-d window, which at 5-min cadence discards every session shorter
+than 5 h. The registration says each observing session is cleaned; no minimum was intended. Changed: >= 12 exposures
+per session (1 h) and >= 60 per 27-d window. Nothing else changes. Both runs are reported.
+
+AMENDMENT 2, 2026-09-28, written AFTER both runs above (both null), on finding an input error while preparing the
+colour test: the series file gave every exposure a time 0.5 d too late (DACE obj_date_bjd is BJD - 2400000, and it was
+converted as if it were BJD - 2400000.5, i.e. an MJD). Exposures then fell at ~20.7-4.8 UT instead of 8.7-16.8 UT (La Palma daytime),
+so the per-session cleaning, which splits at local solar midnight, cut every observing day into two sessions, and the
+day counts were inflated. A constant shift changes only the phase of each clock, not the fold power, so the clocks were
+unaffected; the cleaning was not as registered. Changed: times corrected (-0.5 d). Nothing else changes. The run on
+corrected times is the result of record; the two earlier runs are reported as superseded.

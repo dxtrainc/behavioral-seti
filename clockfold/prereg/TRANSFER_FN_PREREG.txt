@@ -1,0 +1,48 @@
+PRE-REGISTRATION: the helioseismic transfer function (intensity vs velocity of the p-modes), clock-folded
+Written 2026-09-28, before these data are combined or folded. Test 1 of TEST_QUEUE.txt.
+
+IDEA
+In the natural Sun the five-minute oscillation appears in velocity and in intensity with a fixed amplitude ratio and
+phase lag, set by the physics of the photosphere. A modulator that altered the acoustic surface or the light path could
+change that relation without changing the mode frequencies. The carrier here is the transfer function itself.
+
+DATA
+SOHO/GOLF MEAN velocity (20 s, m/s, 1996-04-11 to 2022-02-28, TAI) averaged over 60 s and placed on the SOHO/VIRGO SPM
+time grid (60 s). VIRGO SPM L2 intensity in ppm: GREEN (500 nm) is the primary channel; RED and BLUE are confirmation.
+Separate instruments on the same spacecraft (resonance-cell spectrophotometer vs filter photometers).
+
+CONSTRUCTION
+Both series band-passed to the p-mode band (2.4-3.9 mHz, the window of fold_norp_pmode.py) as analytic signals V_a, I_a,
+over the whole record (gaps zero-filled; samples within 15 min of a gap in either series are dropped).
+Complex product c(t) = I_a conj(V_a); weight w(t) = |V_a|^2. Transfer series u(t) = c(t) / <w>_(1 d running).
+Global transfer function H0 = <c> / <w>, reported as amplitude (ppm per m/s) and phase: the positive control, expected
+to be highly significant. Test series: the in-phase and quadrature parts relative to H0,
+  a(t) = Re(u e^(-i arg H0))   (amplitude of the response)      q(t) = Im(u e^(-i arg H0))   (phase of the response).
+
+PART A (rotation clocks): each of a and q folded as fold_golf_vel.py: Carrington (ephemeris), equatorial, interior;
+harmonics with 20 min <= period < 3.5 d; M = 16384 bins per cycle; 10-d running-mean detrend for periods > 1 d, 1 d for
+shorter; local off-harmonic decoys, p = (1 + r/n)^-n; 40 wrong clocks, clock-independent line masks (p < 1e-4),
+leave-one-out calibration; Bonferroni at alpha = 0.01 over all counted tests of a and q (GREEN).
+PART B (p-mode clock): a and q folded on the GOLF MEAN p-mode phase at bits k = 2..22 cycles, as fold_norp_pmode.py
+(0.25-d detrend, M = 8, padded x4, local decoys within 15%, 40 wrong clocks, line masks, leave-one-out); Bonferroni at
+0.01 over both series. Stated in advance: V (and so c) comes from GOLF, which also defines the clock; the product removes
+the oscillation's phase, so a fold on phi/k asks whether the response changes with the cycle count modulo k.
+CALIBRATION RULE: if leave-one-out fires > 1/40, the threshold is set from the wrong clocks (below the second-lowest
+wrong-clock minimum) and the failure is reported.
+
+SENSITIVITY (injection BEFORE the band-pass and every detrend, per the queue's method rule)
+Modulate the intensity response: I' = I + eps g(t) I_bp(t), with I_bp the band-passed intensity and g a square wave keyed
+on Carrington k = 128 (5.1 h; Part A) or on the p-mode clock at k = 4 (~21 min; Part B). eps = 0.01, 0.03, 0.1, 0.3
+(fractional change of the intensity response). Report the smallest eps recovered 5 of 5.
+
+WHAT WOULD COUNT
+A test past its threshold in a calibrated search, reaching p < 1e-3 in both halves (split at 2009-01-01), and present in
+at least one other SPM colour with the same sign. Otherwise a null with the measured sensitivity.
+Nothing here is edited after the first result; amendments are appended, dated, with the reason.
+
+AMENDMENT 1, 2026-09-28, before any fold result existed (the first run's folds were all NaN): GOLF's velocity file
+carries a constant filler value (-9.3e-8 m/s) for ~10 days in 2002 November-December instead of zeros, so the gap test
+(value == 0) let it through; the band-passed velocity there is ~0 and the division by its running power produced
+infinities. GOLF samples are now treated as gaps when |v| < 1e-3 m/s (real samples are ~1.5 m/s rms) or equal to both
+neighbours. Nothing else changes. Note for the record: the p-mode clock used by earlier searches (golf_full) has the
+same blind spot for those ~10 days; there its phase is noise, which can only blur a signal, not create one.
