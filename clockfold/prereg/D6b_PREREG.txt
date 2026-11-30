@@ -1,0 +1,70 @@
+PRE-REGISTRATION: D6b - the Sun's surface velocity field, 2010-2025, HMI Dopplergram cells on the rotation
+clocks AFTER removing HMI's detector-fixed daily velocity error
+Written 2026-11-11 (sealed 2026-11-11 09:58 EST on the PI's approval), before any corrected series is formed or folded on any clock. Plain ASCII. D6_PREREG.txt (sealed, ffdb555c) and
+everything it imports apply, changed only as stated here. Nothing here is edited after the first result; amendments are appended,
+dated, with the reason. Frozen with sha256 in D6b_PREREG.sha256 and chmod 444 when sealed.
+
+WHY. D6 (D6_RESULT.txt) was null at 10 m/s per 10-deg cell, the depth of the one-year pilot: sixteen years bought nothing, because
+a dense comb of fixed lines raised the max-T threshold to 1.7e-70. D6_COMB_DIAG.txt (post-hoc, dc766403) identified the comb: the
+rotation sidebands h + n f_syn (f_syn = 1/27.2753 c/d) of a 24.000-h (h = 1) and 12-h (h = 2) Doppler error fixed in the DETECTOR
+frame, 5-90 m/s by position on the disc; the measured detector pattern alone predicts all 37 sideband amplitudes (corr 0.94-0.98).
+D6 notched whole c/d but not the sidebands. D6b removes the detector-frame daily terms before the cells are folded. Expected (not a
+criterion): depth ~4x better if the cells become noise-limited (~2.5 m/s per cell).
+
+SEEN BEFORE THIS REGISTRATION (declared): everything in D6 (gates, registered run, injections, D6_RESULT post-hoc diagnostic);
+D6_COMB_DIAG (comb1-4): spectra of the raw cell series near 1, 1.1-1.3, 1.93, 2 and 11.98 c/d, the per-cell demodulated amplitudes
+at those frequencies, their longitude winding and CMD dependence. The correction below was designed from that diagnostic. No
+corrected series has been formed; no clock has been folded on any corrected series.
+
+DATA. Exactly D6's: ~/d6/combhmiV_all.npz (hmi.V_45s, 2010-03-29 .. 2025-12-31, 120,605 hourly frames at HH:01:30 TAI, OBS_VR
+  removed, 12 x 36 Carrington cells of 10 deg, cell mean velocity, cell-centre mu, CRLN/CRLT_OBS). No new download, no new reduction.
+
+THE CORRECTION (R), applied to the raw cell velocities, before D6's geometry regression, detrends and folds:
+  For each latitude row and each fixed 27-day window (windows start 2010-01-01 00:00 UTC and step by 27.000 d; tied to no tested
+  clock, per the methods rule "never fit in windows tied to the phase of a clock that will be tested"), fit by least squares to
+  every cell value in the row with mu > 0.3:
+      v_jt = c_j + sum_{p=0..12} d_p T_p(x_jt) + sum_{h=1..4} sum_{p=0..12} T_p(x_jt) [a_hp cos(2 pi h t) + b_hp sin(2 pi h t)]
+  t = UTC days (T_OBS), x_jt = CMD_jt / 75 deg (CMD = the cell centre's central-meridian distance in that frame), T_p Chebyshev
+  polynomials, c_j a constant per cell (36), d_p the static CMD profile (rotation, limb effects). Windows with fewer than 2,000
+  values in a row are not fitted (their values become gaps). The CORRECTED velocity is v_jt minus the fitted h = 1..4 terms only
+  (the static and per-cell terms are left; D6's own geometry regression and detrends follow unchanged). Within one window the
+  h = 1 terms also absorb the sidereal orbital line (1.0027 c/d is not resolved from 1.0000 in 27 d); D6's orbital mask stays.
+  Parameters: 36 + 13 + 104 = 153 per row-window, against ~9,000 values. Code d6b_correct.py, sha recorded before G0.
+
+PART 1, CELLS: exactly D6 Part 1 (8 clock families, k = 32..300, mu > 0.6 cells, geometry regressors, 1-d detrend, linear fold,
+  decoys j = 5..60, 40 wrong clocks default_rng(11), C1 mean removal, C2 whole-c/d notch, C3 1,000 max-T clocks default_rng(12),
+  decision = min(max-T, empirical LOO rule), C5 CPU only, zeus nice 10), on the corrected series.
+PART 2, DISC: NOT run. In 27-d windows the disc's daily terms are not separable from D6's orbital-phase fit, so R adds nothing
+  there; D6's disc result (not informative, G3 3.8x) stands.
+
+GATES (in order; each recorded before the next step):
+ G0 ARTIFACT REMOVED (new; clock-free): on the corrected real series, per latitude row (-45..+25) the mean per-cell amplitude at
+    the 37 sideband frequencies of D6_COMB_DIAG (1 + n f_syn, n = -10..10; 2 + n f_syn, n = -6..6), measured exactly as comb4.py
+    (25-sample high-pass, all mu > 0.3 samples), must fall to <= 20% of its uncorrected value for the five strongest sidebands of
+    each carrier in every row, and the comb lines of D6_RESULT (1.1100 .. 1.2933, 1.9267 c/d) must each be < 10x the local median
+    power of the summed cell spectrum. If G0 fails, nothing is folded: R is reported as insufficient and D6b stops.
+ G1 dry run (dry seed 201: independent random clock phase per UT day, as D6): null check 0.5-2% below p = 0.01; <= 1 of 40 wrong
+    clocks firing or the registered empirical rule.
+ G2 max-T gate (D6 C4): dry seeds 201..250; rank KS p > 0.01 and the dry true clock below max-T in <= 3 of 50.
+ G3 background gate (D6): fraction of counted tests below 1e-3 <= 3x the dry runs' mean, else not informative.
+ G4 positive control (D6 G4): the surface rotation from the CORRECTED raw cells per year within 1% of the pooled value, and within
+    0.3% of D6's own per-year values (R must not touch the rotation).
+ New dry seeds (201..250) because D6's 1..50 have been seen under the uncorrected pipeline.
+
+SENSITIVITY (D6's design): square waves injected into the RAW cell velocity BEFORE R (each injected row-window refitted, so any
+  absorption by R counts against the depth), then the full pipeline. Carrington k = 128 (5.1 h) and k = 250 (2.6 h) and every
+  other family at the harmonic nearest 5.1 h; 12 random valid cells (seed fixed in code before the run); eps = 0.3, 1, 3, 10 m/s
+  (half peak-to-peak), 5 phases; recovered = below the decision threshold; depth = smallest eps recovered 5/5. ALSO (new) a
+  band-wide injection: the same square wave in all 36 cells of the -5 deg row at Carrington k = 128, eps 1, 3, 10 m/s - the case
+  R can absorb most - reported separately. Depths at the registered (Bonferroni / LOO) threshold reported for comparison.
+
+WHAT WOULD COUNT. As D6, with criterion (3) extended: a test within two resolution elements of a daily-artifact sideband
+  h + n f_syn (h = 1..4, |n| <= 12) is reported under MASKED_CANDIDATE rules (counted, not notched, but needs the artifact
+  ruled out explicitly: its amplitude must not track the row's fitted daily pattern). A test between the max-T and registered
+  thresholds is reported as such. A candidate still needs GONG or MDI Dopplergrams before any claim.
+NOT TESTED: as D6; plus disc velocity (Part 2 not run); band-wide signals exactly at h + n f_syn with winding -n (indistinguishable
+  from the artifact by construction; the band-wide injection measures the loss near them).
+COMPUTE: R ~ minutes (8 rows x ~217 windows of least squares, plus refits for injections); folds as D6, ~250 core-hours on zeus at
+  nice 10 (paused in peak hours by the governor). Code sha256 (d6b_correct.py and the D6 fold code as run) in d6b_code.sha256
+  before G0.
+FILES: zeus ~/d6b/ (this file, sha, code shas, runs/, D6b_RESULT.txt when sealed).

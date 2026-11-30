@@ -1,0 +1,12 @@
+D17 AMENDMENT 2 (Part B, implementation) - written 2026-10-29, approved by the PI, BEFORE any gate realisation or registered
+fold. Only a throwaway timing run (dry seed 99, 10 max-T clocks; not a gate realisation and not used for any decision) has been
+run. Amends D17_AMENDMENT1.txt item 4; everything else stands. Plain ASCII.
+
+REASON. Measured cost of Amendment 1's folds: one clock rate (two detrend branches) takes ~6 s on an idle core and ~15 s under
+full load, i.e. ~100 core-hours per realisation and ~5,000 core-hours for G2 and the registered run. The fold length
+Phi x 65,536 has a large prime factor (Phi = 365 = 5 x 73) and the transform dominates.
+CHANGE. (a) Each fold uses the largest 7-smooth number of whole clock cycles (factors 2, 3, 5, 7 only) not exceeding the
+  number available (e.g. 360 of 365), dropping the remaining cycles at the end of the record (<= ~2% of it).
+  (b) M = 40,960 bins per clock cycle (was 65,536). This still holds <= 1 sample per bin (2-min data: <= ~20,140 samples per
+  cycle on the slowest clock with a 2.5% scale, x 2 = 40,280) and >= 4 x the largest harmonic used (<= 1,964 -> 7,856).
+  Measured transform time on an idle core: 2.35 s -> 0.80 s. Expected total ~2,500 core-hours (zeus + titan).

@@ -1,0 +1,56 @@
+PRE-REGISTRATION: D7 - a natural spreading code across the Sun's EUV spectrum (SDO/EVE), folded on the solar clocks
+Written 2026-10-15 23:46 EDT, before any EVE spectrum has been downloaded. Plain ASCII. KEY_FAMILY_PREREG.txt (the EOVSA key-family search,
+Test 11, with its Amendments 1-3) is the design; MULTIPLICITY_PREREG.txt and MASKED_CANDIDATE_PREREG.txt apply. Nothing here is
+edited after the first fold; amendments are appended, dated, with the reason.
+
+WHY. The EOVSA key-family search asked whether a weak code, chosen from families any mathematically literate civilisation
+would converge on, is spread across the Sun's radio spectrum and keyed in step with a solar clock; it was null. The EUV
+spectrum is the other natural place for such a code: it is formed in the corona, outside the opaque photosphere, and SDO/EVE
+has recorded it every minute for sixteen years.
+
+DATA: SDO/EVE level 2B (LASP, products/level2b, versions as served), daily EVS spectra files (1-min spectra, 5,200 bins of
+  0.02 nm, 3-107 nm; MEGS-A to 2014-05, MEGS-B reduced duty after 2014) and EVL line files (71 lines, 20 bands, 6 diodes,
+  1 min), 2010-04-30 .. latest served; downloaded in full (~45 GB) and hashed before use. Bins with BIN_FLAGS set, minutes
+  with FLAGS/SC_FLAGS set, and the instrument's known degradation steps are handled in the clock-free characterisation below.
+AXIS AND UNITS: frequency in units of the Rydberg frequency, x = lambda_R / lambda, lambda_R = 91.1267 nm (the hydrogen
+  ionisation edge; 1/R_inf). EVE spans x ~ 0.85-30. A key W(x) gives each EVE bin the mean of W over the bin; keys are made
+  ZERO-SUM over the bins used (broadband variation, flares' continuum and the common mode cancel).
+KEY FAMILIES - only patterns that no plasma produces. In the EUV, hydrogen-like ions put real lines at simple ladders in x
+  (He II Lyman alpha at 30.38 nm is lambda_R x 4/3 for Z = 2, and so on), so the harmonic, octave, residue, recombination-
+  line, geometric-comb and harmonic-series families of KEY_FAMILY_PREREG (F1-F5, F7, F10-F12) are NOT used here: the Sun
+  fills them naturally. Used, enumerated in full by the analysis code, counts reported:
+  F6 LEGENDRE chips: chip i = +1 / -1 for quadratic residue / non-residue mod p (0 for i = 0), every prime p >= 5 that fits,
+     every cyclic shift; chip widths w in {1/8, 1/16, 1/32, 1/64} in x; chips start at x0 = 1 (the Lyman edge) and run to
+     higher x, inside the band of the bins used.
+  F8 BINARY EXPANSIONS of the twelve constants of KEY_FAMILY_PREREG F8 (1/alpha, m_p/m_e, pi, e, phi, sqrt2, gamma, zeta(3),
+     omega, Feigenbaum delta and alpha, Conway lambda), reliable bits only, as +-1 chips on the same grids.
+  F9 PRIME-INDICATOR chips on the same grids.
+  Keys whose bin weight vectors coincide up to a positive scale are counted once.
+PRE-PROCESSING (fixed in a dated amendment from a CLOCK-FREE characterisation of the spectra, before any key is applied,
+  as KEY_FAMILY Amendment 2): y_bin = log irradiance; minute-by-minute common mode (median over bins used) removed; per bin
+  a quadratic per UT day (rotation part) or a 1-h running mean (p-mode part) removed; 5-sigma clip per 27-d window (flares);
+  each bin divided by its robust sigma; MEGS-A and MEGS-B epochs handled as separate segments.
+STATISTIC: despread s_key(t) = sum_bin W_bin y_bin(t); folded on the six rotation clocks (ERRATUM_CLOCKS_PREREG, Earth/SDO
+  view), bits 4 min .. 3.5 d, and the GOLF p-mode clock (to 2022-02-28), bits k = 2..22; the Test 20 statistic (local
+  decoys); 40 wrong-rate clocks; solar- and sidereal-day harmonics and SDO orbital harmonics notched; line masks.
+DECISION: Bonferroni at alpha = 0.01 over (keys x counted tests); the registered empirical rule; RANDOM KEYS: 2,000 random
+  zero-sum chip keys matched in chip width, number of chips and band extent go through the identical pipeline; the fraction
+  whose best test crosses the threshold must be <= 2.5% (else the threshold is set from them). BACKGROUND GATE (as D12):
+  the registered run first reports aggregate counts; if its fraction below 1e-3 exceeds 3x the dry run's, nothing is
+  examined. A candidate must survive the random keys, the wrong clocks, the masked-candidate rule, appear in both halves
+  (split at the mid-date) at p < 1e-2, and in both MEGS channels where they overlap.
+DRY RUN (gate): random clock phase per UT day (as Test 20); null check 0.5-2% (p < 0.01), <= 1 of 40 wrong clocks or the
+  empirical rule, random-key rate <= 2.5%.
+SENSITIVITY: the leading key's and one Legendre key's pattern injected into the RAW log irradiance (before all cleaning),
+  keyed on/off at Carrington k = 128 and p-mode k = 4, amplitudes 1e-6 .. 1e-3 of the per-bin irradiance; 5 phases.
+COMPUTE: download, characterisation and series on zeus; folds on the hercules GPU (CuPy, as the EOVSA key search), which
+  needs Glimmer stopped - every GPU window only with the user's explicit OK.
+
+AMENDMENT 1 (2026-10-16 00:41 EDT; no spectrum has been reduced, characterised or folded; 24 daily files downloaded and not opened).
+(1) Correction of the WHY text in KEY FAMILIES: He II Lyman alpha (30.38 nm) sits at x = 3 (lambda = lambda_R / 3 = lambda_R /
+    (Z^2 x 3/4) for Z = 2), not at "lambda_R x 4/3". The reason for excluding the ladder families is unchanged.
+(2) DATA ACCESS BLOCKED: the LASP web server that holds the EVE level 2B spectra answers HTTP 429 (too many requests) to
+    recursive downloads and, after a short burst, even to one request every 20 s (14 refusals and 24 files in 30 min on
+    2026-10-16), so the ~17,000 requests the full record needs would take months. LISIRD serves the 1-min EVE lines, bands and
+    diodes through its API, but not the 5,200-bin spectra the key families require. D7 is PARKED until bulk access is
+    arranged (a request to LASP for an rsync or packaged archive); nothing in the design changes.

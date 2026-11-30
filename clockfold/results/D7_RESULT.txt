@@ -1,0 +1,52 @@
+D7 RESULT - keyed spectral search in SDO/EVE level-2B spectra (2010-2026): NULL under the registered rules.
+Written 2026-11-24 (sealed 2026-11-24 22:44 EST on the PI approval: "yes, seal D7_RESULT as drafted"). Registration: D7_PREREG.txt with Amendments 1-5 (A3 90865256, A4 e69834a1, A5 06aa85cf).
+Plain ASCII. Frozen with sha256 and chmod 444 when sealed on the PI's approval.
+
+DATA. LASP EVE L2B (version 008_01), 2010-04-30 .. 2026-11-17: 12,069 files, 93 GB, manifest 4e58b26a (hashed before any file
+was opened); 6,025 days with spectra, 21 archive gaps. Clock-free characterisation fixed two segments (Amendments 3, 4):
+  A (MEGS-A) 2010-04-30 .. 2014-05-26, 1,376 bins 5.81-33.31 nm, 2,054,270 minutes; 92,714 keys + 2,000 random (keys_A fb12bcb0).
+  B (MEGS-B) 2010-04-30 .. 2026-11-17, 1,505 bins 34.73-103.83 nm, 1,378,806 minutes on 5,892 days (~3 h/day);
+    1,760 keys + 2,000 random (keys_B_a4 f30250da).
+Clocks: six rotation clocks (true-orbit synodic + sidereal; 40 wrong rates each) and the GOLF p-mode clock (to 2022-02-28).
+
+GATES (all aggregates; nothing examined before them).
+  Segment B sampling gate (Amendment 3 (7), synthetic spectra on B's real minute mask): PASS (dry null 1.007% / 1.19%, 0/40
+    wrong clocks, 0/2,000 random keys; planted Carrington k = 128 and p-mode k = 4 keys recovered).
+  Dry-run gates: A rotation 0.993% (p < 0.01), A p-mode 0.668%, B rotation 1.031%, B p-mode 0.737%; wrong clocks 0/40 in every
+    part; random keys 0/2,000 in each segment: PASS.
+  Combined threshold (Amendment 3 (6)): 0.01 / 5,387,748,542 real-key counted tests = 1.856e-12.
+  Background gates (per fold type, Amendment 5; registered / dry fraction below 1e-3):
+    A rotation 0.1064% / 0.0963% = 1.10 PASS; A p-mode 0.2451% / 0.0557% = 4.40 FAIL -> background-limited, NOT examined;
+    B rotation 0.1059% / 0.1069% = 0.99 PASS; B p-mode 0.0709% / 0.0405% = 1.75 PASS.
+
+EXAMINATION (d7_examine.py; output examine_step1.json 087bb9a6).
+  A rotation: 12,652 unmasked and 39,827 masked real-key tests below 1.856e-12, but 40 of 40 wrong clocks also fire (12 with
+    leave-one-out minimum p = 0), so the registered empirical leave-one-out threshold is 0 and no true-clock test can pass;
+    random keys cross in 12.7% of keys (threshold from random keys 1e-16). The strongest tests sit at fixed frequencies shared by
+    tens of thousands of keys and by the random keys: Carrington k = 136 = 4.98619 c/d (5 c/d - 5/365.25 = 4.98631) and
+    sidereal-equatorial k = 49 = 2.0026 c/d (2 c/d + 1/365.25 = 2.0027): daily harmonics with annual sidebands, an instrumental
+    comb (cf. HMI, D6), outside the registered notches (n c/d and n/0.99727 within 2/span). RESULT: no detection.
+  B rotation: 0 real-key tests below 1.856e-12; 10 of 40 wrong clocks fire (lowest leave-one-out 3.03e-14). RESULT: no detection.
+  B p-mode: 0 real-key tests below 1.856e-12; 0 of 40 wrong clocks. RESULT: no detection.
+  A p-mode: not examined (background gate, Amendment 5).
+  Bonferroni and Holm counts: 0 detections in every examined part.
+
+SENSITIVITY (registered injections in the RAW irradiance before all cleaning, on/off keyed, 5 phases; d7_prep.py --inject,
+  d7_sens_score.py; 120 runs, sens_all.jsonl 33f95d16). Keys: segment A leading #29944 (F6 Legendre p=241 w=1/64 shift=30) and
+  #0 (F6 p=17 w=1/8); segment B leading #1095 (F6 p=73 w=1/64 shift=20) and #0 (F6 p=5 w=1/8). Detected in all 5 phases at:
+    A rotation (Carrington k = 128): never under the decision rule (empirical threshold 0); against Bonferroni alone from 1e-4
+      (leading key) and 1e-3 (Legendre key).
+    B rotation (Carrington k = 128): 1e-3 (both keys); not at 1e-4.
+    B p-mode (k = 4): 1e-4 (both keys); not at 1e-5.
+  So keyed modulations of the per-bin irradiance down to ~1e-4 on the GOLF p-mode clock and ~1e-3 on the Carrington clock
+  (segment B) would have been found; segment A's rotation search has no sensitivity under the registered rules (comb-limited).
+
+DISCLOSURES. (1) Code hashes were recorded after the manifest, not before (Amendment 3 (9); d7_code.sha256 ba2c0a7d).
+  (2) Amendment 3's segment-B set held the 33.33 nm boundary bin by a selection error (Amendment 4). (3) Two malformed EVS
+  timestamps (2022-087, 2022-195) were dropped by a validity guard added before segment B's preparation; segment A had none.
+  (4) Segment B folds used --kf 8 (a cuFFT batch-size limit at its 16.5-yr span); this changes batching only.
+  (5) d7_prep.py gained the --inject path after the registered preparations (inactive without --inject; d7_code_sens.sha256
+  a03a3df6). (6) The p-mode excess in segment A is reported, not explained; a solar-oscillation origin is a hypothesis only.
+WHAT IT MEANS. D7 finds no keyed spectral structure at the registered threshold in any examined part. The registered design is
+  blinded in segment A's rotation clocks by an instrumental daily comb with annual sidebands; a future search would need those
+  sidebands (n c/d +- m/365.25) notched before registration.

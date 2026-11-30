@@ -1,0 +1,31 @@
+PRE-REGISTRATION M1: permutation max-T (Westfall-Young) with >= 1,000 wrong clocks - MULTIPLICITY_PREREG.txt item 3.
+Written 2026-10-21 before any M1 statistic. Plain ASCII. Frozen with sha256 in M1_PREREG.sha256 and chmod 444; any change is
+a dated amendment below this text. Scope decided with the PI (2026-10-21): build and validate the procedure, declare it in
+D6's registration, and report it descriptively for three completed searches.
+
+THE PROCEDURE (item 3, made exact). A search runs, besides its registered 40 wrong-rate clocks, K = 1,000 further
+"max-T clocks" at rate x (1 +- u), u ~ U(1.5%, 2.5%), sign uniform (numpy default_rng(12), drawn once per search). The
+registered 40 wrong clocks keep every registered role: line masks (p < 1e-4, +-2 resolution elements), leave-one-out, the
+empirical rule. The max-T clocks are scored on EXACTLY the counted set of the true clock: same harmonics, same notches,
+same line masks (from the 40). For each max-T clock j, m_j = its minimum counted p. The max-T family-wise threshold at
+alpha = 0.01 is the 1st percentile of {m_j} (the 10th smallest of 1,000). A search that declares item 3 in its registration
+before its run uses min(that threshold, its empirical leave-one-out threshold if one is set) in place of Bonferroni;
+Holm then runs as registered with each step capped by it. Undeclared searches keep the registered rules.
+
+PHASE 1 - DESCRIPTIVE, no decision changes (MULTIPLICITY_PREREG: completed searches are not re-decided).
+  D3a (GOES-18 XRS), D3b (GOES-18 EUVS), D5 (SolO EUI/FSI), D14 (STIX): each registered run is repeated exactly, with the
+  1,000 max-T clocks added. Validation: the true-clock counted-test count, Bonferroni threshold, leave-one-out result and
+  best p must reproduce the sealed result exactly; otherwise that search's M1 output is void.
+  Reported per search: Bonferroni threshold; max-T threshold; effective number of independent tests N_eff = 0.01 / max-T
+  threshold; the depth the registered injections would reach at the max-T threshold (same injection p-values, no new
+  injections); and whether any true-clock test falls between the two thresholds. Such a test, if any, is NOT a detection:
+  it is reported as a post-hoc flag that only a new, registered search on new data could confirm.
+
+PHASE 2 - PROSPECTIVE, for D6 (HMI Dopplergrams 2010-2025, when its downloads finish): the D6 registration will declare
+  item 3. Before D6's registered run, its dry run (random clock phase per UT day) is repeated R = 50 times with the 1,000
+  max-T clocks; VALIDATION GATE: the rank of the true(dry) clock's minimum counted p among the 1,000 max-T clocks' minima
+  must be consistent with uniform (KS p > 0.01 over the 50 realisations), and the true(dry) clock must fall below the max-T
+  threshold in at most 3 of 50 (nominal 0.5 of 50). If the gate fails, D6 falls back to the registered Bonferroni/LOO rules.
+  The GPU implementation for D6 must agree with the CPU code on a subset to |delta log10 p| < 1e-4 before it is used.
+
+REPORT: M1_RESULT.txt (Phase 1) now; the Phase 2 gate result goes into D6's result file.

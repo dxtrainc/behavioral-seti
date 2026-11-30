@@ -1,0 +1,33 @@
+D17 AMENDMENT 1 (Part B) - written 2026-10-29, approved by the PI, BEFORE any D17 data is folded or searched. Only file
+headers, column layout, cadence and coverage of the VIRGO files were inspected. Amends D17_PREREG.txt (sha 46407c92) Part B
+only; everything not named here stands as registered. Plain ASCII.
+
+1 DATA SPAN. On-disk files: VIRGO TSI PMO6V-A 1-min (VIRGO_TSI_Minute.fits, 3rd column = SI-traceable scale, Finsterle et al.
+  2021), 1996-02-22 .. 2023-02-20, 92.8% of minutes finite; SPM blue / green / red L2 mission-long 1-min (ppm), 1996-01-23 ..
+  2023-04-30, 94.3% finite. The registered "1996-04 .. 2025-03" was the LOI file's span; LOI is used only for localisation.
+  TSI enters as ppm of its own median.
+2 HARMONIC BLOCKS. The registered sum over k = 1..K of the fundamental conflicts with the registered detrend and with every
+  clock search's bit range (20 min - 3.5 d). For a fundamental F (B1: m x the clock rate, m = 1..8), the sum runs over the K
+  consecutive harmonics n F, n = n0 .. n0 + K - 1, n0 = the smallest n with period <= 3.5 d, and only harmonics with period
+  >= 20 min; masked harmonics are dropped from the block (the count summed is recorded). Detrend in two branches as the
+  VIRGO searches: 10-d running mean for harmonics with period > 1 d, 1-d running mean below; 5-sigma (MAD) clip per 27 d on the
+  1-d residual, clipped samples removed from both branches; injections before all of it.
+3 P-VALUE OF A SUM. B1: per fold, each harmonic's power is divided by the mean of its local decoys (offsets 5..60 bins either
+  side, as every search); the block sum S is compared with the same sum taken at each of the 112 decoy offsets; a gamma
+  distribution is fitted to those 112 decoy sums by moments and p = its survival function at S. B2: the periodogram is
+  normalised the same way bin by bin; for each K the sums at all fundamentals within the same octave of fundamental
+  frequency form the null, fitted by a gamma distribution by moments.
+4 RESOLUTION. The 1-min series are averaged to 2-min bins (Nyquist 360 c/d); folds use M = 65,536 bins per clock cycle, i.e.
+  <= 1 sample per bin (the rule adopted after the Test 23 binning artifact) and >= 4 x the largest harmonic used; the fold bins
+  y - mean(y) (ALIAS_AUDIT). The p-mode band 2.0-5.0 mHz (172.8-432 c/d) is masked.
+5 B2 IMPLEMENTATION. Instead of a fast-folding (FFA) scan: incoherent harmonic summing of the uniform-time periodogram of the
+  2-min series (gaps as zeros, mean removed, per detrend branch), which is the harmonic sum of exact folds at each trial
+  period; fundamentals on the 1/T grid from 1/3.5 d to 72 c/d (period 20 min), harmonics up to Nyquist. FAMILY-WISE
+  THRESHOLD: 1,000 scrambled copies (each UT day's 2-min samples circularly shifted by an independent uniform random number of
+  bins, numpy default_rng(1000 + copy)); threshold = the 10th smallest of the 1,000 copies' minimum p (per part B2).
+6 MASKS (all of Part B): whole numbers of c/d within 2/T; multiples of 2 c/d within 0.01 c/d (VIRGO's 12-h thermal cycle, a
+  priori as in the colour test); the p-mode band; for B1 the lines of the 40 registered wrong clocks (single-harmonic p < 1e-4,
+  within 2/T). SOHO's ~178-d halo orbit lies outside the band.
+7 TEST COUNTS. B1: 4 series x 6 clocks x 8 values of m x 5 values of K = 960 tests per clock rate (true, 40 wrong, 1,000 max-T;
+  decision = min(max-T, the empirical rule when > 1 of 40 fire), as D6). B2: 4 series x ~7 x 10^5 fundamentals x 5 K.
+8 COMPUTE is measured on dry realisation 1 before G2 is scheduled (D6's estimate was 10x low).

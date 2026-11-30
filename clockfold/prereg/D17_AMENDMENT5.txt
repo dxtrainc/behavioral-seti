@@ -1,0 +1,19 @@
+D17 AMENDMENT 5 (Part A, stacking) - written 2026-11-02, approved by the PI, BEFORE any gate realisation or Part A search. Only
+the June 2010 reduction and the Amendment 3 GPU check (PASSED: GPU and CPU p identical, 18.6 million pixel-rates) have run.
+Amends D17_AMENDMENT3.txt items 3 and 6; everything else stands. Plain ASCII.
+
+REASON (measured): with ~5 GB of GPU memory beside the running services, ~50 rate maps fit at a time, so every frame (~360 GB)
+is re-read ~21 times per realisation (~20 min per pass from the RAID): ~7 h per realisation, ~15 days for G2 + the run.
+CHANGE. (a) PRE-STACKS: the frames of each 3-h UT bin (00-03, 03-06, ...) are summed at the TRUE Carrington rate, each frame
+  placed by its own central-meridian longitude: per 0.1-deg pixel the sum S_b of dI/I (float16) and the count C_b (uint8) of
+  frames with mu > 0.6 and |B| < 50 G. A rate s is applied by shifting each pre-stack by -(s - 1) x 13.1991 deg/day x (bin mid-time
+  - t0); within a bin the drift of the most extreme wrong rate (2.5%) is <= 0.021 deg (< 0.25 pixel), and the true rate is exact.
+  Dry runs add the per-UT-day random longitude to each pre-stack (bins lie within a UT day).
+  (b) VARIANCE: the per-pixel standard error uses the scatter BETWEEN pre-stacks, sigma^2 = [sum_b S_b^2 / C_b - (sum_b S_b)^2 /
+  sum_b C_b] / (number of bins - 1) (unbiased for independent frames), so no sum of squares is stored; z = mean / sqrt(sigma^2 /
+  sum_b C_b); p = normal lower tail; counted pixels still need >= 1,000 frames.
+  (c) Rate maps on the GPU in float32 (sum, sum of S_b^2/C_b, count), ~115 rates per pass.
+  (d) The GPU check of Amendment 3 item 6 is REPEATED on June 2010 with this path (GPU vs numpy CPU of the same pre-stacks, 5
+  rates, max |delta log10 p| < 1e-4) before any gate realisation.
+EXPECTED: ~2x less reading (pre-stacks 3 B/pixel per 3 h vs frames 6.4 B), 3x fewer GPU additions, ~9 passes of ~10 min:
+  ~1.5 h per realisation, ~3-4 days for G2 + the registered run (to be measured on the check month).

@@ -1,0 +1,46 @@
+PRE-REGISTRATION: D5 - the Sun's EUV brightness seen from Solar Orbiter (EUI/FSI 174 and 304 A), folded on clocks computed
+from the spacecraft's own view of the Sun
+Written 2026-10-15 23:18 EDT, before any EUI image has been downloaded or reduced. Plain ASCII. MULTIPLICITY_PREREG.txt and
+MASKED_CANDIDATE_PREREG.txt (Amendments 1-4) apply. D4_PREREG.txt supplies the clocks and the fold, changed only as stated.
+Nothing here is edited after the first result; amendments are appended, dated, with the reason.
+
+WHY. The deepest EUV clock searches (AIA 1700 A disc, clipped: 1e-5; AIA cells) all look from Earth. A modulation fixed on
+the rotating Sun is seen by each observer at its own synodic phase; Solar Orbiter (0.28-1.0 AU, up to 180 deg from the
+Sun-Earth line) sees it at a different phase from Earth on most days, so an Earth-side or SDO-side artifact cannot imitate a
+solar signal in both. STEREO-A EUVI (the other half of the original D5) is not feasible (level 0 only; IDL SolarSoft).
+
+DATA (SOAR, no login; listing 2026-10-15): EUI Full Sun Imager level 2, descriptors eui-fsi174-image (289,876 files,
+  1.08 TB) and eui-fsi304-image (181,283 files, 0.74 TB), 2020-05-12 .. 2026-03-31; the -short and -occulter products are not
+  used. Streamed: each file downloaded, reduced, deleted.
+REDUCTION (clock-free, per image): from the FITS header, the disc centre and solar radius in pixels (CRPIX, CRVAL, CDELT,
+  PC matrix, RSUN_ARC); DISC = mean DN/s over r < 0.95 R_sun; RING = mean DN/s over 1.05 < r < 1.50 R_sun (low corona; only
+  where inside the field of view); valid only if >= 99% of those pixels are finite and positive; also DATE-AVG, XPOSURE,
+  CRLN_OBS, DSUN_OBS, HGLN_OBS. Means over pixels make the series independent of the spacecraft's distance.
+SERIES (1-min grid, value at the image's DATE-AVG minute): log10 DISC 174, log10 DISC 304, their difference (colour),
+  log10 RING 174, log10 RING 304 = 5 series; each enters the D4/Test 20 pipeline as a series (versions a and b as there).
+CLOCKS (D4 definitions; t = reception time at the spacecraft, tau = DSUN_OBS / c): synodic as seen from Solar Orbiter from
+  the unwrapped -CRLN_OBS/360 (interpolated between images), eq and core offset as in D4; sidereal carrS, eqS, coreS at
+  emission time t - tau. No p-mode clock (cadence ~1-15 min, mostly 10-15 min). Bits from 3x the median cadence of each
+  series (rounded up to a whole multiple of 2 min) to 3.5 d; 40 wrong-rate clocks per clock as in D4.
+FOLD AND DECISION: fold_d4.py (Test 20 pipeline) reading these series and clocks; family-wise alpha = 0.01 (Bonferroni over
+  all counted tests), the registered empirical rule, masked-candidate rule, contiguous halves (p < 1e-3 in both).
+CROSS-VIEW CRITERION (decides any candidate): over the overlapping dates, SDO/AIA from Earth must show the same clock and
+  harmonic at p < 1e-3 with the phase each observer's geometry predicts (synodic: the same harmonic of each observer's own
+  clock; sidereal: the same phase after the light-time correction), within 0.05 cycles. Otherwise INSTRUMENTAL or
+  INCONCLUSIVE.
+DRY RUN (gate): a random clock phase per UT day for every clock (as D4). Gate: null check 0.5-2% (p < 0.01) and <= 1 of 40
+  wrong clocks firing, or the registered empirical rule. BACKGROUND GATE (as D12): the registered run first reports
+  aggregate counts; if its fraction below p = 1e-3 exceeds 3x the dry run's, nothing is examined.
+SENSITIVITY: square waves injected into the RAW per-image DISC and RING values (before logs and cleaning): Carrington k = 128
+  and eq/eqS at the same period; eps 1e-5 .. 1e-1; 5 phases; plus a Carrington period sweep over the bit range.
+NOT TESTED: other EUI channels and the high-resolution imagers; spatially resolved structure; periods shorter than 3 cadences
+  or longer than 3.5 d; the p-mode clock.
+COMPUTE: zeus (download and reduction streamed; folds on CPU, as D4).
+
+AMENDMENT 1 (2026-10-16 02:58 EDT; streaming in progress, ~60,000 of 471,159 images reduced; no series folded on any clock).
+Reason: a clock-free test of the series builder on the partial data gave a Solar Orbiter Carrington period of 171 d instead of
+~29 d: unwrapping the headers' CRLN_OBS (which falls ~13 deg per day) silently drops whole rotations across observing gaps
+longer than about two weeks. Change: the clocks are computed from the JPL Horizons ephemeris of Solar Orbiter (hourly,
+gap-free; ~/d14/eph_solo_horizons.npz, hashed), converted to its Carrington longitude with sunpy exactly as D4 and D14;
+CRLN_OBS is kept as a check. On the partial data: Horizons vs CRLN_OBS median |dL| 0.0005 deg (99th percentile 0.0005 deg);
+mean periods carr 28.39 d, eq 27.25 d, core 30.33 d over that span. Nothing else changes.

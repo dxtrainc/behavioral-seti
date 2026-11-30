@@ -1,0 +1,40 @@
+D12 RESULT - IceCube neutrinos: nearby Sun-like stars, the Sun's direction on the solar clocks, and a monoenergetic excess
+D12_PREREG.txt (2026-10-15, sha 28d3e1e2) + Amendments 1-2 (final sha 37621dd9). Written 2026-10-15 21:43 EDT. Plain ASCII.
+
+OVERALL: NULL. No nearby Sun-like star shows a steady, bursting or monoenergetic neutrino excess; neutrinos from the Sun's
+direction do not arrive in step with the solar rotation clocks; IceCube alerts do not fall on the target stars more often
+than chance. The registered background gate passed, so the result is informative within the limits below.
+
+DATA: IceCube 10-year point-source release, 1,134,450 tracks, 2008-04-06 .. 2018-07-08 (10 season files, uptime lists,
+  effective areas; hashed in d12_data.sha256); IceCat-1, 275 alert tracks 2011-05-13 .. 2020-12-31 (of 349 now listed).
+TARGETS (frozen before any event was read): 310 Gaia DR3 Sun-like stars within 20 pc (parallax > 50 mas, BP-RP 0.75-1.80,
+  M_G 4.0-7.5; 3.2-19.9 pc; 164 at dec > -5 deg), plus the Sun. Very bright stars Gaia measures poorly (e.g. alpha Cen A/B)
+  are not in the list.
+METHOD: cones of radius max(1.5 x AngErr, 0.5 deg) per event; background expectations computed exactly by averaging each
+  event over right ascension (NOTE: the registered band scaling without its approximations; events near the target are
+  included, which is conservative). T1 steady (Poisson, per star); T2 bursts of 1, 10, 100, 1000 days (local Poisson of the
+  richest window, conditioned on its opening event, against the RA-averaged expectation of the events recorded in it, times
+  the number of windows: Amendments 1-2); T3 the Sun's direction folded on the six rotation clocks, k = 1..64 (Rayleigh),
+  with 7 fake Suns and 40 wrong-rate clocks; T4 0.3-dex energy windows at 0.1-dex steps, log E 2-7, per star, stacked and
+  for the Sun; T5 alert-star coincidences (analytic Poisson). 17,847 counted tests; Bonferroni 5.6e-7.
+DRY RUN (20 realisations: RA uniform, times permuted within season): gate PASSED (one-sided, Amendment 2): pooled p < 0.01
+  0.387% (T1 1.00%, T2 0.13%, T3 1.21%, T4 0.37%); scrambled minima 1.3e-5 .. 5.5e-4; FINAL THRESHOLD 5.6e-7 (Bonferroni;
+  0 of 20 scrambles below).
+REGISTERED RUN (2026-10-15 21:24-21:30 EDT): background gate PASSED (real/scrambled at p < 1e-3 = 0.85). Best p 5.2e-4
+  (T4, one star, log E 3.5), about 1,000x above the threshold; next 6.2e-4 .. 2.0e-3, scattered over stars, energies and
+  window lengths. T3 best 0.018 (eqS, k = 63) with fake Suns down to 0.028 and wrong clocks down to 0.011 at the same
+  harmonic. T5: 43 coincidences vs 42.45 expected (p = 0.49). Sun cone 306 events vs 269.8 expected (not a counted test;
+  Poisson p 0.016).
+SENSITIVITY (registered injections into the real data; 5 of 5 trials below 5.6e-7):
+  five random stars (5.9-13.7 pc, dec -39 .. +58): steady 70-300 signal events = E^-2 flux E^2 dN/dE = 1.2e-8 .. 7.2e-8
+  GeV cm^-2 s^-1 (1.2e-11 .. 7.2e-11 TeV cm^-2 s^-1 at 1 TeV); 10-day burst 15-30 events; line at log E 4: 15-30 events,
+  at log E 5: 10-30 events.
+  the Sun: steady 100 events; 100%-modulated on Carrington k = 4: 200 events; line at log E 4: 50 events (its cone holds
+  ~270 background events).
+  These steady-flux limits are roughly 10-30x weaker than IceCube's own likelihood analyses of the same release, because
+  the registered test is a counting cone without energy weighting; the line and burst tests are the ones a sender's
+  narrowband or pulsed signal would trip first.
+NOT TESTED: cascades and starting events beyond IceCat-1; events after 2018-07-08 (2020-12-31 for alerts); stars beyond
+  20 pc or not Sun-like; clocks other than the six rotation clocks for the Sun.
+FILES: zeus ~/d12/ (D12_PREREG.txt + amendments, d12_targets.json, data/, d12_data.sha256, d12_run.py, d12_gate.py,
+  d12_inject.py, runs/scr*.pkl, runs/reg.pkl, runs/D12_dry_gate.txt, runs/D12_gates.txt, runs/D12_injections.txt).

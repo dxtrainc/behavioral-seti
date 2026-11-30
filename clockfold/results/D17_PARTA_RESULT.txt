@@ -1,0 +1,68 @@
+RESULT: D17 Part A - a persistent, grey, non-magnetic dark pattern fixed in Carrington coordinates (resolved co-rotating occulter)
+Written and sealed 2026-11-10. Plain ASCII. Registration: D17_PREREG.txt (46407c92) + AMENDMENTS 3-7 (87eb5cab, 5fff54ef, 6bbdf83f, 677dca3b,
+c30a0c0a). Code: d17a_code.sha256 + d17a_code_addendum.sha256 (hercules /mnt/raid5/d17). Data: SDO/HMI hmi.Ic_720s + hmi.M_720s
+and AIA 1700 A, hourly, 2010-05 .. 2025-12, JSOC rebin to 2048^2, 5,724 day files of Carrington patches (0.1 deg, |lat| <= 60,
+mu > 0.6, |B| < 50 G mask); the statistic (Amendment 6): per pixel the mean dI/I over the record at each trial rotation rate,
+standardised against the 1,000 max-T rates (median, 1.4826 x MAD), normal lower tail.
+
+GATES
+ G1 (dry, seed 101; Amendment 6, after the Amendment 5 statistic FAILED G1 at 35.5% with seed 1): null check 1.10% (0.5-2),
+   6/40 wrong rates fire (empirical rule applies), max-T 1.64e-10, dry true-rate minimum rank 215. PASSED.
+ G2 (seeds 101-150): rank KS p 0.065, dry true rate below max-T in 0/50. PASSED.
+ G3 (background): fraction of counted pixels below 1e-3 0.1672% vs dry mean 0.1274% (ratio 1.31, limit 3). PASSED.
+ G4 (planetary transits; see DEVIATION below): all three transits recovered as dark patches at the JPL Horizons position seen
+   from SDO in every usable frame (Venus 2012 3/3, Mercury 2016 5/5, Mercury 2019 4/4; core dI/I -0.98 / -0.94 / -0.92).
+   Non-magnetic: Venus PASS (93.8% of core pixel-frames < 50 G); Mercury FAIL (22%, 23%: core |B| medians 50-750 G, annulus 4 G).
+   Grey: Venus not evaluable (only 2 frames at mu >= 0.65 with an AIA frame); Mercury FAIL (Ic -0.938 +- 0.001 vs AIA
+   -0.715 +- 0.010; 2019 -0.915 vs -0.702; Q p ~1e-100). Sunspots in the same frames: 7/7 FAIL grey (Ic -0.26..-0.36 vs AIA
+   -0.42..+0.17, often of opposite sign), as required. G4 is therefore PARTLY FAILED; what that means is under WHAT IT MEANS.
+
+REGISTERED RUN (true Carrington rate): counted pixels 4,282,321; Bonferroni 2.335e-9; 40/40 wrong rates fire (empirical rule);
+  max-T 8.797e-19 (1,000 rates: lowest 2.4e-25, median 9.2e-13); DECISION 8.797e-19. True-rate minimum p 2.0e-17 at
+  (-7.65, 117.65), rank 37 of 1,000 rates - unremarkable among the max-T rates. Pixels below the decision threshold: 0. NULL.
+  Below Bonferroni only (between thresholds): 24 pixels in 18 components (largest 3 pixels), all at |lat| 7.5-28.4 deg, i.e. in
+  the sunspot belts: the residual of long-lived activity complexes, which the wrong rates show at the same strength (all 40
+  fire). No confirmation (persistence, grey, parallax) was triggered.
+
+SENSITIVITY (Amendment 7: analytic injection of grey screens into the registered mean maps; 2 patterns x 3 cell sizes x 5
+  contrasts x 5 positions = 150 cases; recovered = a footprint pixel below the decision threshold within a >= 4-pixel component
+  at p < 1e-3):
+  8 x 8 (64-bit) and 21 x 21 (441-bit) Barker-headed patterns, cells 1,200 / 2,400 / 5,000 km: 0.03% 0/5 in every case, 0.1%
+  5/5 in every case -> depth 0.1% per dark cell for all six. Weakest 0.1% case p 9.5e-24 (5 orders below the decision); at
+  0.03% the best case reaches 8.6e-16, none below 8.8e-19.
+  CHECK A (raw-frame injection through the full reduction vs analytic, June 2010, 1%, 5,000 km, 3 screens): ratio 0.937
+    (0.933-0.941) -> PASS; ~6% of an injected contrast is lost in the reduction (limb normalisation + running median), so the
+    measured depth is ~0.11% in raw-frame terms.
+  CHECK B (full GPU realisation vs analytic, 8 x 8, 5,000 km, 1%, position 0): both p = 0 (underflow), recovered in both ->
+    PASS, but saturated: it does not test the depth-limiting regime.
+  SUPPLEMENTARY (NOT registered; run because check B saturated): the weakest 0.1% case (8 x 8, 1,200 km, position 3) as a full
+    GPU realisation: analytic p 9.45e-24, full 1.39e-23, |dlog10 p| 0.17, recovered in both -> PASS; the analytic
+    depth table holds at its limit.
+
+DEVIATION (G4 only; the decision statistic is untouched). hmi.Ic_720s and hmi.M_720s were NEVER PRODUCED during the transits
+  (QUALITY 0xc0020000 / 0x80020000 = QUAL_NODATA + target filtergram missing: HMI ran a non-standard framelist), so the
+  registered frames hold no transit hour, and AIA 1700 transit frames carry QUALITY 0x00240f00 / 0x00040f00 (rejected by the
+  registered QUALITY == 0 rule). The control therefore used hmi.Ic_45s / hmi.M_45s (QUALITY 0x40) and the flagged AIA frames,
+  exported with the registered rebin and reduced with the registered pipeline and running medians (d17a_g4prep.py). This also
+  shows the QUALITY rule removes frames that do not EXIST, not frames with dark content: it cannot hide an occulter.
+  Two geometry bugs in my first G4 run were corrected before the numbers above (criteria unchanged; run 1 kept as
+  runs/g4_A_run1.txt): AIA T_OBS is UTC and HMI TAI (frames 59-71 s apart, ~3 arcsec of Mercury's motion), and the sunspot
+  tracker added the rotation instead of removing it.
+
+WHAT IT MEANS. (1) No persistent dark pattern fixed in Carrington coordinates deeper than ~0.1% per dark cell (cells 1,200-
+  5,000 km, frames 64-441 bits) at |lat| <= 60 deg, 2010-2025, as seen by SDO. (2) The reduction and position machinery work:
+  opaque bodies are recovered at the predicted place in every frame. (3) The registered GREY TEST as written - equal contrast in
+  Ic and AIA 1700 within statistical errors - REJECTS an opaque, perfectly grey body of transit size: AIA's broader PSF and
+  scattered light fill a small shadow (Venus -0.86 in AIA vs -0.98 in Ic; Mercury -0.72 vs -0.94). Sunspots still differ far
+  more (often opposite sign), so the test discriminates, but any future candidate's grey test must be PSF-matched (HMI degraded
+  to AIA's PSF, or contrast ratio compared with the transit-calibrated 0.76-0.88) - to be registered before use. It did not
+  matter here: nothing reached the grey test. (4) The |B| mask is unreliable over a fast-moving opaque body (Mercury: probably
+  the ~3 arcsec motion during the 45 s filtergram sequence; not verified); Venus, larger, mostly passes. A co-rotating screen
+  does not move within a sequence, and the depth-limiting screens (0.1-3%) leave the line profile essentially intact, so the
+  mask does not limit the stated sensitivity; a deep (near-opaque) small screen might be partly masked.
+NOT TESTED: |lat| > 60 deg; patterns not fixed in Carrington coordinates (drifting, differential-rotation-locked); screens
+  darker than the registered contrasts only in AIA; transient patterns (< ~3 years of persistence); non-grey screens; before
+  2010-05; Solar Orbiter parallax (not reached).
+FILES (hercules /mnt/raid5/d17/): runs/G1.txt, G1b.txt, G2.txt, G3.txt, a_reg.npz, a_reg.txt, null_cs.npz, inj_A.txt, inj_A.npy,
+  chkB.txt, a_chkB.npz, supB.txt, a_supB.npz, g4_A.txt, g4_A_run1.txt, hz_*.json; logs/chkA.txt; g4/patch/; d17a_g4.py,
+  d17a_g4prep.py, supB_cmp.py, g4diag.py. Hashes in D17_PARTA_RESULT.files.sha256.

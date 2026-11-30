@@ -1,0 +1,28 @@
+D7 AMENDMENT 4 - segment B bin set: the 33.33 nm boundary bin removed (a selection error in Amendment 3), segment-B keys rebuilt.
+Written 2026-11-22 (sealed 2026-11-23 09:14 EST on the PI approval: "yes, seal amendment 4 as drafted"; sealed by Claude at the PI request "you seal it, I approve"). No key has been applied to segment-B data; the segment-A dry-run gate (Slurm job 114) is
+running and is not affected (segment A's bins, keys and minutes are unchanged). Amends D7_PREREG.txt with Amendments 1-3.
+Plain ASCII. Frozen with sha256 and chmod 444 when sealed on the PI's approval, BEFORE any segment-B key is applied.
+
+WHY. The real-data preparation of segment B under Amendment 3 (1) ("every segment-B bin good") kept only 327,268 of the 1,446,447
+MEGS-B-on, SC-clear minutes (22.6%) and 1,382 of 6,025 days. A clock-free, key-free count of the flags (d7_badbinsB.py: FLAGS,
+SC_FLAGS, BIN_FLAGS and irr > 0 only) shows the cause is ONE bin: 33.33 nm, the MEGS-A/MEGS-B boundary, bad in 75.1% of MEGS-B-on
+minutes. Every other segment-B bin is bad in <= 4.5% of minutes, and those remaining failures are whole-minute dropouts (every bin
+at once). Without that bin, 1,378,808 minutes (95.3%) on 5,892 days pass the unchanged minute rule.
+HOW THE BIN GOT IN (selection error, disclosed): d7_segments.py computed a bin's good fraction as good minutes over ALL minutes
+divided by MEGS-B-on minutes. Before 2014 MEGS-A also covers 33.33 nm, so its good count was inflated past the 90% cut. No other
+segment-B bin is affected: they lie at 34.73 nm and above, outside MEGS-A, and bins 33.35-34.71 nm were never in the set (so
+33.33 nm was an isolated bin that also stretched the band edge used to build the keys). Segment A is unaffected (its minute loss
+under the same rule is 0.4%).
+
+CHANGES.
+ (1) SEGMENT B BINS: the 1,505 bins 34.73-103.83 nm (x = 91.1267/lambda 0.878-2.624) = Amendment 3's set without 33.33 nm.
+     ~/d7/d7_segments_a4.npz = 4999faf77bde9a3fe39f157fc96cde1b0b02b946ad611278f52b0db8afce5aae (usedA identical to Amendment 3's).
+ (2) SEGMENT B KEYS rebuilt over these bins with the registered families and rules (zero-sum over the set; random keys matched,
+     seed 7 as before): 1,760 keys (F6 1,700, F8 56, F9 4) + 2,000 random keys; ~/d7/keys_B_a4.npz =
+     f30250da5575f2318cab007a96a6dea61011948e4bdfaf74bb62ac194930d8fc. They replace keys_B.npz (2,042 keys; the narrower x range
+     removes F6 grids that no longer fit). The Amendment 3 files stay frozen, unused.
+ (3) Segment B's preparation is re-run with (1); the minute rule, pre-processing, sampling gate (Amendment 3 (7)), multiplicity
+     (Amendment 3 (6); the Bonferroni count uses the new key set) and everything else are unchanged.
+ FACTS for the record: flag count ~/slurm/d7/runs/badbinsB_*.txt; first segment-B preparation (Amendment 3 set) kept for reference,
+     not used.
+NOTHING ELSE CHANGES.

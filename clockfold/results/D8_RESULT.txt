@@ -1,0 +1,47 @@
+D8 RESULT - the Sun's absorption lines one by one (HARPS-N solar S2D spectra), folded on the solar clocks
+D8_PREREG.txt (2026-10-09 06:26 EDT, sha 4edffd6c). Written 2026-10-09 after the registered run and injections. Plain ASCII.
+
+OVERALL: NULL. No line, element group, neutral-minus-ion contrast, alpha pair or alpha estimate carries a modulation locked to
+the solar rotation clocks or the GOLF p-mode clock, for bits of 20 min to 4 h.
+
+DATA: HARPS-N solar S2D, DRS 3.0.1, 109,451 exposures (QC, 300 s), 2,265 nights, 2015-07-16 .. 2025-05-05.
+LINE-BY-LINE (clock-free, frozen before any fold): 2,168 line windows (1,759 lines; depth 0.10-0.85, isolated, no tellurics);
+  per exposure a linearised template fit -> velocity and relative depth. Validation: all-line mean vs the DRS CCF RV r = 0.999,
+  slope 1.001, rms 0.46 m/s over ten years; per-line, per-exposure robust scatter median 20.5 m/s (formal errors 22.4).
+  Identification (Kurucz gfall, strength floor S >= -4): 1,836 UNIQUE, 215 BLEND, 117 NONE; global offset +343 m/s (=
+  gravitational redshift minus typical convective blueshift). Alpha: 21 of the 22 Berke et al. 2023 Table A1 transitions
+  (q from Dzuba et al. 2022) in the list; 16 of 17 pairs usable.
+SERIES: per exposure, common mode V0 / D0 = weighted mean over all lines; counted: F1 per line (velocity, depth: 4,336),
+  F2 per species group (20: Mg I, Si I, Ca I, Sc I, Sc II, Ti I, Ti II, V I, V II, Cr I, Cr II, Mn I, Mn II, Fe I, Fe II, Co I,
+  Ni I, Y II, Zr II, NONE) and neutral-minus-ion contrasts (6: Sc, Ti, V, Cr, Mn, Fe), velocity and depth; F3: 16 pair
+  differences + the per-exposure delta-alpha/alpha estimate. Controls: 67 echelle orders + 10 depth deciles (154 series);
+  permutation: 200 random look-alike groups per F2 group, matched in depth decile and echelle order (8,000 series).
+COMPUTE: Test 12 pipeline (cleaning, six rotation clocks + 40 wrong rates, M = 16384, decoys, day notch, line masks) with the
+  GOLF p-mode fold; FFTs on the hercules A5000 (CuPy/cuFFT, float64; GPU vs CPU max |dlog10 p| 1.1e-14), 12,559 series per
+  run (~5.5 h). Glimmer was suspended for both runs and restored automatically.
+
+DRY RUN (random clock phase per observing day): gate PASSED.
+  32,919,675 counted tests; Bonferroni 3.04e-10; null check 0.98% (F1 0.98, F2 0.99, F3 1.02) / 0.095%; 1/40 wrong clocks
+  (lowest 2.2e-10); random groups below the threshold 0/8,000 (0.00%, target <= 2.5%); controls 0/154; best 9.8e-8.
+REGISTERED RUN:
+  32,920,943 counted tests; Bonferroni 3.04e-10; null check 0.98% (F1 0.98, F2 0.97, F3 0.99) / 0.092%; 0/40 wrong clocks
+  (lowest 1.4e-9); best 5.6e-8 (one line, coreS k = 313, 2.06 h); tests passing 0; masked candidates 0; controls 0/154 and
+  random groups 0/8,000 below the threshold. Leading tests scattered over unrelated lines and clocks.
+
+SENSITIVITY (registered injections: square waves into the RAW per-exposure velocities before V0 and cleaning, 5 phases,
+  recovered = p < 3.04e-10 at the injected test; smallest amplitude recovered 5/5; carr k = 1000 / 300, p-mode k = 4 and an
+  8-period Carrington sweep, 20 min - 4 h):
+  one line (Fe I window 1617, scatter 22.5 m/s/exposure = the median line):   1 m/s at every period (3 m/s at 2.18 h, 4/5 at 1)
+                                                                                 = ~3 parts per billion of wavelength
+  Fe II group (60 windows):                                                     0.1 m/s at every period and clock (= ~0.3 ppb)
+     SUPPLEMENTARY (below the registered grid): 0/5 at 0.03, 0.01, 0.003 m/s everywhere -> 0.1 m/s is the limit
+  alpha pattern (21 transitions; largest |q/omega| 0.34, Ni I 6192.9 A):        1 m/s largest shift at every period (1-4 of 5
+                                                                                 at 0.3 m/s) = delta-alpha/alpha ~ 5e-9
+  (For scale: Murphy et al. 2022 limited alpha differences BETWEEN Sun-like stars to 50 ppb; this is a clock-locked TIME
+  modulation of alpha in the Sun.)
+
+NOT TESTED (as registered): absolute wavelengths vs laboratory values; aperiodic codes; lines outside 3878-6864 A or deeper
+than 0.85; periods outside 20 min - 4 h.
+FILES: titan /tiles/harpsn/d8/ (D8_PREREG.txt, clock-free products + d8_clockfree.sha256, line_ids, d8_alpha_pairs.txt,
+  d8_series.npz); hercules ~/d8/ (fold_d8.py, d8_foldlib*.py, runs/dry, runs/reg, D8_dry_decision.txt, D8_reg_decision.txt,
+  d8.log, d8.sha256); zeus ~/d8/ (d8_inject*.py, runs/D8_injections*.txt).

@@ -1,0 +1,42 @@
+PRE-REGISTRATION D16: what the 30-observable combination sweep can detect.
+Written 2026-10-20 before any D16 statistic. Plain ASCII. Frozen with sha256 in D16_PREREG.sha256 and chmod 444; any change
+is a dated amendment below this text.
+
+WHY. D10's injections into ONE channel of a pair were never recovered. A diagnostic (d10/runs/d16_diag.txt, recorded in
+D10_RESULT_ERRATUM) showed the cause: the sweep's null shifts one channel circularly against the other, which preserves each
+channel's own structure, so a signal carried by one channel alone is present in every surrogate and the null moves with it -
+the sweep is blind to it by construction. A modulation carried by the ALIGNMENT of the two channels (a modulation of their
+ratio) was visible but weak (p 0.003-0.03 at 3-30%, 2 pairs, 2,000 shifts). D16 measures that sensitivity on the sweep's own
+pairs and machinery, so the paper's statement "no survivor in 510 tests across the Sun-heliosphere boundary" can be given
+the depth it actually has.
+
+MACHINERY - unchanged from sweep30.py: the channels are built by executing sweep30.py's own source up to the line
+  names=list(CH.keys()) (the 30 channels exactly as the sweep had them, on its daily 1980-2025 grid); per pair the overlap
+  days only; prep (median-normalise, 181-d running-median detrend, standardise); forms ratio, log-ratio, resid-product,
+  resid-ratio; the quantisation statistic; the null = circular shifts of b by U[30, n-30] days.
+  Recovery threshold: the sweep's Bonferroni, 0.05/1074 = 4.66e-5. With up to 60,000 shifts, p = (1 + e)/(1 + N): a trial is
+  RECOVERED in a form iff that form has e <= 1 exceedance in 60,000 shifts; the null loop stops as soon as e >= 2 (the decision
+  cannot change), which is the only departure from running all 60,000 and changes no decision. A trial is recovered if any
+  form is recovered. A condition is DETECTED at an amplitude when 5 of 5 seeds are recovered (also reported: >= 3 of 5).
+
+PAIRS. 12 of the sweep's 382 testable pairs (overlap >= 2,000 days), 4 per category of the sweep's own CAT map (solar x
+  solar, solar x helio, helio x helio), drawn with numpy default_rng(20261020) from each category's pairs in sweep order.
+  The draw is printed before any injection.
+
+SIGNALS (multiplicative on the raw daily series before prep; q a +-1 telegraph with exponential dwell; seeds 1-5 per
+  condition, BLAKE2b-keyed):
+  S0  control, one channel only: a x (1 + eps q), dwell 10 d, eps = 0.3 only. Registered prediction: not recovered (blind).
+  S1  aligned ratio telegraph: a x m, b / m, m = 1 + eps q, dwell 3, 10 and 30 d.
+  S2  aligned ratio, 4 levels: m = 1 + eps L(t), L drawn uniformly from {-1, -1/3, +1/3, +1} at each switch, dwell 10 d.
+  S3  aligned ratio sinusoid: m = 1 + eps sin(2 pi t / 27.2753 d + phase) - not quantised; registered prediction: weak or
+      not recovered (the statistic targets quantised structure).
+  eps = 0.003, 0.01, 0.03, 0.1, 0.3, ascending; a condition stops at its first detected amplitude.
+  For each pair the robust sd of the daily increments of its log-ratio form is reported, so amplitudes can be read in units
+  of the pair's own noise.
+
+GATE (run first; the injections run only if it passes): no injection, 5 seeds, each applying an extra circular shift of b by
+  U[365, n-365] days before the test, on all 12 pairs: 0 recovered trials required (expected ~0.01 by chance).
+
+REPORT: D16_RESULT.txt: the pair draw, the gate, the S0 control, per pair and shape the smallest detected eps (5/5 and 3/5)
+  and its value in units of the pair's noise, a summary by category, and what it means for the sweep's 510-test
+  "no survivor" statement and for D10.

@@ -1,0 +1,61 @@
+PRE-REGISTRATION D10: closing the blocked pairs of the 30-observable combination sweep with successor records
+(queue Test 8; research plan D10). Written 2026-10-19 before any D10 statistic. Plain ASCII. Frozen with sha256 in
+D10_PREREG.sha256 and chmod 444; any change is a dated amendment below this text.
+
+BACKGROUND. The 30-observable pair sweep (sweep30.py; sweep30b.log) tested a pair only if its two daily channels share
+>= 2,000 days. 53 of 435 pairs failed that rule. Reconnaissance (overlap_recon.txt, DAY COUNTS ONLY, no statistic):
+  13 pairs involve the sweep's Lyman-alpha channel, which was assembled from GOES pieces (4,866 days); Lyman-alpha itself was
+     never retired - the LASP composite is daily from 1947. (The paper's statement that all 53 are blocked by retired
+     records is therefore wrong for these 13.)
+   8 pairs are Sac Peak Ca II K (4 indices) x CME rate and speed: Sac Peak observed intermittently (4,112 days 1976-2015).
+  32 pairs are Ca II K (4) x ACE SWICS 1.1 (8 ratios, ending 2011-08): 1,213 shared days.
+Successors found: SOLIS/ISS Ca II K daily parameters 2006-12-02 .. 2017-10-22 (NSO level 3, 2,695 days; 597 days in common
+with Sac Peak); ACE SWICS 2.0 2012-06 .. 2025-03 (C6+/C5+, O7+/O6+, Fe/O, <q>Fe only; debiased against SWICS 1.1 by the
+instrument team). Decision with the PI (2026-10-19): register all 37 closable pairs, including two instrument joins.
+
+DATA (hashed in d10_data.sha256 before any statistic): LISIRD composite_lyman_alpha (the D9 copy); ISS iss_cak_l3.dat
+  (kfi43700101t000000.dat, updated 2017-10-22); SWICS 2.0 ss2_2hr_2012..2025.hdf + release notes; the sweep's own partner
+  channels exactly as sweep30.py builds them (~/chan/*.npz for Sac Peak Ca II K, CME and SWICS 1.1; ~/mgii.csv for Mg II).
+  Grid as the sweep: daily, 1980-01-01 .. 2025-12-31 (JD 2444240.5 .. 2461041.5), daily medians.
+
+CHANNELS.
+  LYA      composite Lyman-alpha, daily (already at 1 AU).
+  ISS_*    ISS Ca II K, daily median of the day's observations, matched to the Sac Peak indices: emdx = 1.0 A emission index
+           (col 4), k2vk3 = K2V/K3 (col 6), k3 = K3 core intensity (col 3), delk1 = K1V-K1R separation (col 8).
+  CAKB_*   bridged Ca II K: ISS where it exists; elsewhere Sac Peak rescaled onto the ISS scale by moment matching on the
+           common days (x' = mean_ISS + (x - mean_SP) * sd_ISS / sd_SP, per index).
+  SWB_*    bridged SWICS for o7to6, c6to5, fetoo, avqfe: SWICS 1.1 (the sweep's channel) to 2011-08-23, then SWICS 2.0
+           daily medians of 2-h values with quality flag 0 and >= 6 of 12 per day, not rescaled (the team's debiasing).
+
+PAIRS (37; channel order as the sweep, a = first, b = second; the null shifts b):
+  L (13): MgII/LYA; LYA/cak_emdx, LYA/cak_k2vk3, LYA/cak_k3, LYA/cak_delk1 (Sac Peak); LYA/swics_* (all 8, SWICS 1.1).
+  C  (8): ISS_{emdx,k2vk3,k3,delk1} / cme_rate, cme_speed.
+  B (16): CAKB_{emdx,k2vk3,k3,delk1} / SWB_{o7to6,c6to5,avqfe,fetoo}.
+  Not closable (16): Ca II K x SWICS 1.1-only ratios (avqsi, hetoo, avqo, ctoo) reach at most ~1,954 shared days even bridged;
+  the 2,000-day rule is not relaxed.
+
+METHOD - unchanged from sweep30.py: per pair, the overlap days only; prep (divide by the median; subtract a 181-day running
+  median; standardise); the four forms ratio, log-ratio, resid-product, resid-ratio (a form is dropped when it has non-finite
+  values, as in the sweep); the quantisation statistic stat() (MAD clip of increments at 3 sigma, excess kurtosis of
+  increments minus 4 x median |increment| / sd); null = 60,000 circular shifts of b by U[30, n-30] days, seeded as the sweep
+  (BLAKE2b of the key); p = (1 + #null >= obs) / (1 + N). The functions are copied verbatim from sweep30.py.
+  Decision: Bonferroni over all counted D10 tests at alpha = 0.05 (the sweep's alpha; ~148 tests -> ~3.4e-4).
+  Survivor classes, declared now: KNOWN PHYSICS = the chromospheric-proxy pairs MgII/LYA and LYA/cak_* (as Mg II x Ca II K
+  was classed in the sweep); everything else is UNEXPLAINED and goes to follow-up (both halves of the overlap, and the
+  same pair with the unbridged or other-instrument version where one exists).
+
+JOIN CHECKS (part of the dry gate; a failing join drops only the pairs that use it):
+  Ca II K: on the Sac Peak / ISS common days, Pearson r between the two instruments' index >= 0.7, per index.
+  SWICS: |median(log10 SWICS 2.0, 2012-06-01 .. 2013-05-31) - median(log10 SWICS 1.1, 2010-08-23 .. 2011-08-22)| <= 0.20
+         for o7to6, c6to5, fetoo; |difference of medians| <= 0.5 charge units for avqfe.
+
+DRY RUN (gates the registered run): 5 realisations; in each, every pair's b-series (on its overlap) is replaced by a
+  circularly shifted copy (offset U[365, n-365] days), then the full test with its own 60,000-shift null is run. Gate: no dry
+  test below the Bonferroni threshold; fraction below 0.05 within 2.5-10%; KS against uniform p > 0.01; and the join checks.
+
+INJECTIONS (registered run only; recovered = p below the Bonferroni threshold in some form, in 5 of 5 seeds): a quantised
+  modulation - a +-1 telegraph with exponential dwell, mean 10 d - multiplied into the raw daily a-series as (1 + eps q(t)),
+  eps = 1e-3 .. 0.3 in half decades, on four pairs: MgII/LYA, LYA/swics_o7to6, ISS_emdx/cme_rate, CAKB_emdx/SWB_o7to6.
+
+REPORT: D10_RESULT.txt: the join checks, the dry gate, every test's p, the survivors and their classes, the injection limits,
+  the 16 pairs that stay blocked, and the new coverage of the pair space (382 + closed pairs of 435).

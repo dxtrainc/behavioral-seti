@@ -1,0 +1,35 @@
+D7 AMENDMENT 2 - D7 unparked: data access, data volume, hashing before use, compute on Slurm.
+Written 2026-11-20 (sealed 2026-11-20 17:23 EST on the PI's approval), while the download is still running; no EVE spectrum or line file has been opened, reduced, characterised or
+folded (the fetch writes files to disk only; it never reads their content). Amends D7_PREREG.txt (with Amendment 1). Plain ASCII.
+Frozen with sha256 and chmod 444 when sealed.
+
+WHY. Amendment 1 parked D7 because LASP rate-limited bulk download. Access is now solved without a bulk-access arrangement: a paced
+fetch has run since 2026-11-11, settling at one request a minute (three parallel workers drew HTTP 429 bursts after ~3,150 requests
+on 2026-11-14), requesting the two predicted daily file names directly (EVS_L2B_YYYYDDD_008_01, EVL_L2B_YYYYDDD_008_01; every file
+so far matches) with the directory listing only as a fallback, run as a Slurm job (one LASP fetcher cluster-wide). It reached
+2023-07 on 2026-11-20 and should complete ~2026-11-22.
+
+CHANGES.
+ (1) DATA VOLUME. The full record is ~90-100 GB (83 GB on 2026-11-20 with 2023-07 .. 2026 still
+     to come), not the ~45 GB the registration estimated (2010-2014 days with MEGS-A average ~30-37
+     MB; later days 8-11 MB). Nothing in the design depends on the size.
+ (2) COMPLETENESS AND HASHING BEFORE USE (as registered, made explicit): when the fetch ends, (a) every day 2010-04-30 .. the last
+     served day is accounted for: EVS+EVL present, EVL only, or absent at LASP (directory listing confirms), with counts reported;
+     (b) a manifest d7_manifest.sha256 (one sha256 per file) is written and itself hashed BEFORE any file is opened for content.
+     Files whose names differ from the 008_01 pattern (found by the fallback listing) are listed separately.
+ (3) ORDER OF WORK (unchanged in substance): manifest -> clock-free characterisation (registered PRE-PROCESSING: common mode, per-bin
+     daily quadratic / 1-h mean, 5-sigma clip per 27 d, robust per-bin sigma, MEGS-A and MEGS-B as separate segments; BIN_FLAGS,
+     FLAGS/SC_FLAGS, degradation steps) -> its outcome fixed in AMENDMENT 3, sealed on the PI's approval BEFORE any key is applied
+     -> dry run gate -> registered run -> sensitivity.
+ (4) CODE BUILT ON SYNTHETIC DATA FIRST. The reader is written from LASP's published EVE level-2 format description; the key
+     generator, characterisation, despreading and fold code are tested on synthetic spectra with planted keyed signals before any
+     real file is opened. Every new code path (including injection paths) is exercised on its own before the registered run
+     (the D6c lesson). Code sha256 recorded before the manifest step.
+ (5) COMPUTE ON SLURM. Characterisation and series on CPU nodes (zeus, hercules, dxtra-titan; titan via ~/sci-venv) as Slurm jobs
+     tagged --comment=D7; folds on the hercules A5000 as Slurm GPU jobs (--gres=gpu:a5000:1): Slurm's Prolog/Epilog stop and
+     restore Glimmer, cgroup device fencing confines the job to the A5000 and keeps the STT card (A2000) out of reach.
+     Bit-identity across any nodes used for the same stage is checked first (as D6c C5). The registration's per-window rule is REPLACED
+     by a standing authorisation: the PI approved GPU use for D7 on 2026-11-20 ("you can use the gpu"); Glimmer's pause/restore
+     is automatic and logged (/var/log/slurm/glimmer_gpu.log).
+NOTHING ELSE CHANGES: key families (F6, F8, F9 only), axis in Rydberg units, statistic, clocks, wrong clocks, notches, random keys,
+  decision rule, background gate, candidate criteria and sensitivity are as registered.

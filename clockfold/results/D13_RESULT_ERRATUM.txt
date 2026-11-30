@@ -1,0 +1,1 @@
+D13_RESULT.txt ERRATUM (2026-10-14 21:05 EDT): REGISTERED RUN best test reads "coreS-family core clock k = 1736"; it is the core clock (not coreS), k = 1736, 0.40 h, p = 3.5e-8, as in D13_reg_decision.txt. No number changes.

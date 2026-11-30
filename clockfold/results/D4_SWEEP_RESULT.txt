@@ -1,0 +1,14 @@
+D4 PERIOD SWEEP (D4_PREREG.txt "a period sweep as SENS_CURVES_PREREG"; fold_d4_sweep.py, each at its registered run's final
+threshold: SolO 2.10e-15, PSP 2.11e-10). Written 2026-10-08 23:25 EDT. Square wave on the Carrington clock (each spacecraft's
+own view) injected into the RAW series, 5 phases; limit = smallest eps (log10 flux) recovered 5/5. Every series reached.
+bit period      SolO median (best)     PSP median (best)
+  ~80 h         3e-2  (1e-2)           3e-2  (3e-3)
+  ~27 h         1e-2  (3e-3)           1e-2  (1e-3)
+  ~8.6 h        3e-3  (3e-3)           3e-3  (1e-3)
+  ~2.8 h        3e-3  (1e-3)           1e-3  (3e-4)
+  ~56 min       1e-3  (1e-3)           1e-3  (3e-4)
+  ~19 min       1e-3  (3e-4)           3e-4  (1e-4)
+  ~6 min        3e-4  (3e-4)           3e-4  (1e-4)
+  ~2 min        3e-4  (3e-4)           3e-4  (1e-4)
+(1e-3 in log10 flux = 0.23% of flux; 3e-4 = 0.07%; 1e-4 = 0.023%.) Limits deepen toward short bits; slow bits are taken by the
+1-d / 10-d running-median cleaning and the radio-burst variability, as for Wind/WAVES (Test 20).

@@ -1,0 +1,28 @@
+D7 AMENDMENT 5 - the background gate is applied per fold type; segment A's p-mode tests are background-limited and not examined.
+Written 2026-11-23 (sealed 2026-11-23 22:12 EST on the PI approval: "yes, seal amendment 5 as drafted"). Nothing from any registered run has been examined: only the aggregate counters (total
+tests, numbers below 1e-2 and 1e-3) of segment A's registered run (Slurm job 118) and dry run (job 114) have been read, by
+d7_bggate.py, which never reads per-key values, minima, wrong-clock minima or masked lists. Amends D7_PREREG.txt with Amendments 1-4.
+Plain ASCII. Frozen with sha256 and chmod 444 when sealed on the PI's approval, BEFORE anything is examined.
+
+WHY. The registration's BACKGROUND GATE reads "the registered run first reports aggregate counts; if its fraction below 1e-3 exceeds
+3x the dry run's, nothing is examined", without saying whether "its" is the whole run or each fold type. The two fold types have
+very different test counts and backgrounds, so a single run-level number would let the rotation tests hide the p-mode tests.
+Segment A's aggregates (2026-11-23):
+   rotation (six clocks): registered 5,397,304,788 tests, p<1e-2 1.0092%, p<1e-3 0.1064%; dry 0.9934%, 0.0963%; ratio 1.10.
+   p-mode (GOLF clock):    registered 1,988,994 tests,     p<1e-2 1.5260%, p<1e-3 0.2451%; dry 0.6684%, 0.0557%; ratio 4.40.
+   (run as one number: ratio 1.10.)
+The PI chose the per-fold-type reading (2026-11-23).
+
+CHANGES.
+ (1) The background gate is applied separately to each fold type (rotation clocks together; the p-mode clock) in each segment:
+     a fold type whose registered fraction below 1e-3 exceeds 3x its dry run's is not examined.
+ (2) SEGMENT A, P-MODE: gate failed (4.40x); these tests are BACKGROUND-LIMITED and are not examined. They are reported as such
+     with the aggregates above. A possible cause (not tested, and not to be tested under this registration): EVE irradiance carries
+     the Sun's own 5-minute oscillation, phase-locked to GOLF's clock in the registered fold but not in the dry fold (GOLF shifted
+     -1000.3 d), and its leakage into the k >= 2 test frequencies would raise the registered background only.
+ (3) SEGMENT A, ROTATION: gate passed (1.10x); examination proceeds under the registered rules after segment B's registered run and
+     the combined threshold (Amendment 3 (6)).
+ (4) SEGMENT B: the same per-fold-type gate is applied when its registered run is complete.
+ (5) MULTIPLICITY UNCHANGED: the Bonferroni count stays over ALL registered tests (both segments, all seven clocks), including tests
+     not examined under (1)-(2). Excluding a fold type never loosens the threshold.
+NOTHING ELSE CHANGES.

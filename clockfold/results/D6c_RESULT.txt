@@ -1,0 +1,52 @@
+RESULT: D6c - the Sun's surface velocity field, 2010-2025, HMI Dopplergram cells on the rotation clocks, after D6b's
+daily-error correction AND the C6 daily-sideband notch. Written and sealed 2026-11-19 10:24 EST on the PI's approval. Plain ASCII. Registration: D6c_PREREG.txt (7bd25397).
+Code: d6c_code.sha256; addenda 1 (injection harmonic move rule, before G1), 2 (Slurm chain + gate evaluator + 3-node repro), 3 (chain
+resubmitted after the Slurm 26.05.6 upgrade), 4 (injection-stage IndexError fix after registered job 11 failed; see below).
+Data: ~/d6b/combhmiV_d6b.npz (bb3cb077) = D6b's corrected series. Notch list d6c_notch.txt (82a2ed0e, 980 lines).
+
+OVERALL. NULL. No test passes the decision threshold. With the daily-error comb removed AND notched, the real data now behave like
+the dry runs: 0/40 wrong clocks fire, and the max-T decision threshold (3.9e-9) sits at the dry-run level. Depth: 3 m/s per 10-deg
+cell recovered in every trial on every clock family (as D6b), and 1 m/s now recovered in 17-36 of 60 trials (D6b: 1-4 of 60), i.e.
+the ~50%-detection level moved from ~2 m/s (D6b) to ~1 m/s.
+
+COMPUTE. Slurm (21.08, then 26.05.6 after a clean upgrade on 2026-11-17) on zeus + hercules + dxtra-titan. C5: the three nodes gave
+bit-identical p-values on the 3-cell dry check (hash 1997b0739bfdd74d; titan on ~/sci-venv numpy 2.2.6). The upgrade ended dry seeds
+323-327 mid-run; they were rerun from scratch (deterministic); seeds 301-322 were kept.
+
+GATES
+ G0c (clock-free): C6 removes 37,440 of the counted tests (4.83% of D6b's; carr 0%, eq 3.0%, core 6.0%, local 6.3%, carrS 7.4%,
+   eqS/coreS 5.6%, localS 4.8%). The registered localS injection harmonic k = 115 fell in the notch and moved to k = 114 (rule in
+   the registration).
+ G1 (dry seed 301): null check 0.978%, 0/40 wrong clocks. PASSED. G4 (rotation, reported): pooled 1.8394 km/s, every year within 1%.
+ G2 (dry seeds 301-350): rank KS p 0.561, dry true clock below max-T in 0/50. PASSED.
+ G3: 0.0918% of counted tests below 1e-3 vs 0.0969% dry (ratio 0.95). PASSED.
+
+REGISTERED RUN. 736,481 counted tests (288 C2, 37,440 C6). Null check 1.012% / 0.0918%. Bonferroni 1.36e-8; 0/40 wrong clocks fire
+  (minima from 7.2e-8); max-T 3.9e-9 (1,000 clocks: lowest 1.4e-9, median 1.4e-6) = DECISION. True-clock minimum 1.66e-6 (carrS k = 100,
+  6.09 h, cell -5/215, geometry p 0.23), rank 560 of 1,000 - unremarkable. Passing: decision 0, Bonferroni 0, Holm 0. NULL.
+  Compare D6b: decision 2.1e-13, 5/40 wrong clocks firing; D6: 1.7e-70, 39/40.
+
+SENSITIVITY (square waves into the RAW series before R, rows refitted; 12 cells x 5 phases; recovered = below the decision threshold):
+  carr k=128: 1 m/s 27/60, 3 m/s 60/60;  carr k=250: 31/60, 60/60;  eq: 22/60, 60/60;  core: 36/60, 60/60;  local: 17/60, 60/60;
+  carrS: 18/60, 60/60;  eqS: 28/60, 60/60;  coreS: 27/60, 60/60;  localS (k=114): 23/60, 60/60. 0.3 m/s: 0/60 everywhere.
+  -> DEPTH 3 m/s per cell (the registered "smallest eps recovered in every trial"); 1 m/s recovered in 28-60% of trials.
+  Band-wide (-5 deg row, all 36 cells, carr k=128): 1 m/s in 21-27 of 36 cells per phase; 3 m/s 36/36.
+  In-notch-region injection (registered as "the Carrington harmonic nearest 1 + 17 f_syn"): that harmonic is k = 44, 1.61318 c/d,
+  58 resolution elements from the line - NOT notched (Carrington harmonics never coincide with the comb, since 27.2753 is not an
+  integer; G0c already showed C6 removes 0% of Carrington tests). It behaves as any counted harmonic: 1 m/s 11/60, 3 m/s 60/60. The
+  registration's expectation that it would show the notch's cost was wrong; the notch's cost is the 4.83% of tests it removes.
+
+DEVIATIONS AND ERRORS (declared). (1) Registered run job 11 FAILED in the injection stage, after the fold and G4, on an IndexError in
+  code added for D6c (kmove() and the in-notch block indexed c2(scalar)[0]); fixed (np.any), both paths exercised on their own, the
+  failed run's fold output set aside UNREAD (runs/reg_cells_failedrun11.*), and the registered run repeated in full (job 42). Lesson:
+  exercise every new code path before a registered run. (2) The dry script's progress lines were written to ~/d6c/d6c.log, which
+  exists only on zeus, so titan/hercules seeds left no log line (results unaffected; gates read the shared result files).
+
+WHAT IT MEANS. No velocity signal phase-locked to any of the eight rotation clocks, at bits ~2.2 h - 0.85 d, in any 10-deg cell at
+  mu > 0.6 within 45 deg of the equator, deeper than 3 m/s (and at ~1 m/s, a 30-60% chance per trial of having been seen), 2010-2025,
+  outside the 4.8% of tests the notch removes. The D6 -> D6b -> D6c sequence shows the limit was set by HMI's own 24-h detector error
+  at every stage: correcting it (D6b) and notching its high-order sidebands (D6c) brought the real data to the dry-run null.
+NOT TESTED: as D6b; plus frequencies within 2/T of the 980 C6 lines (~5.7% of the 0.3-12 c/d band).
+FILES (zeus ~/slurm/d6c/runs, linked from ~/d6c/runs): reg_cells.npz 62f75825, reg_cells.txt 810c9930, reg_cells_inj.npy 2f3f7aab,
+  reg_cells_band.npy b2d5bc79, reg_cells_notchinj.npy 1516156e, G0c.txt 81b4d17e, G1.txt 8ed7bd76, G2.txt c1e1d433, G3.txt f57b283d,
+  repro_{zeus,hercules,titan}.txt, dry_s301..350_cells.*; d6c_notch.txt 82a2ed0e; ~/d6c/d6c.log.

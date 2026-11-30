@@ -1,0 +1,11 @@
+ERRATUM to D14_RESULT.txt (sealed 2026-10-16 02:55 EDT). Written 2026-10-18. Plain ASCII.
+The sealed file is left unchanged; this note corrects how its SENSITIVITY lines are labelled.
+
+D14_RESULT.txt calls the injected amplitudes a "fraction of the X-ray rate". They are not: the series are log10 of the
+4-s rates (prep_d14.py: np.log10), and fold_d14.py (the fold_d4.py pipeline) adds eps * (square wave) to that log10 series,
+so eps is in log10 units. Converted (10^eps - 1), fraction of the rate:
+  Carrington k = 128 (5.5 h) and eq/eqS: median 6e-4 -> 0.14%; best <= 1e-5 -> <= 0.0023%.
+  Sweep (median): 78 h and 28 h 3e-3 -> 0.69%; 10 h 6e-4 -> 0.14%; 3.8 h 2e-4 -> 0.046%; 1.4 h, 30 min, 11 min 6e-5 ->
+  0.014%; 4 min 2e-5 -> 0.0046% (best <= 1e-5 -> <= 0.0023%).
+Nothing else changes: tests, thresholds, p-values, wrong clocks, the background gate and the NULL result are as sealed.
+The paper paragraph "The same view in hard X-rays" used the unconverted numbers; corrected 2026-10-18.

@@ -72,3 +72,32 @@ Record over ten rounds: fail, pass, fail, fail, pass, pass, pass, pass, pass, pa
 
 Data (all public; the registrations name each archive and product), intermediate arrays,
 sealed truth files, and the working queue and notes.
+
+## Update, November 2026: D4-D17, M1 and the in-house cluster
+
+Added in this update (registrations in `prereg/`, sealed results in `results/`, code as run in `code/<study>/`):
+
+| Study | What | Result |
+|---|---|---|
+| D4 | Parker Solar Probe FIELDS RFS + Solar Orbiter RPW radio, spacecraft-centric clocks | null |
+| D5 | Solar Orbiter EUI/FSI, a second EUV line of sight | null |
+| D6, D6b, D6c | HMI Dopplergram cells 2010-2025; then HMI's detector-fixed daily error corrected (D6b) and its rotation sidebands notched (D6c) | null; 3 m/s per cell, 1 m/s in 28-60% of trials |
+| D7, D7b | SDO/EVE spectra despread with natural keys (Legendre, constants, primes) on the rotation and GOLF p-mode clocks; D7b with EVE's daily comb notched | null; 1e-4 (p-mode) and 1e-3 (rotation) of per-bin irradiance; the MEGS-A rotation search is blinded by EVE's own lines |
+| D8 | HARPS-N solar spectra, line by line | null |
+| D9 | Borexino 7Be solar-neutrino rate on the rotation clocks | null |
+| D10 | Instrument bridging (pairs blocked in earlier searches) | null |
+| D12 | IceCube neutrinos: the Sun's direction on the rotation clocks, and Sun-like stars within 20 pc | null |
+| D13 | NEID solar spectra 2020-2026, line depths and velocities | null |
+| D14 | Solar Orbiter STIX X-rays | null |
+| D16 | Sensitivity of the incoherent sweep to one-channel modulations | blind to them, as registered |
+| D17 | Coded dimming: VIRGO TSI/SPM harmonic sums (B) and a persistent dark pattern in 16 years of HMI continuum (A) | null |
+| M1 | Permutation max-T thresholds with >= 1,000 wrong clocks | built and validated |
+
+`code/slurm/` holds the Slurm configuration of the three-node cluster that ran D6b onward (scheduler, cgroup v2 fencing,
+GPU resources, and the prolog/epilog that pause a GPU service during jobs).
+
+Five files in this update differ from the run copies, edited only to remove a password, private LAN addresses and an
+e-mail address (replaced by `<password>`, `<lan-host>` and `<email>`): `code/d6b/d6b_puller.sh`,
+`code/m1/jsoc_rebin_test.py`, `code/slurm/slurm.conf`, `prereg/D17_PREREG.txt` and `prereg/D17_AMENDMENT3.txt`. The last
+two are registrations, so their sha256 files record the unedited originals and will not match these copies; nothing else
+in them was changed. No data is included; files over 2 MB and all binary outputs were left out.

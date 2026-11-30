@@ -1,0 +1,54 @@
+PRE-REGISTRATION: D6c - the Sun's surface velocity field, 2010-2025, HMI Dopplergram cells on the rotation
+clocks after removing HMI's daily error (D6b) AND notching its full rotation-sideband comb
+Written 2026-11-16 (sealed 2026-11-16 11:28 EST on the PI's approval), before any D6c fold. Plain ASCII. D6_PREREG.txt (ffdb555c), D6b_PREREG.txt (1d8c1bba) and D6b_AMENDMENT1.txt
+(a28bbea1) apply, changed only as stated. Nothing here is edited after the first result; amendments are appended, dated, with the
+reason. Frozen with sha256 in D6c_PREREG.sha256 and chmod 444 when sealed.
+
+WHY. D6b (D6b_RESULT.txt, 16f30b22) was null at 3 m/s per cell. Its max-T threshold (2.1e-13) lay ~5 orders below its dry runs'
+(~2e-8), and 5/40 wrong clocks fired (dry 0-2). A post-hoc diagnostic (~/d6b/runs/diag_d6b.txt, Slurm job 17; d6b_diag.py = part 1
+of d6_diag.py on the D6b registered run) traced the lowest max-T minima: ranks 0-20 all fall on f = 1 + n f_syn (f_syn =
+1/27.2753 c/d) with n = 17 (1.62327 c/d, cell -35/75, down to 2.8e-15) and n = 14 (1.51330, cell -35/45); further down n = 18
+(1.65995) and n = 19 (1.69658), and 1.65719 = (1 + 18 f_syn) - 1/yr (an annual sidelobe). These are the higher-order rotation
+sidebands of the same 24-h detector-frame error D6_COMB_DIAG identified, beyond what D6b's degree-12 Chebyshev fit captures. D6b's
+own true-clock minimum (localS k = 42, 14.46 h, 1.6598 c/d) is the n = 18 sideband. Below max-T rank ~140 the minima are scattered
+(p >= 3e-8), consistent with noise. Expected (not a criterion): decision threshold near the dry level (~1e-8), depth ~2 m/s/cell.
+
+SEEN BEFORE THIS REGISTRATION (declared): everything in D6 and D6b, including both registered runs' true-clock results (null),
+D6_COMB_DIAG, D6b's G0 diagnostics and diag_d6b.txt above. The notch below was designed from diag_d6b.txt (off-rate max-T clocks,
+not the true clock) and from the physics of the comb (h + n f_syn, with annual sidelobes).
+
+DATA AND CORRECTION. Exactly D6b's: ~/d6b/combhmiV_d6b.npz (bb3cb077) = R applied to ~/d6/combhmiV_all.npz; injections into the
+RAW series before R with each affected row refitted (d6b_cells.py inj_row), as registered in D6b.
+
+THE CHANGE - C6 DAILY-SIDEBAND NOTCH. In addition to D6's orbital mask and C2 whole-c/d notch, a test is NOT COUNTED when its
+  frequency f lies within 2 resolution elements (2/T, T the record span, as C2) of any
+      f_hnm = h + n * f_syn + m / 365.25      h = 1, 2, 3, 4;  n = -24 .. 24;  m = -2 .. 2
+  (f_syn = 1/27.2753 c/d). Applied identically to the true clocks, the 40 wrong clocks (their line masks and the leave-one-out
+  calibration), the 1,000 max-T clocks, every dry run and every injection; notched tests are counted and reported, not dropped
+  silently. Cost: 954 lines fall in 0.3-12 c/d, covering ~5.7% of that band (computed 2026-11-16 with T = 5,757 d); the exact
+  fraction of counted tests removed is reported.
+  The registered injection harmonics (Carrington k = 128 and 250, other families nearest 5.1 h) are checked against C6 before G1;
+  any that falls in the notch is moved to the nearest counted harmonic and the move reported.
+EVERYTHING ELSE AS D6b: Part 1 cells only (eight clock families, k = 32..300, mu > 0.6, geometry regressors, 1-d detrend, C1, C2,
+  C3 1,000 max-T clocks default_rng(12), decision = min(max-T, empirical LOO rule)); Part 2 (disc) not run.
+
+COMPUTE (new): Slurm on zeus + hercules + dxtra-titan (partition main), dry seeds as a job array, gates chained by
+  --dependency=afterok; titan runs ~/sci-venv/bin/python (numpy 2.2.6 = zeus/hercules). C5 extended: before G1, the three nodes
+  must give bit-identical p-values on a 3-cell dry check (as the D6b hercules lane); a node that does not is excluded.
+
+GATES (in order, each recorded before the next):
+ G0 not needed (R unchanged and already passed as D6b G0-A1); instead G0c (clock-free): on the corrected series, the fraction of
+    counted tests removed by C6 is reported, and the C6 line list is frozen in d6c_notch.txt (sha recorded) before G1.
+ G1 dry run (dry seed 301): null check 0.5-2% below 0.01; <= 1 of 40 wrong clocks or the registered empirical rule.
+ G2 max-T gate: dry seeds 301..350; rank KS p > 0.01 and the dry true clock below max-T in <= 3 of 50.
+ G3 background: registered fraction below 1e-3 <= 3x the dry mean, else not informative.
+ G4 rotation: unchanged from D6b (the data and R are identical); reported, not re-gated.
+ New dry seeds (301..350): D6b's 201..250 were seen under D6b's counting rule.
+
+SENSITIVITY (D6b's design, eps 0.3, 1, 3, 10 m/s; plus the band-wide -5 deg row case); recovered = below the decision threshold.
+  ALSO (new): the same 12-cell injection at one harmonic INSIDE the notch (Carrington, the k nearest 1 + 17 f_syn), reported to show
+  the notch's cost: a signal there is not counted by construction.
+WHAT WOULD COUNT. As D6b. A test within 2 resolution elements of an f_hnm with |n| <= 24 is not counted (C6); signals there are not
+  tested - stated as a limitation.
+NOT TESTED: as D6b; plus frequencies within 2/T of the C6 lines (~5.7% of the band).
+FILES: zeus ~/d6c/ (this file, sha, d6c_notch.txt, code shas, runs/, D6c_RESULT.txt when sealed).

@@ -1,0 +1,56 @@
+D13 RESULT - the Sun's absorption lines one by one in the NEID solar feed, folded on the solar clocks
+D13_PREREG.txt (2026-10-09 23:04 EDT, sha caf0a60f) + Amendment 1 (depth injections, 2026-10-13) + Amendment 2 (31
+calibration-failure days, 2026-10-14). Written 2026-10-14 21:05 EDT after the registered run and injections. Plain ASCII.
+
+OVERALL: NULL. No line, element group, neutral-minus-ion contrast, alpha pair or alpha estimate carries a velocity or depth
+modulation locked to the solar rotation clocks or the GOLF p-mode clock, for bits of 20 min to 4 h. This is the second
+independent instrument with the same answer (D8: HARPS-N, La Palma, 2015-2025; D13: NEID, Kitt Peak, 2020-2026).
+
+DATA: NEID solar feed L1, all 350,723 archive files (2020-12 .. 2026-07) streamed 2026-10-09 .. 10-14 (download, measure,
+  delete): 345,977 measured, 4,292 dark / no wavelength solution / bad calibration, 388 unavailable, 66 under 50% of lines,
+  0 unaccounted (NOTE4). Registered selection EXTSNR >= 150: 305,097; Amendment 2 removes 31 days (6,475): 298,622 exposures.
+LINE-BY-LINE (clock-free, frozen 2026-10-09 22:59): 4,204 line windows (3,114 lines, 3728-8895 A); Kurucz identification
+  2,806 UNIQUE, 431 BLEND, 967 NONE; alpha: 19 of 22 Berke et al. 2023 transitions, 13 of 17 pairs. Solar frame = SCIWAVE x
+  (1 + SSBZ per order). All-line mean vs NEID L2 CCF RV: daily r = 0.996, rms 1.1 m/s. Per-line, per-exposure robust scatter
+  38 m/s (velocity), 0.93% (relative depth). Archive processing versions (pv1-pv28) give per-order day steps, removed by the
+  per-day cleaning (NOTE1); the fold library's La Palma longitude is irrelevant for NEID (NOTE3).
+SERIES: 19,094 items per run: F1 per line (velocity, depth: 8,408), F2 per species (26 groups) and 9 neutral-minus-ion
+  contrasts, F3 13 pair differences + per-exposure delta-alpha/alpha; controls 101 echelle orders + 10 depth deciles (202
+  series); 200 matched random groups per F2 group (10,400 series).
+COMPUTE: D8 fold code with a memory-mapped data layer (fold_d13.py; equal to fold_d8 to 4e-6 in log10 p); FFTs on the
+  hercules A5000 (dry 5.8 h, registered 6.6 h; Glimmer stopped with user OK and restored both times). Series built on zeus.
+
+DRY RUN (random clock phase per observing day): gate PASSED.
+  63,378,549 counted tests; Bonferroni 1.58e-10; null check 0.94% (F1 0.94, F2 0.95, F3 0.75) / 0.090%; 0/40 wrong clocks
+  (lowest 2.3e-10); random groups below the threshold 0/10,400 (target <= 2.5%); controls 0/202; best 2.7e-8.
+REGISTERED RUN (2026-10-14 13:58-20:36 EDT):
+  63,382,841 counted tests; Bonferroni 1.58e-10; null check 0.94% (F1 0.94, F2 0.93, F3 0.76) / 0.087%; 0/40 wrong clocks
+  (lowest 1.1e-9); best 3.5e-8 (one line, velocity, coreS-family core clock k = 1736, 0.40 h); tests passing 0; masked
+  candidates 0; controls 0/202 and random groups 0/10,400 below the threshold. Leading tests scattered over unrelated lines,
+  clocks and periods. Decision sha a04b7d4c (hercules ~/d13/runs/D13_reg_decision.txt).
+
+SENSITIVITY (registered injections into the RAW per-exposure values before V0/D0 and cleaning; 5 random phases; recovered =
+  p < 1.58e-10 at the injected test; limit = smallest amplitude recovered 5/5; Carrington k = 1000 / 300, p-mode k = 4 and an
+  8-period Carrington sweep 20 min - 4 h; zeus CPU, 2026-10-14):
+  VELOCITY
+    one line (Fe I window 2823, scatter 38.1 m/s/exposure = the median line):  1 m/s at most periods; 3 m/s at 2.2 h,
+                                                                               3.9 h and the p-mode clock (~3-10 ppb)
+    Fe II group (103 windows):                                                 0.1 m/s at every period and clock
+       SUPPLEMENTARY (below the registered grid): 0.03 m/s 5/5 at 0.33-0.48 h; partial (2-3/5) at 0.65-1.4 h; 0/5 at 0.01
+    alpha pattern (27 windows, largest |q/omega| 0.34, Ni I 6192.9 A):        1 m/s largest shift at 0.5, 1.0, 2.8 h and
+                                                                               the p-mode clock; 3-10 m/s elsewhere
+                                                                               (delta-alpha/alpha ~5e-9 to 5e-8)
+  DEPTH (Amendment 1; amplitude = fraction of the line depth, rd x (1 + A s))
+    one line (Fe I window 2073, scatter 0.93%/exposure = the median line):    3e-4 at every period except 1e-3 at 2.2 h
+    Fe II group:                                                               3e-5 at 0.3-2 h and p-mode; 1e-4 at 2.2-3.9 h
+    Fe I - Fe II contrast (injected into Fe II only):                          3e-5 at k = 1000, k = 300, p-mode
+  Files: zeus ~/d13/runs/D13_injections.txt, D13_injections_below_grid.txt.
+  Comparison with D8 (HARPS-N): one line 1 m/s (same), Fe II group 0.1 m/s (same), alpha 1 m/s (D13 1-10 m/s: 13 vs 16
+  pairs and 38 vs 20 m/s per-line scatter).
+
+NOT TESTED (as registered): absolute wavelengths vs laboratory values; aperiodic codes; lines outside 3728-8895 A or deeper
+  than 0.85; periods outside 20 min - 4 h; changes NEID's 55 s exposures average away. Line width and asymmetry were
+  recorded for 2025-09 .. 2026-07 only (NOTE2) and are not D13 tests.
+FILES: titan /tiles/neid/d13/ (D13_PREREG.txt + amendments, clock-free products, NOTE1-4, exclude_days.txt, this file);
+  zeus ~/d13/ (meas copy, series_full/, n13_series_big.py, d13_inject*.py, runs/); hercules ~/d13/ (series_full/, runs/dry,
+  runs/reg, decisions, sha256 files) and ~/d8/fold_d13.py, d13_*_herc.sh.

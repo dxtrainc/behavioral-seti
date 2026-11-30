@@ -1,0 +1,49 @@
+D7b PRE-REGISTRATION - the D7 EVE key search on the rotation clocks, with EVE's daily comb (n c/d +- m/yr) notched.
+Written 2026-11-25 (sealed 2026-11-26 13:09 EST on the PI approval: "yes, seal D7b as drafted"). Plain ASCII. Frozen with sha256 and chmod 444 when sealed on the PI's approval, before any
+step below is run. D7 (D7_PREREG with Amendments 1-5; D7_RESULT aff23853) is sealed and unchanged; D7b is a new search with its
+own multiplicity, not a revision of D7's result.
+
+DECLARED NON-BLIND IN DESIGN, BLIND IN EVERY GATE (as D6c). The comb was identified from D7's registered output, including
+true-clock tests seen in D7's examination: segment A's rotation search had 40 of 40 wrong clocks firing, 12.7% of random keys
+crossing, and its strongest tests at Carrington k = 136 = 4.98619 c/d (5 c/d - 5/365.25) and sidereal-equatorial k = 49 =
+2.0026 c/d (2 c/d + 1/365.25): daily harmonics with annual sidebands, outside D7's notches (n c/d and n/0.99727 within 2/span).
+The registered notch below is derived from CONTROL series only (random keys), by a rule fixed here, never from a real key.
+
+DATA, KEYS, PRE-PROCESSING, CLOCKS, STATISTIC: exactly D7 as amended (Amendments 3-5): the sealed segment preparations
+(~/d7/prep/A, ~/d7/prep/B: SHA256SUMS 3fb99a9c, 4549d19b), keys_A (fb12bcb0) and keys_B_a4 (f30250da), each with its 2,000
+random keys; the six rotation clocks, bits 4 min .. 3.5 d, the 40 wrong rates (default_rng(11)), local decoys, line masks, the
+MASKED_CANDIDATE rules (rule 2, family, sidelobe clause, peak-frequency rule), the engine d7_fold2.py. ONE CHANGE: notch C7.
+SCOPE: rotation clocks of segments A and B. The GOLF p-mode clock is not part of D7b (segment B's p-mode search was clean in D7;
+segment A's p-mode excess has a different suspected cause and stays background-limited under D7 Amendment 5).
+
+C7 - THE DAILY COMB NOTCH. A test is not counted (as D7's notch: true clocks, wrong clocks, leave-one-out, line masks, random
+keys, dry runs, injections alike) when its frequency lies within 2/span of any f = n + m/365.25 c/d, n = 1 .. 360 (up to the
+4-min bit's frequency), |m| <= M. D7's existing notches (n c/d, n/0.99727) are kept.
+  M FROM A CLOCK-FREE CENSUS OF CONTROL SERIES (step C0, run after this registration is sealed, before G1): per segment, the
+  2,000 random keys' despread series (D7's sealed preparation; no clock, no real key) are placed on the uniform 1-min grid of the
+  segment's span (gaps zero-filled) and Fourier transformed with 4x zero padding (0 < f <= 360 c/d, a quarter resolution element
+  per bin); per frequency, the median over
+  the 2,000 keys of power relative to its local median (+-60 resolution elements) is formed. A census line is a frequency where
+  that median exceeds 10 (i.e. a line present in the typical control key, not in a few). Each census line is assigned to the
+  nearest n + m/365.25 (|m| <= 30) if within 2/span, else reported as UNASSIGNED. M = the largest |m| among assigned lines,
+  capped at 12 (if lines at |m| > 12 exist they are reported and not notched). The resulting C7 line list (every n, m) is written
+  to d7b_c7_lines.txt and hashed BEFORE G1; nothing after C0 may change it. UNASSIGNED census lines are reported in the result,
+  not notched.
+
+GATES (as D7, with C7 in force; new dry seed 2 for the rotation clocks' random phase per UT day):
+  G0: C7 removes a reported fraction of counted tests per clock and segment; if above 20% of any clock's tests, D7b stops and
+      is reported as not feasible (the notch would remove the search).
+  G1 (dry run, both segments): null 0.5-2% at p < 0.01; <= 1 of 40 wrong clocks firing (else the registered empirical
+      leave-one-out threshold, reported); random keys crossing <= 2.5%.
+  G2 (background, per fold type, Amendment 5 form): registered fraction below 1e-3 <= 3x the dry run's, per segment.
+DECISION: Bonferroni at alpha = 0.01 over D7b's real-key counted tests (both segments' rotation clocks), with the registered
+  empirical rule and the random-key rule; Holm as MULTIPLICITY_PREREG. A candidate must survive the random keys, the wrong
+  clocks, the masked-candidate rules, and appear in both halves of its segment at p < 1e-2 (segment B also in both 2010-2013
+  and 2015-2026, as D7 Amendment 3 (5)).
+SENSITIVITY (as D7): the D7b leading key's and one Legendre key's pattern (first F6 key of each key file) injected into the RAW
+  irradiance before all cleaning, keyed on/off at Carrington k = 128, amplitudes 1e-6 .. 1e-3, 5 phases, per segment; if k = 128
+  falls in C7 the nearest counted harmonic is used and named.
+ENGINE CHANGE: d7_fold2.py's notch() gains C7 from d7b_c7_lines.txt; tested on synthetic spectra first (a planted comb line
+  removed; a planted keyed signal off the comb still recovered; null unchanged), every new code path exercised before G1.
+COMPUTE: zeus (census, preparations already sealed), hercules A5000 via Slurm (standing D7 GPU authorisation): ~1 h census,
+  ~9 h each for the dry and the registered run, ~4 h injections.

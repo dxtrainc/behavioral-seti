@@ -1,0 +1,16 @@
+ERRATUM to D10_RESULT.txt (sha a735167a, sealed 2026-10-19). Written 2026-10-20. Plain ASCII.
+The sealed file is left unchanged; this note corrects its explanation of the failed injections.
+
+D10_RESULT.txt says the telegraph injections were not recovered because the quantisation statistic clips daily increments
+beyond 3 robust sigma, so large steps are clipped and small ones are lost in the partner's noise. That is not the main
+cause. The injections were made into ONE channel (a), and the sweep's null shifts the OTHER channel (b) circularly, which
+by design preserves each channel's own structure: the injected steps are present in every surrogate as well as in the
+observed series, so the null moves with the injection and p stays uniform at any amplitude.
+Diagnostic (d10/d16_diag.py sha 0cbe8969; synthetic injections only, 2,000 shift draws; runs/d16_diag.txt sha ca27a65f):
+  a-only telegraph, eps 0.3: null median moves with obs (ISS_emdx/cme_rate ratio: -1.821 -> -1.698; obs -1.732), p 0.14-0.93.
+  the same telegraph in both channels with opposite sign (a modulation of the RATIO, which needs the alignment): p 0.003 -
+  0.03 at eps 0.03-0.3 - visible to the test, but far from the sweep's 4.66e-5 threshold; at eps 0.3 the ratio form of
+  ISS_emdx/cme_rate falls BELOW its null (p 1.0), where clipping does play a part.
+Consequence: the sweep is blind by construction to a modulation carried by one channel alone, at any amplitude, and only
+weakly sensitive (at the tested amplitudes) to one carried by the alignment of two. Measuring that second sensitivity is
+study D16. D10's coverage figure (409 of 435) and its null result are unchanged.

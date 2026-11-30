@@ -1,0 +1,40 @@
+D10 RESULT - the blocked pairs of the 30-observable combination sweep, closed with successor records
+D10_PREREG.txt (2026-10-19, sha 42982c74). Written 2026-10-19. Plain ASCII.
+
+OVERALL: NO UNEXPLAINED SURVIVOR. 27 of the 53 blocked pairs were tested (81 tests); the two survivors are both in the
+pre-declared known-physics class (chromospheric proxies). The pair space now examined is 382 + 27 = 409 of 435 (94%).
+BUT the registered injections show the sweep's detector does not recover a telegraph (on/off) modulation in these pairs at any
+amplitude tried (0.1% - 30%), so D10 extends COVERAGE, not depth, for that kind of signal; see SENSITIVITY.
+
+RECONNAISSANCE (overlap_recon.txt, day counts only): of the 53 blocked pairs, 13 were blocked by the sweep's GOES-built
+  Lyman-alpha channel (4,866 days), not by a retired record - the LISIRD composite is daily from 1947. The paper's statement
+  that all 53 are blocked by retired records is wrong for these 13. 16 pairs (Ca II K x the SWICS 1.1-only ratios avqsi,
+  hetoo, avqo, ctoo) cannot reach 2,000 shared days with any successor and stay blocked.
+JOIN CHECKS (as registered; runs/joins.txt): Ca II K Sac Peak -> ISS on 597 common days: emdx r 0.852 PASS, k3 0.838 PASS,
+  k2vk3 0.396 FAIL, delk1 0.221 FAIL (the two instruments' K2V/K3 and K1 parameters are evidently defined differently).
+  SWICS 1.1 -> 2.0 (last year of 1.1 vs first year of 2.0): o7to6 +0.119 dex PASS, c6to5 +0.109 PASS, avqfe +0.337 charge
+  PASS, fetoo +0.243 dex FAIL. Failed joins dropped only the pairs that use them: 37 -> 27 pairs (13 Lyman-alpha; 8 ISS Ca II K
+  x CME rate/speed; 6 bridged: CAKB_{emdx,k3} x SWB_{o7to6,c6to5,avqfe}).
+METHOD: sweep30.py's machinery verbatim (overlap only; median-normalise, 181-d running-median detrend; forms ratio, log-ratio,
+  resid-product, resid-ratio; quantisation statistic; 60,000 circular shifts of b; BLAKE2b seeds); Bonferroni at alpha 0.05
+  over 81 tests -> 6.17e-4.
+DRY RUN (5 realisations, b shifted by U[365, n-365] d, then the full test): 405 tests, 4.9% below 0.05, 0 below the
+  threshold, KS vs uniform p = 0.217 -> PASSED.
+REGISTERED RUN (2026-10-19 19:28-19:36 EDT; zeus): 81 tests; 2 below 6.17e-4:
+  LYA / cak_k2vk3 log-ratio p 1.67e-5 (the shift-null floor) - known physics (chromospheric proxies)
+  MgII / LYA ratio p 5.0e-5 - known physics (chromospheric proxies)
+  Next: CAKB_k3 / SWB_avqfe ratio 1.2e-3, ISS_k3 / cme_speed resid-product 3.8e-3, then 5.6e-3 .. 4.7e-2.
+  14.8% of tests below 0.05 (Lyman-alpha pairs 13%, ISS x CME 21%, bridged 11%): consistent with real activity-driven
+  coupling among solar proxies and CME speed; none past the threshold outside the known-physics class.
+SENSITIVITY (registered injections; +-1 telegraph, mean dwell 10 d, multiplied into the raw a-series, eps 1e-3 .. 0.3, 5
+  seeds; recovered = some form below 6.17e-4 in 5 of 5):
+  LYA / swics_o7to6, ISS_emdx / cme_rate, CAKB_emdx / SWB_o7to6: NOT recovered at any eps (0/5 even at 30%).
+  MgII / LYA: "recovered" at 1e-3, which is uninformative - the pair already passes the threshold without injection.
+  Interpretation: the quantisation statistic clips daily increments beyond 3 robust sigma (clean()); a telegraph step larger
+  than that is clipped away, and a smaller one is lost in the partner channel's noise. The registered injection therefore
+  finds no amplitude at which this detector sees an on/off modulation in these pairs. This bears on the original sweep's
+  sensitivity claims as well, which were not re-examined here.
+NOT TESTED: the 16 permanently blocked pairs; SolO SWA/HIS (not needed for any closable pair); other modulation shapes
+  for the injections; the sweep's other pairs with the new Lyman-alpha channel.
+FILES: zeus ~/d10/ (D10_PREREG.txt + .sha256, d10_data.sha256, data/, overlap_recon.txt sha 03f0356d, d10.py f9918abe,
+  runs/joins.txt 393685a1, dry.txt 5c2c7441, reg.txt 9a1ac3de, reg_results.npy 3048858e, inj.txt 0b283e54, d10.log).

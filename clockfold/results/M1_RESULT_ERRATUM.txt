@@ -1,0 +1,1 @@
+M1_RESULT ERRATUM 1 (2026-10-22, written minutes after sealing): the binomial tail for D5 is P(X >= 39 | Binomial(1000, 0.01)) = 1.9e-12, not "~1e-11" as stated. Conclusion unchanged. D3a: P(X >= 11) = 0.42.

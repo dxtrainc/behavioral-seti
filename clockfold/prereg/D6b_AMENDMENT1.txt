@@ -1,0 +1,29 @@
+D6b AMENDMENT 1 - gate G0 measured on the series the search folds. Written 2026-11-11 (sealed 2026-11-11 11:31 EST on the PI's approval), AFTER G0 FAILED as
+registered (runs/G0.txt) and after the post-hoc diagnostics below; before any clock has been folded on any corrected series.
+Amends D6b_PREREG.txt (1d8c1bba), which is otherwise unchanged. Plain ASCII. Frozen with sha256 and chmod 444 when sealed.
+
+WHAT FAILED, AND WHY. G0 as registered measured the comb "exactly as comb4.py": a 25-sample running-mean high-pass applied to
+  the concatenation of a cell's visible samples, with no geometry regression. That concatenation joins the end of one visible run
+  (one limb) to the start of the next (~2 weeks later, the other limb, ~2 km/s of rotation apart), so the high-pass makes large
+  spikes at every run edge, and their timing puts power on the daily sidebands (12-h family at mu > 0.6: 33-41 m/s within 12 h of
+  a run edge vs 6-8 m/s inside; runs/G0_edges.txt). R corrects the data; it cannot remove spikes the measurement itself creates.
+  The flaw was introduced when the registration copied the diagnostic's method; it is the measurement's, not R's.
+SEEN BEFORE THIS AMENDMENT (declared): runs/G0.txt (registered G0, FAILED), G0_diag.txt, G0_comb4_corr.txt, G0_mu06_diag.txt,
+  G0_edges.txt, G0_fitdbg (one-window fits), and G0_prepped.txt: in the series as the D6 search prepares them (prep(): mu > 0.6,
+  geometry regression, time-based 1-d detrend), R takes every 1-d sideband (n -8..8) from 2-25 to 0.2-0.4 m/s and every 12-h
+  sideband (n -4..4) from 0.5-3.5 to 0.2-0.3 m/s in rows -35, -25, -5, +15. The amended G0 below is therefore NOT blind: its
+  outcome on those rows and sidebands has been seen. G0 folds no clock; nothing about any clock, true, wrong or max-T, has been
+  seen on the corrected series.
+
+CHANGE. G0 is replaced by G0-A1, run by d6b_g0b.py (sha recorded in d6b_code_addendum.sha256 before it is run):
+  SERIES: for every valid cell in rows -45..+25, the prepared series y = prep(i, j) of d6_cells.py (uncorrected) and of
+    d6b_cells.py (corrected) - the exact input of every fold (mu > 0.6, geometry regressors, time-based 1-d running-mean detrend).
+  PASS-1: per row, mean per-cell amplitude 2|mean(y exp(-2 pi i f t))| at the registered 37 sidebands (1 + n f_syn, n -10..10;
+    2 + n f_syn, n -6..6); for each carrier, the five sidebands strongest in the uncorrected series must fall to <= 20% of their
+    uncorrected amplitude, in every row (unchanged criterion).
+  PASS-2: summed spectrum of the prepared series (hourly grid, zero-filled gaps, rows -45..+25): each D6_RESULT comb line (1.1100,
+    1.1467, 1.1833, 1.2566, 1.2933, 1.9267 c/d; peak within +-0.003 c/d) < 10x the median power over 0.5-12 c/d (unchanged criterion).
+  G0-A1 passes only if both pass. If it fails, D6b stops and nothing is folded, as registered.
+UNCHANGED: R, the corrected series (combhmiV_d6b.npz, bb3cb077), d6b_cells.py (024881aa), G1-G4 (dry seeds 201..250, blind),
+  the sensitivity injections (into the RAW series before R, including the band-wide case), and WHAT WOULD COUNT. The failed
+  registered G0 is reported with the result, beside G0-A1.

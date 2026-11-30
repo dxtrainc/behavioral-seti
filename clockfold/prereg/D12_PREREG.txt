@@ -1,0 +1,93 @@
+PRE-REGISTRATION: D12 - IceCube neutrinos: nearby Sun-like stars, the Sun's direction on the solar clocks, and a
+monoenergetic excess
+Written 2026-10-15 20:36 EDT, before any IceCube event or alert has been downloaded or looked at. Plain ASCII.
+MULTIPLICITY_PREREG.txt applies where not replaced below. Nothing here is edited after the first result; amendments are
+appended, dated, with the reason.
+
+WHY. Every search in this program so far used photons. A sender wanting a carrier that passes through anything, needs no
+line of sight, and cannot be produced by ordinary stellar physics at high energy might use neutrinos. IceCube's public
+data are the deepest all-sky neutrino record available, and the beacon paper names this channel as untried. Three
+questions: (1) does any nearby Sun-like star emit a neutrino excess, steady or in a burst? (2) do neutrinos from the Sun's
+direction arrive in step with a solar clock? (3) is there an excess at one energy (a "line"), which no astrophysical
+source makes, toward any target?
+
+DATA (to be downloaded only after this file is sealed):
+  E1 IceCube 10-year point-source release (IceCube Collaboration 2021, arXiv:2101.09836; icecube.wisc.edu data release
+     2021-01): 1,134,450 track events, 2008-04-06 .. 2018-07-08, seasons IC40, IC59, IC79, IC86-2011, IC86-2012..2017; per
+     event MJD, log10(E_proxy / GeV), angular error, RA, Dec (and detector azimuth/zenith); plus the published effective
+     areas. The release's own season files and uptime lists are used as given.
+  E2 IceCat-1 (IceCube Collaboration 2023, ApJS; arXiv:2304.01174): 275 alert tracks, 2011-05-13 .. 2020-12-31, with
+     best-fit position, 90% error region, signalness, energy.
+TARGETS (frozen before any event is read; the query and its output are hashed into d12_targets.sha256):
+  Gaia DR3 sources with parallax > 50 mas (d < 20 pc), parallax_over_error > 10, 0.75 <= BP-RP <= 1.80 and absolute G
+  between 4.0 and 7.5 (roughly F8-K5 dwarfs, Sun-like), positions propagated to epoch 2013.0. Plus the Sun (its apparent
+  position at each event time, from the ephemeris).
+  Known neutrino sources NGC 1068, TXS 0506+056, NGC 4151, PKS 1424+240 and GB6 J1542+6129: a target within 2 deg of one is
+  flagged, and a result there is attributed to that source unless its timing or energy plainly differs.
+TESTS (all counted together):
+  T1 steady excess, per star: count events whose direction lies within R_i = max(1.5 x AngErr_i, 0.5 deg) of the star
+     (each event's own angular error); expected count from the same declination band (+-3 deg, all RA, the star's own
+     +-5 deg excluded) scaled to the same acceptance; one-sided Poisson p.
+  T2 burst, per star: the same cone; the most significant run of k >= 2 events within any interval of length 1, 10, 100 or
+     1000 days (scan statistic against the time-averaged rate); p from 1,000 time scrambles of that star's background
+     (event times redrawn from the same season's event-time distribution).
+  T3 the Sun's direction on the solar clocks: events within R_i of the Sun's apparent position; their times folded on the
+     six rotation clocks (true synodic + sidereal; ERRATUM_CLOCKS_PREREG), harmonics k = 1 .. 64; Rayleigh/Z^2_1 test per
+     harmonic; controls: the same fold for 8 "fake Suns" at the Sun's declination and RA offset by 45, 90, ..., 315 deg, and
+     40 wrong-rate clocks (rate x (1 +- u), u in 1.5-2.5%); the p-mode clock is not used (too few events per cycle).
+  T4 line, per target (each star, the Sun, and the stacked stars): histogram of log10(E_proxy) for in-cone events against
+     the declination-band background histogram; a bump of width 0.3 dex (the proxy's resolution, about a factor 2) at
+     each 0.1-dex step from 2.0 to 7.0; one-sided Poisson p per step.
+  T5 alerts: number of IceCat-1 alerts whose 90% error region contains a target star, against the expectation from 1,000
+     RA-scrambled alert sets; and per star with any alert, the alert's signalness and energy reported.
+DECISION: Bonferroni at family-wise alpha = 0.01 over all counted T1-T4 tests (counted exactly by the code); T5 is one test.
+  EMPIRICAL RULE: 20 SCRAMBLED realisations (events' RA redrawn uniformly within their season, keeping Dec, time, energy and
+  angular error; for T2 and T3 also times shuffled within season) are run through the same code; the final threshold is
+  the lower of Bonferroni and the second-lowest scrambled minimum.
+  BACKGROUND GATE (as D15b): the registered run first reports aggregate counts only; if the real fraction of counted tests
+  with p < 1e-3 exceeds 3x the pooled scrambled fraction, the run is declared background-dominated and no result is
+  examined.
+  A CANDIDATE must pass the final threshold, survive the background gate, not be flagged near a known source, and, for T1
+  and T2, also be significant (p < 1e-3) in at least two detector seasons separately; for T3, the fake Suns and wrong
+  clocks at the same harmonic must not show it (p > 1e-2).
+DRY RUN (gate) = the 20 scrambled realisations: null check (fraction of counted tests with p < 0.01 within 0.5-2% pooled),
+  the empirical rule computed and reported, and injected signal events recovered (below).
+SENSITIVITY: synthetic events injected into the real data at 5 random target stars and at the Sun: directions drawn around
+  the target with angular errors resampled from real events of similar declination and energy; times uniform (T1, T3),
+  in a 10-day burst (T2), or clock-modulated with 100% depth at k = 4 (T3); energies from an E^-2 reweighting of the
+  sample or, for T4, a 0.1-dex line at log10 E = 4 and 5. Recovered = below the final threshold, 5 of 5 trials; reported
+  as numbers of events and, via the published effective areas, as an E^-2 flux (T1) and a fraction of events (T3).
+NOT TESTED: cascades and starting events other than in IceCat-1; energies below the release's threshold; stars beyond
+  20 pc or not Sun-like; the period after 2018-07-08 (E1) or 2020-12-31 (E2); any clock other than the six rotation
+  clocks (T3).
+COMPUTE: zeus CPU (small data); nothing on hercules.
+
+AMENDMENT 1 (2026-10-15 20:39 EDT; data downloaded and hashed (d12_data.sha256: event count 1,134,450 checked), targets frozen
+(d12_targets.json, 310 stars); no test statistic computed).
+Reason: writing the code showed that two registered p-values cannot reach the family-wise threshold (Bonferroni over about
+1.8e4 counted tests is about 5e-7), because 1,000 scrambles give a smallest p of 1e-3: T2 (burst scan) and T5 (alert
+coincidences) could never fire. Changes:
+  (1) T2 p-value: for each star and window length L, the local Poisson p of the richest window (k events in L days, mean
+      mu x livetime(window)/livetime(total), livetime from the uptime lists) times the number of windows scanned (one per
+      in-cone event), capped at 1. The 1,000 time scrambles are kept as a check of this approximation and reported.
+  (2) T5 p-value: one-sided Poisson p of the number of alert-star coincidences against the expectation computed
+      analytically (each alert's 90% region, an ellipse with the published asymmetric errors, against the star density in
+      its declination band); the 1,000 RA scrambles are kept as a check.
+  (3) Recorded: the current IceCat-1 table on Dataverse has 349 alerts; only those up to 2020-12-31 (the registered span) are
+      used. Very bright Sun-like stars that Gaia DR3 measures poorly (for example alpha Centauri A and B) do not pass the
+      registered selection; the list is not edited.
+
+AMENDMENT 2 (2026-10-15 21:05 EDT; only SCRAMBLED realisations 1 and 2 have been computed; no real-data statistic exists).
+Reason and changes:
+  (1) T2 local p, conditioning: a window opens AT an in-cone event, so its local p is P(>= k-1 OTHER events) =
+      Poisson sf(k-2, mu_window), not sf(k-1). With sf(k-1) scrambled data gave 40% of T2 tests below 0.01.
+  (2) T2 expectation: Amendment 1's mu x livetime(window)/livetime(total) assumes a constant event rate per day of livetime,
+      but the detector grew (IC40 .. IC86), so long windows in later seasons looked like bursts (scrambled p down to 2e-29).
+      The window's expected in-cone count is now the RA-averaged probability summed over the events actually recorded in
+      that window (the same exact background as T1 and T4, season rates included).
+      With (1)+(2), scrambles 1 and 2: T2 fractions below 0.01 are 0.00-0.32%, minimum p 2.1e-4.
+  (3) Null-check gate made one-sided: the counted tests include discrete Poisson tests on small expected counts (T4, T1)
+      and trial-corrected scans (T2), which are conservative by construction (scrambles 1-2: 0.39-0.41% of all counted tests
+      below 0.01; T4 alone 0.39%). The dry run therefore FAILS only if the pooled fraction below 0.01 exceeds 2%, or any
+      test family's pooled fraction exceeds 2% (T3 judged at 2.5% for its 384 tests); fractions below 0.5% are reported as
+      conservatism, not as a failure. The empirical rule and the background gate are unchanged.

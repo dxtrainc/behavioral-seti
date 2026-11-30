@@ -1,0 +1,48 @@
+PRE-REGISTRATION: D4 - Parker Solar Probe and Solar Orbiter radio, folded on clocks computed from each spacecraft's own
+view of the Sun (written 2026-10-08 10:36 EDT, before any D4 series has been folded on any clock; only the clock-free
+reduction ~/d4/red/*.npz exists). MULTIPLICITY_PREREG.txt and MASKED_CANDIDATE_PREREG.txt (Amendments 1-4) apply.
+
+WHY. Every radio clock search so far looked from Earth (Wind/WAVES, NoRP, RSTN, EOVSA). A modulation fixed on the rotating
+Sun is seen by any observer at its own synodic phase; a modulation of the whole output in time is seen by every observer at
+the same phase after the light time. Two spacecraft far from the Sun-Earth line and at 0.05-1 AU give (a) clock phases that
+differ from Earth's by up to a full rotation, so an Earth-side artifact cannot imitate a solar signal in both, and (b) a
+non-WAVES radio lineage (FIELDS RFS, RPW TNR/HFR) for the Test 20 band.
+
+DATA (downloaded from SPDF 2026-10-02..04; ~/d4/raw, 199 GB):
+  PSP FIELDS RFS L3 HFR (1.3-19.2 MHz) and LFR (10.5 kHz-1.69 MHz), 2018-10-02 .. 2026-03-15, auto-averages flux
+    (W/m2/Hz), antenna pairs ch0 V1V2 and ch1 V3V4 (two independent versions).
+  SolO RPW L3 TNR survey flux (4 kHz-0.98 MHz) and HFR survey flux (0.43-16.3 MHz), 2020-06-15 .. 2026-03-24,
+    QUALITY_FLAG >= 2.
+REDUCTION (clock-free, ~/d4/reduce_d4.py, already run): per receiver 8 log-spaced bands over its range; per sample the
+  mean of log10 flux over the band's channels; 60-s bin medians. Series: PSP 2 receivers x 8 bands x 2 antenna pairs = 32;
+  SolO 2 receivers x 8 bands = 16. Each series enters the Test 20 pipeline as a WAVES series (versions a = burst-clipped,
+  b = normal scores per 27-d window), unchanged.
+EPHEMERIDES: PSP from JPL Horizons (id -96, heliocentric ecliptic J2000, 1 h; ~/d4/eph_psp_horizons.npz); SolO from the
+  SC_POS_HCI in its own files (60-s means). Each converted with sunpy to the spacecraft's Carrington longitude L_sc(t)
+  (HeliographicCarrington, observer = the spacecraft) and heliocentric distance r(t).
+CLOCKS (computed per spacecraft in the series preparation; time t = reception time at the spacecraft, tau = r/c):
+  synodic, as seen from the spacecraft: carr = unwrapped -L_sc/360; eq, core = carr + (W - W_CARR)(t - tau)/360
+    (W as clocks_true.py);
+  sidereal (a whole-Sun time modulation): carrS, eqS, coreS = W (t - tau)/360;
+  p-mode: the GOLF MEAN phase (as in Test 20) at t - tau + tau_L1, tau_L1 = 0.99 r_Earth/c; only where GOLF exists
+    (its record ends 2022-02-28: PSP 2018-10 .. 2022-02, SolO 2020-06 .. 2022-02); GOLF gap minutes dropped.
+  Each clock's mean rate (cycles/day), which sets its harmonic range (bits 2 min .. 3.5 d) and fold size, is measured
+  from its own phase (start to end), not taken from Earth's. 40 wrong-rate clocks per clock as in Test 20.
+STATISTIC AND RULES: the Test 20 pipeline (~/newch/fold_newch.py; COMMON_20_24 + Amendments as applied to WAVES; no day
+  notch), changed only to read the clock phases above from the series file (copy ~/d4/fold_d4.py, built by a script that
+  makes exactly that change). Two registered runs, one per spacecraft, each at family-wise alpha = 0.005 (Bonferroni over
+  the two). Leave-one-out empirical rule, masked-candidate rule, contiguous halves (p < 1e-3 in both) as registered.
+CROSS-SPACECRAFT CRITERION (decides any candidate; modelled on FOLLOWUP_STEREO_WAVES_PREREG):
+  A candidate that passes its run's threshold and the halves is CONFIRMED as solar only if, over the dates both cover,
+  the other spacecraft AND Wind/WAVES (Earth view, Test 20 series) show the same clock and harmonic at p < 1e-3 with the
+  phase each one's geometry predicts (synodic: the same harmonic of each observer's own clock; sidereal and p-mode: the
+  same phase after the light-time correction) within 0.05 cycles, and amplitudes within a factor 3. Otherwise it is
+  INSTRUMENTAL (absent or out of phase at the other observers with injections there recovered >= 4 of 5) or INCONCLUSIVE.
+DRY RUNS (gate, each before its registered run): fold_d4.py --dry (a random clock phase per UT day for every clock and the
+  p-mode phase, as Test 20). Gate: null check 0.5-2% (p < 0.01) and <= 1 of 40 wrong clocks firing, or the registered
+  empirical rule; the p-mode coverage (fraction of minutes with a GOLF phase) is reported. A failure is fixed by a dated
+  amendment before the registered run.
+SENSITIVITY: the registered injections (square wave, Carrington k = 128 and eq/eqS at the same period, p-mode k = 4,
+  eps 1e-5 .. 1e-1, 5 phases, into the RAW series), plus a period sweep as SENS_CURVES_PREREG (bits 2 min .. 3.5 d).
+WHAT IS NOT TESTED: polarization (not in these L3 products); the PSP receiver's own wobble and roll periodicities are left
+  to the wrong-clock line masks, as for Wind's spin.

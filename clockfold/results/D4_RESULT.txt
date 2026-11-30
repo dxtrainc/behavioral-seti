@@ -1,0 +1,38 @@
+D4 RESULT - Parker Solar Probe and Solar Orbiter radio folded on each spacecraft's own clocks (D4_PREREG.txt, sha a65fd6c3)
+Written 2026-10-08 after both registered runs. Plain ASCII.
+
+OVERALL: NULL. No registered test passed in either spacecraft; no masked candidate; nothing for the cross-spacecraft
+criterion to decide.
+
+DATA: PSP FIELDS RFS L3 HFR + LFR, 2018-10-02 .. 2026-03-15, 32 series (8 bands x 2 receivers x 2 antenna pairs), 2,763,640
+minutes, r 0.046-0.938 AU; SolO RPW L3 TNR + HFR survey flux, 2020-06-15 .. 2026-03-24, 16 series, 2,894,044 minutes,
+r 0.293-1.015 AU. Clocks from each spacecraft's view (Carrington longitude validated: Earth's computed the same way matches
+the registered ephemeris to 0.0004 deg); mean synodic Carrington period seen from PSP 33.83 d, from SolO 29.32 d; sidereal
+clocks at emission time; GOLF p-mode phase light-time corrected (PSP 20-479 s, SolO -20..350 s; GOLF ends 2022-02-28).
+
+DRY RUNS (random clock phase per UT day; gate passed):
+  SolO  3,810,269 tests, null check 0.97% / 0.089%, 0/40 wrong clocks (lowest 1.9e-8).
+  PSP   8,260,626 tests, null check 0.94% / 0.084%, 0/40 wrong clocks (lowest 4.8e-9).
+  (The dry runs used the Test 20 default alpha 0.01; fold_d4.py was then set to the registered 0.005 before any registered
+  run - the gate does not depend on alpha.)
+
+REGISTERED (alpha 0.005 per spacecraft):
+  SolO  3,810,678 tests; Bonferroni 1.31e-9; null check 0.94%; 7/40 wrong clocks fire (lowest 1.8e-19) -> registered
+        empirical threshold 2.10e-15. Best true-clock tests 4.6e-13 and 2.2e-12: TNR 4-8 and 8-16 kHz, coreS k = 323,
+        period 120.00 min = 12.000 c/d (an integer-c/d line; the spacecraft pipeline has no day notch). Not past the
+        threshold. Instrumental by every sign (exact 2-h period, lowest bands only, not among PSP's leading tests).
+        Masked tests below threshold 2, masked candidates 0. Tests passing 0.
+  PSP   8,261,622 tests; Bonferroni 6.05e-10; null check 0.92%; 4/40 wrong clocks fire (lowest 1.8e-10) -> empirical
+        threshold 2.11e-10. Best 9.4e-8 (HFR 9.7-13.7 MHz, carrS k = 2679, 13.6 min). Masked candidates 0. Tests passing 0.
+
+SENSITIVITY (registered injections, square wave into the RAW series, 5 phases; smallest eps recovered 5/5; eps in log10 flux,
+so 1e-3 = 0.23% of flux):
+  SolO  rotation clocks (carr k=128, eq, eqS; 5.1-h bits): median 3e-3 (0.7%), best series 1e-3; p-mode k=4: median 1e-3,
+        best 3e-4.
+  PSP   rotation clocks: median 3e-3, best 1e-3; p-mode k=4: 3e-4 - 1e-3 (median between), best 3e-4 (0.07%).
+
+NOTES: (1) Both runs' wrong clocks fired on lines that are almost certainly instrument cycles (integer c/d or spacecraft
+operations); the empirical rule raised the thresholds (SolO by ~6 decades), so these limits are conservative. A day/
+operations notch for spacecraft data would be a dated amendment before any rerun. (2) A post-hoc single-test check of PSP at
+12.000 c/d was not run; the registered rule did not require it (the SolO line did not pass).
+FILES: ~/d4/ (D4_PREREG.txt, prep_d4.py, fold_d4.py, mk_fold_d4.py, ser_*.npz, runs/dry_*.txt, runs/reg_*.txt, d4.log).

@@ -1,0 +1,21 @@
+D17 AMENDMENT 6 (Part A, statistic) - written 2026-11-07, approved by the PI, after G1 FAILED and BEFORE any other gate
+realisation or Part A search. Amends D17_AMENDMENT5.txt (b) and D17_AMENDMENT3.txt item 3; everything else stands. Plain ASCII.
+
+G1 (dry seed 1, Amendment 5 statistic): 4,282,867 counted pixels; null check 35.5% below p = 0.01 (registered 0.5-2%), 19.7%
+below 1e-3; 40/40 wrong rates fire; max-T 7.3e-22; dry true rate's minimum 2.3e-18, rank 530 of 1,000. FAILED.
+CAUSE. The per-pixel standard error from the scatter BETWEEN 3-h pre-stacks assumes independent bins; a pixel is seen for ~8 d
+per passage and solar structure persists across bins and rotations, so the standard errors are far too small; position-
+dependent offsets of the limb normalisation add bias. The rank of the dry true rate among the max-T rates (530 of 1,000) shows
+that comparisons ACROSS rates remain sound.
+CHANGE. Per pixel x and rate r, the mean residual m_r(x) = sum / count over the counted frames (count >= 1,000, >= 3 bins), as
+  before. The null for each pixel is that pixel's own distribution over the 1,000 max-T rates: centre c(x) = median_j m_j(x),
+  scale s(x) = 1.4826 x MAD_j m_j(x). z_r(x) = (m_r(x) - c(x)) / s(x); p_r(x) = normal lower tail of z (darkening). Per rate the
+  statistic is its minimum counted p; Bonferroni over counted pixels, the 40 wrong rates (leave-one-out, empirical rule) and
+  the max-T decision (10th smallest of the 1,000 max-T minima; min with the empirical rule when > 1 of 40 fire) as before. The
+  max-T rates enter their own null (1 of 1,000; negligible, reported). Per-rate mean maps are written to the RAID for the
+  realisation and deleted after the statistic is computed (summaries kept).
+GATES. G1 is RE-RUN under this statistic (new dry seed 101, since seed 1 has been seen under the old one), then G2 (seeds 102-150)
+  as registered. A Carrington-fixed natural feature (e.g. persistent dark non-magnetic structure) would appear here as
+  significant at the true rate; the registered confirmations (persistence, grey, parallax) decide such cases.
+GPU CHECK: the new per-pixel standardisation (median, MAD, z, p) is checked on June 2010 against a numpy CPU computation of the
+  same mean maps, max |delta log10 p| < 1e-4, before the G1 re-run.

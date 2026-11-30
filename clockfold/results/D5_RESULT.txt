@@ -1,0 +1,30 @@
+D5 RESULT - the Sun's EUV brightness seen from Solar Orbiter (EUI/FSI 174 and 304 A), folded on Solar Orbiter-centric clocks
+D5_PREREG.txt (2026-10-15, sha aa355553) + Amendment 1 (Horizons clocks; final sha 86b8f3a1). Written 2026-10-17 10:50 EDT. Plain ASCII.
+
+OVERALL: NULL. Neither the EUV disc brightness, the 174/304 colour, nor the low-corona ring brightness carries a modulation
+locked to the solar rotation clocks as seen from Solar Orbiter, for bits of 16 min to 3.5 d. The registered background gate
+passed, so the null is informative.
+
+DATA: EUI Full Sun Imager level 2, all 471,159 images (289,876 at 174 A, 181,283 at 304 A), 2020-05-12 .. 2026-03-31,
+  streamed from SOAR (downloaded, reduced, deleted) 2026-10-15 .. 10-17, 0 failures; per-image results hashed (d5_red.sha256).
+SERIES: per image, mean DN/s over the disc (r < 0.95 R_sun) and over the low corona (1.05-1.50 R_sun), each valid only if
+  >= 99% of its pixels are finite and positive; on a 1-min grid: log disc 174 (289,441 images), log disc 304 (181,144), their
+  difference (213,846 pairs within 10 min), log ring 174 and 304; 417,699 minutes; median cadence 5 min -> bits from 16 min.
+CLOCKS (Amendment 1): from JPL Horizons positions of Solar Orbiter (0.29-1.02 AU), agreeing with every image header's
+  CRLN_OBS to 0.0004 deg (median); mean periods seen from the spacecraft carr 29.33 d, eq 28.12 d, core 31.41 d; sidereal at
+  emission time.
+FOLD: fold_d4.py with alpha 0.01 (fold_d5.py), versions a and b.
+DRY RUN: gate PASSED - 148,526 tests, null check 0.77% / 0.065%, 0 of 40 wrong clocks (lowest 1.8e-6). (The chain's log
+  line "null 0.01%" mis-parsed the label p<0.01; corrected in d5.log.)
+REGISTERED RUN (2026-10-17 10:43-10:46 EDT): 148,541 tests, Bonferroni 6.73e-8 = final threshold; null check 0.72% / 0.048%;
+  0 of 40 wrong clocks (lowest 8.8e-7); best p 4.2e-5 (304 ring a, eqS k = 1007, 35 min), about 600x short; next 5.1e-5 ..
+  1.3e-4 on unrelated series and clocks; tests passing 0; masked candidates 0. BACKGROUND GATE: 0.048% vs dry 0.065% -> PASS.
+  No cross-view (AIA) check was needed, as nothing passed.
+SENSITIVITY (registered injections, square waves into the raw series, 5 phases, recovered = p < 6.73e-8 in 5 of 5; fraction of
+  the EUV brightness): Carrington k = 128 (5.5 h) and eq/eqS at the same period: median 1e-3, best 3e-4. Period sweep (median /
+  best): 78 h 1e-2 / 3e-3; 35 h 1e-2 / 3e-3; 15 h 1e-3; 6.8 h 1e-3; 3.1 h 6e-4 / 3e-4; 1.35 h 3e-4 / 1e-4; 36 min 1e-4;
+  16 min 3e-4 / 1e-4. Shallower than the Earth-view AIA disc (1e-5 clipped): fewer, noisier samples and a 5-min cadence.
+NOT TESTED: other EUI channels and the high-resolution imagers; spatially resolved structure; periods below 16 min or above
+  3.5 d; the p-mode clock.
+FILES: zeus ~/d5/ (D5_PREREG.txt + Amendment 1, d5_stream.py, red/ + d5_red.sha256, prep_d5.py, ser_eui.npz, fold_d5.py,
+  fold_d5_sweep.py, d5_series.sha256, runs/dry_eui.txt, reg_eui.txt, sweep_eui.txt, d5.log).

@@ -1,0 +1,79 @@
+D7 AMENDMENT 3 - pre-processing fixed from the clock-free characterisation: two segments (MEGS-A, MEGS-B), their bins and keys,
+the p-mode dry run, wrong rates, the channel-overlap criterion, multiplicity; one disclosed deviation.
+Written 2026-11-22 (sealed 2026-11-22 10:53 EST on the PI's approval: "yes, retain wrong rates and accept the replacement; seal amendment 3"). No key has been applied to any EVE spectrum and nothing has been folded on real data: the real
+files have been opened only by the clock-free characterisation (d7_char.py: flags, per-bin good fractions, minute-to-minute scatter,
+daily levels; no clock, key or fold). Amends D7_PREREG.txt (with Amendments 1 and 2). Plain ASCII. Frozen with sha256 and chmod 444
+when sealed on the PI's approval, BEFORE any key is applied.
+
+WHY. Amendment 2 (3) fixes the order: manifest -> clock-free characterisation -> its outcome fixed here -> dry run gate -> registered
+run. The characterisation shows the record is not one continuous 6-106 nm series (the assumption behind the 87,957-key pre-2014 set
+and the synthetic tests): the two MEGS channels have different bands, eras and duty cycles, so the registration's "MEGS-A and MEGS-B
+epochs handled as separate segments" must be made concrete.
+
+FACTS (download and characterisation).
+ - Download complete 2026-11-22 03:34 (Slurm job 13, exit 0): 2010-04-30 .. 2026-11-17, 12,069 files, all *_008_01, 93 GB.
+   Manifest ~/d7/d7_manifest.sha256 = 4e58b26abe1f2ebc64d74f1821c9b17b93baa09eea27e63f9449c02740f37250 (written before any file was
+   opened). Of 6,046 days: EVS+EVL 6,025; EVL only 19; absent 2 (2024-05-13, 2024-09-25). These 21 days are archive gaps (the fetcher
+   fell back to LASP's listing for each; live listings of 2024/269 and 2023/077 re-checked 2026-11-22).
+ - Characterisation (array job 76; d7_char.py tested on synthetic EVS files first): 8,676,000 minutes (8,150,400 outside 2014).
+   MEGS-A (5.81-33.33 nm): good in 96% of minutes 2010-2013; 60% of 2014 missing (failure 2014-05-26); no data after.
+   MEGS-B (33.33-106 nm): missing in 80-90% of minutes in EVERY year, before and after 2014 (2024: 60%); on ~3.8 h/day 2010-2013,
+   median 3.0 h/day 2015-2026 (10th-90th percentile 2.8-7.8 h), no day without it; 1,432,399 MEGS-B minutes in all. When MEGS-B
+   is on, 1,506 bins (33.33-103.83 nm) are good in >= 90% of minutes. Spacecraft flags ~2% of minutes.
+   Per-bin tables: ~/slurm/d7/runs/char_YYYY.npz; segment sets: ~/d7/d7_segments.npz
+   = 8d3d1eaa3596382e58132cdc819765b87d3b7f911a7bdbb87e0a2c8d6252e21c (d7_segments.py).
+
+CHANGES.
+ (1) TWO SEGMENTS replace the single series.
+     SEGMENT A (MEGS-A): 2010-04-30 .. 2014-05-26. Bins: the 1,376 bins 5.81-33.31 nm good in >= 90% of minutes 2010-2013
+       (x = 91.1267/lambda 2.736-15.684). Minutes used: FLAGS bit 0 clear (MEGS-A present), SC_FLAGS = 0, and every segment-A bin good;
+       other minutes dropped (no interpolation). Keys rebuilt over these bins (zero-sum over them, families and rules as registered):
+       92,714 (F6 92,666, F8 44, F9 4) + 2,000 matched random keys; ~/d7/keys_A.npz =
+       fb12bcb0b8b833b907df99ff19d0849ac94472fcba8aa679553739110707c3d5.
+     SEGMENT B (MEGS-B): 2010-04-30 .. 2026-11-17. Bins: the 1,506 bins 33.33-103.83 nm good in >= 90% of the minutes with MEGS-B on
+       (x 0.878-2.734). Minutes used: FLAGS bit 1 clear, SC_FLAGS = 0, every segment-B bin good. Keys: 2,042 (F6 1,982, F8 56, F9 4) +
+       2,000 matched random keys; ~/d7/keys_B.npz = 18544b6c311e0e977bf20e8bd7bd2898c6fad79214494043432b9e272792e3f3.
+     The registration's 87,957-key set (built for 6-106 nm) is withdrawn. The segments share no bins, so no key is tested in both.
+     Clocks as registered (six rotation clocks, Earth/SDO view, ERRATUM_CLOCKS_PREREG ephemerides evaluated at each minute's TAI; the
+     synthetic tests used mean rates); the GOLF p-mode clock only on minutes inside GOLF (to 2022-02-28).
+ (2) PRE-PROCESSING (as registered, made concrete; per segment, over its own bins and minutes):
+     y = log10 irradiance; per minute, the median of y over the segment's bins removed (common mode); per bin, a quadratic in time
+     fitted per UT day to that day's used minutes and removed (days with < 60 used minutes dropped); per bin, values beyond 5 robust
+     sigma within each 27-d window clipped (removed); per bin, division by its robust sigma (1.4826 x MAD) over the segment.
+     Degradation steps between days are removed by the daily quadratic; none is modelled further.
+     P-MODE PART: the despread series of the rotation-part data minus its 1-h running mean. The registered "1-h running mean per bin"
+     and the despread are both linear, so this equals the per-bin form except for the flare clip, which is applied once (rotation
+     part); it avoids a second copy of the spectra. The daily quadratic it carries removes only power below ~2 c/d, far below the
+     p-mode bits (12-139 c/d).
+ (3) P-MODE DRY RUN by a GOLF TIME SHIFT of -1000.3 d (as D1 Amendment 4), replacing the per-UT-day random phase for that clock.
+     WHY: a per-day phase offset U(0,1) in oscillation cycles moves a bit of k cycles by at most 1/k of its period (<= 5% at k = 21),
+     so the "dry" fold is nearly the true fold (synthetic 2026-11-21: the same wrong-clock outlier, p 7e-11 and 1e-10, in both). The
+     rotation clocks keep the registered per-day random phase.
+ (4) WRONG RATES RETAINED as registered (40, default_rng(11), |delta| 1.5-2.5%). The fraction of true tests within TOL = 2/span of
+     SOME wrong-rate harmonic is 94-96% for the rotation clocks at 4 yr (geometry: each wrong rate covers ~7.5% of a near-integer
+     harmonic grid with a 2-element tolerance, 1 - 0.925^40 = 0.95; no choice of 40 rates near 1 avoids it at high k). A test is
+     MASKED only where such a harmonic carries a line (p < 1e-4); synthetic at real scale: the square wave was recovered by the family
+     rule and the pure sinusoid, masked by its own leakage, by the registered peak-frequency rule (MASKED_CANDIDATE Amendment 3), with
+     its alias correctly declined. The masked fraction stays reported per clock. [PI 2026-11-22: RETAINED.]
+ (5) CHANNEL-OVERLAP CRITERION REPLACED. "Appear ... in both MEGS channels where they overlap" cannot be applied: level 2B is one
+     merged spectrum (no separate MEGS-A and MEGS-B values in their 33-37 nm overlap), and the two segments share no bins or keys.
+     Replaced by: a segment-B candidate must also appear at p < 1e-2 in both the 2010-2013 and the 2015-2026 parts (an instrument-state
+     split); the both-halves rule (split at the segment's mid-date) applies to both segments as registered. [PI 2026-11-22: ACCEPTED.]
+ (6) MULTIPLICITY: Bonferroni at alpha = 0.01 over (keys x counted tests) SUMMED over both segments and all seven clocks. Random keys
+     (<= 2.5% crossing, else the threshold is set from them), the background gate and the dry-run gate apply per segment.
+ (7) SEGMENT B SAMPLING GATE (before any segment-B key touches real data): segment B samples ~3 h a day, so its window has strong
+     lines at n c/d and sidebands. The engine is first run on synthetic data with segment B's REAL minute mask (read from the flags,
+     clock-free) and planted keyed signals (rotation k = 128, p-mode k = 4): null 0.5-2% at p < 0.01 per clock, <= 1 of 40 wrong
+     clocks, random-key rate <= 2.5%, planted recovery reported. If segment B fails, it is reported as NOT TESTABLE with this
+     statistic; it is not redesigned after real data are seen.
+ (8) SENSITIVITY per segment, as registered (leading key and one Legendre key injected into the raw log irradiance before all
+     cleaning; Carrington k = 128 and p-mode k = 4; amplitudes 1e-6 .. 1e-3; 5 phases).
+ (9) DISCLOSED DEVIATION: Amendment 2 (4) asked for the code sha256 BEFORE the manifest step; it was recorded afterwards
+     (~/d7/d7_code.sha256, 2026-11-22 10:49, sha256 ba2c0a7d1e0e4b0e6834bf7158ba8be2a0919f514db3d64371a32804067db6d5). Every file
+     listed there predates the manifest (09:44:59) except d7_char.py (09:50:28: data/output paths made overridable for its
+     synthetic test, before it read any real file) and d7_segments.py (new, after the characterisation). No key, clock or fold
+     code touched real data.
+ COMPUTE (estimate, merged engine measured 441 s per 2,048 keys at 2.1 M minutes, rotation + p-mode on one despread): segment A
+     ~5.5 GPU-h per realisation (94,714 keys incl. random); segment B ~0.3 GPU-h (4,042 keys, 1.43 M minutes).
+NOTHING ELSE CHANGES: key families (F6, F8, F9 only), Rydberg axis, chip rules, statistic, notches, line masks, decision rule,
+  background gate, candidate criteria other than (5), and the order of work are as registered and amended.

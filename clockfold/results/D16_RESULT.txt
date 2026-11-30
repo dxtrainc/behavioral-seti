@@ -1,0 +1,51 @@
+D16 RESULT - what the 30-observable combination sweep can detect
+D16_PREREG.txt (2026-10-20, sha f1dd9c52). Written 2026-10-20. Plain ASCII.
+
+OVERALL: the sweep is blind to a modulation carried by ONE channel (8 of 8 clean pairs: 0/5 at 30%), and detects a
+modulation carried by the ALIGNMENT of two channels (a modulation of their ratio) only when its step reaches roughly
+0.5-2 times the pair's own day-to-day noise in log-ratio - a few percent in the quietest pairs, tens of percent or not at
+all (up to 30%) in the noisiest. The sweep's "no survivor in 510 tests across the Sun-heliosphere boundary" therefore
+excludes only strong aligned modulations, and nothing at all about single-channel ones.
+
+MACHINERY: sweep30.py executed verbatim (its channel block and its prep/forms_pre block); threshold the sweep's Bonferroni
+  0.05/1074 = 4.66e-5; recovered iff <= 1 exceedance in 60,000 circular shifts of b (null loop stopped at 2 exceedances,
+  which cannot change a decision); a trial recovered if any form is; detected = 5 of 5 seeds.
+PAIRS (seed 20261020; 4 per category of the sweep's CAT map, from 92 solar x solar, 185 helio x solar, 105 helio x helio
+  testable pairs). Daily log-ratio increment noise (robust sd) in brackets:
+  helio x helio: cosmic ray / swics_hetoo (0.230), IMF |B| / proton temp (0.625), swics_c6to5 / swics_fetoo (0.570),
+                 swics_c6to5 / swics_ctoo (0.461)
+  helio x solar: sunspot / cosmic ray (0.165), cosmic ray / cak_k3 (0.027), proton temp / cme_rate (0.995),
+                 X-ray bg / swics_fetoo (0.404)
+  solar x solar: F10.7 / cak_emdx (0.050), X-ray bg / cak_delk1 (0.277), wso_meanfield / cak_delk1 (0.600),
+                 cak_emdx / cak_k2vk3 (0.027)
+GATE (no injection, b extra-shifted, 5 seeds x 12 pairs): 0 of 60 recovered -> PASSED.
+UNINFORMATIVE PAIRS (not anticipated by the registration; reported, not re-drawn): swics_c6to5 / swics_ctoo and
+  cak_emdx / cak_k2vk3 are among the sweep's own 19 survivors (uninjected p 1.67e-5, sweep30.json), so every shape was
+  "detected" at the smallest amplitude there. swics_c6to5 / swics_fetoo already has uninjected p 3.4e-3 (real aligned
+  structure); its one-channel control was recovered 2 of 5 at 30%, an interaction with that structure, not a detection.
+S0 (one channel, 30%): 0/5 in all 8 pairs without pre-existing aligned structure - blind, as registered and predicted.
+DETECTED (5/5) SMALLEST eps, informative pairs (eps is the per-channel fraction; the ratio steps by ~4 eps in log units;
+  "-" = not detected at <= 0.3; ratio = eps / pair noise):
+                               S1 3 d   S1 10 d   S1 30 d   S2 4-level   S3 sinusoid   eps/noise (S1 10 d)
+  cosmic ray / cak_k3          0.03     0.03      0.03      0.03         0.03          1.1
+  F10.7 / cak_emdx             0.1      0.1       0.1       0.3          0.1           2.0
+  sunspot / cosmic ray         -        0.3       - (4/5)   - (1/5)      -             1.8
+  cosmic ray / swics_hetoo     0.3      0.3       0.3       0.3          -             1.3
+  X-ray bg / swics_fetoo       -        0.3       0.3       - (1/5)      -             0.7
+  swics_c6to5 / swics_fetoo    -        0.3       - (4/5)   - (2/5)      - (1/5)       0.5
+  X-ray bg / cak_delk1         -        -         0.3       -            -             (1.1 at 30 d)
+  wso_meanfield / cak_delk1    -        -         -         -            -
+  IMF |B| / proton temp        -        -         -         -            -
+  proton temp / cme_rate       -        -         -         -            -
+  Patterns: detection needs a ratio step of ~0.5-2 x the pair's daily noise; fast switching (3-d dwell) is harder than 10-30 d
+  in noisy pairs; the sinusoid (not quantised) is caught only in the two quietest pairs, as the statistic targets steps.
+  Recovery is not always monotonic in eps at the margin (e.g. sunspot / cosmic ray S1 3 d: 2/5 at 0.03, 0/5 at 0.1-0.3),
+  a sign that the statistic's MAD clipping also bites large steps in some pairs.
+WHAT IT MEANS: (1) the sweep's null result covers only aligned (two-channel) modulations, at amplitudes comparable to each
+  pair's own noise, typically ~10-30% for pairs across the Sun-heliosphere boundary; (2) single-channel modulations need
+  single-channel searches (the clock searches and others), not the sweep; (3) D10's 27 new pairs carry the same limits.
+NOT TESTED: other pairs; dwell times outside 3-30 d; amplitudes above 30%; other null designs (e.g. a null that permutes
+  both channels jointly in blocks, which could see single-channel steps).
+FILES: zeus ~/d16/ (D16_PREREG.txt + .sha256, d16_code.sha256 [sweep30.py], d16.py sha 212456c4, chain.sh, runs/gate.txt
+  da3258a1, runs/inj.txt 31bfd0dd, runs/attempt1_importerror/, d16.log); baseline p from ~/sweep30.json (68d98a9b);
+  diagnostic d10/runs/d16_diag.txt (ca27a65f).

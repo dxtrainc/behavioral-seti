@@ -1,0 +1,12 @@
+D17 AMENDMENT 4 (Part A, reduction) - written 2026-11-02, approved by the PI, BEFORE any Part A data is reduced or searched.
+Only downloads (Amendment 3) are running. Amends D17_PREREG.txt Part A REDUCTION; everything else stands. Plain ASCII.
+
+FLAW. The registration subtracts "per pixel, a running median over 27 d" after reprojection to the Carrington grid. A screen
+co-rotating with the Sun stays on the same Carrington pixel, and within a 27-d window each pixel is visible during a single
+disc passage; the subtraction would therefore remove a persistent Carrington-fixed dark patch - the signal Part A searches for.
+CHANGE. The 27-d running median is taken in the IMAGE (detector) frame, per 2048^2 pixel, BEFORE reprojection: for each pixel,
+  the median of its limb-normalised values over each UT day (daily median image), then the running median of the daily
+  median images over 27 d centred on the frame's day; dI/I = (frame / limb profile) / (that running median) - 1. In the image
+  frame a co-rotating feature crosses the disc and is not removed; slow instrumental and limb structure is. Applied identically
+  to HMI Ic (decision) and AIA 1700 A (grey test). Injections go into the raw frames before all of it, so any loss is measured.
+GPU CHECK MONTH (Amendment 3 item 6): June 2010 (the earliest complete month), not June 2014.

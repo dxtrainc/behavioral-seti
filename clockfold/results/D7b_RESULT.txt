@@ -1,0 +1,51 @@
+D7b RESULT - the D7 EVE key search on the rotation clocks with EVE's daily comb notched (C7): NULL under the registered rules.
+Written 2026-11-28 (sealed 2026-11-28 22:28 EST on the PI approval: "yes continue", to the question whether to seal D7b_RESULT as drafted). Registration: D7b_PREREG.txt (sealed ad196a83). Plain ASCII. Frozen with sha256 and chmod 444
+when sealed on the PI's approval. D7 and its result (D7_RESULT aff23853) are unchanged.
+
+DESIGN (as registered). D7's sealed data, keys and engine; the six rotation clocks of both segments; one change, C7: a test is not
+counted within 2/span of f = n + m/365.25 c/d, n = 1..360, |m| <= M, M from a clock-free census of the random keys only. The
+p-mode clock was out of scope. Declared non-blind in design (the comb was seen in D7), blind in every gate.
+
+C0 CENSUS (jobs 263/264; d7b_census.py; census/census_A.npz, census_B.npz). Lines where the median random key exceeds 10x its local
+median: segment A 66 (35 already notched by D7, 30 assigned, 1 unassigned at 13.857 c/d), max |m| 4 -> M = 4; segment B 36 (2, 31,
+3 unassigned at 122.006, 171.009, 188.991 c/d, each ~0.0004 c/d off a comb position), max |m| 3 -> M = 3. Frozen list
+d7b_c7_lines.txt = 4cda2fa0 (A 3,240 lines, B 2,520), hashed before G1.
+
+ENGINE TEST (synthetic spectra on segment B's real minute mask). A strong planted comb line at 51 + 3/365.25 c/d: no counted test
+survived on a listed line; the surviving wrong-clock hits were the line's sidereal-day window aliases (n + j) + (3 + j)/365.25 at
+|m| = 4-8, beyond M. At a realistic strength (median relative power ~17, as the census lines): 1/40 wrong clocks either way (the
+planted key's own leakage). A planted Carrington k = 128 key was recovered identically with and without C7; null 1.008% unchanged.
+
+GATES. G0: C7 removes ~2.2% of segment A's counted tests (Carrington 0.9956 -> 0.9740) and ~0.4% of B's (0.9980 -> 0.9940); limit
+20%. G1 (dry, seed 2): null 0.994% (A), 1.029% (B) at p < 0.01; 0/40 wrong clocks in both; 0/2,000 random keys in both. Threshold
+0.01 / 5,269,561,882 real-key counted tests = 1.898e-12. G2 (background, registered / dry below 1e-3): A 0.1045% / 0.0961% =
+1.09, B 0.1033% / 0.1060% = 0.97: PASS.
+
+RESULT (d7b_examine_step1.json 0bc74a23).
+  Segment A: 12,619 unmasked and 6,348 masked real-key tests below 1.898e-12, but 40 of 40 wrong clocks fire (leave-one-out minimum
+    p = 0), so the registered empirical threshold is 0 and no test can pass; random keys cross in 12.75% (threshold from random keys
+    1e-16). NO DETECTION. The strongest tests are still the comb sideband 5 - 5/365.25 = 4.98631 c/d (Carrington k = 136,
+    p ~ 1e-23 in tens of thousands of keys), at |m| = 5, one beyond the census's M = 4, and lines the comb form does not describe:
+    31.4286 c/d (sidereal-equatorial k = 769, masked tests to 1e-32) and 10.1425, 22.1426, 70.1430 c/d (core sidereal), a family
+    spaced by multiples of 12 c/d. C7 did not unblind segment A.
+  Segment B: no real-key test below 1.898e-12; 3 of 40 wrong clocks fire (D7: 10 of 40), lowest leave-one-out 6.52e-13, which
+    becomes the empirical threshold; no real key comes near it; random keys 0/2,000. NO DETECTION.
+  Bonferroni and Holm: 0 detections in both segments.
+
+SENSITIVITY (registered injections in the RAW irradiance, on/off keyed at Carrington k = 128 (not in C7), 5 phases, 80 runs;
+  sens_all.jsonl c36c1e1f). Keys: A leading #37476 (F6 Legendre p=389 w=1/64 shift=50) and #0 (F6 p=17 w=1/8); B leading #1720
+  (F8 zeta(3) w=1/16) and #0 (F6 p=5 w=1/8). Detected in all 5 phases at:
+    A: never under the decision rule (empirical threshold 0); against Bonferroni alone from 1e-4 (leading) and 1e-3 (Legendre).
+    B: 1e-3 (both keys, p ~ 1e-34 - 1e-36); not at 1e-4.
+
+DISCLOSURES. (1) hercules restarted uncleanly at 17:52-17:54 on 11-26 during the segment-A dry run; one result file was left empty
+  and, because the engine then treated an existing file as finished, the gate first failed on it; the chunk was recomputed and both
+  engines now write results atomically (code record d7b_code.sha256 7fa42d23). (2) The registered run's segment-A job was requeued
+  twice (21:47, 00:11) by another session running the operator's TV/FM coverage jobs first; it resumed from its chunks and its
+  output is complete (5,280,726,629 counted tests, equal to the dry run's). (3) The registered run was first submitted at 09:47 on
+  11-27 by mistake, cancelled within a minute with its output deleted, and run that night. (4) hercules's single-disk system pool
+  is DEGRADED (write errors 65 -> 114 over these days); D7b's data and outputs are on its separate, healthy RAID.
+WHAT IT MEANS. Notching the comb as far as the census saw it cleaned segment B (wrong clocks 10 -> 3 of 40) but not segment A,
+  whose rotation search remains blinded: by one more annual sideband (|m| = 5) below the census threshold in the median control key,
+  and by EVE systematics outside the comb form (31.43 c/d; a 12 c/d-spaced family from 10.14 c/d). A further attempt would need
+  those identified, from the control series, before registration. D7's sensitivities stand; D7b adds a cleaner segment B.

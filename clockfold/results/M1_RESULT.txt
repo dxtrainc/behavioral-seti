@@ -1,0 +1,43 @@
+M1 RESULT (Phase 1, descriptive) - permutation max-T with 1,000 wrong clocks on four completed searches
+M1_PREREG.txt (2026-10-21, sha f9f252fe). Written 2026-10-22. Plain ASCII. No sealed decision is changed (MULTIPLICITY_PREREG).
+
+OVERALL: all four registered runs reproduced exactly (tests counted, leave-one-out, final threshold, leading tests), so all
+four M1 outputs are valid. No true-clock test falls between the max-T and registered thresholds in any search: the four
+nulls look the same under either rule. But max-T and the registered rule DISAGREE, in both directions, by up to three and a
+half orders of magnitude, and in D5 the registered threshold's measured family-wise error rate is 3.9%, not the nominal 1%.
+
+PER SEARCH (registered final threshold | max-T threshold = 10th smallest of 1,000 clock minima | ratio max-T/registered |
+  N_eff = 0.01/max-T vs tests counted | measured FWER of the registered threshold = share of max-T clocks with a counted
+  test below it):
+  D5  SolO EUI/FSI   6.73e-08 | 4.07e-11 | 6.0e-04 | 245,457,698 vs 148,541 | 39/1000 = 3.9%
+  D3a GOES-18 XRS    4.40e-08 | 7.99e-10 | 1.8e-02 |  12,519,692 vs 227,435 | 11/1000 = 1.1%
+  D14 STIX           1.68e-08 | 4.49e-08 | 2.7     |     222,853 vs 595,471 |  3/1000 = 0.3%
+  D3b GOES-18 EUVS   4.33e-08 | 2.38e-07 | 5.5     |      42,096 vs 231,100 |  1/1000 = 0.1%
+  Max-T clock minima (lowest / median): D5 2.6e-11 / 2.2e-05; D3a 3.7e-46 / 8.6e-06; D14 5.1e-09 / 3.1e-06;
+  D3b 4.2e-10 / 1.0e-05.
+  Under Binomial(1000, 0.01), 39 or more is p ~ 1e-11: in D5 the registered rule is anti-conservative. D3a's 11 is
+  consistent with 1%. D14 and D3b are conservative (Bonferroni over correlated tests, as expected).
+
+DEPTH THE REGISTERED INJECTIONS REACH AT THE MAX-T THRESHOLD (same injection p-values; smallest eps recovered 5/5;
+  median over series, best series in brackets; registered -> max-T):
+  D5  carr/eq/eqS  1e-03 (3e-04) -> 1e-03 (1e-03)    shallower at the best series
+  D3a carr         1e-02 (3e-03) -> 1e-02 (3e-03);  eq, eqS 1e-02 (3e-03) -> 1e-02 (1e-02)
+  D14 all          6e-04 (1e-05) -> unchanged
+  D3b all          3e-04 (3e-05) -> unchanged medians; one series deeper (carr 3e-04 -> 1e-04)
+  So adopting max-T would cost little depth where it is stricter and gain little where it is looser.
+
+POST-HOC FLAGS (a true-clock test between the two thresholds): none in any search.
+
+WHAT IT MEANS: (1) the sealed nulls of D3a, D3b, D5 and D14 stand under either rule; (2) Bonferroni over the counted
+  tests is NOT a safe ceiling for these searches: heavy-tailed minima (D5, D3a; a few clocks reach 1e-11 to 1e-46) mean
+  some off-rate clocks hit strong structure that the 40-clock line masks do not remove, so a registered rule could have
+  declared a false detection more often than 1% of the time in D5; (3) the "min(max-T, LOO)" rule that D6 will declare
+  (Phase 2) guards against both failure modes; D6's 50-realisation dry gate decides whether it is used.
+NOT DONE: which lines or harmonics produce the extreme max-T minima (not registered; the saved minima allow it later);
+  other K or offset ranges; Holm stepping under max-T (no test reached either threshold, so it could not change anything).
+
+FILES: zeus ~/m1/ (M1_PREREG.txt f9f252fe, m1_code.sha256 [sealed fold_d5/fold_d14/fold_newch + MULTIPLICITY_PREREG: all
+  OK on 2026-10-22], m1_patch.py be45c4ea, m1_chain.sh, m1.log, runs/v1/ [first pass, stopped to add the FWER count]).
+  Patched copies: d5/m1_fold_d5.py c444df6a, d14/m1_fold_d14.py 34329b48, newch/m1_fold_newch.py 5bd8030b.
+  Outputs: runs/D5_maxT.txt 04bebed6, D14_maxT.txt 75190a64, D3b_maxT.txt 77f67a3a, D3a_maxT.txt 0f8033eb; max-T minima
+  runs/*_maxT_minp.npy (D5 e0631dc2, D14 e0c103b8, D3b 33e165cb, D3a edb85ada).

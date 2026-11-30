@@ -1,0 +1,99 @@
+PRE-REGISTRATION: D6 - the Sun's surface velocity field, 2010-2025: SDO/HMI Dopplergram cells and disc folded on the
+rotation clocks, with the permutation max-T threshold (MULTIPLICITY_PREREG item 3; M1_PREREG Phase 2)
+Written 2026-10-26 (sealed 2026-10-26 09:37 EDT on the PI's approval), after every Dopplergram day file has been downloaded and reduced (clock-free reduction only), before
+any 2010-2025 series is combined or folded on any clock. Plain ASCII. MULTIPLICITY_PREREG.txt (items 1-4),
+MASKED_CANDIDATE_PREREG.txt (Amendments 1-4), ERRATUM_CLOCKS_PREREG.txt and DOPPLER_PREREG.txt (Test 17, the 2014 pilot,
+with its Amendment 1) apply, changed only as stated. Nothing here is edited after the first result; amendments are
+appended, dated, with the reason. Frozen with sha256 in D6_PREREG.sha256 and chmod 444 when sealed.
+
+WHY. Test 17 searched one year (2014) of the photospheric velocity field and was null (10 m/s per cell, 0.1 m/s for the
+disc; 0 of 40 wrong clocks). Sixteen years give ~4x the depth for noise-limited tests and the full solar cycle. D6 is also
+the first search to declare the max-T threshold (M1): its registration is the place where M1 Phase 2 is carried out.
+
+SEEN BEFORE THIS REGISTRATION (declared): the 2014 cell and disc folds of Test 17 (null); the clock-free reduction
+statistics (frames per day, empty days); one day (2014-06-15) and three days (2014-06-15..17) reduced both ways to test the
+JSOC route (below). Nothing from Test 17 is used to choose any setting here; every setting below is Test 17's unless stated.
+
+DATA. hmi.V_45s, 2010-01-01 .. 2025-12-31 (first frame passing the QUALITY/roll checks: 2010-03-29), one record per hour at HH:01:30 TAI, reduced per frame by
+  dop_pilot.reduce_one (DOPPLER_PREREG: CROTA2 applied, QUALITY != 0 or roll dropped, OBS_VR removed; 12 x 36 Carrington cells
+  of 10 deg, lat -60..60, mean velocity over the cell's pixels at mu > 0.3, cell used when > 90% on disc; cell-centre mu;
+  disc mean over r < 0.95; CRLN/CRLT_OBS, OBS_VR/VW/VN, T_REC, T_OBS). Two download routes, identical records and code:
+   (a) VSO full-resolution frames binned 4x4 locally (dop_pilot.py): 2010-2016 (except the six refetched days below),
+       2017-01-01..2017-07-20, 2018-01-01..mid-September 2018 (exact day from the logs);
+   (b) JSOC export with server-side rebin to 1024^2 (boxcar, scale 0.25; dop_jsoc.py): the rest of 2017-2025 and the six
+       days 2014-12-07..12 (missed by route (a), refetched 2026-10-26).
+  The per-day route is taken from the download logs (lines ending "(JSOC rebin)") and listed with the result. The test on
+  2014-06-15..17 (65 frames, both routes) found identical frame sets and cell-velocity differences of median 0.015 m/s,
+  max 0.062 m/s (cells ~690 m/s): a DECLARED PROCESSING DIFFERENCE, at most a few hundredths of m/s, whose switch dates are
+  not clock-locked and lie far below the depths expected here. Empty days (no records, or every frame failing QUALITY/roll)
+  are kept as gaps and listed; ~120,600 frames, ~21 per day.
+  COMBINE: mk_dop_year.py per year, then combine_years.py (phic: fractional part from CRLN_OBS, integer cycles from time) into
+  combhmiV_all.npz (or the memory-mapped combine_mm.py layout if memory requires; identical content).
+
+PART 1, CELLS: fold_dop_cells.py (Test 17, with ERRATUM_CLOCKS) with the changes in "CHANGES" below. Clocks: Carrington (phic),
+  equatorial, interior, each cell's local latitude rate, all as true-orbit synodic, and their SIDEREAL twins (8 families).
+  Harmonics k = 32..300 (bits ~0.85 d down to ~2.2 h; hourly sampling). Cells at mu > 0.6, valid if >= 10% of frames;
+  geometry regressors per cell 1, mu, mu^2, mu^3, s, s^2, s*mu, s^3 (s = sin central-meridian distance); 1-d running-mean
+  detrend; velocity folded LINEARLY (m/s). Statistic p = (1 + r/n)^-n over local decoys j = 5..60; 40 wrong-rate clocks per
+  family (default_rng(11), x(1 +- 1.5-2.5%)) map clock-independent lines (p < 1e-4, +-2 resolution elements) and give the
+  leave-one-out calibration; SDO orbital harmonics n / 0.99727 d masked. The cell's own mu series is folded at any leading
+  test (geometry check); band-wide structure (>= 2 cells in one latitude row, same clock and k, p < 1e-6) is reported.
+PART 2, DISC: fold_dop_disc.py (Test 17) with the same changes: disc-mean velocity, LINEAR; 8-harmonic orbital-phase fit in
+  fixed 27-d windows; k = 8..300 of the 6 non-local clock families; 10-d detrend for periods > 1 d, else 1 d.
+
+CHANGES (all decided before any 2010-2025 fold):
+ C1 MEAN REMOVED IN THE FOLD (ALIAS_AUDIT.txt): every fold bins y - mean(y) over its kept samples, not y. This removes the
+    binned fold's alias of the series mean onto the wrapped sampling comb exactly; for the near-zero-mean residuals here it
+    changes nothing else. Applied identically to true clocks, all wrong clocks, max-T clocks, dry runs and injections.
+ C2 SOLAR-DAY NOTCH: in addition to the SDO orbital harmonics, tests within 2 resolution elements (2/T) of a whole number of
+    cycles per day (UTC) are not counted (M1_D5_DIAG.txt and ALIAS_AUDIT.txt: integer-c/d instrument lines, which 40 wrong
+    clocks need not land on). Notched tests are listed, not discarded silently.
+ C3 PERMUTATION MAX-T (MULTIPLICITY_PREREG item 3, made exact by M1_PREREG): besides the registered 40, each clock family
+    gets K = 1,000 max-T clocks at rate x(1 +- u), u ~ U(1.5%, 2.5%), sign uniform, numpy default_rng(12), drawn once. They
+    are scored on EXACTLY the true clock's counted set (same harmonics, notches and line masks, the masks from the 40). For
+    max-T clock j, m_j = its minimum counted p over every cell (Part 1) or series (Part 2) and family; the max-T threshold at
+    alpha = 0.01 is the 10th smallest m_j. DECISION THRESHOLD = min(max-T threshold, the empirical leave-one-out threshold if
+    the registered rule sets one, i.e. if > 1 of 40 wrong clocks fire); Holm runs as registered with each step capped by it.
+    Bonferroni and Holm counts are still reported (MULTIPLICITY reporting rule). Parts 1 and 2 are separate families.
+ C4 MAX-T VALIDATION GATE (M1_PREREG Phase 2), before the registered run: the dry run (an independent random clock phase
+    per UT day for every clock, true, wrong and max-T alike) is repeated R = 50 times (dry seeds 1..50) with the 1,000 max-T
+    clocks. Per realisation: the rank of the dry true clock's minimum counted p among the 1,000 max-T minima. GATE: the 50
+    ranks are consistent with uniform (KS p > 0.01), AND the dry true clock falls below the max-T threshold in at most 3 of
+    50 (nominal 0.5). If the gate fails, that part falls back to the registered Bonferroni / leave-one-out rules, and the
+    failure is reported.
+ C5 IMPLEMENTATION CHECK: CPU only (zeus, nice 10). If a GPU port is ever used instead, it must first match the CPU code on
+    a registered subset to |delta log10 p| < 1e-4 (M1_PREREG); none is planned.
+
+GATES (in order; each recorded before the next step):
+ G1 dry run, standard: null check 0.5-2% of counted tests below p = 0.01, and <= 1 of 40 wrong clocks firing (or the
+    registered empirical rule), Parts 1 and 2. Uses dry realisation 1.
+ G2 max-T gate C4 (50 realisations; realisation 1 is G1's).
+ G3 BACKGROUND GATE (as D5/D12): the registered run first reports aggregate counts only; if its fraction of counted tests
+    below p = 1e-3 exceeds 3x the dry runs' mean, nothing is examined and the search is reported as not informative.
+ G4 POSITIVE CONTROL (Test 17's, per year and pooled): the coefficient of s/cos(lat) in the raw cell velocity gives the
+    surface rotation, 1.83 km/s at the equator falling to ~1.48 km/s at +-55 deg in 2014. Every year must reproduce the
+    pooled equatorial value within 1%; a year that does not is reported and examined before the search is read (it would
+    point at the reduction, the route switch or a calibration change, not at the clocks).
+
+SENSITIVITY (injection into the RAW velocity, before the geometry regression, orbital fit and every detrend; same C1-C3
+  processing as the data): square wave keyed on Carrington k = 128 (5.1 h) and k = 250 (2.6 h), and on every other clock
+  family at the harmonic nearest 5.1 h. Cells: 12 random valid cells (seed fixed in the code before the run), eps = 0.3, 1,
+  3, 10, 30 m/s (half peak-to-peak), 5 random phases. Disc: eps = 0.01, 0.03, 0.1, 0.3, 1 m/s, 5 phases. Recovered = below
+  the DECISION THRESHOLD; the depth is the smallest eps recovered in all 5 phases. Depths at the registered (Bonferroni /
+  LOO) threshold are also reported, for comparison with Test 17.
+
+WHAT WOULD COUNT. A test below the decision threshold in a calibrated part that (1) is not geometry-locked (the cell's mu
+  folded at the same clock and k has p > 1e-2), (2) reaches p < 1e-3 in both contiguous halves (split 2018-01-01), (3) is not
+  within two resolution elements of an orbital harmonic, a whole c/d, or a wrong-clock line (MASKED_CANDIDATE rule for masked
+  ones), and (4) has a consistent amplitude across the halves and across the two download routes (Cochran's Q, p >= 0.01;
+  MULTIPLICITY item 4). It would then be a CANDIDATE needing an independent instrument (GONG or MDI Dopplergrams) before any
+  claim. Otherwise D6 is a null with the measured sensitivity. A test between the max-T and registered thresholds is
+  reported as such, not as a detection.
+
+NOT TESTED: cells finer than 10 deg; mu < 0.6 or |lat| > 60; bits shorter than ~2.2 h (hourly sampling) or longer than
+  ~0.85 d (cells) / 3.5 d (disc); the p-mode clock (hourly cadence); 45-s cadence; HMI continuum and magnetic data (searched
+  elsewhere); MDI (1996-2010) and GONG.
+COMPUTE (estimate): Part 1 ~4 core-hours per realisation x (1 registered + 50 dry + injections) ~ 250 core-hours on zeus at
+  nice 10 (paused in peak hours by the governor); Part 2 minutes. Code sha256 (fold_dop_cells.py, fold_dop_disc.py,
+  mk_dop_year.py, combine_years.py, dop_pilot.py, dop_jsoc.py) recorded in d6_code.sha256 before G1.
+FILES: zeus ~/d6/ (this file, sha, code shas, runs/, D6_RESULT.txt when sealed).

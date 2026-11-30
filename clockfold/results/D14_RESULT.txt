@@ -1,0 +1,32 @@
+D14 RESULT - the Sun's hard X-ray light curves seen from Solar Orbiter (STIX), folded on Solar Orbiter-centric clocks
+D14_PREREG.txt (2026-10-16, sha e5a2823c). Written 2026-10-16 02:55 EDT. Plain ASCII.
+
+OVERALL: NULL. No modulation of the Sun's 4-84 keV X-ray emission, outside flares, is locked to the solar rotation clocks
+as seen from Solar Orbiter, for bits of 4 min to 3.5 d. The registered background gate passed, so the null is informative.
+
+DATA: STIX level 1 quick-look light curves, background-detector light curves and flare flags, one file per day,
+  2020-04-14 .. 2026-08-31 (6,333 files, hashed in d14_data.sha256). 34 days of 2020 in an older format without the flare
+  flag cannot be masked as registered and were left out (2,077 days used).
+SERIES: 5 energy bands (4-10, 10-15, 15-25, 25-50, 50-84 keV); 4-s rates with rate control or attenuator and anything within
+  30 min of a flare-flag sample removed (57% of samples, near solar maximum), 1-min means (>= 12 of 15), log10: 1,271,970
+  minutes. The background detector likewise (1,272,992 minutes), run as a control, not counted.
+CLOCKS: from JPL Horizons positions of Solar Orbiter (hourly, 0.29-1.02 AU; eph_solo_horizons.npz): mean periods seen from
+  the spacecraft carr 29.36 d, eq 28.15 d, core 31.44 d; sidereal at emission time. No p-mode clock.
+FOLD: fold_d4.py (Test 20 pipeline, versions a and b) with alpha 0.01 (fold_d14.py); bits 4 min .. 3.5 d.
+DRY RUN (random clock phase per UT day): gate PASSED - 595,531 tests, null check 1.00% / 0.101%, 0 of 40 wrong clocks
+  (lowest 2.7e-7).
+REGISTERED RUN (2026-10-16 02:09-02:24 EDT): 595,471 tests, Bonferroni 1.68e-8 = final threshold; null check 0.98% / 0.094%;
+  0 of 40 wrong clocks (lowest 1.0e-7); best p 2.4e-6 (4-10 keV a, core k = 7324, 6.2 min), next 1.2e-5; tests passing 0;
+  masked candidates 0. BACKGROUND GATE: registered p < 1e-3 0.094% vs dry 0.101% -> PASS.
+  Background-detector control (not counted): null check 0.99%, 0 of 40 wrong clocks, best 1.0e-5 - nothing to compare
+  against, as nothing passed.
+SENSITIVITY (registered injections, square waves into the raw rates, 5 phases, recovered = p < 1.68e-8 in 5 of 5; fraction of
+  the X-ray rate): Carrington k = 128 (5.5 h) and eq/eqS at the same period: median over series 6e-4, best band <= 1e-5
+  (the grid floor). Period sweep (median / best): 78 h 3e-3 / <= 1e-5; 28 h 3e-3; 10 h 6e-4; 3.8 h 2e-4; 1.4 h 6e-5;
+  30 min 6e-5; 11 min 6e-5; 4 min 2e-5 / <= 1e-5. The deepest series are the background-dominated high-energy bands in
+  version b, whose limits sit at the floor of the registered amplitude grid.
+NOT TESTED: flare times (masked, 57% of samples); STIX imaging and spectroscopy; periods outside 4 min - 3.5 d; the p-mode
+  clock. No cross-view (GOES) check was needed, as nothing passed.
+FILES: zeus ~/d14/ (D14_PREREG.txt, data/ + d14_data.sha256, eph_solo_horizons.npz + eph.sha256, prep_d14.py, ser_stix.npz,
+  ser_stixbkg.npz, fold_d14.py, fold_d14_sweep.py, d14_series.sha256, runs/dry_stix.txt, reg_stix.txt, ctl_stixbkg.txt,
+  sweep_stix.txt, d14.log).

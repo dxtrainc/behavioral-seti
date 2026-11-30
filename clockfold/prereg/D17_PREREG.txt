@@ -1,0 +1,93 @@
+PRE-REGISTRATION: D17 - coded or partial occulters in front of the Sun: a grey, non-magnetic, persistent dark
+pattern in resolved images (Part A) and a repeating multi-harmonic code in whole-Sun light (Part B)
+Written 2026-10-28 (sealed 2026-10-28 10:16 EDT on the PI's approval), before any D17 data is downloaded, reduced or searched. Plain ASCII. MULTIPLICITY_PREREG.txt (items
+1-4), MASKED_CANDIDATE_PREREG.txt and the D6 lessons (ALIAS_AUDIT.txt: fold y - mean(y); integer-c/d notch) apply.
+Nothing here is edited after the first result; amendments are appended, dated, with the reason. Sealed with sha256 and
+chmod 444 on the PI's approval.
+
+WHY. Every clock search so far tests power at single harmonics, one test at a time. A screen whose opacity is switched cell
+by cell (an n x n grid, "QR-like") writes a pointer of ~62 bits (39-bit bearing + 10-bit range + 13-bit Barker sync; the
+paper's section 2.10) either as a PICTURE (resolved by an imager) or as a TIME CODE (unresolved: the grid only sets the total
+dimming, bits sent serially). A pseudo-random frame spreads its power over ~n harmonics, so a per-harmonic search with a
+Bonferroni count dilutes it; and a resolved pattern smaller than our 2.5-deg cells (~30,000 km) falls between the resolved
+searches. Scale (calculated 2026-10-28, not measured): a near-Sun 8 x 8 pointer resolved by SDO needs cells of ~900 km
+(screen ~7,000 km) at ~0.25% contrast per cell, ~0.1 ppm of total light; a time code at 10 ppm needs a ~3,900 km screen
+near the Sun and is detectable in ~2 days, decodable in ~2 months of 1-min whole-Sun data (sigma ~100 ppm per minute).
+The physics allows both; nothing here assumes either is likely.
+
+PART A - RESOLVED: a persistent, grey, non-magnetic dark pattern fixed in Carrington coordinates (a co-rotating occulter).
+ DATA: SDO/HMI hmi.Ic_720s (continuum intensity) and hmi.M_720s (line-of-sight field), one record per hour, 2010-05-01 ..
+   2025-12-31, JSOC export with server-side rebin to 2048^2 (1 arcsec pixels, ~725 km at disc centre; dop_jsoc.py route,
+   registered address <email>); AIA 1700 A (UV continuum, the second colour), hourly,
+   re-downloaded the same way (the earlier AIA searches kept only reduced series, not frames). Streamed: download, reduce, delete.
+ REDUCTION (clock-free): each Ic frame divided by its own limb-darkening profile (60-bin radial median, as the AIA searches);
+   reprojected to a Carrington grid of 0.05 deg (~600 km) for |lat| <= 60 deg at mu > 0.6; same for |B|. Per pixel, a running
+   median over 27 d removes slow solar structure; the residual dI/I and |B| are kept per frame.
+ STATISTIC: for each Carrington pixel, the mean residual dI/I over every frame in which it is at mu > 0.6, in three sets:
+   (i) all frames, (ii) frames with |B| < 50 G in that pixel (a screen carries no field; spots and pores carry > 1 kG),
+   (iii) the same per year. A candidate PATCH = a connected set of >= 4 pixels (>= ~2,400 km) darker than the threshold in
+   set (ii) in at least 3 separate years (persistence). Thresholds from the null below; family-wise alpha = 0.01 over all
+   pixels and patches (permutation, below).
+ NULL (wrong frames, the analogue of wrong clocks): the same stacks built on 40 WRONG Carrington rates (x(1 +- 1.5-2.5%),
+   default_rng(11)) and on 1,000 max-T rates (default_rng(12)); a co-rotating screen persists only at the true rate. The
+   decision threshold is the 10th smallest of the 1,000 max-T minima (D6 rule; min with the leave-one-out threshold if > 1
+   of 40 wrong rates "fires").
+ GREY TEST (decides any candidate): the patch's dI/I must agree between HMI Ic (617 nm) and AIA 1700 A within errors
+   (Cochran's Q p >= 0.01). A real surface feature (spot, pore, facula) has strongly colour-dependent contrast; a screen
+   in front of the Sun has none.
+ PARALLAX TEST (decides any candidate): Solar Orbiter PHI-FDT continuum maps (SOAR; the dates with public level-2 data
+   are listed before G1) on dates when Solar Orbiter is
+   >= 20 deg from the Sun-Earth line. A feature IN the photosphere maps to the same Carrington position from both views; a
+   screen at height h above the surface maps to positions differing by ~h x (separation angle). A candidate must show a
+   parallax-consistent height > 0 at 3 sigma, or it is a surface feature.
+ SENSITIVITY (injection into RAW Ic frames before every step): synthetic grey screens fixed in Carrington coordinates, random
+   positions on the visible disc band, 8 x 8 and 21 x 21 Barker-headed bit patterns, cell sizes 900, 2,000 and 5,000 km,
+   per-cell contrast 0.03, 0.1, 0.3, 1, 3%, 5 random positions each; recovered = a patch passing the decision threshold at
+   the injected position. Reported: smallest contrast recovered 5/5 per cell size.
+
+PART B - UNRESOLVED: a repeating multi-harmonic waveform (a serial bit frame) in whole-Sun light.
+ DATA (on zeus, ~/virgo): SOHO/VIRGO TSI 1-min (VIRGO_TSI_Minute.fits) and SPM blue / green / red (L2 mission-long),
+   1996-04 .. 2025-03; LOI 12-pixel images (level 2, all pixels) for localisation; plus the AIA 1700 disc and HMI Ic disc
+   series from Part A (independent instruments at a different vantage: SDO in geosynchronous orbit vs SOHO at L1).
+ PREP (as the VIRGO searches, registered there): gaps kept as gaps; 1-d running-mean detrend; 5-sigma (MAD) clip per 27 d;
+   injections go in before all of it.
+ STATISTIC: the HARMONIC SUM. For a trial clock and fundamental period P, fold with M >= 4 x Kmax bins per cycle (C1 mean
+   removed) and sum the normalised power over harmonics k = 1..K for K = 8, 16, 32, 64, 128 (a frame of n bits puts its power
+   in ~n harmonics). p-values from the same local-decoy null, summed over K harmonics (the decoy ratio's distribution for
+   the sum is taken from the data's own decoys at each K, not assumed). Clocks: (B1) the six true rotation clocks and their
+   40 wrong + 1,000 max-T rates, P = one rotation and P = rotation / m for m = 2..8 (frames tied to the rotation);
+   (B2) FREE periods: a fast-folding (FFA) scan of P from 20 min to 3.5 d at the resolution where a 64-harmonic frame stays
+   coherent, with the same harmonic sums; null for B2 from 1,000 day-wise phase-scrambled copies (the dry-run construction).
+ MASKS: integer c/d and SOHO / SDO orbital harmonics, the p-mode band (2-5 mHz) for K reaching it, and lines found by the
+   wrong rates (p < 1e-4), as in every search.
+ GREY TEST (decides any candidate): the folded waveform must have the same fractional depth in SPM blue, green and red
+   (Q p >= 0.01; a screen is grey, the Sun's own variability is not), and must appear in TSI.
+ LOCALISATION AND CROSS-VIEW: LOI's 12 pixels must place the dimming on the disc consistently over repeats; AIA/HMI disc
+   series (SDO) must show the same waveform with the phase the geometry predicts (B1: each observer's own synodic phase;
+   B2: the same UTC phase within light-time). Seen by SOHO only = a screen near L1 or an instrument effect, reported as such.
+ SENSITIVITY (injection into the RAW 1-min series): a 62-bit frame (13-bit Barker + 49 random bits, seed fixed) and a 405-bit
+   frame (eight pointers), two-level square bits, clocked to Carrington (P = 1 rotation and rotation/4) and at 5 free periods
+   (seed fixed), depth 0.3, 1, 3, 10, 30 ppm, 5 phases; recovered = below the decision threshold; reported per frame size,
+   period and depth. Also reported: the same injections scored by the existing single-harmonic statistic, to measure what the
+   harmonic sum adds.
+
+GATES (both parts): G1 dry run (random phase per UT day / per Carrington day for Part A stacks): null check 0.5-2% below
+  p = 0.01, <= 1 of 40 wrong rates firing or the registered empirical rule; G2 max-T calibration (as D6 C4, 50 realisations,
+  rank KS p > 0.01, <= 3 of 50 below the max-T threshold); G3 background gate (fraction below 1e-3 within 3x the dry runs');
+  G4 positive controls: Part A - the transits of Venus (2012-06-05/06) and Mercury (2016-05-09, 2019-11-11) in HMI Ic must
+  be recovered as non-magnetic dark patches by the reduction, and, being opaque, as GREY (depth equal across Ic and 1700 A
+  within errors) - a positive control for the grey test, while sunspots in the same frames must FAIL it; Part B - the Venus transit dip (~1,000 ppm, ~6 h) and the 2016 Mercury
+  transit (~30 ppm) and the 5-minute oscillation (k = 1 on the p-mode clock) must be recovered in VIRGO.
+
+WHAT WOULD COUNT. A pattern below the decision threshold that is grey, non-magnetic (A), present in independent instruments,
+  in both halves of the record, at the phase each observer's geometry predicts, and (A) with positive parallax height. It
+  would be a CANDIDATE, published as such, and decoding (reading the frame) would follow under its own registration.
+  Otherwise D17 is a null with the measured sensitivity per cell size, contrast, frame size and period.
+NOT TESTED: screens off the disc (seen only in limb/coronal data); patterns that change from rotation to rotation without
+  repeating; codes with more than 128 harmonics (frames > ~250 bits at one fundamental) in Part B2; screens near Earth seen
+  by SDO (SDO's orbit moves a near-Earth screen by ~1.6 deg a day, off the disc: covered only as a transient by Part B);
+  wavelengths outside 1700 A - 862 nm; Solar Orbiter PHI as a primary search (parallax use only).
+COMPUTE (estimate, to be measured on a dry subset before G1; D6 under-estimated 10x): Part A ~170 GB transferred, reduction
+  ~2 core-days; wrong / max-T stacking ~1,000 x a single stack. Part B harmonic sums ~D6-like per clock; B2 FFA scan
+  ~1 core-day per series. zeus CPU at nice 10 (governor rules; downloads exempt).
+FILES: zeus ~/d17/ (this file, sha, code shas, runs/, D17_RESULT.txt when sealed).

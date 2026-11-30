@@ -1,0 +1,34 @@
+PRE-REGISTRATION: D14 - the Sun's hard X-ray light curves seen from Solar Orbiter (STIX), folded on clocks computed from the
+spacecraft's own view of the Sun
+Written 2026-10-16 00:41 EDT, before any STIX file has been downloaded. Plain ASCII. MULTIPLICITY_PREREG.txt and MASKED_CANDIDATE_PREREG.txt
+apply; D4_PREREG.txt supplies the spacecraft-centric clocks and the fold; Test 21 (GOES XRS, flares masked) supplies the
+X-ray handling. Nothing here is edited after the first result; amendments are appended, dated, with the reason.
+
+WHY. X-rays are made in the hottest, most energetic plasma, a channel a sender could key without touching visible light.
+Earth's view (GOES XRS, Test 21) was null. STIX sees the Sun from Solar Orbiter at a different phase of the rotation on most
+days, and carries its own BACKGROUND detector, shielded from the Sun, which is an instrumental control no Earth instrument
+offers: a solar signal cannot appear in it.
+
+DATA (SOAR, no login; listing 2026-10-16): STIX level 1 quick-look products, one file per day, 2020-04-14 .. 2026-08-31:
+  stix-ql-lightcurve (2,111 files, 3.7 GB; 4-s counts in 5 energy bands 4-10, 10-15, 15-25, 25-50, 50-84 keV),
+  stix-ql-background (2,111 files; the background detector), stix-ql-flareflag (2,111 files; the onboard flare flag and
+  the attenuator state). Downloaded in full and hashed before use.
+SERIES (clock-free reduction): per band, counts per second at 4 s, summed to 1-min means where >= 12 of 15 samples exist;
+  minutes with the flare flag set, the attenuator inserted, or within 30 min of either, removed (flares masked as Test 21);
+  log10 of the rate. 5 solar series + 5 background-detector series (the controls; counted separately, not as tests).
+CLOCKS: the six rotation clocks seen from Solar Orbiter (D4 definitions: synodic from the spacecraft's Carrington longitude,
+  sidereal at emission time), from JPL Horizons positions of Solar Orbiter (one query, hourly, saved and hashed). No p-mode
+  clock. Bits 4 min .. 3.5 d. 40 wrong-rate clocks per clock.
+FOLD AND DECISION: fold_d4.py (Test 20/21 pipeline, kind as GOES: daily-shape fit and day notch off for a spacecraft,
+  versions as registered for X-rays) at family-wise alpha = 0.01 (Bonferroni over the 5 solar series' counted tests); the
+  registered empirical rule; masked-candidate rule; contiguous halves (p < 1e-3 in both).
+  CONTROL: a test that passes must NOT appear in the background-detector series at the same clock and harmonic (p > 1e-2),
+  else INSTRUMENTAL. CROSS-VIEW: GOES XRS from Earth (Test 21 series, 2020-2025 overlap) must show the same clock and
+  harmonic at p < 1e-3 with the phase each observer's geometry predicts, within 0.05 cycles; else INCONCLUSIVE.
+DRY RUN (gate): random clock phase per UT day. Gate: null check 0.5-2% (p < 0.01), <= 1 of 40 wrong clocks firing or the
+  empirical rule. BACKGROUND GATE (as D12): the registered run reports aggregate counts first; if its fraction below 1e-3
+  exceeds 3x the dry run's, nothing is examined.
+SENSITIVITY: square waves into the RAW 1-min rates (before logs and cleaning), Carrington k = 128 and eq/eqS at the same
+  period, eps 1e-4 .. 1e-1, 5 phases; plus a Carrington period sweep over the bit range.
+NOT TESTED: flare times (masked); imaging and spectroscopy products; periods shorter than 4 min or longer than 3.5 d.
+COMPUTE: zeus CPU.

@@ -1,0 +1,127 @@
+PRE-REGISTRATION D9: solar-neutrino rates against the Sun's surface activity, and on the solar rotation clocks
+(queue Test 9; research plan D9). Written 2026-10-18 before any D9 statistic, fold or cross-correlation has been computed.
+Plain ASCII. Frozen with sha256 in D9_PREREG.sha256 and chmod 444; any change is a dated amendment below this text.
+
+QUESTION. Neutrinos leave the solar core in seconds; the surface indices (F10.7, Lyman-alpha, X-ray background) follow
+the magnetic field at the surface. A modulation of the neutrino rate that follows surface activity, at any lag, or that is
+locked to the surface rotation clocks, has no standard-solar-model explanation. D9 asks whether either is present in the two
+public time-resolved solar-neutrino records.
+
+PRIOR LOOKS (declared). In September 2026 both neutrino series below were run through an aperiodic battery (periodograms,
+Ljung-Box, runs, burst statistics) and an SK x Borexino coherence test (~/seti_archive/superk, ~/seti_archive/borexino):
+all null. None of those statistics involved a surface index or a rotation clock. The Borexino annual (eccentricity)
+modulation was seen then, as published by the collaboration. Published literature on the SK release includes the
+collaboration's own periodicity searches (null) and claims of rotation-band periodicities by other authors; D9 does not use
+any frequency taken from that literature.
+
+DATA (hashed in d9_data.sha256, 2026-10-18):
+  SK   Super-Kamiokande 8B flux, 1996-05-30 .. 2018-05-25, 1,343 bins (median 5.0 d), the collaboration's 2023 public
+       release (sk_soltimevar_5804d.txt). Column 8 (flux corrected to 1 AU by the file's own R^2) with errors
+       (up + low)/2. Series: fractional residual y = flux / (weighted mean) - 1.
+  BX   Borexino Phase-II 7Be rate in 8-h bins, 2011-12-11 .. 2021-10-03, 9,055 bins (Eccentricity_Data_Fig8.txt, the
+       collaboration's eccentricity data release), with the collaboration's slow trend. Epoch 2011-12-11 00:00 UTC (the
+       release's span matches the published Phase-II dates). Series: y = rate / (trend x E(t)) - 1, where
+       E(t) = <r^2> / r(t)^2 is the eccentricity factor from the JPL/astropy ephemeris (Earth-Sun distance at bin centre),
+       normalised to mean 1 over the record. Errors sigma / (trend x E).
+       BX daily: 8-h bins combined per UTC day by inverse variance (>= 2 of 3 bins), for Part A only.
+  Indices (daily): F10.7 adjusted flux (f107.csv; Penticton, 1 AU); Lyman-alpha composite (LISIRD composite_lyman_alpha,
+       fetched 2026-10-18); GOES XRS-B daily background (goes_xray_bg.csv 1983-2019, then g16_xray_bg.csv bkd1d_xrsb;
+       where both exist the older file is used). All three as log10. Days missing in an index are missing, not filled.
+  UNITS: every neutrino amplitude in D9 is a FRACTION of the rate (y is a ratio minus one, not a logarithm).
+
+PART A - lagged cross-correlation with the surface indices (Test 9).
+  Index value for a neutrino bin = mean of the daily log10 index over the days the bin spans (SK: start..end from the file;
+  BX daily: that day); bins with no index day are dropped for that index. Lag L (days) shifts the index: neutrino at t is
+  compared with the index at t - L (L > 0: neutrinos lag the surface).
+  A1 (fast band, both experiments): both series high-passed by subtracting a centred 81-day running mean (the neutrino one
+     inverse-variance weighted over bins with centres within +-40.5 d; the index one over days, before bin averaging).
+     Statistic: inverse-variance-weighted Pearson correlation r(L) between neutrino residual and bin-averaged index
+     residual, L = -60 .. +60 d in 1-d steps (121 lags).
+  A2 (cycle band, SK only; the BX trend absorbs slow variation): SK and the index averaged in consecutive 365.25-d blocks
+     from 1996-05-30 (weighted; a block needs >= 20 SK bins), weighted Pearson r at L = -730, -365, 0, +365, +730 d.
+  Families: A1 x {SK, BX} x {F10.7, Ly-a, XRS} = 6 families of 121 lags; A2 x SK x 3 indices = 3 families of 5 lags.
+  Null: index surrogates = the real daily index circularly shifted by a random offset in [730 d, span - 730 d] (preserves
+     the index's own autocorrelation and the neutrino series exactly); 20,000 surrogates per family, the same offsets for
+     every lag in a family. Family p = (1 + #{surrogate max_L |r| >= observed max_L |r|}) / 20,001 (max-statistic over
+     lags). Decision: Bonferroni over the 9 families at alpha = 0.01 -> a family passes at p < 1.11e-3.
+  Counted tests: 9 families (744 lag-tests inside them, reported for completeness).
+  A candidate must also (i) carry the same sign in both halves of its record, and (ii) for a fast-band SK or BX family, show
+     the same sign at the same lag (+-5 d) in the other experiment over its own record at p < 0.05 (pointwise surrogate p);
+     both are follow-ups, not part of the decision.
+
+PART B - the rotation clocks.
+  Clocks as Tests 20-24 (COMMON_20_24): true-synodic and sidereal Carrington, equatorial and interior rates (six), phase from
+  the ephemeris at the Earth. Statistic: for harmonic k, the inverse-variance-weighted least-squares amplitude of
+  cos/sin(2 pi k phi(t)) on the neutrino residual y; power P_k; local decoys at the same fit with the phase scaled so the
+  frequency moves by j resolution elements (1/T), 5 <= |j| <= 60, excluding clock harmonics; p = (1 + r/n)^-n with r =
+  P_k / mean(decoy powers), n = number of decoys (the main method's statistic, computed by direct fit since the bins are
+  irregular).
+  Ranges: BX (8-h bins): k such that the period P/k lies in 1 d .. 13.7 d; SK (5-d bins): P/k in 13 d .. 30 d (k = 1, 2).
+  Wrong clocks: 40 per clock at rate x (1 +- u), u ~ U(1.5%, 2.5%); line masks where a wrong clock finds p < 1e-4, within
+  2 resolution elements; leave-one-out calibration; the masked-candidate rule with Amendments 1-4 of the main method.
+  Notches: harmonics of 1/yr (+-2 resolution elements) - the eccentricity is removed (BX) or corrected (SK) but residuals
+  of it must not be read as a clock.
+  Decision: Bonferroni over all counted Part B tests at alpha = 0.01, unless the wrong clocks set an empirical threshold
+  (> 1 of 40 firing: threshold below the second-lowest wrong-clock minimum, as registered for the main searches).
+
+DRY RUNS (gate the registered runs).
+  A: the full Part A computation with the neutrino series replaced by a copy whose 365.25-d blocks are randomly permuted
+     (keeps its noise and gaps per block, destroys alignment with the indices); 20 realisations. Gate: no dry family below
+     1.11e-3, and the 180 dry family p-values pass a KS test against uniform at p > 0.01.
+  B: random clock phase offset per UT day (BX) / per bin (SK), all clocks independently. Gate: <= 1 of 40 wrong clocks firing
+     and a null check of 0.5-2% of counted tests below p = 0.01.
+  Background gate for B (as D5/D14): if the registered fraction of tests below 1e-3 exceeds 3x the dry fraction, the result
+  is declared background-dominated and no detection is examined.
+
+INJECTIONS (registered run only; into the raw rates before every cleaning step; recovered = passes the registered decision
+  in 5 of 5 trials). Amplitudes 1e-3 .. 0.3 in half decades (fractions of the rate).
+  A: rate x (1 + eps * z(t - L0)), z = the standardised fast-band (A1) or block (A2) index, at 5 random L0 in -60..60 d.
+  B: rate x (1 + eps * s(t)), s a +-1 square wave on Carrington harmonic k (BX: k = 4, 16; SK: k = 1), 5 random phases.
+  Positive control (not counted): before the eccentricity factor is removed, the BX annual amplitude fitted the same way
+  must agree with the 1/r^2 expectation (~3.3% peak to peak).
+
+REPORT: D9_RESULT.txt with the gates, the 9 Part A family p-values, the Part B summary (tests, threshold, wrong clocks, best),
+  the injection limits, and everything not tested (other solar-neutrino experiments, SK after 2018, BX outside Phase-II,
+  energy-resolved rates, day-night).
+
+AMENDMENT 1 (2026-10-18, written before any D9 statistic, fold or cross-correlation; data hygiene only):
+  (a) GOES XRS-B background: values of exactly 1.000000e-09 or 1.000000e-08 are fill values, not measurements, and are
+      treated as missing days (inside the neutrino spans: 14 in goes_xray_bg.csv, 5 in g16_xray_bg.csv, of ~9,200 days).
+  (b) Positive control wording: 1/r^2 varies by about +-3.3% over the year (amplitude 3.3%, about 6.7% peak to peak), not
+      "3.3% peak to peak". The control checks the fitted ANNUAL AMPLITUDE of BX rate/trend - 1 against the ephemeris value.
+
+AMENDMENT 2 (2026-10-18, before any D9 statistic): the Part B notch is the annual and semi-annual frequencies only
+  (m/365.25 c/d, m = 1, 2, +-2 resolution elements), not every harmonic of 1/yr: residual eccentricity has power at m = 1
+  (and weakly 2), and notching every harmonic would discard about 40% of the tests for no reason. Neither notch falls
+  inside the tested ranges (BX periods 1-13.7 d, SK 13-30 d), so in practice no Part B test is notched.
+
+AMENDMENT 3 (2026-10-18 ~14:20 EDT, written AFTER the Part B dry gate failed and BEFORE any registered Part B statistic):
+  The registered Part B dry run (runs/dry_B.txt) gave BX 0 of 40 wrong clocks firing but 0 of 150 counted tests below
+  p = 0.01, and SK 0 of 40 firing but 0 of 10 below 0.01; both failed the null-check window of 0.5-2%. With 150 (BX) and
+  10 (SK) counted tests the window cannot judge calibration (BX: P(0 | 1.5 expected) = 0.22; SK: a single test is 10%).
+  The Part B null check is therefore computed on the POOLED dry tests, the true clocks and all 40 wrong clocks together
+  (BX 6,150 tests, SK 410), with the registered two-sided window unchanged, as the D1 delay search did with its pooled
+  wrong-clock tests. Diagnostic on the dry run only (runs/diag_dryB.txt): BX pooled 0.86% below 0.01 (KS p 0.015, slightly
+  conservative) -> gate PASSES; SK pooled 0.00% below 0.01, median p 0.59 (KS p 2e-4, conservative: 5-d bins over 22 yr
+  with a 532-d gap) -> gate FAILS. SK Part B (k = 1, 2; 10 tests) is therefore NOT run and is reported as not run; the
+  window is not widened to admit it. Part A and its gate are unaffected.
+
+AMENDMENT 4 (2026-10-18, after Amendment 3, before any registered Part B statistic): the Part B background gate uses the
+  same pooled tests as the Amendment 3 null check (true + 40 wrong clocks, registered vs dry fraction below p = 1e-3),
+  because on the 150 counted BX tests the dry fraction is 0 and any single registered test below 1e-3 would trip it.
+
+AMENDMENT 5 (2026-10-18 ~15:00 EDT, written AFTER the Part A dry gate failed and BEFORE any registered Part A statistic;
+  decided with the PI). The Part A dry run (runs/dry_A.txt) failed its gate: 1 of 180 dry families below 1.11e-3 (A1 BX x
+  XRS, realisation 19, p = 5e-5). Two design faults were found on dry data only:
+  (1) A2's null is invalid. Circular shifts of an index holding about 2.5 solar cycles in its segment cannot produce the
+      spread of correlations that a random order of SK years does (dry A2 families below 0.05: 9 of 60 against 3 expected;
+      realisations 7, 8, 11 and 17 low in all three indices together). FIX: A2 is judged against permutations of the SK
+      yearly blocks (block value and weight move together; the index is fixed), 20,000 permutations, max |r| over the 5
+      lags; everything else in A2 is unchanged.
+  (2) The XRS index has an instrument step at the registered 2020-01-01 splice: over the 2017-2019 overlap
+      log10(GOES-16 / older record) is -0.21, -0.44 and -1.28 dex (runs/diag_xrs.txt; the older detectors floor out near
+      solar minimum), a drop of about a decade inside the BX span. FIX: XRS comes from the older record only
+      (goes_xray_bg.csv, to 2019-12-31), no splice; BX x XRS therefore uses BX days to 2019-12-31. F10.7 and Lyman-alpha
+      are unchanged.
+  The A1 nulls, all thresholds, the gate and the decision rule are unchanged. A fresh Part A dry run (20 realisations)
+  gates the registered run. Part B is unaffected (it uses no index).

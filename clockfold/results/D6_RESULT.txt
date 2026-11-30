@@ -1,0 +1,61 @@
+D6 RESULT - the Sun's surface velocity field, 2010-2025 (SDO/HMI Dopplergram cells and disc) on the rotation clocks, with
+the permutation max-T threshold. D6_PREREG.txt (sealed 2026-10-26 09:37, sha ffdb555c). Written 2026-10-29. Plain ASCII.
+
+OVERALL. CELLS: NULL. No counted test passes the registered decision threshold (max-T, 1.68e-70). DISC: NOT INFORMATIVE
+(failed the background gate G3; not examined). The 16-year cell search reaches 10 m/s per 10-deg cell at 2.6-5.1 h (all 60
+injected trials on every clock family; 3 m/s recovered in none at the decision threshold) - the same depth as the 2014 pilot,
+because the record carries a family of strong clock-independent lines that forces the threshold ~60 orders of magnitude below
+Bonferroni. The max-T rule (M1) did its job: under Bonferroni 98 tests, and under the previous empirical rule 28 tests, would
+have been flagged; all are on one such line.
+
+DATA. hmi.V_45s hourly (HH:01:30 TAI), 2010-03-29 .. 2025-12-31 (first frame passing QUALITY/roll on 2010-03-29), 120,605
+  frames, 211.1 synodic rotations, 360 of 432 cells valid (mu > 0.6, >= 10% of frames). Two download routes as registered
+  (local 4x4 binning / JSOC server rebin; <= 0.062 m/s difference); the per-day route is in the download logs.
+GATES. G1 PASSED (dry seed 1): cells null check 0.983%, 1/40 wrong clocks; disc 0.829%, 0/40.
+  G2 PASSED (50 dry realisations; zeus seeds 1-34 + 49, titan 35-48 + 50, identical code and numpy): cells rank KS p 0.828, dry
+  true clock below max-T in 1/50; disc KS p 0.360, 1/50. The max-T threshold is therefore the decision threshold (no fallback).
+  G3: CELLS PASSED (771,448 tests; 0.195% below 1e-3 vs dry mean 0.098%, ratio 1.99 <= 3). DISC FAILED (1,561 tests; 0.320% vs
+  0.084%, ratio 3.80 > 3; 5 tests vs ~1.3 expected): not informative.
+  G4 PASSED: equatorial rotation (|lat| < 10) pooled 1.8400 km/s; per year within 1%: 2010 -0.24%, 2011 -0.35, 2012 -0.54,
+  2013 -0.12, 2014 -0.35, 2015 -0.27, 2016 -0.02, 2017 -0.14, 2018 -0.25, 2019 -0.10, 2020 -0.01, 2021 +0.22, 2022 +0.31,
+  2023 +0.59, 2024 +0.70, 2025 +0.97 (a monotonic rise since 2020, cause not examined: torsional oscillation near cycle-25
+  maximum or a slow HMI velocity-scale drift; it cannot imitate a clock signal - the geometry fit and 1-d detrend absorb it).
+  No step at the 2017/2018 route switch. Rotation profile 1.84 km/s (equator) to ~1.50 km/s (+-55 deg), symmetric N-S.
+
+CELLS (registered run). 774,720 tests, 771,448 counted (0.4% masked; 288 by the C2 solar-day notch). Null check 1.172% /
+  0.195%. Thresholds: Bonferroni 1.30e-08; registered empirical rule 8.47e-37 (39/40 wrong clocks fire; minima 2.1e-50,
+  8.5e-37, ...); max-T 1.676e-70 (1,000 clocks: lowest 5.0e-76, median 2.8e-18); DECISION 1.676e-70. True-clock minimum
+  counted p 7.1e-45, rank 83 of 1,000 max-T minima. Passing the decision threshold: 0 (Holm 0).
+  BETWEEN THE THRESHOLDS (reported, not detections; MULTIPLICITY item 3 / M1): 28 tests below the registered empirical rule, all
+  in the -5 deg latitude row, all on the local-latitude synodic clock at k = 33 (19.10 h), p 7.1e-45 .. 6.0e-37; BAND-WIDE (all
+  36 cells of the row at p < 1e-6), geometry check p ~5e-4 .. 3e-2 (top ten) (most < 1e-2, i.e. partly geometry-locked). Under the
+  registered "What would count" they fail (1) and are presumed geometric/instrumental (band-wide); the diagnostic below shows
+  a clock-independent line.
+  SENSITIVITY (square wave in the RAW velocity; 12 random cells x 5 phases = 60 trials): on every clock family (carr k=128 and
+  k=250, eq, core, local, carrS, eqS, coreS, localS at ~5.1 h): 10 m/s recovered 60/60 at the decision threshold, 3 m/s 0/60;
+  at the registered empirical threshold 3 m/s recovered 47-52/60, 10 m/s 60/60. DEPTH = 10 m/s per cell (2014 pilot: 10 m/s).
+
+DISC. Not informative (G3). DECLARED: while compiling this file the disc run's aggregate summary lines were seen (24/40 wrong
+  clocks fire; max-T 8.5e-51; true-clock minimum 1.6e-12, rank 270 of 1,000; nothing passes the decision threshold; injection
+  depth 0.1 m/s at the decision threshold, 0.03 m/s at the registered rule). No individual disc test was examined and none is
+  reported; the disc carries no conclusion.
+
+POST-HOC DIAGNOSTIC (not registered; runs/diag.txt; changes no decision). The strong clock-independent structure is a FAMILY OF
+  FIXED-FREQUENCY LINES: (a) a comb at 1.1100, 1.1467, 1.1833, 1.2566, 1.2933 c/d (and presumably 1.2200), spaced by 0.03667 c/d
+  = one synodic Carrington rotation, i.e. a carrier near ~1.20 c/d (~20 h) with rotation sidebands imposed by each cell's
+  rotation-locked visibility window; (b) 1.9266 c/d (12.46 h); (c) a group at 11.1-12.0 c/d (2.0-2.2 h, near the hourly
+  Nyquist); (d) singles at 3.65, 6.02, 8.29, 8.45, 9.07 c/d. The 19.10-h band (1.25667 c/d) is a line in UNIFORM time: power
+  ratio to neighbours 40-290 in every latitude row from -45 to +25 deg (3.7 at +35, 1.0 at +45; +-0.01 c/d controls 0.1-0.3).
+  Lines found by the max-T clocks fall on the same frequencies whatever clock family finds them. Cause NOT identified: not the
+  known HMI orbital lines (1.0027, 2.0055 c/d); instrumental (HMI/SDO) suspected, not shown. 40 wrong clocks cannot mask a
+  comb this dense (the D5/M1 lesson again); max-T adapts to it, at the cost of depth.
+WHAT IT MEANS. (1) No clock-locked modulation of the photospheric line-of-sight velocity above 10 m/s per 10-deg cell at
+  2.6-5.1 h, on any of eight synodic and sidereal rotation clocks, 2010-2025. (2) The limit is set by instrument-frame lines,
+  not by noise: removing them (an identified line list, or a pre-registered notch of the comb near 1.2 c/d and its rotation
+  sidebands) is what would buy the expected ~4x depth from 16 years. (3) The first search under max-T shows the rule's value:
+  without it, a band-wide clock-independent line would have produced 28-98 "detections" to dispose of by hand.
+NOT DONE: identification of the line family; the disc (not informative); bits outside 2.2 h - 0.85 d; cells finer than 10 deg.
+FILES (zeus ~/d6/): D6_PREREG.txt (+ .sha256), d6_code.sha256 (1a09cc71), d6_code_addendum.sha256 (337eacdf; the two-lane and
+  titan scheduling scripts, registered-run wrapper, G3 and diagnostic scripts), d6.log, runs/: reg_cells.npz 814989a8,
+  reg_cells.txt d0657d0c, reg_disc.npz 8cdc4c90, reg_disc.txt 6d42a340, G1.txt 40030b50, G2.txt 9eaf55e0, G3.txt bb8886e2,
+  diag.txt 68159a90, dry_s01..s50_{cells,disc}.{npz,txt}.

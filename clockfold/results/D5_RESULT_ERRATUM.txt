@@ -1,0 +1,15 @@
+ERRATUM to D5_RESULT.txt (sha a2ec0e16, sealed 2026-10-17 10:50 EDT). Written 2026-10-18. Plain ASCII.
+The sealed file is left unchanged; this note corrects how its SENSITIVITY lines are labelled.
+
+D5_RESULT.txt calls the injected amplitudes a "fraction of the EUV brightness". They are not: the series are log10 of the
+disc and ring means (prep_d5.py: np.log10), and fold_d5.py (the fold_d4.py pipeline) adds eps * (square wave) to that log10
+series, so eps is in log10 units. Converted (10^eps - 1), fraction of the brightness:
+  Carrington k = 128 (5.5 h) and eq/eqS: median 1e-3 -> 0.23%; best 3e-4 -> 0.069%.
+  Sweep (median / best): 78 h and 35 h 1e-2 / 3e-3 -> 2.3% / 0.69%; 15 h and 6.8 h 1e-3 -> 0.23%; 3.1 h 6e-4 / 3e-4 ->
+  0.14% / 0.069%; 1.35 h 3e-4 / 1e-4 -> 0.069% / 0.023%; 36 min 1e-4 -> 0.023%; 16 min 3e-4 / 1e-4 -> 0.069% / 0.023%.
+The comparison in the result file ("shallower than the Earth-view AIA disc (1e-5 clipped)") stands and is understated: the
+AIA pipelines use natural logs, in which eps is already a fraction, so D5 is about 230x shallower than the clipped AIA 1700 A
+disc and about 2.3x shallower than the AIA 171 A disc (1e-3, 2014).
+Nothing else changes: tests, thresholds, p-values, wrong clocks, the background gate and the NULL result are as sealed.
+The paper paragraph "And in the extreme ultraviolet" used the unconverted numbers and called D5 "as deep as" AIA 171 A;
+corrected 2026-10-18.
