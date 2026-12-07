@@ -1,0 +1,534 @@
+SEALED 2026-12-06 under the PI's authorisation of 2026-12-05 (see SEALING RECORD at the end, which governs). PRE-REGISTRATION: D18 - the "palette": written rotation periods in 3D groups of
+stars, Gaia DR4 (tests T1 and T2), with the permutation max-T threshold
+Drafted 2026-12-05 for the PI; v2 the same day, rewritten to carry changes R1-R10 of v1 (kept as D18_PREREG_DRAFT_v1.txt).
+No search has been run and no group statistic of periods has been computed. Plain ASCII. MULTIPLICITY_PREREG.txt
+(items 1-4) and M1_PREREG.txt (max-T) apply, changed only as stated. When the PI approves, the items marked [FREEZE] are
+fixed from the census C0, the file is renamed D18_PREREG.txt, frozen with sha256 in D18_PREREG.sha256 and chmod 444.
+Nothing is edited after the first result; amendments are appended, dated, with the reason.
+
+WHY (PI hypothesis, 2026-12-05). A very advanced civilisation could set the rotation of a local GROUP of stars so that the
+group as a whole is the beacon: the star field is a palette, each star a pixel with a written value. No probe reaches the
+receiver. The claim under test, in the PI's words: a multi-star group signalling network ABOVE CHANCE VARIABILITY, or some
+evidence of stellar coordination. "Chance" is defined operationally by the null below; nothing else counts as evidence.
+Physics (session notes): a rotation period is a slow, writable value (~1e4 yr at ~1 solar luminosity); values encoded
+as PERIODS and PERIOD RELATIONS look the same from every direction and need only a shared frequency standard. Two
+consequences the PI drew are tested: designers who know that each observer maps only its own neighbourhood must REPEAT
+the palette across the Galaxy (T1f), and may orient it toward where the nearby observers are (T1e).
+The earlier stellar-array searches (Kepler shell, TESS planet hosts, centroid neighbourhoods; all null) tested
+coordinated TIME-DOMAIN brightness. None tested written values.
+
+PRIOR ART (~/d18/PRIOR_ART.txt). No paper was found that searches neighbourhoods of stars for ordered rotation periods
+  (web and arXiv searches; NASA ADS full text NOT yet queried). Nearest: Guillochon 2026, arXiv:2610.31860 (phase-coded
+  beacons in 77,596 pulsators, per star); Torlakcik 2026, arXiv:2607.07781 (anomalously slow rotators in Kepler, per
+  star); Huang, Tao & Zhang 2026, ApJ 1005, 102 (order in globular-cluster phase space); Learned et al. 2008,
+  arXiv:0809.0339 and Hippke et al. 2015, ApJ 798, 42 (the modulated-star idea and its first test); Davenport et al.
+  2022, Nilipour et al. 2023, Cabrales et al. 2024 (SETI ellipsoid: timing to an external event). Statistical method:
+  Kendall 1974, Phil. Trans. R. Soc. A 276, 231; Broadbent 1955, 1956, Biometrika 42, 45 and 43, 32.
+
+SEEN BEFORE THIS REGISTRATION (declared; all 2026-12-05):
+  - archive table list and row counts (rotation table 18,237,848 rows); column names and descriptions; a few sample rows.
+  - one non-random block of 48,717 rotation rows (no positions read): period percentiles, quoted errors (median 6e-5
+    of P, many exactly 0), valid-segment counts, and narrow pile-ups in the periods above ~10 d.
+  - the DR4 documentation and the DR4 rotation paper (Distefano et al. 2026, arXiv:2612.02744) as summarised in
+    ~/d18/DR4_DOC_NOTES.txt: segment definition, reliability classes, spurious periods, selection box, known issues.
+  - census-script test output on the first 7-9 sky cells (~15,000 stars, all at |ecliptic latitude| < 30 deg):
+    one-star distributions only (distance shells, cut counts, period-error and reliability-class statistics, the
+    pile-up list near the ecliptic: 12.96, 15.58, 17.08, 23.31, 23.58, 26.76, 29.01, 31.44, 45-48, 54.0 d) and the
+    kth-neighbour DISTANCE distribution (geometry only): median radius 32 / 42 / 54 ly for k = 16 / 32 / 64.
+  - NOT seen: any statistic combining the periods of two or more stars; any epoch photometry.
+  Nothing above chooses a group, a comb base or a threshold. The [FREEZE] values come from C0 by the rules stated here.
+
+DATA (all clock-free downloads, each with its query text and sha256; zeus ~/d18/cat/):
+  D1 gaiadr4.vari_rotation_modulation joined to gaiadr4.gaia_source, parallax > 2.0 mas, in HEALPix cells
+     (Slurm job d18_fetch, d18_fetch.py; started 2026-12-05).
+  D2 for the stars of D1: gaiadr4.spurious_signal[s: name to verify in the archive] (phot_g_corr_exf, phot_g_corr_ipd, phot_g_scanangle_sig24),
+     gaia_source.radial_velocity_error, the
+     gaiadr4.nss_* source lists, gaiadr4.vari_eclipsing_binary. To be downloaded before C0 is final.
+  D3 cluster and co-moving membership: Hunt & Reffert 2023 (A&A 673, A114; members table at CDS) and Kounkel, Covey &
+     Stassun 2020 (AJ 160, 279), cross-matched by position and proper motion to DR4 (DR3 identifiers are not assumed
+     to carry over).
+  No other DR4 table decides anything.
+
+SAMPLE [FREEZE the bracketed numbers from C0]:
+  S1 DISTANCE: parallax > [2.5 mas] (within ~1,300 ly) and parallax_over_error > [50]; distance = 1/parallax.
+  S2 PERIOD: best_rotation_period in [1, 45] d. Stars with period 0 (activity cycle only, or Kepler-sample stars with
+     no period; ~1.2 M of the 18.2 M rows) are not in the sample. The quoted period error and FAP columns are NOT used
+     (documented zeros and negative values; ESA: "a low false alarm probability offers no protection").
+  S3 QUALITY CLASS (replaces the v1 error rule). The released period is the mean of the largest group of segment
+     periods agreeing within 20%. Sub-segments are the elements of the segments_* arrays EXCEPT THE LAST, which is the
+     whole time series and never counts as a segment. A star is GOLD if its period is found in >= 2 sub-segments,
+     SILVER if in exactly 1, BRONZE if only in the whole series. The classes are rebuilt with the DR4 paper's public
+     SQL, and the rebuild must reproduce the paper's class counts to [1%] before sealing (my own reconstruction of
+     num_valid_segments from per-segment FAP <= 0.025 matched the catalogue for only 43% of stars, so it is not used).
+     PRIMARY SAMPLE = GOLD. Bronze is never used (its periods carry the scan spikes at ~30.9, 41.5, 53.7 d).
+     Whether SILVER is added as a second, separately reported run is a PI decision before sealing.
+  S4 PERIOD ERROR: e_P = standard deviation of the agreeing sub-segment periods / sqrt(their number) (gold stars).
+     Expected from the first cells: median 1.7% of P.
+  S5 SINGLES AND CLEAN PHOTOMETRY: not in any gaiadr4.nss_* table; RUWE < 1.4; not in vari_eclipsing_binary;
+     |phot_g_corr_exf| < [0.7] and |phot_g_corr_ipd| < [0.7] (the DR3 paper's cut) and phot_g_scanangle_sig24 below
+     [value from C0].
+  S6 CLASS: the DR4 selection box already restricts the table to the lower main sequence (BP-RP >= 0.6) extended to
+     pre-main-sequence stars; the pre-main-sequence part is removed by a cut in (BP-RP, absolute G) drawn in C0.
+     The resulting sample is mostly K and M dwarfs (median BP-RP ~1.9 in the first cells), not Sun-like stars.
+  S7 KEPLER FIELD: the rotation table was deliberately extended inside the Kepler field. Stars inside the Kepler
+     footprint are flagged; C0 checks whether any survive S3 (they entered by failing the segment criterion, so few
+     should). A group with > 25% flagged members is reported separately and cannot be a candidate.
+  STRATUM C - CLUSTERS AND CO-MOVING GROUPS (PI decision 2026-12-05: bound and co-moving groups are the only palettes
+     that last, so they must be able to yield a lead). A group is in stratum C if > 25% of its members are in a known
+     cluster, association, moving group or string (D3), OR its tangential-velocity dispersion is below [2] km/s.
+     Coeval stars share a period at a given colour by nature, so in stratum C unison, axis and stability are
+     reported but cannot yield anything. The COMB tests T1b/T1c can: a natural period-colour sequence does not put
+     periods on an integer grid. They are scored on raw periods against the RESIDUAL-SHUFFLE NULL: fit the group's own
+     period-colour sequence (running median of log P against BP-RP), then give each member the sequence value at its
+     own colour plus the residual of another member drawn at random. This keeps the sequence and its scatter and
+     destroys any grid. (Swapping whole periods between members would NOT do: a comb is a property of the set of
+     values and survives any reassignment.) Stratum C has its own max-T. A stratum-C result is a LEAD, to be checked
+     against the K2 and TESS periods that exist for the nearby clusters.
+
+CENSUS C0 (clock-free, before sealing; one-star distributions and neighbour distances only, never a statistic of the
+  periods of a group; Slurm job d18_census, d18_census.py, then extended for D2/D3): counts through S1-S7 per distance
+  shell; the SKY COVERAGE of the gold sample (it concentrates near ecliptic latitude +-45 deg and is nearly absent at
+  the ecliptic poles); e_P/P by colour; the kth-neighbour distance distribution for k = 16, 32, 64; and the
+  SPIKE LIST: every period bin (0.005 dex) whose count exceeds [3x] the median of its neighbours in any ecliptic-
+  latitude band, in the gold sample, merged with the documented spurious periods (DR4 ~30.9, 41.5, 53.7 d; DR3 0.5,
+  18, 25, 32, 49 d; DR2 ~23.5, 25.3, 31.6 d), each with a half-width of [2] bins. C0 fixes every [FREEZE] item.
+
+GROUPS (the sieve). Galactic Cartesian positions from l, b, 1/parallax. One group per sample star: the star and its
+  k - 1 nearest 3D neighbours in the sample, k = 16, 32, 64. A group is dropped if its kth neighbour lies beyond
+  120 ly, or if any member's line-of-sight error exceeds one third of the group radius. Expected radius ~30-60 ly.
+  Membership and every statistic below are unchanged by any rotation of the coordinates: a group cannot be null
+  merely because of the direction we view it from.
+
+MESSAGE CAPACITY AND ISOLATION (PI, 2026-12-05: a sparse palette cannot carry a message; there is a minimum number of
+  stars, and a palette above it may or may not carry extra bits).
+  BUDGET PER STAR: a written period can take one of L = ln(Pmax / Pmin) / (4 x e_P / P) distinguishable values (levels
+    4 sigma apart); with the S2 range and the median gold error, L ~ 56, i.e. b* = log2 L ~ 5.8 bits [FREEZE from C0].
+    Every star's 5.8 bits are split between PAYLOAD and PROOF: if only a fraction f of the levels are legal code
+    values, the star carries log2(f L) bits of payload and -log2(f) bits of evidence that it was written. A code that
+    uses every level carries the most payload and is indistinguishable from nature; unison (f = 1/L) is all proof and
+    no payload.
+  CHANNEL FACTOR c: not every written star is read correctly (pole-on stars show no modulation, half/double-period
+    misreads, gold periods agree with independent ones ~70% of the time). c = [0.7], so ~4 usable bits per star.
+  RECOGNITION COST E: the proof must beat the number of places and codes a reader has to try,
+    E = log2(number of groups x number of code hypotheses / alpha) ~ log2(1e6 x 1e4 / 0.01) ~ 40 bits [FREEZE: computed
+    from the actual counts at sealing].
+  MINIMUM PALETTE: N_min(B) = ceil((E + B) / (c x b*)) readable stars for a payload of B bits: ~10 stars for a bare
+    marker (B = 0, "this is a palette"), ~26 for a pointer-scale message (B = 64), ~60 for a 200-bit descriptor.
+    The three group sizes k = 16, 32, 64 are these three tiers (payload room ~24, ~88, ~216 bits at the values above).
+  SURPLUS: a palette with N readable stars has room for at most c x b* x N - E payload bits. Whether the surplus is
+    payload or redundancy cannot be told from the catalogue; for every reported group the result gives its evidence
+    in bits (-log2 of its permutation p) and this upper bound on payload, never a decoded message.
+  ISOLATION RULE: a star with fewer than N_min(0) - 1 = [9] other sample stars within [30] ly is ISOLATED: it is not a
+    group centre and not a group member, and the number and sky distribution of isolated stars are reported. The
+    radius is fixed in C0 from the measured neighbour counts (section 7 of the census), together with the PI's
+    gold / gold-plus-silver decision, since the readable density sets how many stars pass.
+
+GALACTIC DYNAMICS (PI, 2026-12-05: what happens to a palette over galactic time). Standard values: the Sun's orbit
+  takes ~225-250 Myr (the galactic year; the value depends on the adopted distance and speed); Oort constants A ~ 15.3, B ~ -11.9 km/s/kpc; 1 km/s = 3.3 ly per Myr.
+  - A patch does not turn as a rigid body. Its centre circles the Galaxy once per galactic year; differential rotation shears
+    it (rate 2A, e-folding ~32 Myr), drawing a sphere into a streak along the orbit: ~7x longer after one orbit, ~30x
+    after 1 Gyr; members also oscillate radially (~170 Myr) and through the plane (~85 Myr).
+  - Far faster: unrelated field stars have random relative speeds of 20-40 km/s (~100 ly per Myr). A 30-ly patch of
+    field stars exchanges its membership in well under 1 Myr, a few thousandths of an orbit (measured in the first
+    cells: median crossing time 0.3-0.5 Myr; only ~0.2-0.3% of groups are co-moving below 2 km/s). Only co-moving groups (dispersion
+    ~1 km/s, ~10 Myr for a 30-ly patch), bound open clusters (0.1-1 Gyr) and globular clusters (> 10 Gyr) hold
+    together, and even inside a bound cluster the stars change places in about a crossing time (~1 Myr).
+  SIMULATED (~/d18/sim/SWAP_SIM.txt, d18_swap_sim.py; epicyclic orbits, flat rotation curve, PI's 250-Myr galactic
+    year, 30/21/15 km/s spreads; no self-gravity, spiral arms or migration): a 30-ly field-star palette at the Sun
+    loses half its original members in 0.18 Myr and 99% in 1.25 Myr (0.5% of a galactic year); only 2.5e-4 of them
+    ever pass back through it within two orbits; after one orbit they are strewn ~14,000 ly radially and ~44,000 ly
+    along the orbit. The region itself holds ~340 stars at any moment and ~245,000 pass through per galactic year
+    (each place refilled ~700 times; 400-800 times anywhere from 3 to 14 kpc). An unbound co-moving group with
+    0.3 / 1 / 2 km/s internal spread loses half its members from a 30-ly sphere in 17 / 4 / 2 Myr and is a streak
+    ~700 / 2,000 / 4,000 ly long after one orbit.
+  CONSEQUENCES FOR THE DESIGN (reasoned, not measured):
+  (a) An arrangement of values in space cannot persist without upkeep; values and membership can. T1a-c and T2 do not
+      use positions inside the group and are the durable tests. T1d/T1e (axis) test an actively maintained order.
+  (b) A palette on field stars must be a REGION that writes stars as they drift through (write time ~1e4 yr against a
+      crossing time of ~0.5 Myr), or it must be a co-moving group or cluster. Each group therefore gets a KINEMATIC
+      CLASS from its members' tangential-velocity dispersion: co-moving (< [2] km/s) or field; results are reported
+      per class, and C0 section 8 measures how many groups are of each kind.
+  (c) Bound and co-moving groups are the only durable palettes, so they form STRATUM C (see SAMPLE), in which the
+      comb tests can yield a lead.
+  (d) Stars that leave a writing region keep their written period until magnetic braking erases it (natural spin-down
+      changes P by ~1% per 100 Myr at solar age). They would form a fossil trail of on-comb stars downstream whose
+      orbits trace back to one place. That traceback test needs radial velocities and is NOT part of D18 (noted as
+      a possible T4).
+
+SELF-HEALING PALETTES (PI, 2026-12-05: designers know shear and drift scramble a fixed palette; stars may flip in and
+  out while the signature stays readable). Four ways to build that in, each with what it would leave in the catalogue:
+  H1 ALPHABET, NOT ADDRESSES. Every written star carries a symbol from one common set of legal values, and no star is
+     special (as in an erasure or "fountain" code: any sufficient subset rebuilds the message; a star that leaves is an
+     erasure, a star that arrives is written with a fresh symbol). Signature: comb membership regardless of position
+     (T1b, T1c) and the same comb base everywhere (T1f).
+  H2 THE MESSAGE IS THE HISTOGRAM. If order cannot be kept, the content can sit in how many stars hold each value. Any
+     random subset of members shows the same histogram at lower resolution, so every reader sees the whole message
+     whichever stars it can read, and turnover does not matter. The price is capacity: N stars over L levels give
+     log2 C(N + L - 1, L - 1) bits (~57 bits for 32 stars and 29 levels, against ~156 ordered). Signature: the
+     group's period distribution differs from its controls' in ANY way (T1g).
+  H3 LOCAL RULE. Each star's value is set from the values of its current neighbours (the majority-rule idea of the
+     paper's section 2.7c), so the pattern belongs to the region and repairs itself as stars move through; a star
+     crossing a 30-ly feature has ~0.3 Myr to be rewritten, 30x the write time. Signature: members that are closer
+     together are more alike than members farther apart (T1h); a linear gradient (T1d) is the simplest case.
+  H4 WRITING REGION WITH A TRAIL. Stars keep their value after leaving (see GALACTIC DYNAMICS d). Signature: a core
+     of on-code stars with a thinning halo downstream; if the code changes with time the halo is a dated record.
+     Needs traceback with radial velocities: T4, not D18.
+  Not observable here: the flipping itself (a rewrite takes ~1e4 yr; at any moment ~2% of members would be in
+  transition, visible only as abnormal mass loss or torque, which no catalogue column measures).
+  FAMILY H (two per-group statistics, their own family so that they do not dilute T1):
+  T1g HISTOGRAM: the k-sample Anderson-Darling statistic between the members' u and the pooled u of their controls.
+  T1h NEIGHBOUR LIKENESS: Spearman correlation, over all member pairs, between 3D separation and |u_i - u_j|
+      (positive = closer members more alike). Null: u permuted among the group's own members, and N1/N2 for max-T.
+      Pairs whose separation is below 3x their combined line-of-sight error are left out.
+
+CORRECTION ACROSS PALETTES (PI, 2026-12-05: drift substitutes symbols at random; other palettes, if present, give an
+  error-correction scheme). Comment and consequences:
+  - It is a repetition code across copies, and it is strong here because the alphabet is large: with ~29 levels,
+    wrong symbols rarely agree with each other, so the commonest value across copies is right even when most copies
+    are wrong (plurality, not majority). With a two-level code and a 30% error rate, 5 copies still leave 16% errors.
+  - The errors are those of a copied text: substitutions (reading noise, spot drift), deletions (members leaving) and
+    insertions (unwritten stars drifting in). Natural spin-down is NOT random: it is a known function of mass and
+    time, so a reader corrects it by dating, not by voting.
+  - Alignment is the obstacle: with members swapping there is no fixed order to compare symbol by symbol. What can be
+    compared between palettes is order-free: the alphabet (comb base: T1f) and the histogram of values (H2).
+  - For a searcher this is STACKING: a pattern common to M palettes grows as sqrt(M) against independent noise, so
+    copies too weak to pass one by one can be found together (up to ~1e4-1e5 non-overlapping groups in the volume).
+  - BLIND SPOT, declared: if the SAME code is written everywhere, the matched controls carry it too and every
+    control-based statistic cancels it. Only structure that a smooth natural distribution cannot have would remain.
+  Two catalogue-wide numbers are therefore added to family H (per k where applicable):
+  T1i STACKED HISTOGRAM: for each non-overlapping eligible group, the difference between the members' histogram of u
+      ([0.02]-dex bins) and their controls'; statistic = squared length of the MEAN difference vector over groups,
+      against the null realisations. Detects a deviation pattern shared by many palettes but absent in controls.
+  T1j GLOBAL COMB: Kendall's quantogram of ALL sample periods (and of all frequencies), maximised over the base, against
+      periods redrawn from the sample's own distribution smoothed at [10%] within each ecliptic-latitude band, with
+      SPIKE LIST periods removed. It does not use controls, so it is the one statistic that can see a universal
+      alphabet; it is also the one most exposed to scanning artefacts, so it can yield only a lead.
+
+ORDERED READOUT INSIDE A PALETTE (PI clarification, 2026-12-05: the readout order is the members' relative position
+  "left to right" within the palette, measured from an invariant point; whatever stars make up the palette today,
+  sorting them along that line gives the order in which to read their values).
+  - The natural invariant line is the one from the group to the Galactic centre: every observer can construct it.
+    Members are ranked by their coordinate along it (nearest the centre first).
+  - Reading in order restores the full ordered capacity (c x b* bits per star instead of the histogram's ~1/3 of it).
+  - A fully compressed message read in order looks like noise in any order. What can be detected without the code is
+    STRUCTURE in the ordered sequence: a preamble, a ramp, an alternation, a repeat, parity. All of these make
+    neighbours in the sequence related.
+  - Our ability to rank by position depends on geometry. Across the sky, positions are essentially exact; along our
+    line of sight the error is ~0.1 ly inside 200 ly, ~0.5 ly at 200-400 ly, ~2 ly at 400-700 ly and 4-7 ly beyond,
+    against a typical spacing of ~2-3 ly between consecutive members. So the order is readable for any group whose
+    centre line runs across our line of sight, and for groups seen along it only when they are near.
+  - A second ordering needs no upkeep at all: rank the members by GUIDING RADIUS (below), which each star keeps as
+    palettes swap. Members of one 30-ly group have guiding radii thousands of ly apart, far more than the error.
+  Added to family T1:
+  T1l ORDERED SEQUENCE (per group), for two orderings: (a) position along the group-to-centre line, (b) guiding
+      radius (members with a radial velocity; at least [12] of them). Statistic = the largest |z| of the serial
+      correlations of u at lags 1, 2, 3 (positive = smooth pattern, negative = alternation). Null: u permuted among
+      the group's own members (exact), and N1/N2 for the max-T. For (a) a group is used only if the members'
+      line-of-sight error projected on the centre line is below [half] the mean spacing along it (C0 section 10).
+      For any group above threshold in (a), the same statistic is REPORTED along 1,000 other directions (the PI's
+      rotation scan): ordered only along the centre line is the prediction; along our line of sight is selection;
+      along the Galactic pole is astrophysics.
+  T1m STACKED ORDER (one number per k and ordering): the mean signed lag-1 serial correlation over non-overlapping
+      eligible groups, against the null realisations. Serial correlation does not depend on where a group is
+      centred, so it adds up over palettes even though our groups are not aligned with their true boundaries.
+
+ADDRESS BY GALACTIC POSITION (the "tape" reading of the same idea: the value is set by the star's own distance from
+  the Galactic centre, not by its place within a palette). Comment and consequences:
+  - An order alone does not survive member swapping; the content has to be a FUNCTION of the ordering coordinate, a
+    "tape" laid along it. Then any sample of stars reads the stretch of tape it covers, every region at the same
+    coordinate reads the same stretch (repetition for free), and ordered capacity is recovered.
+  - Instantaneous distance from the centre is a poor address: a star's radius swings by thousands of ly every ~177 Myr
+    (~100 ly per Myr), so a value tied to it needs rewriting as often as before. The star's GUIDING RADIUS (its angular
+    momentum about the Galactic centre) is a property the star carries with it; it changes only through spiral-arm
+    and bar scattering, of order 1,000 ly per 100 Myr (literature value quoted from memory, to be checked). A value
+    written as a function of guiding radius needs no rewriting when palettes swap.
+  - Readability from here: position along the centre line is known to a few ly; guiding radius needs the full space
+    velocity (radial velocities exist for only part of the sample) and is good to ~40-200 ly for 0.3-1.5 km/s errors.
+  - Inside one group a tape along the centre line is a gradient pointing at the Galactic centre: already T1d and the
+    secondary T1e statistic.
+  One catalogue-wide statistic is added to family T1, position only:
+  T1k RADIAL TAPE: project every sample star on the line toward the Galactic centre; bin in slabs of width [20, 40, 80,
+      160] ly; remove a running median over [800] ly; statistic = variance of the slab means of u relative to the
+      within-slab scatter (F ratio), maximised over the four widths. NULL BY ROTATION: the same statistic along
+      [1,000] random directions in space (drawn once); the centre direction must rank above the max-T level of that
+      set. Declared natural effect: rotation changes with height above the plane, so directions near the Galactic
+      poles will rank high for astrophysical reasons and are reported, not counted.
+  T1n GUIDING-RADIUS TAPE (PI decision 2026-12-05: in D18). Guiding radius R_g = |L_z| / V_c, from the full space
+      velocity (parallax, proper motion, radial velocity); Galactic constants fixed as [R0 = 8.122 kpc, Sun's velocity
+      (12.9, 245.6, 7.78) km/s, V_c = 233.4 km/s] (the result is insensitive to them: R_g only has to be monotonic).
+      Stars need a radial velocity (77% of gold stars in the first cells; they are the brighter ones, median G 14.3
+      against 17.0) and a propagated error sigma(R_g) below [150] ly; gaia_source.radial_velocity_error is added to D2.
+      Statistic: stars binned in R_g slabs of width [150, 300, 600, 1,200] ly; running median over [5,000] ly
+      removed; F ratio of the slab means of u, maximised over the widths; plus the largest Lomb-Scargle power of u
+      against R_g for wavelengths [300 - 5,000] ly. Null: u permuted among stars within cells of (R_g in 5,000-ly
+      bins, vertical speed tercile, epicycle-amplitude tercile, ecliptic-latitude band), which keeps the smooth
+      natural link between rotation, age and orbit and destroys only fine structure. Declared natural effects:
+      older stars rotate more slowly and have hotter, more eccentric orbits; metallicity changes slowly with R_g.
+      Both are smooth; a detection must be fine-scale and must hold in the inner and outer halves of the R_g range.
+
+VALUES. u = log10(P) minus the median log10(P) of sample stars in the star's (BP-RP, absolute G) cell [cells FREEZE]
+  (class residual). Raw P for the comb statistics; u for unison, axis and audience statistics.
+
+T1 - WRITTEN PERIODS.
+  Per group:
+  T1a UNISON: the largest number m of the k members whose u fall in one window of width w = [0.02] dex (4.7%, about
+      3x the median gold period error; fixed from C0 as 3x the median e_P/P).
+  T1b PERIOD COMB (Kendall's cosine quantogram): q(P0) = sqrt(2/n) x sum_i cos(2 pi P_i / P0), maximised over a fixed
+      grid of P0 from [0.8] d to one third of the group's median period; a member enters the sum for a given P0 only
+      if e_P < P0 / 5 (n >= 8 members required). With 1.7% errors this resolves integer multiples up to about 11.
+  T1c FREQUENCY COMB: the same with f_i = 1/P_i and a base f0.
+      For T1b and T1c: a comb in which >= 80% of the contributing members sit on the first or second multiple of one
+      period is half/double-period confusion plus unison; it is scored under T1a only.
+  T1d AXIS (PI: directivity): least-squares fit u_i = a + g . (r_i - r_centre); statistic = the F ratio. g is a 3D
+      vector, so every orientation is tested at once. A second fit of u on |r_i - r_centre| tests a centre-to-edge
+      order. Distance errors lie along our line of sight and brightness selection acts along it: an axis within [30]
+      degrees of the line of sight cannot become a candidate on T1d alone.
+  Catalogue-wide (one number per k; they name no group):
+  T1e AUDIENCE AXIS (PI: designers aim where the observers are, and know each observer maps only its neighbourhood).
+      For observers within a mapping horizon H of the group, the audience is flattened toward the Galactic plane by
+      the disc (scale height 0.3 kpc; a factor of a few once H exceeds it) and barely favours the Galactic centre
+      (exp(H / 2.6 kpc), +-15% for H = 0.4 kpc). PRIMARY: the F-weighted mean over eligible groups of 1 - |sin b_g|,
+      b_g the Galactic latitude of the axis g. SECONDARY: the F-weighted mean of |cos(angle between g and the
+      group-to-centre line)| (the unlimited-visibility case, where the centre is favoured ~1e5 over the poles).
+      Groups whose line of sight is within [30] degrees of the tested direction are left out. Declared natural
+      effect: stellar age, hence rotation, changes with height above the plane, pushing axes toward the POLES, i.e.
+      against the primary statistic; a polar excess is reported as astrophysics.
+  T1f REPEAT (PI: the palette must be repeated across regions of the Galaxy). Over a fixed set of NON-overlapping
+      eligible groups (greedy by source_id order, fixed before scoring), the histogram of each group's best comb base
+      (T1b and T1c separately) in bins of [2%]; statistic = the largest excess of one bin over its null expectation.
+      It gains with the number of copies and can detect combs too weak to pass in any one group. It names a base
+      unit, not a group. Repetition of a whole period SEQUENCE is not tested.
+  SPIKE RULE: a unison window, comb base or comb multiple inside the SPIKE LIST is not counted (listed, not discarded
+      silently); stars whose own period is inside the SPIKE LIST are removed from comb sums and from T1f.
+
+T2 - PERIOD STABILITY (the catalogue-only part of the v1 phase test). Per gold star: s = standard deviation of its
+  agreeing sub-segment periods / P. Spots that drift in latitude and die give per-cent scatter; a pinned mark gives
+  none. s is bounded above by the 20% agreement rule, so only the LOW tail is informative. Group statistic: one-sided
+  Mann-Whitney z of the members' s against their matched controls' s (members more stable). Phase coherence itself
+  (v1 T2b) is NOT part of D18: the catalogue's phase convention is not written out, so it moves to T3 (epoch
+  photometry, available in bulk from the ESA CDN; a separate registration).
+
+THE NULL.
+  N1 LINE-OF-SIGHT CONTROLS (primary). For each group member, the control pool is the sample stars in the same sky
+     cone as the group (its angular radius, at least 1 degree) that lie more than 3 group radii and less than [30%]
+     of the member's distance nearer or farther, with BP-RP within [0.1], absolute G within [0.5] mag, apparent G
+     within [0.75] mag, G-band transit count within [20%], and the same quality class. (Absolute and apparent
+     magnitude cannot both be matched tightly, since their difference is the distance; the apparent-magnitude window
+     is the widest that still keeps the photometric noise comparable.) Controls share the member's scanning history
+     and crowding and differ in depth. One null realisation = every star's value replaced by that of a random star
+     from its own pool (the whole catalogue relabelled once, then every group and catalogue-wide number rescored).
+  N2 SCAN-MATCHED CONTROLS (fallback stratum). A group in which any member has fewer than [20] N1 controls (expected
+     for the nearest groups, where 3 radii is a large fraction of the distance) uses controls from anywhere on the
+     sky within [2] degrees of the member's ecliptic latitude, same class cells and quality class, more than 3 group
+     radii away. N2 groups form their own stratum with their own max-T and are labelled weaker: the first centroid
+     run of 2026-09 was voided by controls at a different angular scale.
+  T1d is in addition scored by permuting u among the group's own members (exact; same stars, so scanning cancels).
+  DECLARED LIMIT: N1 matches scanning, colour, luminosity and brightness, but not distance-dependent completeness.
+     The result reports, per distance shell, that members' and controls' period distributions agree (KS) outside
+     flagged groups; a shell where they do not is reported as not calibrated.
+
+MULTIPLICITY AND THRESHOLD (PI decision 2026-12-05: primary set adopted). Three families, alpha = 0.01 each,
+  separately for strata N1, N2 and C (C: T1b/T1c only):
+  P  PRIMARY: T1a unison, T1b period comb, T1c frequency comb (each x 3 values of k x all groups); T1l ordered
+     sequence (2 orderings x 3 values of k x eligible groups); and the catalogue-wide numbers T1f repeat (6), T1n
+     guiding-radius tape and T1j global comb.
+  T2 STABILITY (3 values of k x all groups).
+  S  SECONDARY (labelled as such in every table): T1d axis, T1e audience axis, T1g histogram, T1h neighbour likeness,
+     T1i stacked histogram, T1k radial tape, T1m stacked order.
+  Only families P and T2 can yield a candidate or a candidate phenomenon. An excess in family S is reported as a LEAD
+  for a later registration, whatever its size, and S never changes a P or T2 threshold. Each statistic is standardised
+  against 200 null realisations; the decision threshold is the permutation max-T over the family from K = 1,000
+  further full-catalogue realisations (numpy default_rng(18), drawn once): the 10th largest of the 1,000 family
+  maxima. Bonferroni counts are reported for comparison only. Overlapping groups are handled by the max-T itself.
+  A flagged region is reported as its best group plus every overlapping group above threshold.
+
+GATES (in order; each recorded before the next step):
+  G1 DRY RUN: one null realisation treated as the data: 0.5-2% of group scores beyond their own per-group 1% level,
+     for every statistic, k and stratum.
+  G2 MAX-T GATE: 50 dry realisations (seeds 1..50): ranks of the dry family maxima among the 1,000 max-T maxima
+     consistent with uniform (KS p > 0.01), and at most 3 of 50 above threshold. A statistic that fails is reported
+     as not calibrated and cannot yield a candidate.
+  G3 BACKGROUND GATE: the registered run first reports aggregate counts only. If the fraction of groups beyond their
+     per-group 0.1% level exceeds 3x the dry mean for a statistic (with at least 30 expected), no individual group is
+     examined for it and it is reported as not informative, with the excess mapped by sky region and ecliptic latitude.
+  G4 POSITIVE CONTROL: CLUSTER PATCHES in the Hyades, Praesepe and Pleiades (those the gold sample covers; listed in
+     C0) must exceed the T1a threshold when u is replaced by the residual to the cluster's own period-colour
+     sequence, and must not fire T1b/T1c. If no cluster patch is recovered, D18 is reported as uninformative.
+
+SENSITIVITY (injection into the real catalogue, same processing): in 20 random eligible non-cluster groups per k and
+  stratum (seed fixed in the code before the run), m of the k members are overwritten, each perturbed by its own e_P:
+  unison (one common u); histogram (members' u drawn from a two-level distribution, +-0.1 dex); neighbour likeness
+  (u = a smooth random field of 20-ly scale, amplitude 0.1, 0.2 dex); period comb (P = n x P0, n random 2..10, P0 = 2 d); frequency comb; axis (u linear along a
+  random direction, span 0.1, 0.2, 0.4 dex); stability (the m members' s set to the 5th percentile of their class).
+  m = 6, 8, 12, 16, 24, 32 (<= k), 5 draws each. T1e: a random [1, 3, 10]% of eligible groups given an in-plane axis
+  of span 0.2 dex. T1f: the same comb base written into 10, 30, 100, 300 non-overlapping groups with m = 8.
+  DEPTH = the smallest m, span, fraction or number of copies recovered in all 5 draws at the decision threshold.
+  A null without a measured depth is not reported as a null.
+
+WHAT WOULD COUNT. A non-Kepler group in stratum N1 (not in stratum C) beyond the decision threshold, in a statistic that
+  passed G1-G3, that
+  (1) is not a co-moving group missed by the lists (members' space-velocity dispersion not below [5] km/s), and for
+      T1d its axis is not along a catalogued string;
+  (2) holds in two random halves of its members and in its redder and bluer halves (each beyond its own 1% level);
+  (3) involves no SPIKE LIST period, and its members' ecliptic latitudes do not single out one scan band;
+  (4) for T1d, has its axis more than [30] degrees from our line of sight.
+  It is then a CANDIDATE (families P and T2 only; conditions on T1d apply to its LEADS), not a detection, and needs the members' periods from an independent instrument (TESS light
+  curves) before any claim. A catalogue-wide excess (T1f, T1j, T1n) is a candidate PHENOMENON, to be confirmed in a
+  disjoint half of the sky. An N2-only or stratum-C result is reported as a lead, not a candidate. Otherwise D18 is a null with
+  the measured depth.
+
+NOT TESTED: stars without a gold rotation period (most stars: inactive, pole-on, faint, or with too few scans; and
+  nearly everything near the ecliptic poles), so a palette written on quiet Sun-like stars is invisible here; groups
+  beyond ~1,300 ly or with fewer than 16 readable stars; combs finer than ~7% of the period or multiples above ~11;
+  any pattern in the stars' ARRANGEMENT as projected for one viewer (only axis and centre-to-edge orders are tested);
+  repetition of a whole period sequence; rotation PHASE and all time-domain coordination (T3); driven oscillation
+  modes (minutes; not sampled by Gaia). For T3, the PI's rotation idea becomes a re-timing by r . n / c for a trial
+  direction n, with two limits noted now: a one-off message aimed elsewhere overlaps a 5.5-yr record only within
+  about (5.5 yr x c) / (2 x group radius) of our line of sight (~5 degrees at 30 ly); a REPEATING pattern can be
+  tested in any direction if it repeats more slowly than ~4x the distance error in light-travel time. If designers aim
+  along the plane toward the inner Galaxy, we sit in such a beam only for groups on the anticentre side of the Sun.
+
+BEFORE SEALING (open items):
+  (0) PRUNE: DONE. PI adopted the primary set on 2026-12-05 (see MULTIPLICITY AND THRESHOLD).
+  (i) census C0 complete, including D2 and D3, and every [FREEZE] value proposed to the PI;
+  (ii) the DR4 paper's class SQL obtained and its class counts reproduced (S3);
+  (iii) ADS full-text prior-art search (by a person, or with an ADS API token);
+  (iv) PI decisions: gold only, or gold plus a separate silver run; whether to add a fourth tier beyond 1,300 ly with
+       group radius > 3x the line-of-sight error (the "larger palettes for more distant readers" consequence of the
+       local-view argument; more compute, fewer readable stars per group; my recommendation is to hold it until the
+       near volume is done);
+  (v) compute MEASURED on a 1% subset (the D6 estimate was 10x low).
+COMPUTE (estimate only): ~1,250 full-catalogue realisations of group scoring; order 1e3 core-hours on zeus at nice 10,
+  CPU only, through Slurm with a finite --time ending before 15:00 on weekdays. No GPU; Glimmer untouched.
+FILES: zeus ~/d18/ (this draft and v1; PRIOR_ART.txt; DR4_DOC_NOTES.txt; d18_fetch.py, d18_census.py and their
+  sha256; cat/, census/, logs/; then D18_PREREG.txt, sha, d18_code.sha256, runs/, D18_RESULT.txt when sealed).
+
+========================================================================================================================
+SEALING RECORD (written 2026-12-06 before any group statistic of the real catalogue was computed).
+AUTHORITY: on 2026-12-05 ~23:55 ET the PI, asked explicitly, authorised: fill the open values from the census, seal D18
+without further review, pass the dry gates, then run. Sample decision by the PI: GOLD is the registered primary sample;
+GOLD+SILVER is a separately labelled second pass that can only give leads.
+WHERE THE DRAFT ABOVE AND THIS RECORD DIFFER, THIS RECORD GOVERNS. Every difference is listed here with its reason.
+The frozen parameters are the file params.json inside each preparation directory (sha256 in D18_PREREG.sha256).
+
+A. WHAT WAS SEEN BETWEEN THE DRAFT AND THE SEAL (all clock-free or on shuffled values):
+  - the census C0 and the preparation report (PREP_REPORT.txt): counts, one-star distributions, neighbour distances,
+    control-pool sizes, cluster cross-match counts, spike list. No statistic combining two stars' periods.
+  - a rehearsal of the complete scoring code on a development table (93% of the sky), in which EVERY value scored was
+    first replaced by that of a control star (null realisations only), plus unit tests on synthetic numbers.
+  - the rehearsal's sensitivity on a SHUFFLED background: unison is recovered from ~16-24 written members; the comb
+    and ordered-sequence statistics are recovered only when (nearly) all 64 members of a k = 64 group carry the
+    pattern, because gold period errors are 3.25% (twice the first-cells estimate) and the field scatter of u is
+    large. The design was NOT changed in response; the real-catalogue depths are measured after the run.
+  - the DR4 rotation paper (Distefano et al. 2026): class definitions and counts (see DR4_DOC_NOTES.txt).
+
+B. CHANGES OF DESIGN FORCED BY WHAT THE CENSUS SHOWED
+  B1 QUALITY CLASS (S3). The paper gives no SQL (it points to a repository not located). Gold is therefore MY
+     reconstruction: >= 2 sub-segments with segment FAP <= 0.025 whose period is within 20% of the released period,
+     the whole-series element excluded. It gives 37.8% gold among stars with a period inside parallax > 2 mas, against
+     the paper's 43.9% for the whole catalogue. The "reproduce the paper's counts to 1%" condition is NOT met and is
+     withdrawn; this is a declared weakness, not a result.
+  B2 LINE-OF-SIGHT CONTROLS ARE NOT FEASIBLE AS DRAFTED. With the gold density, 0.6% of stars have 20 controls inside
+     a 1-degree cone. N1 is redefined as LOCAL-SKY CONTROLS: sample stars within max(8 deg, r/d) (cap 10 deg) of the
+     star on the sky, more than 3 r from it in depth (r = the radius of the star's own 64-neighbour sphere; no upper
+     depth limit), |BP-RP difference| < 0.1, |absolute G difference| < 0.5, |apparent G difference| < 1.5, transit
+     count within 20%, same quality class. Even so only ~12-18% of groups qualify. The rest are stratum N2.
+     Consequence, unchanged from the draft: ONLY STRATUM N1 CAN YIELD A CANDIDATE; N2 AND C YIELD LEADS.
+  B3 CONTROL POOLS ARE PER STAR, not per (group, member): a null realisation relabels the whole catalogue once.
+     N2 pool: same (BP-RP, absolute G) cell and quality class, ecliptic latitude within 2 deg, widened where needed to
+     hold 60 stars of the cell; a donor closer than 3 r in space is redrawn. A star with fewer than 20 controls keeps
+     its own value in every realisation; a group may contain at most k/8 such members, else it is not eligible.
+     A group is N1 if at most k/8 members lack N1 pools, else N2. Donors are drawn with replacement, so two members
+     can receive the same donor; this inflates null unison slightly and is conservative.
+  B4 ISOLATION. Gold: fewer than 11 other sample stars within 45 ly = isolated (30 ly would isolate 50% of gold stars;
+     45 ly isolates ~16%). Gold+silver: fewer than 11 within 30 ly.
+  B5 CAPACITY (measured): median gold e_P/P = 3.25% -> b* = 4.87 bits, x channel 0.7 = 3.4 usable bits per star;
+     E = log2(3.0e5 groups x 1e4 codes / 0.01) = 38 bits; N_min = 12 stars (bare marker), 30 (64-bit payload),
+     70 (200 bits). The k = 64 tier therefore has room for ~180 bits, not 200.
+  B6 UNISON WINDOW by the draft's rule (3 x median e_P/P): the value printed in PREP_REPORT.txt (~0.042 dex), not
+     0.02. Score = m + (1 - span of the tightest m-member window / w), so that ties between equal m are broken by
+     tightness (needed for gate G1, which assumes a continuous score).
+  B7 BALANCED MAX-T (from the rehearsal on shuffled values only). With plain z scores the unison statistic's null
+     maxima sit near z = 10 while the comb and order statistics' sit near 6-8, so unison alone would set the family
+     threshold and blunt the others. Each statistic key (stratum, statistic, k) is therefore put on its own scale
+     before the family maximum is taken: b = (largest z of the key - median of its 1,000 null maxima) / (their 90th
+     percentile - median). Family statistic = largest b over the family's keys; threshold = the 10th largest of the
+     1,000 null family statistics; a group is above threshold when its z exceeds median + threshold x scale of its
+     own key (d18_balance.py). Families and alpha are unchanged. Gate G2 is applied to these family statistics.
+  B8 T1f scatter floor: a bin's null sd is floored at sqrt(max(null mean, 1)) (in the rehearsal, bins that are almost
+     always empty gave z = 14 from a single count).
+
+C. FROZEN VALUES NOT ALREADY IN B (rule, then value)
+  S1 parallax > 2.5 mas, parallax/error > 50. S2 period 1-45 d. S4 e_P as drafted.
+  S5 RUWE < 1.4; not in gaiadr4.nss_multiplicity; not in vari_eclipsing_binary; |phot_g_corr_exf| < 0.7 and
+     |phot_g_corr_ipd| < 0.7; phot_g_scanangle_sig24 at or below the sample's 95th percentile. (Table name confirmed:
+     gaiadr4.spurious_signal.) These need download D2, which is slower than D1: see passes, section E.
+  S6 pre-main-sequence cut: brighter than the sample's main-sequence ridge (median absolute G in 0.1-mag colour bins)
+     by more than 1.0 mag. S7 Kepler box RA 279.5-302, Dec 36-53; a group with > 25% such members is set aside.
+  CLASS CELLS 0.1 mag in BP-RP x 0.5 mag in absolute G; a cell with < 30 stars uses its colour bin's median.
+  SPIKE LIST: bins of 0.005 dex with >= 30 stars and > 3x the median of their neighbours in any ecliptic-latitude band
+     of the sample, plus the documented periods, each +-2 bins; the windows are printed in PREP_REPORT.txt.
+  GROUPS as drafted (k = 16, 32, 64; kth neighbour within 120 ly; every member's line-of-sight error <= radius/3).
+  STRATUM C: > 25% of members matched (1 arcsec, proper-motion corrected to each list's epoch) to Hunt & Reffert 2023
+     or Kounkel et al. 2020 (downloaded from the Harvard VizieR mirror, parallax > 1.9 mas for the former), or
+     tangential-velocity dispersion < 2 km/s. Sequence for the residual shuffle: running median of log P over 7
+     members adjacent in colour.
+  COMBS: period bases 0.8-15 d and frequency bases expressed as periods 3-135 d, in 1% steps; a base inside the spike
+     list is not used; a group's bases are limited to <= median period / 3 (period comb) and >= 3 x median period
+     (frequency comb). The "80% on the first or second multiple" rule is checked on any flagged group.
+  T1f: 2% bins (pairs of grid steps); statistic = the largest (count - null mean) / null sd over bins; scored per
+     stratum on that stratum's non-overlapping groups.
+  T1j: all sample periods, spike stars removed, bases in 0.5% steps limited as above by the sample median; null =
+     each period multiplied by exp(0.10 x normal deviate), redrawn until it falls inside 1-45 d and outside the
+     spike windows (so the edges and holes of the real distribution are reproduced rather than smoothed away).
+     T1j remains a LEAD-ONLY number (most exposed to scanning artefacts), although it is in family P.
+  T1l: z = |serial correlation| x sqrt(members), largest of lags 1-3. Order (a) used if the median projected
+     line-of-sight error is below 0.5 of the mean spacing; order (b) needs >= 12 members with sigma(R_g) < 150 ly.
+  T1n: slabs of 150 and 300 ly; running median over 2,400 ly removed; Lomb-Scargle wavelengths 300-1,200 ly; null =
+     residuals permuted within cells of (R_g in 2,400-ly bins, |vertical speed| tercile, epicycle-amplitude tercile,
+     ecliptic-latitude band). The draft's wider slabs (600, 1,200 ly) and 5,000-ly detrending are dropped because the
+     permutation would not preserve natural structure on those scales. sigma(R_g) from the radial-velocity error and
+     the distance error. Three numbers (two F ratios, one power), each standardised.
+  T2: each gold star's s is converted once to its percentile v among its N2 pool (0 = most stable); the group
+     statistic is -sum(v - 0.5) x sqrt(12/k); v travels with the donor in a null realisation.
+  STANDARDISATION 200 realisations, MAX-T 1,000 further realisations, threshold = 10th largest family maximum;
+     realisation r of phase p uses numpy default_rng([18, p, r]) (std 1, max-T 2, dry 3, sensitivity 4).
+     Catalogue-wide numbers (T1f, T1j, T1n) enter the family-P maximum of both N1 and N2.
+  G1 as drafted with the per-group 1% level = the 2nd largest of the 200 standardising values. G2 as drafted.
+  G3: per-group 0.1% level = the largest of the group's 1,000 max-T values (expected exceedance 1/1001).
+  G4: for stratum-C groups centred on a member of Melotte 25 (Hyades), NGC 2632 (Praesepe) or Melotte 22 (Pleiades):
+     unison of the members' residuals to the group's own sequence, standardised by the same group's ordinary unison
+     under N2 relabelling, against the N2 family-P threshold.
+  SENSITIVITY: as coded in d18_inject.py (unison, period comb with base 2 d, frequency comb with base 1/60 d, ordered
+     ramp and alternation of 0.4 dex, stability), 20 groups x 5 draws per m; a draw is recovered if >= 10 of its 20
+     groups exceed the threshold. No depth is measured for T1f, T1j and T1n in this run; a non-detection in them is
+     reported WITHOUT a depth and is not called a null.
+  WHAT WOULD COUNT, condition (1): tangential-velocity dispersion >= 5 km/s (the measured quantity). Condition (2)
+     (halves) is computed for any flagged group before it is called a candidate.
+
+D. NOT DONE AT SEALING (declared)
+  - ADS full-text prior-art search: not done. - Family S (seven secondary statistics): code not yet written; it runs
+    later from this same sealed text, can only give leads and cannot change any P or T2 threshold. - Compute was
+    measured on the rehearsal: ~60 core-seconds per realisation, ~21 core-hours per pass.
+
+E. PASSES (all defined here, before any is run)
+  PASS A (preliminary; starts when download D1 and the census finish): gold sample WITHOUT the D2-dependent cuts of
+     S5 (RUWE only) and without T1n and order (b) (they need the D2 radial-velocity errors). Pass A cannot yield a
+     candidate; whatever it flags is re-examined in pass B. It exists so that the machinery is exercised and a first
+     look is available while D2 downloads.
+  PASS B (THE REGISTERED PRIMARY RESULT; starts when download D2 finishes): gold sample with all cuts and all
+     statistics of families P and T2. Its definition does not depend on anything seen in pass A.
+  PASS GS (leads only): gold+silver sample, isolation at 30 ly, same code; T2 is not scored (silver has no s).
+  Each pass has its own preparation directory, standardisation, max-T thresholds, gates and result file.
+========================================================================================================================
+F. INCIDENT BEFORE THE SEAL (2026-12-06 10:17 EST, recorded before sealing)
+  Download D1 hit its 24 h job limit at cell 744 of 767 and was finished by a second job; the sealing job therefore
+  refused ("download not complete") and, through a fault in the pass driver (a failed checksum test did not stop the
+  script), the pass-B job began on an UNSEALED text. It was stopped after 51 s, inside the clock-free preparation step:
+  its printed preparation report (counts, cuts, isolation, pool sizes) was seen; no null realisation and no statistic
+  of the real catalogue was computed, and nothing it wrote was kept. The driver now stops on a failed checksum.
+  One number seen there differs from B4 above: with all cuts applied, 45 ly isolates 25.0% of gold stars (not ~16%,
+  which was the development table without the D2 cuts). The rule (fewer than 11 within 45 ly) is NOT changed.
+  D2 finished earlier than expected, so passes A, B and GS now run one after the other, in that order, as defined in E.
+========================================================================================================================
+CENSUS AT SEALING: rows read 2683401 = rows expected; census report and parameter files checksummed in D18_PREREG.sha256.

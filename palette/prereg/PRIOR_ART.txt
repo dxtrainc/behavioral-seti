@@ -1,0 +1,31 @@
+D18 - prior-art check, 2026-12-05 (research sub-agent: web search + arXiv API; NASA ADS could NOT be queried, its
+pages need JavaScript). Result: NO paper found that searches neighbourhoods of stars for artificially ordered rotation
+periods. Items were read on a page by the sub-agent unless marked UNCONFIRMED; not re-read by hand.
+
+CLOSEST, ranked
+ 1 Guillochon 2026, arXiv:2610.31860 - phase-coded beacon search in 97,725 light curves of 77,596 Cepheids / RR Lyrae /
+   beta Cephei; none found; strictly per star.
+ 2 Torlakcik 2026, arXiv:2607.07781 - "Stellar J-Harvesting": anomalously slow rotators among 6,725 Kepler FGK stars;
+   two > 4 sigma outliers explained naturally; f < 4.5e-4; single-star.
+ 3 Huang, Tao & Zhang 2026, ApJ 1005, 102, arXiv:2605.06072 - phase-space "crystallization" index, 79 globular clusters.
+ 4 Learned, Kudritzki, Pakvasa & Zee 2008, arXiv:0809.0339 (arXiv only) - Cepheid galactic internet; Hippke et al. 2015,
+   ApJ 798, 42, arXiv:1409.1265 - one Kepler RRc star, prime-lag structure attributed to two pulsation periods.
+ 5 SETI ellipsoid: Davenport et al. 2022, AJ 164, 117; Nilipour et al. 2023, AJ 166, 79; Cabrales et al. 2024, AJ 167, 101.
+ Also: Huang et al. 2026 arXiv:2608.16060 (stellar-engine accelerations, 407k Gaia stars, none); Suazo et al. 2024,
+ MNRAS 531, 695; Contardo & Hogg 2024, AJ 168, 157 (single-star infrared excess). Zoghbi 2011 arXiv:1103.1199
+ (planet orbits quantised vs stellar rotation). No arXiv hit for "quantogram".
+METHOD: Kendall 1974, Phil. Trans. R. Soc. A 276, 231 "Hunting quanta"; Broadbent 1955, Biometrika 42, 45; 1956, 43, 32.
+MUST NOT BE MISTAKEN FOR A SIGNAL
+ Distefano et al. 2026, arXiv:2612.02744 (DR4 rotation paper): 17,018,280 periods; LS over ~0.28-60 d; segments <= 140 d
+   grouped at 20%; final period = mean of the largest group; spurious peaks ~30.9, 41.5, 53.7 d in Bronze (5.56 M);
+   Gold 7.47 M none, Silver 3.99 M < 1%; no tier flag (SQL in the paper's GitHub repository); Gold/Silver concentrate
+   near ecliptic latitude +-45 deg, nearly absent at the poles; unexplained dearth near 20 d; 101,043 rotators matched
+   to open clusters; eclipsing binaries the main contaminant.
+ Fabricius et al. 2026, arXiv:2612.02792 (DR4 validation; negative period errors UNCONFIRMED from its abstract).
+ Distefano et al. 2023, A&A 674, A20 (DR3); Lanzafame et al. 2018, A&A 616, A16 (DR2); Holl et al. 2023, A&A 674, A25
+   (scan-angle signals: close pairs < 0.5 arcsec, extended sources).
+ Period gap: McQuillan, Mazeh & Aigrain 2014, ApJS 211, 24; Davenport & Covey 2018, ApJ 868, 151; Gordon et al. 2021,
+   ApJ 913, 70. Co-moving structure: Kounkel & Covey 2019, AJ 158, 122; Kounkel, Covey & Stassun 2020, AJ 160, 279;
+   Zucker et al. 2022, ApJ 936, 160 (disputes the strings); Hunt & Reffert 2023, A&A 673, A114 (7,167 clusters; members
+   at CDS; VizieR id J/A+A/673/A114 UNCONFIRMED, CDS was unavailable).
+STILL TO DO before a novelty claim: an ADS full-text search by a person or with an ADS API token.

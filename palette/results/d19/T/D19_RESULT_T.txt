@@ -1,0 +1,75 @@
+balanced real family statistics: {'P1': 2.04, 'P2': 1.729, 'T21': 0.361, 'T22': 1.73, 'C': 0.489} | family p: {'P1': 0.2188, 'P2': 0.3666, 'T21': 0.6034, 'T22': 0.0629, 'C': 0.8142}
+D19 RESULT T | sample stars 147233 | balanced thresholds (family-wise 1%): {'P1': 3.580393706999874, 'P2': 3.5967401737750335, 'T21': 2.6165395663553737, 'T22': 2.510628390756395, 'C': 2.9880915355718}
+real family maxima: {'P1': 6.8102498054504395, 'T21': 4.016014575958252, 'P2': 7.721136093139648, 'T22': 4.735332489013672, 'C': 5.098595142364502}
+
+G3 BACKGROUND GATE: fraction of groups whose real z exceeds the largest of their 1,000 null z (expected 0.0010)
+   N1 a   k=16 groups   21673  beyond     37 (0.0017)  expected 22  ok
+   N1 a   k=32 groups   20003  beyond     58 (0.0029)  expected 20  ok
+   N1 a   k=64 groups   17519  beyond     43 (0.0025)  expected 18  ok
+   N1 b   k=16 groups   21574  beyond     23 (0.0011)  expected 22  ok
+   N1 b   k=32 groups   19993  beyond     23 (0.0012)  expected 20  ok
+   N1 b   k=64 groups   17519  beyond     21 (0.0012)  expected 18  ok
+   N1 c   k=16 groups   21673  beyond     16 (0.0007)  expected 22  ok
+   N1 c   k=32 groups   20003  beyond     17 (0.0008)  expected 20  ok
+   N1 c   k=64 groups   17519  beyond     14 (0.0008)  expected 18  ok
+   N1 la  k=16 groups   20547  beyond     24 (0.0012)  expected 21  ok
+   N1 la  k=32 groups   17775  beyond     18 (0.0010)  expected 18  ok
+   N1 la  k=64 groups   13064  beyond     21 (0.0016)  expected 13  ok
+   N1 t2  k=16 groups   21673  beyond     12 (0.0006)  expected 22  ok
+   N1 t2  k=32 groups   20003  beyond     22 (0.0011)  expected 20  ok
+   N1 t2  k=64 groups   17519  beyond     13 (0.0007)  expected 18  ok
+   N2 a   k=16 groups   24434  beyond     28 (0.0011)  expected 24  ok
+   N2 a   k=32 groups   25191  beyond     29 (0.0012)  expected 25  ok
+   N2 a   k=64 groups   25543  beyond     55 (0.0022)  expected 26  ok
+   N2 b   k=16 groups   23845  beyond     20 (0.0008)  expected 24  ok
+   N2 b   k=32 groups   25102  beyond     56 (0.0022)  expected 25  ok
+   N2 b   k=64 groups   25529  beyond     55 (0.0022)  expected 26  ok
+   N2 c   k=16 groups   24434  beyond     22 (0.0009)  expected 24  ok
+   N2 c   k=32 groups   25191  beyond     43 (0.0017)  expected 25  ok
+   N2 c   k=64 groups   25543  beyond     29 (0.0011)  expected 26  ok
+   N2 la  k=16 groups   24300  beyond     22 (0.0009)  expected 24  ok
+   N2 la  k=32 groups   25018  beyond     24 (0.0010)  expected 25  ok
+   N2 la  k=64 groups   24875  beyond     20 (0.0008)  expected 25  ok
+   N2 t2  k=16 groups   24404  beyond     42 (0.0017)  expected 24  ok
+   N2 t2  k=32 groups   25190  beyond     57 (0.0023)  expected 25  ok
+   N2 t2  k=64 groups   25543  beyond     57 (0.0022)  expected 26  ok
+   C b   k=16 groups    8226  beyond      0 (0.0000)  expected 8  ok
+   C b   k=32 groups    9434  beyond     15 (0.0016)  expected 9  ok
+   C b   k=64 groups   10004  beyond     28 (0.0028)  expected 10  ok
+   C c   k=16 groups    8725  beyond      6 (0.0007)  expected 9  ok
+   C c   k=32 groups    9676  beyond      5 (0.0005)  expected 10  ok  [not calibrated]
+   C c   k=64 groups   10097  beyond      2 (0.0002)  expected 10  ok
+
+GROUPS ABOVE THE FAMILY THRESHOLD
+   none
+
+CATALOGUE-WIDE NUMBERS (z against the 200 standardising realisations; they enter the family-P maxima)
+   T1f repeat: {'b16_1': 2.86, 'b32_1': 3.24, 'b64_1': 2.79, 'c16_1': 2.19, 'c32_1': 2.88, 'c64_1': 2.94, 'b16_2': 3.32, 'b32_2': 2.44, 'b64_2': 2.58, 'c16_2': 3.81, 'c32_2': 2.32, 'c64_2': 2.97}
+   jP z=1.03 (value 32.767), jF z=0.39 (value 29.239)
+   1_fb16    z 2.86  threshold 5.54  below
+   1_fb32    z 3.24  threshold 5.30  below
+   1_fb64    z 2.79  threshold 5.51  below
+   1_fc16    z 2.19  threshold 5.56  below
+   1_fc32    z 2.88  threshold 5.56  below
+   1_fc64    z 2.94  threshold 5.31  below
+   1_jF      z 0.39  threshold 4.70  below
+   1_jP      z 1.03  threshold 4.88  below
+   2_fb16    z 3.32  threshold 5.48  below
+   2_fb32    z 2.44  threshold 5.32  below
+   2_fb64    z 2.58  threshold 5.17  below
+   2_fc16    z 3.81  threshold 5.62  below
+   2_fc32    z 2.32  threshold 5.80  below
+   2_fc64    z 2.97  threshold 5.93  below
+   2_jF      z 0.39  threshold 4.72  below
+   2_jP      z 1.03  threshold 4.90  below
+
+G4 POSITIVE CONTROL: unison of residuals to the group's own period-colour sequence, cluster patches
+   Hyades k=16: patches 21 | unison z median 5.91 max 10.49 | above the N2 unison threshold (10.77): 0 | comb above the C thresholds: 0
+   Hyades k=32: patches 23 | unison z median 7.94 max 14.73 | above the N2 unison threshold (10.07): 7 | comb above the C thresholds: 0
+   Hyades k=64: patches 26 | unison z median 9.41 max 15.90 | above the N2 unison threshold (9.57): 13 | comb above the C thresholds: 0
+   Praesepe k=16: patches 28 | unison z median 5.71 max 14.10 | above the N2 unison threshold (10.77): 5 | comb above the C thresholds: 0
+   Praesepe k=32: patches 40 | unison z median 7.93 max 14.51 | above the N2 unison threshold (10.07): 8 | comb above the C thresholds: 0
+   Praesepe k=64: patches 55 | unison z median 14.40 max 19.89 | above the N2 unison threshold (9.57): 49 | comb above the C thresholds: 0
+   Pleiades k=16: patches 21 | unison z median 5.01 max 10.71 | above the N2 unison threshold (10.77): 0 | comb above the C thresholds: 0
+   Pleiades k=32: patches 21 | unison z median 7.05 max 14.55 | above the N2 unison threshold (10.07): 2 | comb above the C thresholds: 0
+   Pleiades k=64: patches 25 | unison z median 7.84 max 10.88 | above the N2 unison threshold (9.57): 2 | comb above the C thresholds: 0

@@ -1,0 +1,113 @@
+D19 PRE-REGISTRATION: GROUP BEACON ("PALETTE") SEARCH IN TESS ROTATION PERIODS
+Registered 2026-12-06 on the PI's instruction of that day ("go ahead and register D19 with the TESS catalogue").
+This text, the parameter files and the code are checksummed in D19_PREREG.sha256 / d19_code.sha256 before any group
+statistic of the TESS periods is computed. Nothing in them is edited afterwards.
+
+1. QUESTION
+   The same as D18 (zeus ~/d18/D18_PREREG.txt, sealed 2026-12-06): are there local groups of unrelated field stars whose
+   rotation periods are arranged (shared, on a comb, ordered, unusually stable) more than position-free controls allow?
+   D19 asks it of an INDEPENDENT instrument: TESS instead of Gaia.
+
+2. WHAT IS ALREADY KNOWN (seen before this registration)
+   - D18 in full: no group above threshold in Gaia DR4 gold periods (passes A, B, GS), family S, and the description of
+     the highest scan-matched unison group (z 11.48). D19 is not a re-test of any D18 group.
+   - The D19 feasibility counts (~/d19/FEASIBILITY.txt): one-star comparisons of Gaia, TESS, Kepler and K2 periods
+     (Gaia gold agrees with TESS within 10% for 39% of common stars), TARS period and error percentiles, neighbour
+     counts. No statistic combining the periods of two stars of a group.
+   - Clock-free trial preparations of the TESS sample (counts, cuts, pool sizes, strata) used to fix section 4-6.
+   - A rehearsal of the complete code in which every scored value was first replaced by a control star's
+     (null realisations only; ~/d19/dev/run_T2, dev/sec_T2). Its gates are recorded in section 12.
+
+3. DATA
+   TARS: the TESS All-Sky Rotation Survey, Boyle, Bouma & Mann 2026 (ApJS 284, 75), catalogue version 2, Zenodo record
+   19917941, file tars_table_2.feather (1,046,317 stars; sha256 in ~/d19/ext/SHA256SUMS). Columns used: Gaia DR3
+   source id, position, parallax, proper motion, G, BP, RP, TESS magnitude, RUWE, non_single_star, adopted_period,
+   adopted_period_unc, flag_possible_binary, final_n_contams, flag_one_cvz_sector, flag_doubled_period, n_secs,
+   sector_periods. Parallax errors: the Gaia DR4 value where the star is in the D18 download, otherwise the median DR4
+   parallax error at the star's G magnitude (0.25-mag bins); they are used only for the geometry rules.
+   Cluster lists: as D18 (Hunt & Reffert 2023; Kounkel et al. 2020), matched at 1 arcsec, epoch 2016.0.
+
+4. SAMPLE (pass T, THE REGISTERED PRIMARY SAMPLE; parameters in params_T.json)
+   S1 parallax > 2.5 mas and parallax / error > 50.
+   S2 adopted period 1 to 13 d (a 27-day TESS sector does not measure longer periods reliably).
+   S3 not flag_possible_binary, not flag_one_cvz_sector, final_n_contams = 0.
+   S5 RUWE < 1.4, non_single_star = 0, finite colour and proper motion.
+   S5p CLOSE PAIRS: a star with another star of the cut sample within 120 arcsec is removed (both). TESS pixels are
+      21 arcsec; two nearby catalogue stars can be given the same signal, which would imitate unison.
+   S6 pre-main-sequence cut as D18 (more than 1.0 mag above the sample's own main-sequence ridge).
+   Trial count: 147,233 stars. Period error e_P = adopted_period_unc / P (median 2.0%).
+   Pass T1 (LEADS ONLY): the same with final_n_contams <= 1 (trial count 186,573).
+   NOT a pass: the subset whose Gaia DR4 period agrees within 10% (32,672 stars) is too sparse for groups (90%
+   isolated); it is used only to describe a flagged group (section 9).
+
+5. DEFINITIONS TAKEN UNCHANGED FROM D18 (its sealed text and sealing record govern their wording)
+   class residual u (cells 0.1 mag in BP-RP x 0.5 mag in absolute G); spike list rule (no documented periods are
+   added; the rule found none in the trial); groups (k = 16, 32, 64 nearest neighbours, kth within 120 ly, member
+   line-of-sight error <= radius / 3); isolation (fewer than 11 others within 45 ly; trial: 57% of stars, so groups
+   are concentrated inside ~700 ly); stratum C (> 25% catalogued members or tangential dispersion < 2 km/s);
+   Kepler box set aside; statistics T1a unison (window by the rule 3 x median e_P/P; trial 0.026 dex), T1b period
+   comb, T1c frequency comb, T1f repeat, T1l ordered sequence (order a), T1j global comb, T2 stability; balanced
+   max-T; standardisation 200 + max-T 1,000 + dry 50 realisations; gates G1-G4; sensitivity injections.
+   Period grids follow the period range: comb bases 0.8-4.3 d, frequency bases 3-39 d (as periods).
+
+6. DIFFERENCES FROM D18, WITH REASONS
+   a. NO guiding-radius statistics (T1n, order b): TARS carries no radial velocities.
+   b. STABILITY (T2): s = scatter of the sector periods lying within 20% of the adopted period, divided by P; defined
+      for stars with >= 2 such sectors (others are neutral, v = 0.5). Sector periods are published to 0.01 d.
+   c. QUALITY CLASS for control pools = (>= 2 agreeing sectors: yes/no) x (TESS magnitude bin, edges 11.5, 13.0, 14.5).
+      Reason: D18 family S showed that scan-matched controls not matched in brightness differ from nearby groups.
+   d. N2 pools: same class cell and quality class (so also the same brightness bin), ecliptic latitude within 2 deg
+      widened to 60 stars. For TESS, ecliptic latitude sets the number of sectors, not the sector identity.
+   e. N1 LOCAL-SKY CONTROLS are the controls that share TESS sectors and cameras, which is where TESS systematics
+      live. Rule: within max(12 deg, r/d) (cap 15 deg) on the sky, more than 3 r from the star in depth, BP-RP within
+      0.2, absolute G within 1.0, apparent G within 1.5, same multi-sector class; no sector-count condition. (D18: 8-10
+      deg, 0.1, 0.5; with those values no TESS group had enough controls.) Trial: 71% of stars have >= 20 such
+      controls; N1 groups 21,673 / 20,003 / 17,519 and N2 groups 24,434 / 25,191 / 25,543 for k = 16 / 32 / 64.
+   f. Seeds: numpy default_rng([19, phase, r]) in place of [18, ...].
+   g. The code is the D18 code with a TARS front end (generated by dev/make_code.py); the scoring functions are
+      byte-for-byte those of D18 apart from the seeds and names.
+
+7. FAMILIES AND THRESHOLDS
+   As D18: families P (T1a, T1b, T1c, T1l order a, T1f, T1j) and T2, each for strata N1 and N2, and C (combs only);
+   family-wise alpha = 0.01 each, balanced max-T, threshold = 10th largest of 1,000 null family statistics.
+   Family S (the seven secondary statistics, d19_sec.py) is run after P and T2 and gives LEADS ONLY.
+   T1j is a lead-only number. No depth is measured for T1f and T1j; a non-detection in them is not called a null.
+
+8. WHAT WOULD COUNT
+   Only a stratum-N1 group above its family threshold in pass T, in family P or T2, can become a CANDIDATE, and only
+   if (1) its tangential-velocity dispersion is >= 5 km/s and it is not in stratum C, (2) the pattern is present in
+   both halves of its members (split at random, fixed seed), (3) for combs, fewer than 80% of contributing members sit
+   on the first or second multiple, (4) no two of its members are within 300 arcsec of each other on the sky with
+   periods within 2% (a residual shared TESS signal), and (5) fewer than half of its members carry
+   flag_doubled_period with the pattern resting on them.
+   N2, C, pass T1 and family S yield LEADS. A candidate is not a detection.
+
+9. DESCRIPTION OF ANY FLAGGED GROUP (not a test)
+   Its members' Gaia DR4 periods where they exist (D18 download), the fraction agreeing within 10%, and the same
+   statistic recomputed on the Gaia periods of those members. Agreement in an independent instrument is the
+   strongest support available here; its absence is reported equally.
+
+10. DECLARED LIMITS
+   - TARS periods are not ground truth: the authors estimate ~93% are rotation; single-sector periods are 70-80%
+     reliable below 10 d (K2-TESS comparison in the literature); 27% of the trial sample carries flag_doubled_period,
+     so half/double errors are common and the comb tests are exposed to them (rule 8.3).
+   - Depths are in members whose CATALOGUE period carries the pattern. If a fraction f of written stars is measured
+     correctly, the true depth is larger by ~1/f.
+   - Slow rotators (P > 13 d: most old Sun-like stars) are not in the sample at all.
+   - 42% of the sample has a parallax error taken from the magnitude relation, not measured for that star.
+   - TESS and Gaia share the Gaia astrometry, colours and the cluster lists; only the periods are independent.
+   - Prior art: no ADS full-text search has been made (no API token); see ~/d18/PRIOR_ART.txt.
+
+11. PROCEDURE
+   d19_pass.sh <tars> <params> <label> <nproc>: checksums verified, preparation, 200 + 1,000 + 50 null realisations,
+   gates; the real catalogue is scored only if the gates pass; report; sensitivity. Then d19_sec.py on pass T.
+   Pass T first, pass T1 second. Results: ~/d19/runs/<label>/D19_RESULT_<label>.txt.
+
+12. REHEARSAL RECORD (shuffled values only; zeus job 411, ~/d19/dev/run_T2 and dev/sec_T2)
+   Gates G1/G2 passed for families P and T2 in both strata and for C (balanced thresholds P 3.58 / 3.60, T2 2.62 /
+   2.51, C 2.99); one statistic (frequency comb, k = 32, stratum C) failed its own check and cannot yield anything.
+   The stand-in "catalogue" (a null realisation) gave no group above threshold (family p 0.26-1.00).
+   Depths on the shuffled background, in members carrying the pattern (k = 16 / 32 / 64): unison 12-16 / 16 / 24;
+   stability 12 / 16 / 24; ordered sequence not reached / 32 / 64; period comb only at 64 of 64; frequency comb not
+   reached. The design was not changed in response. Family S ran clean (its per-group check is only meaningful at
+   the full 200 standardising realisations).

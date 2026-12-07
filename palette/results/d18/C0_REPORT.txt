@@ -1,0 +1,177 @@
+D18 CENSUS C0 (clock-free, one-star distributions + neighbour distances only)
+chunks 960 metas 960 rows read 2683401 rows expected 2683401 duplicates 0
+
+1. COUNTS by distance (ly), all downloaded rows (parallax > 2.0 mas)
+      0-  100 ly:     3631   median G 12.47  median parallax/error 3868  median line-of-sight error 0.02 ly
+    100-  200 ly:    22962   median G 13.84  median parallax/error 1496  median line-of-sight error 0.11 ly
+    200-  400 ly:   136063   median G 14.88  median parallax/error 536  median line-of-sight error 0.58 ly
+    400-  700 ly:   410972   median G 15.57  median parallax/error 230  median line-of-sight error 2.37 ly
+    700- 1000 ly:   570851   median G 15.92  median parallax/error 128  median line-of-sight error 6.59 ly
+   1000- 1305 ly:   701163   median G 16.09  median parallax/error 87  median line-of-sight error 13.16 ly
+   1305- 1631 ly:   837759   median G 16.16  median parallax/error 65  median line-of-sight error 22.53 ly
+
+2. CUT TABLE (provisional S1-S3 values of the draft)
+  all 2683401 | S1 plx>2.5 & plx/err>50: 1451835 | +S2 1<=P<=45 d: 1123678 | +RUWE<1.4: 971921
+  (S3 binary tables and the S4 main-sequence cut are not applied here)
+  best_rotation_period_fap percentiles 1/10/50/90/99: n=2564701 0 0 3e-05 0.00881 0.01802
+  P = 0 or not finite: 230949
+
+3. PERIOD ERRORS
+  quoted error / P  percentiles: n=2452452 0 0 0.0001 0.09626 0.14087
+  quoted error exactly 0: 112249
+  count of segments with FAP <= 0.025 equals num_valid_segments in fraction of stars: 0.3692 | count with finite sine term equals it: 0.3692
+  RELIABILITY TIERS among stars with a period (accepted sub-segments within 20% of the best period):
+    gold (>= 2): 957283 (39.0%) | silver (1): 1070987 (43.7%) | none (whole series only / no match): 424182 (17.3%)
+    >= 3 agreeing: 383088 | >= 4 agreeing: 138574 | whole-series segment agrees with best: 71.3%
+    gold-class error of the mean period, as a fraction of P, percentiles: n=957283 3e-05 0.00066 0.02419 0.07411 0.10838
+    gold AND provisional S1-S3: 275137 | by |ecliptic latitude| band 0-15/15-30/30-42/42-48/48-60/60-90: [38210, 54523, 82422, 83645, 16295, 42]
+  stars with >= 1 valid segments: 2661573 (99.2%); >= 1 valid NON-OVERLAPPING: 2661573 (99.2%)
+  stars with >= 2 valid segments: 1979809 (73.8%); >= 2 valid NON-OVERLAPPING: 1618003 (60.3%)
+  stars with >= 3 valid segments: 1485727 (55.4%); >= 3 valid NON-OVERLAPPING: 1141991 (42.6%)
+  stars with >= 4 valid segments: 1073282 (40.0%); >= 4 valid NON-OVERLAPPING: 760837 (28.4%)
+  empirical fractional period scatter s (>= 2 non-overlapping segments) percentiles: n=1522557 7e-05 0.00282 0.24562 2.11362 9.47462
+    BP-RP 0.5-0.9: s n=67225 0.0041 0.28026 2.11877
+    BP-RP 0.9-1.3: s n=254689 0.03051 0.50601 2.72562
+    BP-RP 1.3-1.8: s n=264535 0.02216 0.45034 2.61415
+    BP-RP 1.8-2.5: s n=391015 0.00364 0.25155 2.08538
+    BP-RP 2.5-4.0: s n=539075 0.00072 0.08272 1.37292
+
+4. ALIAS MAP: log10(P) histogram, 0.005 dex bins, per |ecliptic latitude| band; bins > 3x local median listed
+  |beta|  0-15:   467345 stars, 11 pile-up bins
+      P =  17.0805 d  count   4109  neighbours   856
+      P =  23.5776 d  count   3092  neighbours   676
+      P =  25.2639 d  count   2484  neighbours   721
+      P =  26.7609 d  count  12119  neighbours   671
+      P =  27.0707 d  count   2786  neighbours   741
+      P =  31.4413 d  count   7705  neighbours   476
+      P =  45.9727 d  count   1658  neighbours   493
+      P =  47.0435 d  count   2689  neighbours   579
+      P =  47.5883 d  count   3456  neighbours   579
+      P =  53.3949 d  count   1258  neighbours   270
+      P =  54.0132 d  count   1908  neighbours   261
+  |beta| 15-30:   567311 stars, 9 pile-up bins
+      P =  24.9747 d  count   2614  neighbours   859
+      P =  25.2639 d  count   5366  neighbours   874
+      P =  26.7609 d  count   4804  neighbours   986
+      P =  29.0068 d  count   6938  neighbours  1025
+      P =  31.4413 d  count   5491  neighbours   678
+      P =  45.9727 d  count   2272  neighbours   596
+      P =  47.5883 d  count   2366  neighbours   629
+      P =  53.3949 d  count   1356  neighbours   374
+      P =  54.0132 d  count   2447  neighbours   374
+  |beta| 30-42:   608873 stars, 6 pile-up bins
+      P =  18.7284 d  count   4019  neighbours  1115
+      P =  25.2639 d  count   3772  neighbours   852
+      P =  29.0068 d  count   5673  neighbours   998
+      P =  31.4413 d  count   3722  neighbours   796
+      P =  53.3949 d  count   2017  neighbours   602
+      P =  54.0132 d  count   2778  neighbours   567
+  |beta| 42-48:   432461 stars, 2 pile-up bins
+      P =  31.4413 d  count   3637  neighbours   508
+      P =  55.2713 d  count   1245  neighbours   380
+  |beta| 48-60:   232518 stars, 8 pile-up bins
+      P =  14.0443 d  count   1348  neighbours   409
+      P =  18.9452 d  count   1892  neighbours   425
+      P =  22.2587 d  count   1370  neighbours   435
+      P =  23.5776 d  count   1344  neighbours   361
+      P =  29.0068 d  count    751  neighbours   232
+      P =  31.4413 d  count   1005  neighbours   237
+      P =  46.5050 d  count    921  neighbours   239
+      P =  47.0435 d  count   1235  neighbours   239
+  |beta| 60-90:   143944 stars, 8 pile-up bins
+      P =   9.7163 d  count    900  neighbours   233
+      P =  30.7256 d  count   2243  neighbours   310
+      P =  31.0814 d  count  11671  neighbours   310
+      P =  31.4413 d  count   6282  neighbours   310
+      P =  31.8053 d  count   9686  neighbours   310
+      P =  32.1736 d  count   2537  neighbours   310
+      P =  46.5050 d  count   2839  neighbours   166
+      P =  47.0435 d  count   3046  neighbours   164
+  |beta|  0-90:  2452452 stars, 8 pile-up bins
+      P =  25.2639 d  count  12951  neighbours  3420
+      P =  26.7609 d  count  21770  neighbours  4301
+      P =  29.0068 d  count  15940  neighbours  4413
+      P =  31.0814 d  count  17273  neighbours  3179
+      P =  31.4413 d  count  27842  neighbours  3011
+      P =  31.8053 d  count  14835  neighbours  2853
+      P =  47.0435 d  count  11024  neighbours  2820
+      P =  54.0132 d  count   8188  neighbours  2189
+  coarse log10(P) histogram, all stars (0.1 dex): [(-1.0, 0), (-0.9, 0), (-0.8, 0), (-0.7, 0), (-0.6, 5311), (-0.5, 107001), (-0.4, 84180), (-0.3, 75259), (-0.2, 68694), (-0.1, 68379), (-0.0, 74024), (0.1, 85318), (0.2, 102946), (0.3, 123634), (0.4, 140799), (0.5, 156231), (0.6, 161533), (0.7, 153877), (0.8, 142080), (0.9, 129105), (1.0, 117242), (1.1, 107179), (1.2, 117230), (1.3, 82090), (1.4, 156637), (1.5, 70742), (1.6, 78185), (1.7, 44776), (1.8, 0), (1.9, 0)]
+
+5. COLOUR - ABSOLUTE MAGNITUDE density (for drawing the S4 cut later): saved in c0_hist.npz (cmd)
+  S1-S3 sample: BP-RP percentiles n=971918 0.76634 1.04623 1.93755 2.79481 3.27404 | M_G percentiles n=971921 4.07377 5.57718 8.13714 10.6409 12.2125
+
+6. NEIGHBOUR DISTANCES (geometry only) in the provisional S1-S3 sample, ly
+  k=16: radius percentiles n=971921 18.6551 23.5223 28.4093 34.5643 46.109 | groups with radius <= 120 ly: 971921 (100.0%) | centre star also has line-of-sight error <= radius/3: 826117
+           0- 200 ly: n   15701  median radius   19.0 ly  median line-of-sight error  0.08 ly
+         200- 400 ly: n   85444  median radius   20.4 ly  median line-of-sight error  0.48 ly
+         400- 700 ly: n  249683  median radius   23.9 ly  median line-of-sight error  1.89 ly
+         700-1000 ly: n  303917  median radius   29.4 ly  median line-of-sight error  4.20 ly
+        1000-1305 ly: n  317176  median radius   35.3 ly  median line-of-sight error  6.86 ly
+  k=32: radius percentiles n=971921 24.445 30.3366 36.4866 44.1916 58.5709 | groups with radius <= 120 ly: 971911 (100.0%) | centre star also has line-of-sight error <= radius/3: 890103
+           0- 200 ly: n   15701  median radius   24.4 ly  median line-of-sight error  0.08 ly
+         200- 400 ly: n   85444  median radius   26.2 ly  median line-of-sight error  0.48 ly
+         400- 700 ly: n  249683  median radius   30.7 ly  median line-of-sight error  1.89 ly
+         700-1000 ly: n  303917  median radius   37.7 ly  median line-of-sight error  4.20 ly
+        1000-1305 ly: n  317176  median radius   45.4 ly  median line-of-sight error  6.86 ly
+  k=64: radius percentiles n=971921 31.4563 38.7345 46.4843 56.1574 74.2206 | groups with radius <= 120 ly: 971537 (100.0%) | centre star also has line-of-sight error <= radius/3: 938391
+           0- 200 ly: n   15701  median radius   31.0 ly  median line-of-sight error  0.08 ly
+         200- 400 ly: n   85444  median radius   33.4 ly  median line-of-sight error  0.48 ly
+         400- 700 ly: n  249683  median radius   39.1 ly  median line-of-sight error  1.89 ly
+         700-1000 ly: n  303917  median radius   48.1 ly  median line-of-sight error  4.20 ly
+        1000-1305 ly: n  317176  median radius   58.0 ly  median line-of-sight error  6.86 ly
+
+7. ISOLATION / PALETTE OCCUPANCY (geometry only): other sample stars within R of each star
+  sample gold: 275137 stars
+    R = 20 ly: neighbours median   3  (10/90%: 0 / 9) | isolated (< 9):  88.7% | >= 9: 31071 | >= 25: 1586 | >= 59: 337
+    R = 30 ly: neighbours median   9  (10/90%: 2 / 27) | isolated (< 9):  48.0% | >= 9: 143187 | >= 25: 35362 | >= 59: 1850
+           0- 200 ly: n    4425  median neighbours within 30 ly  24  isolated   8.1%
+         200- 400 ly: n   23752  median neighbours within 30 ly  20  isolated  15.7%
+         400- 700 ly: n   68405  median neighbours within 30 ly  14  isolated  31.4%
+         700-1000 ly: n   85857  median neighbours within 30 ly   8  isolated  50.5%
+        1000-1305 ly: n   92698  median neighbours within 30 ly   5  isolated  68.0%
+    R = 45 ly: neighbours median  30  (10/90%: 7 / 85) | isolated (< 9):  14.2% | >= 9: 236193 | >= 25: 157093 | >= 59: 60867
+    R = 60 ly: neighbours median  68  (10/90%: 16 / 186) | isolated (< 9):   3.9% | >= 9: 264313 | >= 25: 225582 | >= 59: 153848
+    R = 90 ly: neighbours median 220  (10/90%: 52 / 541) | isolated (< 9):   0.4% | >= 9: 274108 | >= 25: 267052 | >= 59: 242339
+  sample gold+silver: 751306 stars
+    R = 20 ly: neighbours median   4  (10/90%: 1 / 11) | isolated (< 9):  81.4% | >= 9: 139825 | >= 25: 5330 | >= 59: 1157
+    R = 30 ly: neighbours median  13  (10/90%: 4 / 35) | isolated (< 9):  31.7% | >= 9: 513289 | >= 25: 171318 | >= 59: 11633
+           0- 200 ly: n   11600  median neighbours within 30 ly  40  isolated   0.0%
+         200- 400 ly: n   64453  median neighbours within 30 ly  33  isolated   0.1%
+         400- 700 ly: n  192162  median neighbours within 30 ly  21  isolated   6.1%
+         700-1000 ly: n  235379  median neighbours within 30 ly  12  isolated  32.4%
+        1000-1305 ly: n  247712  median neighbours within 30 ly   7  isolated  60.5%
+    R = 45 ly: neighbours median  44  (10/90%: 14 / 115) | isolated (< 9):   3.6% | >= 9: 724533 | >= 25: 561439 | >= 59: 278956
+    R = 60 ly: neighbours median 104  (10/90%: 34 / 266) | isolated (< 9):   0.2% | >= 9: 749511 | >= 25: 714426 | >= 59: 559873
+    R = 90 ly: neighbours median 346  (10/90%: 115 / 863) | isolated (< 9):   0.0% | >= 9: 751305 | >= 25: 750670 | >= 59: 736993
+  BUDGET PER STAR: median gold e_P/P = 0.0321 -> levels L = ln(45)/(4 e) = 30 -> b* = 4.89 bits
+
+8. KINEMATIC CLASS OF GROUPS (proper motions only; no periods): tangential-velocity dispersion of each star's
+   k nearest gold+silver neighbours (km/s, rms of the two components about the group mean, perspective ignored)
+  k=16: dispersion percentiles n=751306 9.82806 16.3164 23.7803 33.4102 | co-moving (< 2 km/s): 1819 (0.24%) | < 5 km/s: 3116 (0.41%)
+        crossing time of the group radius, Myr, percentiles n=751306 0.1752 0.28 0.46316 0.75535
+  k=32: dispersion percentiles n=751306 11.7081 17.9381 24.6353 33.2527 | co-moving (< 2 km/s): 1047 (0.14%) | < 5 km/s: 2223 (0.30%)
+        crossing time of the group radius, Myr, percentiles n=751306 0.22637 0.34535 0.5465 0.82293
+  k=64: dispersion percentiles n=751306 13.1111 18.9703 25.1116 33.074 | co-moving (< 2 km/s): 566 (0.08%) | < 5 km/s: 1485 (0.20%)
+        crossing time of the group radius, Myr, percentiles n=751306 0.29019 0.42994 0.66386 0.95187
+
+9. RADIAL VELOCITIES AND GALACTIC-CENTRE LINE (no periods)
+  gold: 275137 stars; with a radial velocity: 209851 (76.3%); median G with / without: 14.28 / 16.94
+      extent along the centre line (ly), percentiles 1/50/99: n=275137 -1080.32 30.0534 1088.97; stars per 20-ly slab, median: 2496
+  gold+silver: 751306 stars; with a radial velocity: 553467 (73.7%); median G with / without: 14.41 / 16.95
+      extent along the centre line (ly), percentiles 1/50/99: n=751306 -1088.12 20.2728 1095.9; stars per 20-ly slab, median: 5948
+
+10. ORDER READABILITY ALONG THE GALACTIC-CENTRE LINE (geometry only), gold+silver groups of k = 32
+  groups: 751306; mean spacing along the line, ly, percentiles n=751306 1.45863 2.07659 3.04502
+  median projected error / spacing percentiles n=751306 0.09388 0.82072 2.26922; order readable (< 0.5): 269077 (35.8%)
+           0- 200 ly: readable 100.0% of 11600 groups
+         200- 400 ly: readable  94.3% of 64453 groups
+         400- 700 ly: readable  44.9% of 192162 groups
+         700-1000 ly: readable  26.2% of 235379 groups
+        1000-1305 ly: readable  19.7% of 247712 groups
+
+11. GUIDING RADIUS (kinematics only; stars with a radial velocity)
+  stars with a guiding radius: 553467 of 751306; R_g - R0 (ly) percentiles n=553467 -9779.97 -4481.75 -608.949 2132.09 4683.54
+  rule of thumb: 1 km/s of velocity error = 113 ly of guiding radius
+  per k=32 group: members with a guiding radius, percentiles n=751306 18 24 29; groups with >= 12: 750577 (99.9%)
+  per group: central-80% span of guiding radii, ly, percentiles n=751306 4026.89 5817.76 7813.99; span / members = typical spacing n=751306 167.281 245.64 356.968

@@ -1,0 +1,44 @@
+D18 - notes from the Gaia DR4 documentation (release 1.0, generated 2026-11-30), read 2026-12-05 by a research
+sub-agent of the D18 session; figures as reported by it, not re-read by hand. DR3/DR2 items are labelled.
+
+SEGMENTS: series "divided into partially overlapping segments", max length 140 d (DR3: 120 d), >= 12 valid observations.
+  The whole time series is analysed too; DR3 paper: its period is the LAST element of segments_rotation_period.
+  Times: BJD(TCB) - 2455197.5 d. Our sample rows: last segment ~1709..3666 d = Sept 2014..Jan 2020.
+VALIDITY: num_valid_segments = segments with "a statistically meaningful result". No per-segment flag column.
+  segments_rotation_period always holds the top periodogram peak. Fit terms computed only if segment FAP < 0.05 (data
+  model); processing chapter says accepted at FAP <= 0.025, or <= 1e-4 if found in one segment / full series only.
+MODEL (data model eq. 25.35): mag = mag0 + A cos(2 pi t / T0) + B sin(2 pi t / T0); A = cos_term, B = sin_term (mag).
+  segments_model_reference_time = "reference time used when the data points are fitted"; use of (t - t_ref) not written
+  out; whether common to all segments NOT FOUND. Verify on epoch photometry before any phase work.
+BEST PERIOD: "the mode of the accepted segment periods" (paper: groups at 20% tolerance, mean of the largest group);
+  needs one supporting segment with phase coverage >= 0.55. best FAP = mean of the segment FAPs used. GLS periodogram.
+ERRORS: how computed NOT FOUND. Known issues: best_rotation_period_error can be 0; best_rotation_period, FAP,
+  mean_fit_amplitude can be 0; negative segments_rotation_period_error exist. Treat error columns as unreliable.
+SELECTION: 0.6 <= BP-RP < 1.7: -1.3851 + 4.4 c < M_G < 2.873 + 3.545 c; BP-RP >= 1.7: 2.0999 + 2.35 c < M_G <
+  0.853 + 4.733 c (c = BP-RP); extended to pre-main-sequence. Extra Kepler-field set: G < 17.6, > 30 observations.
+  Period search DR4 ~0.28-60 d (paper); DR3 0.3125 d .. dT/2. 17,028,155 with periods; 3,126,885 with cycles.
+CAVEATS: 16.2% of classified variables at scan-law frequencies (30% for FAP < 1%): "A low false alarm probability
+  therefore offers no protection". Check gaiadr4.spurious_signal (phot_g_corr_exf, phot_g_corr_ipd,
+  phot_g_scanangle_sig24; doc section 15.19). DR3 spurious periods 0.5, 18, 25, 32, 49 d; DR2 ~23.5, 25.3, 31.6 d;
+  DR4 paper: ~30.9, 41.5, 53.7 d in bronze only. Tiers (no column): gold = period in >= 2 segments < 140 d; silver = 1;
+  bronze = full series only. Gold agrees with literature ~70%. 85,552 also in vari_eclipsing_binary.
+GAIA_SOURCE: ruwe, ecl_lat, l, b, bp_rp, radial_velocity present; matched_transits only in all_source_astrometry
+  (gaia_source has astrometric_matched_transits). all_source_flags holds has_epoch_* flags.
+EPOCH PHOTOMETRY: not in TAP; DataLink types EPOCH_PHOTOMETRY, EPOCH_PHOTOMETRY_CCD, EPOCH_PHOTOMETRY_CROWDED_FIELD.
+  121.8 billion records, 7.2 TB. Bulk: https://cdn.gea.esac.esa.int/Gaia/gdr4/ (Photometry/EpochPhotometry/ and
+  Variability/VariRotationModulation/ as Parquet by HEALPix region; use ESA bulk_download.sh, plain recursive wget
+  fails). Known issue: epoch photometry errors need renormalising. No outage notice found for the data server.
+QUOTAS anonymous / registered: sync 60 s / 60 s; async 1 min / 120 min; rows 50,000 / unlimited; DataLink 50 / 5000.
+
+== ADDED 2026-12-05: read of Distefano et al. 2026 (arXiv:2612.02744 v1, HTML; Sections 2-5 read, appendices NOT) ==
+- No class SQL in the paper text; it says the SQL and Python are in a companion GitHub repository (URL not found yet).
+- Class counts: gold 7,465,988; silver 3,988,413; bronze 5,563,879 after cleaning (10,815,582 before); total 17,018,280.
+- Gold = final period recovered within 20% in >= 2 segments of <= 140 d; silver = in one; bronze = whole series only.
+- FAP thresholds: 0.025 for periods confirmed by several segments; 1e-4 for a period from a single segment.
+- Min phase coverage for validation 55% (was 40%); min 12 observations per segment.
+- Grouping: periods grouped by mutual consistency at 20% relative tolerance; largest group; mean; ties by lowest mean FAP.
+  Not stated: relative to which period; whether the whole-series element counts in num_segments/num_valid_segments.
+- Spurious table is named gaiadr4.spurious_signals (plural) in the paper; columns phot_g_corr_ipd, phot_g_corr_exf.
+  Bronze only is cleaned: kept if |corr_ipd| < 0.42 (set from +-0.5 d windows at 30.9, 41.5, 53.7 d), plus 263,050
+  activity-cycle candidates kept regardless. Gold and silver get no such filter.
+- Paper's own reference sample also rejects |corr_ipd| > 0.7 or |corr_exf| > 0.7.

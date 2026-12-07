@@ -1,0 +1,127 @@
+D19 FAMILY S (SECONDARY: LEADS ONLY) | prep prep/T | groups N1/N2 per k: {16: (21673, 24434), 32: (20003, 25191), 64: (17519, 25543)}
+STD DONE 200 realisations 193 s
+MAXT DONE 1000 realisations 1040 s
+
+G1 (dry realisation 1: fraction of groups beyond their own 2nd-largest-of-200 null value; pass 0.5%-2%)
+   1_d16    groups   21673  fraction 0.0097  pass
+   1_d32    groups   20003  fraction 0.0100  pass
+   1_d64    groups   17519  fraction 0.0126  pass
+   1_dr16   groups   21673  fraction 0.0096  pass
+   1_dr32   groups   20003  fraction 0.0086  pass
+   1_dr64   groups   17519  fraction 0.0112  pass
+   1_g16    groups   21673  fraction 0.0103  pass
+   1_g32    groups   20003  fraction 0.0096  pass
+   1_g64    groups   17519  fraction 0.0096  pass
+   1_h16    groups   21673  fraction 0.0122  pass
+   1_h32    groups   20003  fraction 0.0099  pass
+   1_h64    groups   17519  fraction 0.0116  pass
+   2_d16    groups   24434  fraction 0.0115  pass
+   2_d32    groups   25191  fraction 0.0098  pass
+   2_d64    groups   25543  fraction 0.0110  pass
+   2_dr16   groups   24434  fraction 0.0095  pass
+   2_dr32   groups   25191  fraction 0.0102  pass
+   2_dr64   groups   25543  fraction 0.0094  pass
+   2_g16    groups   24434  fraction 0.0096  pass
+   2_g32    groups   25191  fraction 0.0118  pass
+   2_g64    groups   25543  fraction 0.0113  pass
+   2_h16    groups   24434  fraction 0.0090  pass
+   2_h32    groups   25191  fraction 0.0105  pass
+   2_h64    groups   25543  fraction 0.0106  pass
+G2 (ranks of the 50 dry family statistics among the max-T ones: KS p > 0.01 and at most 3 above threshold)
+   family S1  KS p 0.686  above threshold 0  balanced threshold 4.273  pass
+   family S2  KS p 0.674  above threshold 2  balanced threshold 3.728  pass
+   per-key z thresholds: {'1_d16': 48.44, '1_d32': 23.54, '1_d64': 18.48, '1_dr16': 53.09, '1_dr32': 32.87, '1_dr64': 27.04, '1_ep16': 5.64, '1_ep32': 5.39, '1_ep64': 5.45, '1_es16': 5.26, '1_es32': 5.85, '1_es64': 5.95, '1_g16': 21.4, '1_g32': 20.29, '1_g64': 19.82, '1_h16': 7.59, '1_h32': 7.6, '1_h64': 7.05, '1_i16': 5.95, '1_i32': 5.78, '1_i64': 5.29, '1_ma16': 4.51, '1_ma32': 4.62, '1_ma64': 4.59, '2_d16': 43.13, '2_d32': 23.65, '2_d64': 18.47, '2_dr16': 50.04, '2_dr32': 32.53, '2_dr64': 26.8, '2_ep16': 4.9, '2_ep32': 4.95, '2_ep64': 4.22, '2_es16': 5.05, '2_es32': 5.04, '2_es64': 4.0, '2_g16': 21.43, '2_g32': 21.21, '2_g64': 22.26, '2_h16': 7.56, '2_h32': 7.34, '2_h64': 6.55, '2_i16': 4.98, '2_i32': 5.42, '2_i64': 5.25, '2_ma16': 4.24, '2_ma32': 4.45, '2_ma64': 4.17}
+
+REAL CATALOGUE (family S: LEADS ONLY)
+   family S1 (N1 local-sky controls): balanced statistic 6.827  threshold 4.273  family-wise p 0.0020
+   family S2 (N2 scan-matched): balanced statistic 2.838  threshold 3.728  family-wise p 0.0480
+
+PER-GROUP STATISTICS: largest z, threshold, groups above, and G3 (groups beyond their own largest of 1000 null z)
+   N1 T1d axis               k=16 groups  21673  max z  22.05  threshold  48.44  above   0 | beyond null max   26 (expected 22)
+   N1 T1d axis               k=32 groups  20003  max z  10.28  threshold  23.54  above   0 | beyond null max   18 (expected 20)
+   N1 T1d axis               k=64 groups  17519  max z   9.85  threshold  18.48  above   0 | beyond null max   31 (expected 18)
+   N1 T1d centre-to-edge     k=16 groups  21673  max z  18.24  threshold  53.09  above   0 | beyond null max   32 (expected 22)
+   N1 T1d centre-to-edge     k=32 groups  20003  max z  16.56  threshold  32.87  above   0 | beyond null max   29 (expected 20)
+   N1 T1d centre-to-edge     k=64 groups  17519  max z  12.70  threshold  27.04  above   0 | beyond null max   21 (expected 18)
+   N1 T1g histogram          k=16 groups  21673  max z  11.27  threshold  21.40  above   0 | beyond null max   36 (expected 22)
+   N1 T1g histogram          k=32 groups  20003  max z  10.82  threshold  20.29  above   0 | beyond null max   35 (expected 20)
+   N1 T1g histogram          k=64 groups  17519  max z  11.81  threshold  19.82  above   0 | beyond null max   60 (expected 18)
+   N1 T1h neighbour likeness k=16 groups  21673  max z   5.47  threshold   7.59  above   0 | beyond null max   27 (expected 22)
+   N1 T1h neighbour likeness k=32 groups  20003  max z   4.52  threshold   7.60  above   0 | beyond null max   19 (expected 20)
+   N1 T1h neighbour likeness k=64 groups  17519  max z   4.62  threshold   7.05  above   0 | beyond null max   28 (expected 18)
+   N2 T1d axis               k=16 groups  24434  max z  13.36  threshold  43.13  above   0 | beyond null max   24 (expected 24)
+   N2 T1d axis               k=32 groups  25191  max z   9.77  threshold  23.65  above   0 | beyond null max   29 (expected 25)
+   N2 T1d axis               k=64 groups  25543  max z  10.02  threshold  18.47  above   0 | beyond null max   47 (expected 26)
+   N2 T1d centre-to-edge     k=16 groups  24434  max z  27.16  threshold  50.04  above   0 | beyond null max   36 (expected 24)
+   N2 T1d centre-to-edge     k=32 groups  25191  max z  19.78  threshold  32.53  above   0 | beyond null max   32 (expected 25)
+   N2 T1d centre-to-edge     k=64 groups  25543  max z  13.08  threshold  26.80  above   0 | beyond null max   39 (expected 26)
+   N2 T1g histogram          k=16 groups  24434  max z  19.03  threshold  21.43  above   0 | beyond null max   92 (expected 24)
+   N2 T1g histogram          k=32 groups  25191  max z  14.23  threshold  21.21  above   0 | beyond null max  177 (expected 25)
+   N2 T1g histogram          k=64 groups  25543  max z  15.21  threshold  22.26  above   0 | beyond null max  434 (expected 26)
+   N2 T1h neighbour likeness k=16 groups  24434  max z   5.65  threshold   7.56  above   0 | beyond null max   36 (expected 24)
+   N2 T1h neighbour likeness k=32 groups  25191  max z   4.53  threshold   7.34  above   0 | beyond null max   26 (expected 25)
+   N2 T1h neighbour likeness k=64 groups  25543  max z   5.95  threshold   6.55  above   0 | beyond null max   37 (expected 26)
+
+CATALOGUE-WIDE NUMBERS (z against the 200 standardising realisations; T1m shown as |z|)
+   N1 T1e audience axis (plane)        k=16  z  -1.61  threshold 5.64  below
+   N1 T1e audience axis (plane)        k=32  z  -3.08  threshold 5.39  below
+   N1 T1e audience axis (plane)        k=64  z  -0.76  threshold 5.45  below
+   N1 T1e audience axis (centre line)  k=16  z  -0.55  threshold 5.26  below
+   N1 T1e audience axis (centre line)  k=32  z  -1.59  threshold 5.85  below
+   N1 T1e audience axis (centre line)  k=64  z  -0.38  threshold 5.95  below
+   N1 T1i stacked histogram            k=16  z   6.16  threshold 5.95  ABOVE (lead)
+   N1 T1i stacked histogram            k=32  z   9.20  threshold 5.78  ABOVE (lead)
+   N1 T1i stacked histogram            k=64  z   4.62  threshold 5.29  below
+   N1 T1m stacked order (a)            k=16  z   1.21  threshold 4.51  below
+   N1 T1m stacked order (a)            k=32  z   2.50  threshold 4.62  below
+   N1 T1m stacked order (a)            k=64  z   0.01  threshold 4.59  below
+   N1 T1m stacked order (b)            k=16  z    nan  threshold   -    not calibrated
+   N1 T1m stacked order (b)            k=32  z    nan  threshold   -    not calibrated
+   N1 T1m stacked order (b)            k=64  z    nan  threshold   -    not calibrated
+   N2 T1e audience axis (plane)        k=16  z  -0.95  threshold 4.90  below
+   N2 T1e audience axis (plane)        k=32  z  -1.57  threshold 4.95  below
+   N2 T1e audience axis (plane)        k=64  z  -2.36  threshold 4.22  below
+   N2 T1e audience axis (centre line)  k=16  z  -0.37  threshold 5.05  below
+   N2 T1e audience axis (centre line)  k=32  z  -1.18  threshold 5.04  below
+   N2 T1e audience axis (centre line)  k=64  z  -1.91  threshold 4.00  below
+   N2 T1i stacked histogram            k=16  z   1.33  threshold 4.98  below
+   N2 T1i stacked histogram            k=32  z   3.37  threshold 5.42  below
+   N2 T1i stacked histogram            k=64  z   1.70  threshold 5.25  below
+   N2 T1m stacked order (a)            k=16  z   0.16  threshold 4.24  below
+   N2 T1m stacked order (a)            k=32  z   0.35  threshold 4.45  below
+   N2 T1m stacked order (a)            k=64  z   0.97  threshold 4.17  below
+   N2 T1m stacked order (b)            k=16  z    nan  threshold   -    not calibrated
+   N2 T1m stacked order (b)            k=32  z    nan  threshold   -    not calibrated
+   N2 T1m stacked order (b)            k=64  z    nan  threshold   -    not calibrated
+
+HIGHEST GROUP OF EACH PER-GROUP STATISTIC (and every group above threshold, up to 10): description only
+   N1 T1d axis               k=16 row  35740 z  22.05 below threshold | centre l 147.5 b -19.7 d 585 ly, radius 43 ly, tangential dispersion 10.3 km/s, cluster fraction 0.06 | gradient 0.090 dex per 10 ly, axis 45 deg from our line of sight, Galactic latitude of axis 25 deg, own-member permutation p 0.0005
+   N1 T1d axis               k=32 row   5143 z  10.28 below threshold | centre l 165.8 b -20.5 d 540 ly, radius 43 ly, tangential dispersion 14.0 km/s, cluster fraction 0.22 | gradient 0.125 dex per 10 ly, axis 89 deg from our line of sight, Galactic latitude of axis 60 deg, own-member permutation p 0.0005
+   N1 T1d axis               k=64 row  23306 z   9.85 below threshold | centre l 264.6 b -22.9 d 688 ly, radius 73 ly, tangential dispersion 17.6 km/s, cluster fraction 0.05 | gradient 0.057 dex per 10 ly, axis 89 deg from our line of sight, Galactic latitude of axis 5 deg, own-member permutation p 0.0005
+   N1 T1d centre-to-edge     k=16 row  53575 z  18.24 below threshold | centre l 123.0 b -1.9 d 930 ly, radius 89 ly, tangential dispersion 16.7 km/s, cluster fraction 0.12
+   N1 T1d centre-to-edge     k=32 row  57533 z  16.56 below threshold | centre l 238.7 b 0.2 d 527 ly, radius 60 ly, tangential dispersion 10.4 km/s, cluster fraction 0.06
+   N1 T1d centre-to-edge     k=64 row  18735 z  12.70 below threshold | centre l 109.5 b 16.4 d 806 ly, radius 68 ly, tangential dispersion 17.2 km/s, cluster fraction 0.14
+   N1 T1g histogram          k=16 row  25157 z  11.27 below threshold | centre l 201.7 b -5.3 d 740 ly, radius 42 ly, tangential dispersion 10.3 km/s, cluster fraction 0.19
+   N1 T1g histogram          k=32 row  36898 z  10.82 below threshold | centre l 319.1 b -25.1 d 543 ly, radius 53 ly, tangential dispersion 15.8 km/s, cluster fraction 0.03
+   N1 T1g histogram          k=64 row   9049 z  11.81 below threshold | centre l 140.6 b 24.9 d 591 ly, radius 71 ly, tangential dispersion 15.6 km/s, cluster fraction 0.06
+   N1 T1h neighbour likeness k=16 row  14045 z   5.47 below threshold | centre l 119.7 b 18.7 d 496 ly, radius 30 ly, tangential dispersion 16.1 km/s, cluster fraction 0.19
+   N1 T1h neighbour likeness k=32 row    790 z   4.52 below threshold | centre l 268.3 b -20.6 d 502 ly, radius 49 ly, tangential dispersion 13.4 km/s, cluster fraction 0.16
+   N1 T1h neighbour likeness k=64 row   9704 z   4.62 below threshold | centre l 100.1 b 24.9 d 710 ly, radius 80 ly, tangential dispersion 17.4 km/s, cluster fraction 0.19
+   N2 T1d axis               k=16 row  34137 z  13.36 below threshold | centre l 98.0 b -12.1 d 447 ly, radius 56 ly, tangential dispersion 20.0 km/s, cluster fraction 0.00 | gradient 0.262 dex per 10 ly, axis 57 deg from our line of sight, Galactic latitude of axis 68 deg, own-member permutation p 0.0005
+   N2 T1d axis               k=32 row   2828 z   9.77 below threshold | centre l 23.8 b -58.0 d 279 ly, radius 42 ly, tangential dispersion 17.9 km/s, cluster fraction 0.00 | gradient 0.104 dex per 10 ly, axis 84 deg from our line of sight, Galactic latitude of axis 31 deg, own-member permutation p 0.0005
+   N2 T1d axis               k=64 row  43299 z  10.02 below threshold | centre l 272.5 b -63.6 d 364 ly, radius 71 ly, tangential dispersion 21.5 km/s, cluster fraction 0.00 | gradient 0.048 dex per 10 ly, axis 66 deg from our line of sight, Galactic latitude of axis 41 deg, own-member permutation p 0.0005
+   N2 T1d centre-to-edge     k=16 row  29646 z  27.16 below threshold | centre l 212.1 b -25.1 d 1006 ly, radius 63 ly, tangential dispersion 12.5 km/s, cluster fraction 0.06
+   N2 T1d centre-to-edge     k=32 row   1983 z  19.78 below threshold | centre l 161.3 b -18.2 d 601 ly, radius 55 ly, tangential dispersion 15.0 km/s, cluster fraction 0.19
+   N2 T1d centre-to-edge     k=64 row  21672 z  13.08 below threshold | centre l 60.5 b 18.5 d 302 ly, radius 80 ly, tangential dispersion 19.9 km/s, cluster fraction 0.06
+   N2 T1g histogram          k=16 row  45925 z  19.03 below threshold | centre l 110.5 b 55.0 d 548 ly, radius 46 ly, tangential dispersion 21.6 km/s, cluster fraction 0.00
+   N2 T1g histogram          k=32 row  13232 z  14.23 below threshold | centre l 281.1 b -48.0 d 503 ly, radius 66 ly, tangential dispersion 28.0 km/s, cluster fraction 0.00
+   N2 T1g histogram          k=64 row  33647 z  15.21 below threshold | centre l 200.2 b 34.8 d 494 ly, radius 66 ly, tangential dispersion 16.5 km/s, cluster fraction 0.03
+   N2 T1h neighbour likeness k=16 row  47352 z   5.65 below threshold | centre l 201.8 b -41.1 d 374 ly, radius 40 ly, tangential dispersion 13.6 km/s, cluster fraction 0.00
+   N2 T1h neighbour likeness k=32 row  54899 z   4.53 below threshold | centre l 75.2 b -21.1 d 571 ly, radius 74 ly, tangential dispersion 17.3 km/s, cluster fraction 0.00
+   N2 T1h neighbour likeness k=64 row  60044 z   5.95 below threshold | centre l 3.1 b 2.7 d 286 ly, radius 97 ly, tangential dispersion 15.5 km/s, cluster fraction 0.16
+
+T1k RADIAL TAPE (null by rotation; 1,000 random directions)
+   toward the Galactic centre: F 32.832 | rank p 0.3247 | 10th largest of the random directions 45.507 -> below
+   random directions: median F 30.566, 90% 35.800, max 63.178 | within 30 deg of the Galactic poles (119): median F 16.868 | exactly polar F 59.989 | direction of rotation F 36.185
+
+FAMILY S DONE 1097 s

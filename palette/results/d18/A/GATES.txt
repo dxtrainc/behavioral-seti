@@ -1,0 +1,102 @@
+D18 GATES  max-T realisations: 1000  dry realisations: 50
+G1 (dry realisation 1: fraction of groups beyond their own 1% null level; pass 0.5%-2%)
+   1_a16    groups   16462  fraction 0.0090  pass
+   1_a32    groups   16388  fraction 0.0108  pass
+   1_a64    groups   31499  fraction 0.0075  pass
+   1_b16    groups   16167  fraction 0.0100  pass
+   1_b32    groups   16341  fraction 0.0101  pass
+   1_b64    groups   31498  fraction 0.0086  pass
+   1_c16    groups   16268  fraction 0.0117  pass
+   1_c32    groups   16388  fraction 0.0090  pass
+   1_c64    groups   31499  fraction 0.0096  pass
+   1_la16   groups   11592  fraction 0.0106  pass
+   1_la32   groups    7053  fraction 0.0085  pass
+   1_la64   groups    6936  fraction 0.0085  pass
+   1_t216   groups   16462  fraction 0.0094  pass
+   1_t232   groups   16388  fraction 0.0111  pass
+   1_t264   groups   31499  fraction 0.0093  pass
+   2_a16    groups   78930  fraction 0.0104  pass
+   2_a32    groups  102593  fraction 0.0105  pass
+   2_a64    groups  125145  fraction 0.0102  pass
+   2_b16    groups   75739  fraction 0.0098  pass
+   2_b32    groups  101802  fraction 0.0096  pass
+   2_b64    groups  125063  fraction 0.0101  pass
+   2_c16    groups   78297  fraction 0.0102  pass
+   2_c32    groups  102593  fraction 0.0100  pass
+   2_c64    groups  125145  fraction 0.0090  pass
+   2_la16   groups   63273  fraction 0.0099  pass
+   2_la32   groups   61643  fraction 0.0100  pass
+   2_la64   groups   52312  fraction 0.0102  pass
+   2_t216   groups   78930  fraction 0.0105  pass
+   2_t232   groups  102593  fraction 0.0096  pass
+   2_t264   groups  125145  fraction 0.0098  pass
+   3_a16    groups    1743  fraction 0.0092  pass
+   3_a32    groups    1901  fraction 0.0116  pass
+   3_a64    groups    2084  fraction 0.0082  pass
+   3_b16    groups    1564  fraction 0.0090  pass
+   3_b32    groups    1782  fraction 0.0112  pass
+   3_b64    groups    2020  fraction 0.0104  pass
+   3_c16    groups    1736  fraction 0.0115  pass
+   3_c32    groups    1901  fraction 0.0100  pass
+   3_c64    groups    2084  fraction 0.0125  pass
+G2 (ranks of dry family statistics among the max-T ones: KS p > 0.01 and at most 3 of 50 above threshold)
+   family P1   KS p 0.991  above threshold 2  balanced threshold 3.564  pass
+   family P2   KS p 0.416  above threshold 0  balanced threshold 3.417  pass
+   family T21  KS p 0.713  above threshold 0  balanced threshold 2.638  pass
+   family T22  KS p 0.661  above threshold 0  balanced threshold 2.688  pass
+   family C    KS p 0.148  above threshold 0  balanced threshold 3.003  pass
+   per-key z thresholds: {'1_a16': 10.74, '1_a32': 10.02, '1_a64': 9.97, '1_b16': 4.99, '1_b32': 6.62, '1_b64': 7.42, '1_c16': 5.21, '1_c32': 7.3, '1_c64': 8.3, '1_fb16': 5.26, '1_fb32': 5.3, '1_fb64': 5.55, '1_fc16': 5.48, '1_fc32': 5.79, '1_fc64': 5.7, '1_jF': 4.35, '1_jP': 4.48, '1_la16': 5.51, '1_la32': 6.41, '1_la64': 6.96, '1_t216': 4.96, '1_t232': 5.08, '1_t264': 5.31, '2_a16': 11.95, '2_a32': 11.17, '2_a64': 10.19, '2_b16': 4.98, '2_b32': 6.85, '2_b64': 7.64, '2_c16': 5.56, '2_c32': 7.99, '2_c64': 8.89, '2_fb16': 5.13, '2_fb32': 5.0, '2_fb64': 5.24, '2_fc16': 5.5, '2_fc32': 5.61, '2_fc64': 5.51, '2_jF': 4.16, '2_jP': 4.3, '2_la16': 5.65, '2_la32': 6.52, '2_la64': 7.18, '2_t216': 5.21, '2_t232': 5.29, '2_t264': 5.52, '3_b16': 4.87, '3_b32': 5.5, '3_b64': 6.2, '3_c16': 5.27, '3_c32': 6.86, '3_c64': 7.22}
+   stat 1_a16      KS p 0.940  above own 1% level 0  pass
+   stat 1_a32      KS p 0.063  above own 1% level 0  pass
+   stat 1_a64      KS p 0.881  above own 1% level 0  pass
+   stat 1_b16      KS p 0.006  above own 1% level 3  FAIL
+   stat 1_b32      KS p 0.957  above own 1% level 0  pass
+   stat 1_b64      KS p 0.427  above own 1% level 0  pass
+   stat 1_c16      KS p 0.886  above own 1% level 0  pass
+   stat 1_c32      KS p 0.142  above own 1% level 1  pass
+   stat 1_c64      KS p 0.780  above own 1% level 0  pass
+   stat 1_fb16     KS p 0.569  above own 1% level 0  pass
+   stat 1_fb32     KS p 0.023  above own 1% level 0  pass
+   stat 1_fb64     KS p 0.304  above own 1% level 0  pass
+   stat 1_fc16     KS p 0.896  above own 1% level 0  pass
+   stat 1_fc32     KS p 0.164  above own 1% level 0  pass
+   stat 1_fc64     KS p 0.485  above own 1% level 2  pass
+   stat 1_jF       KS p 0.872  above own 1% level 0  pass
+   stat 1_jP       KS p 0.694  above own 1% level 0  pass
+   stat 1_la16     KS p 0.103  above own 1% level 0  pass
+   stat 1_la32     KS p 0.776  above own 1% level 1  pass
+   stat 1_la64     KS p 0.507  above own 1% level 0  pass
+   stat 1_t216     KS p 0.362  above own 1% level 1  pass
+   stat 1_t232     KS p 0.581  above own 1% level 1  pass
+   stat 1_t264     KS p 0.803  above own 1% level 0  pass
+   stat 2_a16      KS p 0.869  above own 1% level 1  pass
+   stat 2_a32      KS p 0.304  above own 1% level 1  pass
+   stat 2_a64      KS p 0.086  above own 1% level 0  pass
+   stat 2_b16      KS p 0.665  above own 1% level 0  pass
+   stat 2_b32      KS p 0.069  above own 1% level 0  pass
+   stat 2_b64      KS p 0.599  above own 1% level 0  pass
+   stat 2_c16      KS p 0.961  above own 1% level 0  pass
+   stat 2_c32      KS p 0.634  above own 1% level 0  pass
+   stat 2_c64      KS p 0.801  above own 1% level 1  pass
+   stat 2_fb16     KS p 0.413  above own 1% level 0  pass
+   stat 2_fb32     KS p 0.732  above own 1% level 0  pass
+   stat 2_fb64     KS p 0.920  above own 1% level 1  pass
+   stat 2_fc16     KS p 0.446  above own 1% level 0  pass
+   stat 2_fc32     KS p 0.059  above own 1% level 0  pass
+   stat 2_fc64     KS p 0.022  above own 1% level 0  pass
+   stat 2_jF       KS p 0.872  above own 1% level 0  pass
+   stat 2_jP       KS p 0.694  above own 1% level 0  pass
+   stat 2_la16     KS p 0.376  above own 1% level 0  pass
+   stat 2_la32     KS p 0.295  above own 1% level 1  pass
+   stat 2_la64     KS p 0.103  above own 1% level 0  pass
+   stat 2_t216     KS p 0.893  above own 1% level 1  pass
+   stat 2_t232     KS p 0.566  above own 1% level 2  pass
+   stat 2_t264     KS p 0.886  above own 1% level 0  pass
+   stat 3_b16      KS p 0.039  above own 1% level 2  pass
+   stat 3_b32      KS p 0.422  above own 1% level 1  pass
+   stat 3_b64      KS p 0.248  above own 1% level 2  pass
+   stat 3_c16      KS p 0.227  above own 1% level 1  pass
+   stat 3_c32      KS p 0.958  above own 1% level 1  pass
+   stat 3_c64      KS p 0.679  above own 1% level 0  pass
+NOT CALIBRATED statistics (cannot yield a candidate): ['1_b16']
+FAMILIES: PASS

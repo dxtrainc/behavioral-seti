@@ -1,0 +1,59 @@
+D18 PREP gs params {"below_dmag": 99, "cell_bprp": 0.1, "cell_mg": 0.5, "cell_min": 30, "channel": 0.7, "comb_step": 0.01, "comoving_kms": 2, "corr_max": 0.7, "dr4_epoch": 2017.5, "global_smooth": 0.1, "iso_min_neighbours": 11, "iso_radius": 30, "n1_cone_max_deg": 10, "n1_cone_min_deg": 8, "n1_cone_mult": 1, "n1_dbprp": 0.1, "n1_depth_frac": 9.0, "n1_dg": 1.5, "n1_dmg": 0.5, "n1_dtransits": 0.2, "n2_dlat": 2, "n2_window_min": 60, "order_b_min": 12, "order_err_frac": 0.5, "p0_min": 0.8, "p_max": 45.0, "p_min": 1.0, "plx_min": 2.5, "pms_dmag": 1.0, "poe_min": 50, "pool_min": 20, "r0_kpc": 8.122, "r_max": 120, "require_d2": true, "rg_detrend": 2400, "rg_err_max": 150, "rg_ls_max": 1200, "rg_ls_min": 300, "rg_slabs": [150, 300], "sig24_pct": 95, "spike_documented": [30.9, 41.5, 53.7, 18, 25, 32, 49, 23.5, 25.3, 31.6], "spike_factor": 3, "spike_halfwidth_bins": 2, "unison_w": "rule", "use_tape": true, "v_c": 233.4, "v_sun": [12.9, 245.6, 7.78]}
+D2 files 801 rows 2683401 | stars with D2 row: 2683401 of 2683401
+S5 scan-angle significance cut (percentile 95 of the sample): 7.142
+CUT TABLE: all 2683401 | S1 1451835 | S2 1123678 | S3 872360 | S5a 751303 | S5b 661210 | S5c 650932 | S5d 619934 | S6 598999
+sample gs 598999 | Kepler-box stars: 3797 | distance percentiles n=598999 165.724 389.415 827.722 1208.73 1295.11
+  per shell: [(0, 200, 10121), (200, 400, 53861), (400, 700, 156610), (700, 1000, 187355), (1000, 1305, 191052)]
+  per |ecliptic latitude| band: [110772, 134880, 138410, 90850, 64587, 59500]
+  e_P/P percentiles: n=598999 0.0003 0.0136 0.0545 0.0545 0.0989 | exactly 0: 8
+SPIKE LIST: 19 seed bins, 7 period windows (d): [(np.float64(9.441), np.float64(10.0)), (np.float64(13.646), np.float64(14.454)), (np.float64(16.596), np.float64(19.498)), (np.float64(21.627), np.float64(27.861)), (np.float64(28.184), np.float64(33.113)), (np.float64(40.272), np.float64(42.658)), (np.float64(43.152), np.float64(45.186))]
+  stars with a period inside the spike list: 122195 (20.40%)
+class cells: 268 (>= 30 stars: 157); stars in sparse cells (colour-bin median used): 740
+  u percentiles: n=598999 -0.7831 -0.5282 -0 0.6336 0.8886 | median e_P/P 0.0545 -> unison window rule 3x = 0.0710 dex
+ISOLATION: R = 30 ly, need >= 11 others: isolated 302924 (50.6%)
+        0- 200 ly: n   10121 median neighbours  35 isolated   0.1%
+      200- 400 ly: n   53861 median neighbours  27 isolated   1.4%
+      400- 700 ly: n  156610 median neighbours  17 isolated  18.9%
+      700-1000 ly: n  187355 median neighbours   9 isolated  59.3%
+     1000-1305 ly: n  191052 median neighbours   5 isolated  84.5%
+GUIDING RADIUS: with radial velocity 444332; with error known 444332; sigma(R_g) percentiles (ly) n=444332 17.9571 92.383 424.414; usable (< 150 ly): 287617
+   R_g - R0 of usable stars (ly): n=287617 -9401.06 -4381.93 -571.088 2115.28 4329.85
+D3 list hunt: 91979 rows, matched to sample stars within 1 arcsec: 5869
+D3 list kounkel: 987376 rows, matched to sample stars within 1 arcsec: 12488
+sample stars in a catalogued cluster / group / string: 14391 (2.4%)
+N2 POOL size percentiles: n=598999 37 60 174 401 753 | stars with < 20: 957 (0.16%)
+N1 POOL (cone = max(8 deg, 1 x r/d), cap 10 deg) size percentiles: n=598999 0 6 29 77 148 | stars with >= 20: 395195 (66.0%)
+        0- 200 ly: median N1 pool    1; with >= 20:   0.3%
+      200- 400 ly: median N1 pool   11; with >= 20:  27.5%
+      400- 700 ly: median N1 pool   30; with >= 20:  65.3%
+      700-1000 ly: median N1 pool   37; with >= 20:  76.2%
+     1000-1305 ly: median N1 pool   30; with >= 20:  70.8%
+GROUPS k=16: centres 296075 | radius percentiles (ly) n=296075 20.3828 24.459 27.7754 32.0659 47.4837 | eligible geometry 172803 | strata: {'X (not eligible)': 123309, 'N1': 24761, 'N2': 144439, 'C': 2285, 'K (Kepler field)': 1281}
+     lost only to a member without N2 controls: 37 | co-moving (< 2 km/s): 68 | > 25% catalogued members: 2302
+           0- 200 ly: centres   10113 eligible   10113 N1       0 N2    9865 C    163 median radius  22.2
+         200- 400 ly: centres   53130 eligible   53003 N1     830 N2   51482 C    348 median radius  24.2
+         400- 700 ly: centres  126950 eligible   90112 N1   15509 N2   72547 C   1384 median radius  27.3
+         700-1000 ly: centres   76184 eligible   15895 N1    6876 N2    8566 C    268 median radius  30.6
+        1000-1305 ly: centres   29698 eligible    3680 N1    1546 N2    1979 C    122 median radius  34.7
+     order (a) readable: 138362 of eligible 172803 (80.1%) | order (b) with >= 12 usable guiding radii: 25141 (14.5%)
+     non-overlapping groups: N1 3262 N2 7736 C 279
+GROUPS k=32: centres 296075 | radius percentiles (ly) n=296075 26.8781 31.6527 35.9539 42.3668 65.801 | eligible geometry 210096 | strata: {'X (not eligible)': 85979, 'N1': 24070, 'N2': 181914, 'C': 2779, 'K (Kepler field)': 1333}
+     lost only to a member without N2 controls: 0 | co-moving (< 2 km/s): 9 | > 25% catalogued members: 2806
+           0- 200 ly: centres   10113 eligible   10113 N1       0 N2    9866 C    174 median radius  28.5
+         200- 400 ly: centres   53130 eligible   53130 N1     467 N2   52116 C    213 median radius  31.0
+         400- 700 ly: centres  126950 eligible  110944 N1   11664 N2   97141 C   1427 median radius  35.3
+         700-1000 ly: centres   76184 eligible   29328 N1    9434 N2   19241 C    471 median radius  40.5
+        1000-1305 ly: centres   29698 eligible    6581 N1    2505 N2    3550 C    494 median radius  47.9
+     order (a) readable: 129328 of eligible 210096 (61.6%) | order (b) with >= 12 usable guiding radii: 162793 (77.5%)
+     non-overlapping groups: N1 1579 N2 4230 C 154
+GROUPS k=64: centres 296075 | radius percentiles (ly) n=296075 34.7165 40.4742 46.1608 55.1582 87.0534 | eligible geometry 254460 | strata: {'X (not eligible)': 41615, 'N1': 33321, 'N2': 216530, 'C': 3203, 'K (Kepler field)': 1406}
+     lost only to a member without N2 controls: 0 | co-moving (< 2 km/s): 0 | > 25% catalogued members: 3274
+           0- 200 ly: centres   10113 eligible   10113 N1       0 N2    9866 C    184 median radius  36.3
+         200- 400 ly: centres   53130 eligible   53130 N1     243 N2   52440 C    101 median radius  39.5
+         400- 700 ly: centres  126950 eligible  125345 N1    9869 N2  113180 C   1545 median radius  45.2
+         700-1000 ly: centres   76184 eligible   53706 N1   17810 N2   35063 C    658 median radius  52.9
+        1000-1305 ly: centres   29698 eligible   12166 N1    5399 N2    5981 C    715 median radius  64.5
+     order (a) readable: 112633 of eligible 254460 (44.3%) | order (b) with >= 12 usable guiding radii: 252037 (99.0%)
+     non-overlapping groups: N1 802 N2 2204 C 86
+UNISON WINDOW by rule (3 x median e_P/P): 0.0710 dex
+CAPACITY: median e_P/P 0.0545 -> b* = 4.13 bits; channel factor 0.70 -> 2.89 usable bits per star
