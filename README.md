@@ -22,6 +22,12 @@ modulation: arranged rotation periods (D18 on Gaia DR4, D19 on TESS) and grey br
 [palette/WRITEUP.md](palette/WRITEUP.md), [palette/WRITEUP_D20.md](palette/WRITEUP_D20.md) and
 [palette/README.md](palette/README.md).
 
+## Roman first look (roman/)
+
+Photometric precision of the Roman bulge commissioning time series, the cause of the excess noise
+in the archive's calibrated images (jump flags triggered by pointing drift) and the remedy: see
+[roman/README.md](roman/README.md). Not a search.
+
 ## Requirements
 
     pip install -r requirements.txt        # numpy, scipy, pyhdf

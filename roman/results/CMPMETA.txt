@@ -1,0 +1,57 @@
+cal steps (archive | mine):
+   assign_wcs             COMPLETE     COMPLETE
+   dark                   COMPLETE     COMPLETE
+   dark_decay             COMPLETE     COMPLETE
+   dq_init                COMPLETE     COMPLETE
+   flat_field             COMPLETE     COMPLETE
+   flux                   INCOMPLETE   INCOMPLETE
+   linearity              COMPLETE     COMPLETE
+   outlier_detection      INCOMPLETE   INCOMPLETE
+   photom                 COMPLETE     COMPLETE
+   ramp_fit               COMPLETE     COMPLETE
+   refpix                 COMPLETE     COMPLETE
+   saturation             COMPLETE     COMPLETE
+   skymatch               INCOMPLETE   INCOMPLETE
+   source_catalog         COMPLETE     SKIPPED
+   tweakreg               COMPLETE     SKIPPED
+   wfi18_transient        N/A          N/A
+reference files of the first file (archive | mine):
+   apcorr                             crds://roman_wfi_apcorr_0020.asdf                INCOMPLETE
+   area                               INCOMPLETE                                       INCOMPLETE
+   bam                                roman_wfi_bam_0009.asdf                          roman_wfi_bam_0009.asdf
+   crds.context                       roman_0104.pmap                                  roman_0104.pmap
+   crds.version                       14.0.6                                           14.1.1
+   dark                               crds://roman_wfi_dark_0632.asdf                  crds://roman_wfi_dark_0632.asdf
+   darkdecaysignal                    crds://roman_wfi_darkdecaysignal_0001.asdf       crds://roman_wfi_darkdecaysignal_0001.asdf
+   distortion                         crds://roman_wfi_distortion_0121.asdf            crds://roman_wfi_distortion_0121.asdf
+   epsf                               crds://roman_wfi_epsf_0290.asdf                  INCOMPLETE
+   flat                               crds://roman_wfi_flat_0535.asdf                  crds://roman_wfi_flat_0535.asdf
+   gain                               crds://roman_wfi_gain_0056.asdf                  crds://roman_wfi_gain_0056.asdf
+   integralnonlinearity               crds://roman_wfi_integralnonlinearity_0003.asdf  crds://roman_wfi_integralnonlinearity_0003.asdf
+   inverse_linearity                  INCOMPLETE                                       INCOMPLETE
+   inverselinearity                   crds://roman_wfi_inverselinearity_0085.asdf      crds://roman_wfi_inverselinearity_0085.asdf
+   linearity                          crds://roman_wfi_linearity_0074.asdf             crds://roman_wfi_linearity_0074.asdf
+   mask                               crds://roman_wfi_mask_0085.asdf                  crds://roman_wfi_mask_0085.asdf
+   photom                             crds://roman_wfi_photom_0098.asdf                crds://roman_wfi_photom_0098.asdf
+   readnoise                          crds://roman_wfi_readnoise_0061.asdf             crds://roman_wfi_readnoise_0061.asdf
+   refpix                             crds://roman_wfi_refpix_0025.asdf                crds://roman_wfi_refpix_0025.asdf
+   saturation                         crds://roman_wfi_saturation_0063.asdf            crds://roman_wfi_saturation_0063.asdf
+pixels with no flag in the archive file: ratio mine/archive median 1.00000, robust scatter 0.00000 (n 14805099)
+photometry conversion archive 0.21521180868148804 | mine 0.21521180868148804
+
+files compared: 59
+   calibration_software_name | archive | ['']
+   calibration_software_version | archive | ['1.2.0']
+   file_date | archive | ['2026-12-04']
+   prd_version | archive | ['PRDOPSRSOC-017-003']
+   sdf_software_version | archive | ['2026.4.2']
+   calibration_software_name | mine | ['']
+   calibration_software_version | mine | ['1.2.0']
+   file_date | mine | ['2026-12-08']
+   prd_version | mine | ['PRDOPSRSOC-017-003']
+   sdf_software_version | mine | ['2026.4.2']
+reference-file entries that differ between archive and mine, over all files:
+   apcorr                             2 distinct pairs, e.g. [('crds://roman_wfi_apcorr_0020.asdf', 'INCOMPLETE'), ('crds://roman_wfi_apcorr_0022.asdf', 'INCOMPLETE')]
+   crds.version                       1 distinct pairs, e.g. [('14.0.6', '14.1.1')]
+   epsf                               2 distinct pairs, e.g. [('crds://roman_wfi_epsf_0290.asdf', 'INCOMPLETE'), ('crds://roman_wfi_epsf_0431.asdf', 'INCOMPLETE')]
+entries identical in every file: ['area', 'bam', 'crds.context', 'dark', 'darkdecaysignal', 'distortion', 'flat', 'gain', 'integralnonlinearity', 'inverse_linearity', 'inverselinearity', 'linearity', 'mask', 'photom', 'readnoise', 'refpix', 'saturation']

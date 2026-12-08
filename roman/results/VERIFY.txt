@@ -1,0 +1,25 @@
+installed romancal 1.2.0
+Name: romancal
+Version: 1.2.0
+Home-page: 
+Author: Roman calibration pipeline developers
+Author-email: 
+Location: /home/dxtra/roman/venv/lib/python3.13/site-packages
+pip
+(no direct_url.json: installed from an index)
+--- PyPI record
+project urls: {'documentation': 'https://roman-pipeline.readthedocs.io/en/stable/', 'repository': 'https://github.com/spacetelescope/romancal', 'tracker': 'https://github.com/spacetelescope/romancal/issues'}
+author: Roman calibration pipeline developers | None
+romancal-1.2.0-py3-none-any.whl 2026-11-10T18:51:36 sha256 5c9b2bcf60866877b8f8e7b70e5c8625464c6e01cf3db5ea8e60320a8cc4b050 | yanked False
+romancal-1.2.0.tar.gz 2026-11-10T18:51:38 sha256 cbfe5a21fc08221c000c847d4536cee5fdcb8fbf9c64b935deafface5334fd94 | yanked False
+--- wheel downloaded again from PyPI
+5c9b2bcf60866877b8f8e7b70e5c8625464c6e01cf3db5ea8e60320a8cc4b050  wheel/romancal-1.2.0-py3-none-any.whl
+--- installed files against the wheel's own RECORD
+files in wheel 285 | missing in the installation 0 | differing 0
+--- GitHub source at the release tag
+tag ref: refs/tags/1.2.0 61b45f1419b8ae5bc4a10f0482e0735d9308fa85 
+release: romancal 1.2.0 (27Q1_B24) | published 2026-11-10T18:49:22Z | by zacharyburnett 
+wheel files under romancal/: 285 | identical to GitHub tag: 285 | differ: 0 | only in wheel: 0
+roman_datamodels Version: 1.2.0
+stcal Version: 1.21.0
+crds Version: 14.1.1
