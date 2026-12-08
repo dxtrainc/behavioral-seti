@@ -1,0 +1,8 @@
+D20 PREPARATION | D18 preparation /home/dxtra/d20/geom/K | stars 112098 | in the epoch photometry 112098 | with a chromatic index (>= 30 clean transits) 111899
+stars in colour x magnitude bins with fewer than 150 measured stars (not scored): 2680 | scored stars: 109219
+cells 204 | stars per cell [62.15, 129.5, 283.5, 697.5, 1899.0] | cell median c [0.262, 0.335, 0.364, 0.508, 0.863] | cells with median c <= 0 (weight 0): 0
+per-star total scatter of c [0.056, 0.107, 0.194, 0.33, 0.586] | weight w [0.585, 1.141, 1.998, 3.485, 6.166] | z beyond 3: 0.64%
+share of the total squared weight by apparent G: 0-12: 22.7% (10594 stars), 12-13: 35.0% (23507 stars), 13-14: 25.7% (34662 stars), 14-15: 16.5% (40456 stars), 15-16: 0.0% (0 stars), 16-30: 0.0% (0 stars)
+GROUPS k=16: effective number of weighted members [8.375, 10.293, 11.228, 12.096, 13.283] | scored (>= 4): {'N1': '14879 of 14879', 'N2': '41999 of 42648', 'C': '1274 of 1303'}
+GROUPS k=32: effective number of weighted members [17.323, 20.596, 21.983, 23.307, 25.185] | scored (>= 8): {'N1': '12821 of 12821', 'N2': '43551 of 44138', 'C': '1042 of 1073'}
+GROUPS k=64: effective number of weighted members [35.458, 41.394, 43.537, 45.565, 48.582] | scored (>= 16): {'N1': '11409 of 11409', 'N2': '43334 of 43934', 'C': '783 of 800'}

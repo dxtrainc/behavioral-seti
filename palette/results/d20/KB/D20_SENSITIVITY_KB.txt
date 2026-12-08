@@ -1,0 +1,13 @@
+D20 SENSITIVITY KB  | balanced thresholds {'K1': 2.84242270574745, 'K2': 2.763283294295023}
+  N1 k=16 grey       recovered draws per m {4: 0, 6: 0, 8: 0, 12: 3, 16: 5} -> DEPTH m = 16
+  N1 k=16 half grey  recovered draws per m {4: 0, 6: 0, 8: 0, 12: 0, 16: 0} -> DEPTH m = not reached
+  N1 k=32 grey       recovered draws per m {4: 0, 6: 0, 8: 0, 12: 0, 16: 0, 24: 5, 32: 5} -> DEPTH m = 24
+  N1 k=32 half grey  recovered draws per m {4: 0, 6: 0, 8: 0, 12: 0, 16: 0, 24: 0, 32: 5} -> DEPTH m = 32
+  N1 k=64 grey       recovered draws per m {4: 0, 6: 0, 8: 0, 12: 0, 16: 0, 24: 1, 32: 5, 48: 5, 64: 5} -> DEPTH m = 32
+  N1 k=64 half grey  recovered draws per m {4: 0, 6: 0, 8: 0, 12: 0, 16: 0, 24: 0, 32: 0, 48: 5, 64: 5} -> DEPTH m = 48
+  N2 k=16 grey       recovered draws per m {4: 0, 6: 0, 8: 0, 12: 0, 16: 5} -> DEPTH m = 16
+  N2 k=16 half grey  recovered draws per m {4: 0, 6: 0, 8: 0, 12: 0, 16: 0} -> DEPTH m = not reached
+  N2 k=32 grey       recovered draws per m {4: 0, 6: 0, 8: 0, 12: 0, 16: 0, 24: 5, 32: 5} -> DEPTH m = 24
+  N2 k=32 half grey  recovered draws per m {4: 0, 6: 0, 8: 0, 12: 0, 16: 0, 24: 0, 32: 3} -> DEPTH m = not reached
+  N2 k=64 grey       recovered draws per m {4: 0, 6: 0, 8: 0, 12: 0, 16: 0, 24: 0, 32: 3, 48: 5, 64: 5} -> DEPTH m = 48
+  N2 k=64 half grey  recovered draws per m {4: 0, 6: 0, 8: 0, 12: 0, 16: 0, 24: 0, 32: 0, 48: 5, 64: 5} -> DEPTH m = 48

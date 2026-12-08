@@ -1,0 +1,8 @@
+{
+ "min_transits": 30,
+ "cell_bprp": 0.2,
+ "cell_g": 0.5,
+ "cell_min": 150,
+ "neff_frac": 0.25,
+ "d18_prep": "/home/dxtra/d18/prep/B"
+}

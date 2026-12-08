@@ -14,11 +14,13 @@ measured rotation and p-mode clocks, with wrong-rate controls, sensitivity sweep
 rounds and the full-2019 EOVSA record) are in `clockfold/`, with every pre-registration and
 result file and their own audit trail: see [clockfold/README.md](clockfold/README.md).
 
-## Group-beacon search in stellar rotation periods (palette/)
+## Group-beacon searches in stellar rotation (palette/)
 
-Two pre-registered searches (D18 on Gaia DR4, D19 on TESS) for a local group of field stars with
-arranged rotation periods, both null at measured depths: see [palette/WRITEUP.md](palette/WRITEUP.md)
-and [palette/README.md](palette/README.md).
+Three pre-registered searches for a local group of field stars marked through their rotational
+modulation: arranged rotation periods (D18 on Gaia DR4, D19 on TESS) and grey brightness variations
+(D20 on Gaia DR4 epoch photometry). All null at measured depths: see
+[palette/WRITEUP.md](palette/WRITEUP.md), [palette/WRITEUP_D20.md](palette/WRITEUP_D20.md) and
+[palette/README.md](palette/README.md).
 
 ## Requirements
 

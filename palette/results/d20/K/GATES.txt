@@ -1,0 +1,38 @@
+D20 GATES  max-T realisations: 1000  dry realisations: 50
+G1 (dry realisation 1: fraction of groups beyond their own 1% null level; pass 0.5%-2%)
+   1_g16    groups   14879  fraction 0.0110  pass
+   1_g32    groups   12821  fraction 0.0113  pass
+   1_g64    groups   11409  fraction 0.0138  pass
+   2_g16    groups   41999  fraction 0.0098  pass
+   2_g32    groups   43551  fraction 0.0088  pass
+   2_g64    groups   43334  fraction 0.0089  pass
+   3_g16    groups    1274  fraction 0.0071  pass
+   3_g32    groups    1042  fraction 0.0077  pass
+   3_g64    groups     783  fraction 0.0013  FAIL
+G2 (ranks of dry family statistics among the max-T ones: KS p > 0.01 and at most 3 of 50 above threshold)
+   family K1   KS p 0.456  above threshold 1  balanced threshold 2.638  pass
+   family K2   KS p 0.153  above threshold 2  balanced threshold 2.589  pass
+   family H1   KS p 0.569  above threshold 0  balanced threshold 2.251  pass
+   family H2   KS p 0.636  above threshold 0  balanced threshold 2.532  pass
+   family C    KS p 0.914  above threshold 0  balanced threshold 2.334  pass
+   per-key z thresholds: {'1_g16': 5.05, '1_g32': 5.16, '1_g64': 5.14, '1_h16': 4.97, '1_h32': 4.9, '1_h64': 4.87, '2_g16': 5.26, '2_g32': 5.33, '2_g64': 5.32, '2_h16': 5.24, '2_h32': 5.28, '2_h64': 5.42, '3_g16': 4.43, '3_g32': 4.47, '3_g64': 4.29}
+   stat 1_g16    KS p 0.898  above own 1% level 1  pass
+   stat 1_g32    KS p 0.510  above own 1% level 1  pass
+   stat 1_g64    KS p 0.311  above own 1% level 0  pass
+   stat 1_h16    KS p 0.666  above own 1% level 0  pass
+   stat 1_h32    KS p 0.835  above own 1% level 2  pass
+   stat 1_h64    KS p 0.665  above own 1% level 2  pass
+   stat 2_g16    KS p 0.022  above own 1% level 1  pass
+   stat 2_g32    KS p 0.022  above own 1% level 1  pass
+   stat 2_g64    KS p 0.892  above own 1% level 1  pass
+   stat 2_h16    KS p 0.765  above own 1% level 1  pass
+   stat 2_h32    KS p 0.780  above own 1% level 0  pass
+   stat 2_h64    KS p 0.422  above own 1% level 0  pass
+   stat 3_g16    KS p 0.511  above own 1% level 0  pass
+   stat 3_g32    KS p 0.310  above own 1% level 0  pass
+   stat 3_g64    KS p 0.057  above own 1% level 0  pass
+   stat 3_h16    KS p 0.923  above own 1% level 1  pass
+   stat 3_h32    KS p 0.271  above own 1% level 2  pass
+   stat 3_h64    KS p 0.912  above own 1% level 1  pass
+NOT CALIBRATED statistics: ['3_g64'] | among the K keys: none
+GATES: PASS

@@ -1,0 +1,8 @@
+D20 PREPARATION | D18 preparation /home/dxtra/d18/prep/B | stars 210737 | in the epoch photometry 210737 | with a chromatic index (>= 30 clean transits) 210314
+stars in colour x magnitude bins with fewer than 150 measured stars (not scored): 4446 | scored stars: 205868
+cells 342 | stars per cell [63.0, 154.25, 359.0, 1008.0, 1665.7] | cell median c [0.259, 0.343, 0.441, 0.703, 0.917] | cells with median c <= 0 (weight 0): 4
+per-star total scatter of c [0.068, 0.172, 0.378, 0.847, 2.827] | weight w [0.209, 0.586, 1.167, 2.389, 5.198] | z beyond 3: 0.58%
+share of the total squared weight by apparent G: 0-12: 20.0% (10594 stars), 12-13: 30.9% (23507 stars), 13-14: 22.7% (34662 stars), 14-15: 14.5% (40456 stars), 15-16: 8.6% (39580 stars), 16-30: 3.3% (57069 stars)
+GROUPS k=16: effective number of weighted members [6.272, 8.139, 9.322, 10.493, 12.135] | scored (>= 4): {'N1': '12275 of 12276', 'N2': '70233 of 71228', 'C': '1518 of 1538'}
+GROUPS k=32: effective number of weighted members [13.134, 15.933, 17.692, 19.504, 22.178] | scored (>= 8): {'N1': '12287 of 12287', 'N2': '89202 of 90113', 'C': '1702 of 1727'}
+GROUPS k=64: effective number of weighted members [27.521, 31.794, 34.538, 37.338, 41.547] | scored (>= 16): {'N1': '22120 of 22120', 'N2': '105974 of 106848', 'C': '1638 of 1659'}

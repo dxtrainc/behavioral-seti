@@ -1,0 +1,57 @@
+D20 POST-HOC DESCRIPTION OF THE LEADS (not a test; written after the result)
+
+A. CATALOGUED CLUSTER MEMBERS (pass KB sample). G = -sum(w q)/sqrt(sum w^2): positive = greyer than class; a null set of stars gives G ~ N(0,1)
+   all scored stars 205868 | cluster members 6874: median q -0.070, G 8.99 | non-members 198994: median q 0.002, G -3.54
+   cluster                    stars  median q   G      median dist (ly)  l      b
+   Theia_524                   406   -0.143    1.69       1231         133.3   -1.6
+   Theia_133                   277   -0.160    2.76        564         146.2   -5.7
+   Theia_216                   165    0.182   -1.87        818         321.9  -13.8
+   Theia_55                    160   -0.236    6.00        964         213.8   -7.4
+   Theia_97                    159   -0.149    2.52       1218         224.9  -13.8
+   Theia_95                    132   -0.223    2.70        892         227.2  -17.0
+   Theia_13                    106   -0.414    1.62       1159         205.8  -18.2
+   Theia_165                    99   -0.109    1.80       1068          68.7   -0.2
+   Theia_678                    98   -0.058   -0.74        448         144.9    6.4
+   Theia_118                    96    0.012    2.07        870         239.0   -3.7
+   Blanco_1                     95    0.122   -0.94        777          15.3  -79.1
+   Theia_449                    93   -0.051    1.75       1052         237.1   -2.5
+   Theia_369                    91    0.018    0.01        457         167.2  -22.8
+   Theia_116                    90   -0.251    2.57        724         196.1   -1.7
+   Theia_509                    89    0.020    0.24        509         232.7   -0.8
+   Theia_73                     83   -0.144    3.52       1030          50.4   17.6
+   Theia_787                    70    0.196   -1.88        577         141.4   15.2
+   Theia_906                    61    0.425   -2.33        420         117.0  -13.3
+   Theia_435                    61   -0.008    0.58        751          32.5   11.1
+   NGC_2632                     60    0.096    0.34        604         206.1   33.0
+   Theia_598                    55   -0.127   -0.67        689         342.8   -9.7
+   Theia_43                     51   -0.323    1.93        471         326.8    9.7
+   Theia_433                    49   -0.028    0.12        814         146.3    8.4
+   Theia_443                    48   -0.162   -0.22       1052         269.1   14.0
+   Theia_439                    48    0.005    0.03        783         309.7    2.7
+   group 3320761858777740928 k=32: member cluster names {'(none)': 22, 'Theia_13': 10}
+   group 3222620516033755264 k=64: member cluster names {'(none)': 34, 'Theia_13': 26, 'Theia_139': 4}
+   group 3216669095815044096 k=64: member cluster names {'(none)': 47, 'Theia_13': 15, 'Theia_139': 2}
+
+B. OPPOSITE-SIDE LEAD OF PASS K (scan-matched stratum)
+   k=32 centre 4977721621229902464 z -5.40 | d 822 ly l 322.4 b -66.9 ecl.lat -43.9
+   k=64 centre 4973625047062936832 z -5.46 | d 817 ly l 319.4 b -65.5 ecl.lat -45.7
+   k=64 centre 6523548761299585920 z -6.14 | d 842 ly l 323.8 b -64.3 ecl.lat -44.6
+   k=64 centre 6524785437003957120 z -6.10 | d 869 ly l 330.1 b -65.3 ecl.lat -41.8
+   union of members: 95 stars (95 scored) | median q 0.810 | G -6.14 | fraction with q < 0: 0.31
+   transits         members median 150 | whole sample median 111
+   clean transits   members median 117 | whole sample median 89
+   G scatter (mag)  members median 0.003392 | whole sample median 0.004963
+   error of c       members median 0.2565 | whole sample median 0.1672
+   members: median c 0.543 | median cell median 0.349 | median G mag 14.05 | median BP-RP 1.46 | median period 6.1 d
+   groups centred within 150 ly of the lead, N1 k=16: 22 | z median -0.41 min -1.95 max 1.98
+   groups centred within 150 ly of the lead, N2 k=16: 159 | z median -1.44 min -4.77 max 0.63
+   groups centred within 150 ly of the lead, N1 k=32: 10 | z median 0.64 min -0.40 max 1.29
+   groups centred within 150 ly of the lead, N2 k=32: 171 | z median -2.03 min -5.40 max 0.84
+   groups centred within 150 ly of the lead, N1 k=64: none
+   groups centred within 150 ly of the lead, N2 k=64: 177 | z median -2.39 min -6.14 max 0.31
+   stars within 6 deg of the lead direction, distance 0-500 ly: 155 | median q 0.179 | G -1.40
+   stars within 6 deg of the lead direction, distance 500-700 ly: 121 | median q 0.039 | G -1.32
+   stars within 6 deg of the lead direction, distance 700-950 ly: 171 | median q 0.456 | G -4.71
+   stars within 6 deg of the lead direction, distance 950-1305 ly: 247 | median q 0.438 | G -2.04
+   D18 real.npz keys (for the record): ['cat', 'zc', 'z_a16', 'z_a32', 'z_a64', 'z_b16', 'z_b32', 'z_b64', 'z_c16', 'z_c32', 'z_c64', 'z_la16']
+   D18 group centre 4990684141764952448 (d 690 l 321.3 b -70.6): members shared with the D20 lead union: 0 of 16 | centre separation 162 ly
