@@ -1,6 +1,6 @@
 # jwst/ - Webb time-series spot check of the colour-variability index (AU Mic, HD 189733)
 
-As of 2026-12-08.
+As of 2026-12-09.
 
 For AU Mic, Webb spectra at 2.4 to 4.0 microns and Gaia optical photometry agree that the star's brightness changes are larger at shorter wavelengths, as starspots produce, and are not grey. HD 189733 changed too little within a Webb visit to say anything. This is a description of one star, made after the D20 result; it is not a test and it does not calibrate the D20 index.
 
@@ -38,7 +38,7 @@ Two bright, active stars with public NIRCam grism time series were chosen: AU Mi
 Each visit's spectra are summed into a white light curve and three equal wavelength bands, binned to two minutes. Linear trends are fitted outside the planet's transit and eclipse windows, with flare-flagged bins removed.
 
 - **Colour response:** the slope of ln(blue band / red band) against ln(white). Zero means grey; positive means the short-wavelength band changes more.
-- **Transit and eclipse windows:** predicted from ephemerides recalled from the literature, with a margin of more than an hour on each window. They were not checked against a current source.
+- **Transit and eclipse windows:** the planet's transit or eclipse duration plus 36 minutes on each side. For HD 189733 b the window is centred on the published ephemeris; for AU Mic b it is centred on the transit time measured in the Webb data (see the ephemeris check below).
 - **Between visits:** absolute flux levels are not compared, because the two filters cover different wavelengths.
 
 ## AU Mic
@@ -47,15 +47,15 @@ The two visits at 2.4 to 4.0 microns show the star changing more at shorter wave
 
 | Visit start | Wavelengths (microns) | Change of white flux over the visit | Trend of shortest band relative to longest | Colour response |
 | --- | --- | --- | --- | --- |
-| 2025-05-14 | 2.42–4.00 | +0.50% | 1.58 times | +0.406 ± 0.041 |
-| 2025-06-08 | 2.42–4.00 | −1.62% | 1.81 times | +0.553 ± 0.003 |
-| 2025-05-22 | 3.88–4.94 | +0.11% | 0.65 times | −0.169 ± 0.107 |
-| 2025-05-31 | 3.88–4.94 | +0.08% | 0.42 times | −0.221 ± 0.166 |
+| 2025-05-14 | 2.42–4.00 | +0.51% | 1.59 times | +0.451 ± 0.008 |
+| 2025-06-08 | 2.42–4.00 | −1.61% | 1.82 times | +0.556 ± 0.005 |
+| 2025-05-22 | 3.88–4.94 | +0.14% | 0.70 times | −0.364 ± 0.029 |
+| 2025-05-31 | 3.88–4.94 | +0.11% | 0.53 times | −0.570 ± 0.056 |
 
 - **Gaia:** index 0.533 ± 0.056 from 66 clean transits of 78. The blue band varies 1.33 ± 0.05 times as much as the G band and the red band 0.80 ± 0.03 times; the star's G scatter is 2.3%.
 - **Agreement:** from 0.5 to 4 microns the variation shrinks toward longer wavelengths. Same sense for a rise and a fall argues against a simple instrument drift in the 2.4 to 4.0 micron visits.
-- **Flares:** on 2025-06-08, 61 of 301 bins were flare-flagged, against 9 on 2025-05-14. Part of the −1.62% decline may be flare decay, and flares are also bluer.
-- **3.9 to 4.9 micron visits:** the star changed by about 0.1%, and the small colour trend has the opposite sign. It is probably instrumental and is treated as uninformative.
+- **Flares:** on 2025-06-08, 29 of 301 bins were flare-flagged, against 9 on 2025-05-14. Part of the −1.61% decline may be flare decay, and flares are also bluer.
+- **3.9 to 4.9 micron visits:** the star changed by 0.11 to 0.14%, and the colour trend has the opposite sign (the longest band changes more). On so small a change this cannot be told apart from an instrument trend, and it is treated as uninformative.
 - **Errors** are formal fit errors and understate the real uncertainty.
 
 ## HD 189733
@@ -71,6 +71,24 @@ The star changed by 0.06 to 0.12% over the usable part of each visit, which is t
 - **Gaia:** index 0.376 ± 0.119 from 111 clean transits of 152; G scatter 0.67%. This reproduces the value in the D20 star table. The star was not scored in D20 because its comparison cell was too sparse.
 - **Reading:** the one 2.4 to 4.0 micron visit has the same sign as AU Mic, but on a 0.12% change it carries no weight.
 
+## Ephemeris check
+
+AU Mic b transited 62 to 68 minutes later than the published ephemerides predict, in all four visits; the first version of this analysis used such an ephemeris and left the end of each transit unmasked. HD 189733 b was on time. The numbers above are from the corrected run.
+
+| Star and planet | Published ephemeris | Transit or eclipse seen in the Webb data, minus prediction |
+| --- | --- | --- |
+| AU Mic b | Gilbert et al. 2022 (the values first used) | +62 to +67 minutes |
+| AU Mic b | Szabó et al. 2022 | +63 to +69 minutes |
+| AU Mic b | Wittrock et al. 2023 | +53 to +58 minutes |
+| HD 189733 b | ExoClock (Kokori et al. 2025) | 0.0 and +0.5 minutes (transits), +4.6 minutes (eclipse) |
+
+- **Measurement:** a box of the planet's transit duration plus a quadratic baseline, fitted to each two-minute white light curve over a range of mid-times. It is good to a few minutes, not a timing measurement.
+- **Effect of the correction on AU Mic:** small at 2.4 to 4.0 microns (colour response +0.406 and +0.553 before, +0.451 and +0.556 after). At 3.9 to 4.9 microns the opposite-sign trend became formally clearer (−0.17 and −0.22 before, −0.36 and −0.57 after).
+- **HD 189733:** the values first used differ from ExoClock by 1.5 minutes, well inside the mask; its results are unchanged.
+- **AU Mic c:** no transit falls within three days of any visit under either published ephemeris.
+- **The hour's offset is not explained here.** AU Mic b has known transit-timing variations of minutes, and the published ephemerides are extrapolated over about 290 orbits.
+- **Sources:** the NASA Exoplanet Archive and VizieR refused automated requests, so values were taken from the papers on arXiv and from the ExoClock page.
+
 ## Limits
 
 - **One star, two informative visits.** Nothing here measures how often the Gaia index is right, or its scale.
@@ -78,7 +96,6 @@ The star changed by 0.06 to 0.12% over the usable part of each visit, which is t
 - **Hours, not rotations:** each visit covers a small part of a rotation (AU Mic rotates in about 4.9 days), so the trends are short arcs of the rotational signal mixed with flares.
 - **Archive spectra as delivered:** no custom extraction, and no model of instrument systematics beyond the linear fit.
 - **Not used:** the short-wavelength images taken alongside the spectra (about 2 microns, roughly 400 GB), and the MIRI, NIRISS and NIRSpec time series of other overlapping stars.
-- **Ephemerides** were not verified.
 
 ## Files
 
@@ -87,7 +104,9 @@ No Webb or Gaia data is included.
     code/xmatch.py       Webb time-series listing against the D18, D19 and D20 samples -> results/XMATCH.txt
     code/fetch_x1d.sh    download of the extracted spectra from MAST
     code/bands.py        white and per-wavelength light curves for each visit
-    code/analyse.py      band trends, masks and colour response                -> results/SPOTCHECK.txt
+    code/analyse.py      band trends, masks and colour response, first run with the published AU Mic b ephemeris -> results/SPOTCHECK.txt
+    code/ephcheck.py     published ephemerides against the transit times seen in the data -> results/EPHCHECK.txt
+    code/analyse2.py     the same analysis with the AU Mic b transit time from the data (the numbers quoted) -> results/SPOTCHECK_v2.txt
     code/gaia_one.py     Gaia DR4 epoch photometry of one star and its D20 index -> results/GAIA_INDEX.txt
 
 The scripts assume the analysis server's layout (`~/jwst`, with the D20 code in `~/d20`).

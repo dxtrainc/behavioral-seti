@@ -1,0 +1,36 @@
+
+HD 189733 jw01185001001_04103_00001 F444W start 2022-09-28
+   eclipse seen in the white light curve: mid BJD 2459851.39159, depth 0.130% | ephemeris used predicts 2459851.38951 | seen minus used +3.0 min | mask margin each side 36 min
+   ExoClock (Kokori+ 2025)    predicts 2459851.38843 | minus used -1.6 min | seen minus this +4.6 min
+
+HD 189733 jw01633004001_04103_00001 F322W2 start 2022-08-29
+   transit seen in the white light curve: mid BJD 2459821.43770, depth 1.826% | ephemeris used predicts 2459821.43874 | seen minus used -1.5 min | mask margin each side 36 min
+   ExoClock (Kokori+ 2025)    predicts 2459821.43767 | minus used -1.5 min | seen minus this +0.0 min
+
+HD 189733 jw01633005001_04103_00001 F444W start 2022-08-25
+   transit seen in the white light curve: mid BJD 2459817.00089, depth 1.882% | ephemeris used predicts 2459817.00159 | seen minus used -1.0 min | mask margin each side 36 min
+   ExoClock (Kokori+ 2025)    predicts 2459817.00052 | minus used -1.5 min | seen minus this +0.5 min
+
+AU-Mic jw05311001001_03104_00001 F444W start 2025-05-22
+   transit seen in the white light curve: mid BJD 2460818.55811, depth 0.171% | ephemeris used predicts 2460818.51263 | seen minus used +65.5 min | mask margin each side 36 min
+   Gilbert+ 2022              predicts 2460818.51292 | minus used +0.4 min | seen minus this +65.1 min
+   Szabo+ 2022                predicts 2460818.51167 | minus used -1.4 min | seen minus this +66.9 min
+   Wittrock+ 2023             predicts 2460818.51888 | minus used +9.0 min | seen minus this +56.5 min
+
+AU-Mic jw05311002001_03104_00001 F322W2 start 2025-06-08
+   transit seen in the white light curve: mid BJD 2460835.48168, depth 0.219% | ephemeris used predicts 2460835.43863 | seen minus used +62.0 min | mask margin each side 36 min
+   Gilbert+ 2022              predicts 2460835.43892 | minus used +0.4 min | seen minus this +61.6 min
+   Szabo+ 2022                predicts 2460835.43766 | minus used -1.4 min | seen minus this +63.4 min
+   Wittrock+ 2023             predicts 2460835.44492 | minus used +9.1 min | seen minus this +52.9 min
+
+AU-Mic jw05311003001_03104_00001 F322W2 start 2025-05-14
+   transit seen in the white light curve: mid BJD 2460810.09650, depth 0.204% | ephemeris used predicts 2460810.04963 | seen minus used +67.5 min | mask margin each side 36 min
+   Gilbert+ 2022              predicts 2460810.04992 | minus used +0.4 min | seen minus this +67.1 min
+   Szabo+ 2022                predicts 2460810.04868 | minus used -1.4 min | seen minus this +68.9 min
+   Wittrock+ 2023             predicts 2460810.05587 | minus used +9.0 min | seen minus this +58.5 min
+
+AU-Mic jw05311004001_03104_00001 F444W start 2025-05-31
+   transit seen in the white light curve: mid BJD 2460827.01973, depth 0.209% | ephemeris used predicts 2460826.97563 | seen minus used +63.5 min | mask margin each side 36 min
+   Gilbert+ 2022              predicts 2460826.97592 | minus used +0.4 min | seen minus this +63.1 min
+   Szabo+ 2022                predicts 2460826.97467 | minus used -1.4 min | seen minus this +64.9 min
+   Wittrock+ 2023             predicts 2460826.98190 | minus used +9.0 min | seen minus this +54.5 min
