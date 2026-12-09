@@ -28,6 +28,12 @@ Photometric precision of the Roman bulge commissioning time series, the cause of
 in the archive's calibrated images (jump flags triggered by pointing drift) and the remedy: see
 [roman/README.md](roman/README.md). Not a search.
 
+## Webb spot check (jwst/)
+
+Overlap of Webb time-series targets with the D18 to D20 samples, and a post-hoc comparison of the
+Gaia colour-variability index with NIRCam grism time series for AU Mic and HD 189733:
+[jwst/README.md](jwst/README.md). Not a search.
+
 ## Requirements
 
     pip install -r requirements.txt        # numpy, scipy, pyhdf

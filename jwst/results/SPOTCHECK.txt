@@ -1,0 +1,60 @@
+
+=== HD 189733 | jw01185001001_04103_00001 | F444W GRISMR | start 2022-09-28 | 5.55 h | integrations 6533 of 2.73 s | useful 3.88-4.94 um | bands 3.88-4.23 4.23-4.58 4.58-4.94
+   predicted b transit mid at -23.10 h from start (window 3.00 h incl. margin): 0 of 168 bins masked
+   predicted b eclipse mid at 3.53 h from start (window 3.00 h incl. margin): 90 of 168 bins masked
+   bins 168 | in transit/eclipse windows 90 | flare-flagged 0 | used 78 | 2-min scatter of the white light curve 0.0086%
+   linear trend, % per hour:  white -0.0185 +- 0.0070 | blue -0.0188 +- 0.0070 | middle -0.0173 +- 0.0071 | red -0.0186 +- 0.0087 | total change over the used span: white -0.103%
+   colour response: d ln(blue/red) / d ln(white) = -0.016 +- 0.080 | blue-minus-red trend -0.0002 +- 0.0023 % per hour | white range used (max-min of 20-min means) 0.106%
+
+=== HD 189733 | jw01633004001_04103_00001 | F322W2 GRISMR | start 2022-08-29 | 5.92 h | integrations 10437 of 1.70 s | useful 2.42-4.00 um | bands 2.42-2.94 2.94-3.46 3.46-4.00
+   predicted b transit mid at 3.73 h from start (window 3.00 h incl. margin): 90 of 179 bins masked
+   predicted b eclipse mid at -22.89 h from start (window 3.00 h incl. margin): 0 of 179 bins masked
+   bins 179 | in transit/eclipse windows 90 | flare-flagged 12 | used 77 | 2-min scatter of the white light curve 0.0069%
+   linear trend, % per hour:  white -0.0215 +- 0.0048 | blue -0.0241 +- 0.0037 | middle -0.0281 +- 0.0062 | red -0.0096 +- 0.0042 | total change over the used span: white -0.119%
+   colour response: d ln(blue/red) / d ln(white) = +0.615 +- 0.139 | blue-minus-red trend -0.0145 +- 0.0016 % per hour | white range used (max-min of 20-min means) 0.121%
+
+=== HD 189733 | jw01633005001_04103_00001 | F444W GRISMR | start 2022-08-25 | 5.95 h | integrations 7877 of 2.38 s | useful 3.88-4.94 um | bands 3.88-4.23 4.23-4.58 4.58-4.94
+   predicted b transit mid at 3.72 h from start (window 3.00 h incl. margin): 90 of 180 bins masked
+   predicted b eclipse mid at -22.90 h from start (window 3.00 h incl. margin): 0 of 180 bins masked
+   bins 180 | in transit/eclipse windows 90 | flare-flagged 9 | used 81 | 2-min scatter of the white light curve 0.0095%
+   linear trend, % per hour:  white -0.0110 +- 0.0032 | blue -0.0100 +- 0.0035 | middle -0.0111 +- 0.0043 | red -0.0113 +- 0.0054 | total change over the used span: white -0.062%
+   colour response: d ln(blue/red) / d ln(white) = -0.262 +- 0.084 | blue-minus-red trend +0.0013 +- 0.0021 % per hour | white range used (max-min of 20-min means) 0.066%
+
+=== AU-Mic | jw05311001001_03104_00001 | F444W GRISMR | start 2025-05-22 | 9.97 h | integrations 26324 of 1.02 s | useful 3.88-4.94 um | bands 3.88-4.23 4.23-4.58 4.58-4.94
+   predicted b mid at 4.29 h from start (window 4.69 h incl. margin): 141 of 300 bins masked
+   predicted c mid at -134.14 h from start (window 5.70 h incl. margin): 0 of 300 bins masked
+   bins 300 | in transit/eclipse windows 141 | flare-flagged 5 | used 154 | 2-min scatter of the white light curve 0.0111%
+   linear trend, % per hour:  white +0.0112 +- 0.0033 | blue +0.0097 +- 0.0032 | middle +0.0115 +- 0.0033 | red +0.0149 +- 0.0036 | total change over the used span: white +0.110%
+   colour response: d ln(blue/red) / d ln(white) = -0.169 +- 0.107 | blue-minus-red trend -0.0052 +- 0.0007 % per hour | white range used (max-min of 20-min means) 0.310%
+
+=== AU-Mic | jw05311002001_03104_00001 | F322W2 GRISMR | start 2025-06-08 | 9.98 h | integrations 35055 of 0.68 s | useful 2.42-4.00 um | bands 2.42-2.94 2.94-3.47 3.47-4.00
+   predicted b mid at 4.28 h from start (window 4.69 h incl. margin): 140 of 301 bins masked
+   predicted c mid at -87.76 h from start (window 5.70 h incl. margin): 0 of 301 bins masked
+   bins 301 | in transit/eclipse windows 140 | flare-flagged 61 | used 100 | 2-min scatter of the white light curve 0.0051%
+   linear trend, % per hour:  white -0.1722 +- 0.0012 | blue -0.2124 +- 0.0015 | middle -0.1929 +- 0.0016 | red -0.1171 +- 0.0008 | total change over the used span: white -1.621%
+   colour response: d ln(blue/red) / d ln(white) = +0.553 +- 0.003 | blue-minus-red trend -0.0953 +- 0.0009 % per hour | white range used (max-min of 20-min means) 1.518%
+
+=== AU-Mic | jw05311003001_03104_00001 | F322W2 GRISMR | start 2025-05-14 | 9.98 h | integrations 35055 of 0.68 s | useful 2.42-4.00 um | bands 2.42-2.94 2.94-3.47 3.47-4.00
+   predicted b mid at 3.76 h from start (window 4.69 h incl. margin): 141 of 301 bins masked
+   predicted c mid at 68.44 h from start (window 5.70 h incl. margin): 0 of 301 bins masked
+   bins 301 | in transit/eclipse windows 141 | flare-flagged 9 | used 151 | 2-min scatter of the white light curve 0.0096%
+   linear trend, % per hour:  white +0.0511 +- 0.0062 | blue +0.0624 +- 0.0065 | middle +0.0534 +- 0.0071 | red +0.0394 +- 0.0052 | total change over the used span: white +0.495%
+   colour response: d ln(blue/red) / d ln(white) = +0.406 +- 0.041 | blue-minus-red trend +0.0230 +- 0.0016 % per hour | white range used (max-min of 20-min means) 0.461%
+
+=== AU-Mic | jw05311004001_03104_00001 | F444W GRISMR | start 2025-05-31 | 9.97 h | integrations 26324 of 1.02 s | useful 3.88-4.94 um | bands 3.88-4.23 4.23-4.58 4.58-4.94
+   predicted b mid at 4.29 h from start (window 4.69 h incl. margin): 141 of 300 bins masked
+   predicted c mid at 115.36 h from start (window 5.70 h incl. margin): 0 of 300 bins masked
+   bins 300 | in transit/eclipse windows 141 | flare-flagged 19 | used 140 | 2-min scatter of the white light curve 0.0106%
+   linear trend, % per hour:  white +0.0078 +- 0.0031 | blue +0.0050 +- 0.0031 | middle +0.0087 +- 0.0033 | red +0.0118 +- 0.0031 | total change over the used span: white +0.076%
+   colour response: d ln(blue/red) / d ln(white) = -0.221 +- 0.166 | blue-minus-red trend -0.0068 +- 0.0014 % per hour | white range used (max-min of 20-min means) 0.249%
+
+SUMMARY (white trend vs blue-minus-red trend, % per hour; spots predict the same sign, with blue-minus-red about +0.07 x white for 4.1 vs 4.8 um)
+   HD 189733  jw01185001001_04103_00001  mid BJD 2459851.36  median white flux 20494379.4  white -0.0185 +- 0.0070   blue-red -0.0002 +- 0.0023   ratio +0.01   colour response -0.016 +- 0.080
+   HD 189733  jw01633004001_04103_00001  mid BJD 2459821.41  median white flux 53892609.7  white -0.0215 +- 0.0048   blue-red -0.0145 +- 0.0016   ratio +0.68   colour response +0.615 +- 0.139
+   HD 189733  jw01633005001_04103_00001  mid BJD 2459816.97  median white flux 20475139.5  white -0.0110 +- 0.0032   blue-red +0.0013 +- 0.0021   ratio -0.12   colour response -0.262 +- 0.084
+   AU-Mic     jw05311001001_03104_00001  mid BJD 2460818.54  median white flux 59190669.3  white +0.0112 +- 0.0033   blue-red -0.0052 +- 0.0007   ratio -0.46   colour response -0.169 +- 0.107
+   AU-Mic     jw05311002001_03104_00001  mid BJD 2460835.47  median white flux 142635061.3  white -0.1722 +- 0.0012   blue-red -0.0953 +- 0.0009   ratio +0.55   colour response +0.553 +- 0.003
+   AU-Mic     jw05311003001_03104_00001  mid BJD 2460810.10  median white flux 143127860.9  white +0.0511 +- 0.0062   blue-red +0.0230 +- 0.0016   ratio +0.45   colour response +0.406 +- 0.041
+   AU-Mic     jw05311004001_03104_00001  mid BJD 2460827.00  median white flux 58634227.1  white +0.0078 +- 0.0031   blue-red -0.0068 +- 0.0014   ratio -0.87   colour response -0.221 +- 0.166
+   AU-Mic: blue-red trend = (+0.543 +- 0.005) x white trend over 4 visits (line through zero; formal error) | visit-to-visit median white flux: [0.5866 1.4137 1.4186 0.5811] (range 83.74%)
+   HD 189733: blue-red trend = (+0.430 +- 0.062) x white trend over 3 visits (line through zero; formal error) | visit-to-visit median white flux: [0.6481 1.7043 0.6475] (range 105.68%)
