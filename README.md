@@ -22,6 +22,9 @@ modulation: arranged rotation periods (D18 on Gaia DR4, D19 on TESS) and grey br
 [palette/WRITEUP.md](palette/WRITEUP.md), [palette/WRITEUP_D20.md](palette/WRITEUP_D20.md) and
 [palette/README.md](palette/README.md).
 
+Two follow-up studies (D21, D22) were drafted and shelved before sealing because their measured
+power was too low; neither scored real data: see [palette/shelved/README.md](palette/shelved/README.md).
+
 ## Roman first look (roman/)
 
 Photometric precision of the Roman bulge commissioning time series, the cause of the excess noise

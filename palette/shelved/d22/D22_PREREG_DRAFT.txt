@@ -1,0 +1,106 @@
+D22 PRE-REGISTRATION -- DRAFT, NOT SEALED -- DO NEIGHBOURING STARS BRIGHTEN AND FADE IN STEP? (GAIA DR4 EPOCH TIMES)
+Drafted 2026-12-09 on the PI's instruction of that day ("draft the pre-registration for item 3").
+This is a draft for review. Nothing is checksummed, no D22 scoring code exists, and no statistic of a group's brightness
+values has been computed. One feasibility script was run (section 2). Items marked [OPEN] must be settled before sealing.
+Sealing and running each need the PI's separate instruction. D22 uses only data already on the analysis server.
+
+1. QUESTION
+   D18, D19 and D20 asked whether the members of a compact group of unrelated stars share a period, a pattern of periods
+   or a colour of variability. None used the times of the measurements. D22 asks: at the moments when Gaia measured
+   two members of a group close together in time, were both brighter or both fainter than usual more often than for
+   stars in the same direction that are not neighbours in space?
+
+2. WHAT IS ALREADY KNOWN (seen before this draft)
+   - D18, D19 and D20 in full, the D20 post-hoc description, the shelved D21 draft with its power and rehearsal numbers.
+   - Feasibility, 2026-12-09 (~/d22/d22_feas.py, FEASIBILITY.txt; times, and pairs of stars more than 300 ly apart):
+     a. Sample D20 pass K: 112,098 stars, 12.9 million G transits, median 110 per star, over 2,005 days. Gaps between
+        successive transits of one star: 35% below 0.1 d, 28% between 0.1 and 0.4 d, the rest weeks.
+     b. Transits of two different members of an N1 group that fall within 0.5 d of each other: median 21,000 per group
+        at k = 16, 73,000 at k = 32, 244,000 at k = 64 (within 0.1 d: 5,900 / 19,500 / 64,700). Members of one group lie
+        a median 1.8 to 3.0 degrees apart on the sky.
+     c. THE FLOOR. Stars that are NOT neighbours (more than 300 ly apart) already vary in step: the mean product of
+        their standardised G residuals is +0.04 to +0.07 at every separation from 0 to 10 degrees and every time
+        difference up to 2 d (errors 0.001 to 0.007). This is shared calibration error. It is five to ten times the
+        statistical error of one group's statistic (about 0.007 at k = 16), so it must be removed and controlled.
+   - No statistic of the brightness values of the members of any group has been computed.
+
+3. DATA
+   Gaia DR4 epoch photometry (G, BP, RP flux, error and time per transit) of the D20 pass-K sample, in ~/d20/parts
+   (checksummed for D20). Geometry, strata and control pools of D20 pass K (~/d20/geom/K, sealed).
+
+4. THE SCORED VALUE (per transit)
+   4.1 x = (G magnitude - the star's median) / (its robust scatter), transits with |x| >= 5 dropped, stars with fewer
+       than 30 transits not scored. (As the feasibility script.)
+   4.2 Common mode. For each transit, c = the median x of reference transits: sample stars within [OPEN: 3] degrees,
+       observed within [OPEN: 0.1] d, G within 1 mag, and MORE than 300 ly from the star in space, so that a signal
+       shared by true neighbours is not subtracted. At least [OPEN: 10] references, otherwise the transit is dropped.
+       y = x - c. The three [OPEN] values are fixed before sealing by the rule of section 8.1, on non-neighbour pairs only.
+   4.3 Time bins of width W, two grids offset by W/2. s(i, b) = the mean y of star i in bin b.
+
+5. STATISTIC
+   For a group and a bin width W: S = sum over bins of [ (sum over members of s)^2 - sum over members of s^2 ] / 2,
+   divided by the square root of the number of member pairs that share a bin, averaged over the two grids. This is
+   the sum of products y_i y_j over pairs of different members measured in the same bin. S > 0: in step.
+   Keys: k = 16, 32, 64 x W = 0.1 d (one sweep of the sky) and 0.5 d. Standardised per group against its own null (z).
+   Primary family: stratum N1 (local-sky controls), the six keys, one-sided (in step). Leads only: stratum N2; the
+   negative side (members in opposite phase); the same statistic on the BP and RP fluxes.
+
+6. NULL AND THRESHOLDS
+   Each member is replaced by a control star drawn from its sealed D20 local-sky pool, with that star's own transits
+   (times and values together). Donors lie in the same direction and are matched in colour, magnitude and number of
+   transits, so they share the scan pattern; they are not the group's neighbours in space.
+   200 realisations for the standardisation, 1,000 for the maxima; balanced thresholds over the six keys as in D18 to
+   D20; family-wise alpha 0.01. Seeds default_rng([22, phase, r]).
+
+7. THE LIGHT-TRAVEL LIMIT (stated now because it bounds the whole study)
+   Members of a group are up to 240 ly apart. D22 can only see variation that ARRIVES here in step. Stars that vary in
+   step in their own frame would reach us with lags of up to centuries, which 5.5 years of data cannot show. D22
+   therefore tests one specific arrangement: signals timed for this line of sight. A null says nothing about the other.
+
+8. MEASURED BEFORE SEALING (no group's real statistic is formed)
+   8.1 Floor after common-mode removal: the mean product of y for pairs of stars more than 300 ly apart, in the
+       separation and time bins of section 2c. The [OPEN] values of 4.2 are the ones that bring every bin within
+       +-0.005; if none of a fixed list (radius 1.5, 3, 6 degrees; time 0.05, 0.1, 0.5 d; references 10, 20) does, D22 is
+       not sealed.
+   8.2 Depth-scrambled sets: 2,000 sets of control stars with the sky footprint and cell mix of real groups but
+       spread over more than 300 ly in depth, scored as groups against the donor null. Their z must be centred
+       (|mean| < 0.1) with no excess above 3. This is the test that the null carries the instrument's correlations;
+       D21's first null failed the equivalent test.
+   8.3 Power, on a null background (every star replaced by a donor): a common signal is added to the magnitudes of m
+       of the k members at the true transit times: (a) a sinusoid of one period, in phase; (b) a slow irregular
+       curve (random walk smoothed over 5 d). Amplitude 0.3, 0.5 and 1.0 times each star's own scatter; m = 4, 6, 8,
+       12, 16, 24. Depth = the smallest m recovered in 4 of 5 draws of 20 groups, as D18 to D20.
+       RULE: if at amplitude 0.5 the depth at k = 16 is worse than 8, the study is registered as a weak test and
+       says so in its first line; if at amplitude 1.0 it is worse than 12, D22 is shelved. [OPEN] the depths.
+
+9. GATES AFTER SEALING, BEFORE THE REAL VALUES
+   G1: 50 dry realisations treated as data: family p uniform (KS p > 0.01), at most 2 of 50 below 0.02.
+   G2: the depth-scrambled sets of 8.2, redrawn with a new seed: same limits.
+   G3: per-key background: the fraction of groups above the 2nd-largest null value within the binomial range.
+
+10. WHAT WOULD COUNT
+   A group above the N1 threshold is a CANDIDATE only if all of these hold; otherwise it is described as an artefact
+   or a lead:
+   - no 5 time bins carry more than half of S (a calibration event would);
+   - S is positive in each half of the time span;
+   - the BP and RP statistics of the same group are positive;
+   - the members' reference stars (4.2) do not show the same excess among themselves;
+   - the group is not dominated by catalogued-cluster members or by pairs closer than 1 arcminute.
+   A candidate would still be reported first as "variation in step, cause unknown". Unrelated stars have no known
+   reason to vary in step, so the ordinary explanations are all instrumental.
+
+11. DECLARED LIMITS
+   - Section 7: only signals that arrive in step.
+   - Gaia measures a star about 110 times in 5.5 years, in clumps. Variation faster than 0.1 d or confined to gaps
+     is invisible.
+   - The common-mode step removes any signal shared by stars over several degrees regardless of distance.
+   - The standardisation divides by each star's scatter, so a quiet star and an active star weigh the same.
+   - The sample, groups and pools are those of D20 pass K; the positions of the top groups of D18 to D20 are known.
+   - Control stars come from the same cone of 8 to 10 degrees; if calibration errors vary on a smaller scale than
+     the common mode removes, the null is too narrow. Sections 8.1 and 8.2 measure this.
+
+12. PROCEDURE AND COST
+   Write the code; measure 8.1 to 8.3 and fill every [OPEN] item; checksum text, parameters and code; record the
+   seal. Then, on the PI's instruction only: gates, real values, sensitivity on the real background, report.
+   Cost: about 5,000 transits per k = 64 group, 47,000 groups, 1,250 realisations: a few hours on 64 cores under
+   Slurm, outside Monday-Friday 15:00-19:00. No download.

@@ -1,0 +1,14 @@
+D21 PART A | mode power | pass-A stars 264831 | in the D20 star table with a usable G scatter 263856 | in TARS 83566 | comparison stars (period, amplitude, no contaminating neighbour, usable G scatter) 45202
+scored stars 42825 | cells 264 | stars per cell [36.15, 63.75, 113.0, 178.25, 515.85] | robust scatter of r inside a cell [0.342, 0.408, 0.46, 0.517, 0.595]
+
+TARGET B: 95 stars | scored (as far as can be told without their amplitudes): 15 | expected shift of r: -0.121 (dc +0.194) | predicted side: low
+   mock sets 4000 (of 4000 tried) | radius of a mock (ly) [143.571, 190.17, 233.11, 286.002, 380.2] | donors per star [10.0, 23.0, 34.0, 52.0, 91.0] | stars on the fallback pool 33.5% | stars with no pool 15
+   unshifted mock sets, D read as a normal deviate: p below 0.005 in 89 of 4000 (2.23%) | below 0.05 in 9.4% | sd of D 1.294 | KS test of uniformity p = 2.5e-12
+   calibrated p of the unshifted odd-numbered sets: below 0.005 in 0.70% | below 0.05 in 4.5% | KS p = 0.173
+   shift expected (-0.121 in r, predicted direction): calibrated p below 0.005 in 5.4% of 2000
+   shift 0.05     (-0.050 in r, predicted direction): calibrated p below 0.005 in 1.8% of 2000
+   shift 0.10     (-0.100 in r, predicted direction): calibrated p below 0.005 in 4.0% of 2000
+   shift 0.20     (-0.200 in r, predicted direction): calibrated p below 0.005 in 12.8% of 2000
+   shift 0.30     (-0.300 in r, predicted direction): calibrated p below 0.005 in 35.6% of 2000
+   shift 0.50     (-0.500 in r, predicted direction): calibrated p below 0.005 in 79.5% of 2000
+   shift 0.80     (-0.800 in r, predicted direction): calibrated p below 0.005 in 96.9% of 2000

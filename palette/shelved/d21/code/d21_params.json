@@ -1,0 +1,17 @@
+{
+ "cell_bprp": 0.2,
+ "cell_g": 0.5,
+ "cell_min": 100,
+ "min_transits": 30,
+ "pool_deg": 15.0,
+ "pool_excl_ly": 150.0,
+ "pool_min": 20,
+ "fallback_elat": 5.0,
+ "n_null": 10000,
+ "alpha_each": 0.005,
+ "shift_per_dc": -0.625,
+ "n_mock": 4000,
+ "mock_excl_ly": 300.0,
+ "mock_dist_frac": 0.2,
+ "seed": 21
+}

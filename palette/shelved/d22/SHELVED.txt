@@ -1,0 +1,7 @@
+D22 SHELVED 2026-12-10 on the PI instruction of that day ("shelve it").
+D22 was never sealed. No real group was scored (mode real of d22_run.py was never run).
+Reason: the pre-seal power check (section 8.3 of the draft) triggered the shelve rule: at k = 16 a common signal as large
+as each star own scatter in all 16 members is not recovered (median z 7.8 against a threshold of 8.15). Checks 8.1 and 8.2
+also failed. Details: PRESEAL_SUMMARY.txt.
+The draft text D22_PREREG_DRAFT.txt is left as written on 2026-12-09 (it still contains the flaw in 4.2 described in the summary).
+Do not seal or run D22 without a new PI instruction.

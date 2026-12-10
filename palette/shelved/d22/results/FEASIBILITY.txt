@@ -1,0 +1,19 @@
+D22 FEASIBILITY | sample D20 pass K 112098 stars | G transits 12910092 | per star [68.0, 110.0, 185.0] | time range (d) 1666.4 3671.9 | clean standardised transits 12833180
+gaps between successive transits of one star (d): percentiles 5/25/50/75/95 [0.074, 0.074, 0.176, 25.966, 93.594] | share below 0.1 d: 0.35 | 0.1-0.4 d: 0.28
+
+F1. pairs of transits of two DIFFERENT members within a window, 300 random N1 groups per k (median [5th, 95th pct]); a group of k has k(k-1)/2 star pairs
+   k=16: pair separation on the sky (deg) median 1.8, 95th pct 3.8 | within 0.02 d: 2947 [1922, 4571] | within 0.10 d: 5853 [3859, 9083] | within 0.50 d: 21136 [14115, 32118] | within 2.00 d: 55542 [37568, 83512] |
+   k=32: pair separation on the sky (deg) median 2.3, 95th pct 4.7 | within 0.02 d: 9822 [6890, 13990] | within 0.10 d: 19519 [13584, 27733] | within 0.50 d: 72503 [50882, 100010] | within 2.00 d: 203382 [148777, 272111] |
+   k=64: pair separation on the sky (deg) median 3.0, 95th pct 6.0 | within 0.02 d: 32565 [23617, 43453] | within 0.10 d: 64739 [46913, 86320] | within 0.50 d: 243900 [176702, 322351] | within 2.00 d: 746054 [547854, 939089] |
+
+F2. mean product of standardised G residuals of two stars more than 300 ly apart in space, by separation on the sky and time difference (x 1000, +- error)
+   any magnitudes
+     separation 0.0-0.5 deg: dt 0.00-0.02 d: +56.8 +- 1.9 (402682 pairs) | dt 0.02-0.10 d: +48.9 +- 2.0 (350608 pairs) | dt 0.10-0.50 d: +23.6 +- 1.1 (962169 pairs) | dt 0.50-2.00 d: +15.3 +- 0.8 (1523115 pairs)
+     separation 0.5-2.0 deg: dt 0.00-0.02 d: +50.6 +- 3.2 (129058 pairs) | dt 0.02-0.10 d: +45.6 +- 3.2 (130887 pairs) | dt 0.10-0.50 d: +42.9 +- 1.3 (729533 pairs) | dt 0.50-2.00 d: +21.0 +- 0.9 (1386986 pairs)
+     separation 2.0-5.0 deg: dt 0.00-0.02 d: +36.3 +- 5.3 (46744 pairs) | dt 0.02-0.10 d: +26.9 +- 5.4 (46774 pairs) | dt 0.10-0.50 d: +41.1 +- 2.2 (291819 pairs) | dt 0.50-2.00 d: +36.9 +- 1.1 (1041648 pairs)
+     separation 5.0-10.0 deg: dt 0.00-0.02 d: +52.1 +- 7.2 (24430 pairs) | dt 0.02-0.10 d: +52.1 +- 7.3 (24216 pairs) | dt 0.10-0.50 d: +55.0 +- 3.0 (145835 pairs) | dt 0.50-2.00 d: +53.7 +- 1.5 (640910 pairs)
+   G within 0.5 mag
+     separation 0.0-0.5 deg: dt 0.00-0.02 d: +74.0 +- 2.5 (234907 pairs) | dt 0.02-0.10 d: +50.7 +- 2.6 (204730 pairs) | dt 0.10-0.50 d: +27.9 +- 1.4 (572245 pairs) | dt 0.50-2.00 d: +12.8 +- 1.0 (909679 pairs)
+     separation 0.5-2.0 deg: dt 0.00-0.02 d: +70.6 +- 3.4 (121353 pairs) | dt 0.02-0.10 d: +61.3 +- 3.4 (123459 pairs) | dt 0.10-0.50 d: +54.3 +- 1.4 (688123 pairs) | dt 0.50-2.00 d: +29.7 +- 0.9 (1300594 pairs)
+     separation 2.0-5.0 deg: dt 0.00-0.02 d: +58.5 +- 5.5 (45789 pairs) | dt 0.02-0.10 d: +51.4 +- 5.4 (45737 pairs) | dt 0.10-0.50 d: +59.6 +- 2.2 (286572 pairs) | dt 0.50-2.00 d: +39.8 +- 1.1 (1018506 pairs)
+     separation 5.0-10.0 deg: dt 0.00-0.02 d: +58.4 +- 7.4 (23822 pairs) | dt 0.02-0.10 d: +45.9 +- 7.6 (23756 pairs) | dt 0.10-0.50 d: +53.2 +- 3.1 (143747 pairs) | dt 0.50-2.00 d: +59.3 +- 1.5 (626946 pairs)

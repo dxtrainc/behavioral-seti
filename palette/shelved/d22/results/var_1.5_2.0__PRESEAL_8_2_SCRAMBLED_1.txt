@@ -1,0 +1,20 @@
+k=16: sets 2000 of 2000 with >= 75% of members replaced (median members 16) | pair separation on the sky: real groups median 1.83 deg, sets 2.22 deg | pairs of a set closer than 120 ly in space: 31.37%
+k=32: sets 2000 of 2000 with >= 75% of members replaced (median members 32) | pair separation on the sky: real groups median 2.32 deg, sets 2.61 deg | pairs of a set closer than 120 ly in space: 30.09%
+k=64: sets 2000 of 2000 with >= 75% of members replaced (median members 64) | pair separation on the sky: real groups median 2.94 deg, sets 3.18 deg | pairs of a set closer than 120 ly in space: 27.56%
+D22 PRE-SEAL CHECK 8.2: DEPTH-SCRAMBLED SETS | run var_1.5_2.0 | common mode [1.5, 2.0] | min references 10 | seed 1
+limits: |mean z| < 0.1 and z > 3 in at most 0.5% (a normal null gives 0.13%; above the null's own 2nd-largest of 200: 1.0%)
+depth-scrambled sets
+   k=16 W=0.1 d: sets 2000 | mean z -0.045 +- 0.024 | sd of z 1.068 | z > 3: 0.55% | z < -3: 0.05% | above the null's 2nd-largest: 1.35% | raw S: sets +0.080, null +0.154 -> FAILS
+   k=16 W=0.5 d: sets 2000 | mean z -0.078 +- 0.024 | sd of z 1.062 | z > 3: 0.60% | z < -3: 0.15% | above the null's 2nd-largest: 1.35% | raw S: sets -0.002, null +0.091 -> FAILS
+   k=32 W=0.1 d: sets 2000 | mean z -0.053 +- 0.023 | sd of z 1.036 | z > 3: 0.40% | z < -3: 0.00% | above the null's 2nd-largest: 1.10% | raw S: sets +0.233, null +0.318 -> ok
+   k=32 W=0.5 d: sets 2000 | mean z -0.077 +- 0.024 | sd of z 1.077 | z > 3: 0.75% | z < -3: 0.05% | above the null's 2nd-largest: 1.40% | raw S: sets +0.103, null +0.193 -> FAILS
+   k=64 W=0.1 d: sets 2000 | mean z +0.016 +- 0.023 | sd of z 1.025 | z > 3: 0.35% | z < -3: 0.00% | above the null's 2nd-largest: 1.30% | raw S: sets +0.678, null +0.654 -> ok
+   k=64 W=0.5 d: sets 2000 | mean z -0.043 +- 0.023 | sd of z 1.044 | z > 3: 0.40% | z < -3: 0.10% | above the null's 2nd-largest: 1.00% | raw S: sets +0.356, null +0.412 -> ok
+control: donor draws of real groups
+   k=16 W=0.1 d: sets 2000 | mean z +0.055 +- 0.024 | sd of z 1.075 | z > 3: 0.65% | z < -3: 0.20% | above the null's 2nd-largest: 1.40% | raw S: sets +0.214, null +0.130
+   k=16 W=0.5 d: sets 2000 | mean z +0.052 +- 0.024 | sd of z 1.058 | z > 3: 0.35% | z < -3: 0.10% | above the null's 2nd-largest: 1.15% | raw S: sets +0.143, null +0.081
+   k=32 W=0.1 d: sets 2000 | mean z -0.031 +- 0.024 | sd of z 1.062 | z > 3: 0.35% | z < -3: 0.20% | above the null's 2nd-largest: 1.00% | raw S: sets +0.213, null +0.267
+   k=32 W=0.5 d: sets 2000 | mean z -0.011 +- 0.023 | sd of z 1.046 | z > 3: 0.40% | z < -3: 0.10% | above the null's 2nd-largest: 1.00% | raw S: sets +0.157, null +0.173
+   k=64 W=0.1 d: sets 2000 | mean z +0.025 +- 0.024 | sd of z 1.057 | z > 3: 0.40% | z < -3: 0.15% | above the null's 2nd-largest: 1.15% | raw S: sets +0.568, null +0.533
+   k=64 W=0.5 d: sets 2000 | mean z +0.040 +- 0.023 | sd of z 1.049 | z > 3: 0.30% | z < -3: 0.10% | above the null's 2nd-largest: 1.45% | raw S: sets +0.387, null +0.346
+8.2: FAIL

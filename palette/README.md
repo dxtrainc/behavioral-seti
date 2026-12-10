@@ -44,3 +44,8 @@ that layout or edit the paths in a copy.
   (`geom/K/prep.npz`, 114 MB), the D18 pass-B preparation, and the archive's file-size listing
   (`ext/_data_file_sizes.txt`, 2.7 MB).
 - `code/d18/d18_ads.py` (literature search) has not been run.
+
+## Shelved follow-ups (D21, D22)
+
+Two later studies were drafted and shelved before sealing because their measured power was too low;
+neither scored real data. See [shelved/README.md](shelved/README.md).

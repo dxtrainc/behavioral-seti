@@ -1,0 +1,4 @@
+D21 PART B MAPS d19 | keys ['1_a16', '1_a32', '1_a64', '1_t216', '1_t232', '1_t264'] | thresholds {'1_a16': 10.92, '1_a32': 9.91, '1_a64': 9.29, '1_t216': 4.797, '1_t232': 5.057, '1_t264': 5.077} | stratum 1 | group centres 26050 | per k {16: 21673, 32: 20003, 64: 17519}
+G1: null realisations 1000 | largest difference of a regenerated key maximum from the sealed maxt.json 0.00e+00 | realisations differing by more than 1e-4: 0 -> PASS
+real map recomputed from the star values against the sealed real.npz: largest difference 0.00e+00 -> PASS
+null maps: centres with a finite e 26050 of 26050 | 99.9th percentile of e over all null maps 0.668 | null maxima of e: median 0.825

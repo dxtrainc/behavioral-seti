@@ -1,0 +1,196 @@
+D21 PRE-REGISTRATION -- DRAFT, NOT SEALED -- FOLLOW-UP OF THE D20 LEADS IN TESS AMPLITUDES (PART A) AND
+CROSS-STUDY COINCIDENCE OF D18, D19 AND D20 (PART B)
+Drafted 2026-12-09 on the PI's instruction of that day ("draft the pre-registration for items 1 and 2").
+Revised 2026-12-09 (second version) after the PI's instruction "write the code and run the power check": the code is
+written, the power of Part A is measured on stars outside the targets, and Part B is rehearsed on null maps (section 17).
+This is still a draft. Nothing is sealed. No TESS amplitude of a target star has been read and no real maps have been
+paired. Sealing and running each need the PI's separate instruction.
+D21 uses only data already on the analysis server. It downloads nothing.
+
+1. QUESTIONS
+   Part A. D20 left two leads in the colour of variability (Gaia): a set of groups toward Orion that is greyer than
+   comparable stars, and a set near l 325, b -65 that is more strongly coloured. Do the same fixed stars show the
+   same departure in a measurement that does not use Gaia's colour photometry: the ratio of the TESS variability
+   amplitude (a red band, 600-1000 nm) to the Gaia G amplitude?
+   Part B. D18 (Gaia periods), D19 (TESS periods) and D20 (Gaia colour of variability) each asked whether any one
+   group is extreme. Is there a place that is moderately extreme in two or three of them at once, more than chance
+   pairing of the three sky maps allows?
+
+2. WHAT IS ALREADY KNOWN (seen before this draft)
+   - D18, D19 and D20 in full: every result file, the family p-values, the top groups of each family with their
+     positions, the secondary statistics, and the D20 post-hoc description (~/d20/posthoc/D20_LEADS_DESC.txt).
+   - From that description: the nearest D18 top group (scan-matched, l 321.3, b -70.6, 690 ly) lies 162 ly from the
+     centre of D20 lead B and shares none of its stars. This near-coincidence in the scan-matched strata is known.
+     Part B's primary statistic uses local-sky strata and a 60 ly radius, so that pair cannot enter it.
+   - The D19 scores of the D20 lead groups have not been looked up. No cross-study statistic has been computed.
+   - The Webb spot check (one star, AU Mic): Gaia and Webb agree on the sense of its colour dependence.
+   - Counts made for this draft, without reading any star's value (section 4).
+   - TESS amplitudes (TARS columns median_amplitude, sector_amplitudes) have never been read by this programme.
+
+3. DATA (all on the server)
+   Gaia DR4 epoch photometry of the D20 star table (~/d20/star_table.npz, sealed 2026-12-07): G scatter, chromatic
+   index. TARS table 2 (Boyle, Bouma & Mann 2026, Zenodo 19917941; ~/d19/ext, checksummed): TESS period, median
+   amplitude, number of contaminating neighbours, sector count. D18, D19 and D20 geometry, control pools, real
+   scores and standardisations as sealed (~/d18/prep, ~/d19/prep, ~/d20/geom; runs/*/real.npz, std.npz, maxt.json).
+
+PART A -- THE D20 LEADS IN TESS AMPLITUDES
+
+4. TARGETS (fixed lists of Gaia source identifiers, written to a checksummed file before any amplitude is read)
+   Target B ("opposite side", D20 pass K, scan-matched stratum): the union of the members of the four groups
+   centred on 4977721621229902464 (k=32), 4973625047062936832, 6523548761299585920, 6524785437003957120 (k=64).
+   95 stars; 19 have a TESS period and amplitude; 15 of those have no contaminating neighbour.
+   Target C (stratum C lead, toward Orion): the union of the members of the groups centred on 3320761858777740928
+   (k=32), 3222620516033755264 and 3216669095815044096 (k=64), stratum C of D20 pass KB. Pass KB used the D18 pass-B
+   geometry (D20_RESULT_KB.txt), so the lists come from there: 106 stars; 63 have a TESS period and amplitude.
+   Stars that can be scored (TESS period, no contaminating neighbour, usable G scatter, populated cell): 15 of target B,
+   48 of target C. The lists are in ~/d21/targets.npz and TARGETS.txt (d21_targets.py; checksums in targets.sha256).
+   Prediction, fixed by the D20 result: target C greyer than comparable stars (amplitude ratio HIGHER), target B
+   more coloured (amplitude ratio LOWER).
+
+5. THE SCORED VALUE
+   5.1 Comparison sample: stars of the D18 pass-A sample (it contains passes B and K) that are in the D20 star table
+       with at least 30 clean transits and a G scatter above its reported error, and in TARS with a period, a median
+       amplitude and no contaminating neighbour (final_n_contams = 0): 45,202 stars, 42,825 of them in scored cells.
+       Target stars must pass the same cuts.
+   5.2 r = ln(TESS median amplitude / Gaia G scatter), the G scatter corrected for its reported error as in D20.
+       Spots vary less in the TESS band than in G; a grey modulation varies equally. Greyer = larger r.
+   5.3 Cell: BP-RP bin of 0.2 mag x apparent G bin of 0.5 mag x tercile of G scatter, as D20. A colour-magnitude bin
+       needs at least 100 comparison stars (D20 used 150; fewer stars have TESS amplitudes), otherwise its stars are
+       not scored. 264 cells, median 113 stars. rho = normal score of the rank of r within the cell.
+       The robust scatter of r inside a cell is 0.34 to 0.60 (median 0.46).
+   5.4 The two measurements are years apart and the two amplitude definitions differ. Both add scatter and a
+       cell-wide offset; the rank within a cell removes the offset.
+
+6. STATISTIC, NULL, THRESHOLDS
+   For a target with n scored stars: R = sum(rho) / sqrt(n). One-sided as predicted: R high for C, R low for B.
+   Donor null: each scored target star's rho is replaced by the rho of a donor drawn from its pool, 10,000 times.
+   Pool: scored comparison stars within 15 degrees on the sky and more than 150 ly from every target star, in the
+   same BP-RP bin and G-scatter tercile. A star with fewer than 20 such donors uses its cell and an ecliptic-latitude
+   band of +-5 degrees, and is counted. D = (R - mean of the donor null) / (its sd), signed so that large = predicted.
+   CHANGE FROM THE FIRST DRAFT. The donor null alone is not valid: for compact sets of comparison stars it gave
+   p < 0.005 in 1.7 to 2.2% of 4,000 sets instead of 0.5% (neighbouring stars share part of their amplitude ratio).
+   The registered p is therefore calibrated: 4,000 mock sets of comparison stars are built with the target's size
+   and cell mix (for each target star, the nearest unused scored star of the same cell to a random centre at the
+   target's distance +-20% and more than 300 ly from both targets), each gets its D, and
+   p = (1 + number of mock sets with D >= the target's) / 4,001. Family-wise alpha 0.01: each target at 0.005.
+   Checked on 2,000 mock sets held out from the calibration: p < 0.005 in 0.7% (B) and 0.8% (C), KS p 0.17 and 0.37.
+   The mock sets are wider than the targets (median radius 233 ly for B, 471 ly for C, against about 100 ly),
+   because stars with TESS amplitudes are sparse; a real compact group may be more correlated than its mocks.
+   Secondary, description only: the D19 unison and stability scores of the groups centred within 60 ly of target B
+   (not for target C, whose cluster members share an age and so a period sequence).
+
+7. POWER, MEASURED BEFORE SEALING ON STARS OUTSIDE THE TARGETS
+   The expected shift is small. If the excess colour response of a D20 lead is shared equally by the blue and the red
+   band, a difference dc in the chromatic index moves r by about -dc / 1.6. For target B (median index 0.543 against
+   0.349 for its cells) that is about -0.12 in r, on 15 to 19 stars.
+   For target C the same rule gives only +0.02 in r (median index 0.316 against 0.351 for its cells: the D20 lead
+   was a small shift shared by many stars).
+   MEASURED (4,000 mock sets per target, half for calibration, half shifted by the stated amount; ~/d21/power):
+     shift of r    expected   0.05   0.10   0.20   0.30   0.50   0.80
+     target B        5.4%     1.8%   4.0%  12.8%  35.6%  79.5%  96.9%     (expected shift -0.121, 15 stars)
+     target C        1.4%     2.5%   9.6%  48.3%  91.8%   100%   100%     (expected shift +0.022, 48 stars)
+   Both recovery rates at the expected shift are far below 50%. BOTH TESTS ARE THEREFORE REGISTERED AS DESCRIPTIVE:
+   the numbers are reported, and neither outcome is called a replication or a failure to replicate.
+   Half of the time the test would detect a shift of about 0.37 in r for B and 0.20 for C, three and nine times the
+   expected values.
+
+8. WHAT WOULD COUNT (PART A)
+   p < 0.005 in the predicted direction, in a test with recovery of at least 50%: the lead is REPLICATED in a second
+   instrument. It stays a lead: grey or strongly coloured variability has ordinary causes (young stars with discs
+   and faculae toward Orion; D20 section 10), and replication only shows the departure is a property of the stars.
+   p >= 0.005 with recovery of at least 80%: NOT REPLICATED; the D20 lead is then read as a Gaia-specific effect.
+   Anything else: UNDECIDED.
+
+PART B -- CROSS-STUDY COINCIDENCE
+
+9. MAPS
+   Three registered primary passes: D18 pass B, D19 pass T, D20 pass K. Stratum N1 (local-sky controls) only.
+   For each group centre, e = the largest, over the keys below, of z / (that key's sealed threshold):
+   D18 and D19: unison and stability at k = 16, 32, 64 (the keys whose sensitivity was measured; comb, order and
+   repeat keys are left out). D20: the grey statistic at k = 16, 32, 64. Keys recorded as not calibrated are left out.
+   Group centres with e in N1: D18 12,276 / 12,287 / 22,120, D19 21,673 / 20,003 / 17,519, D20 14,879 / 12,821 /
+   11,409 for k = 16 / 32 / 64.
+
+10. STATISTICS
+   For two studies a and b: T(a,b) = the maximum, over pairs of group centres (i in a, j in b) at most 60 ly apart,
+   of min(e_a(i), e_b(j)): the strongest place that is extreme in both.
+   T(D18,D19,D20) = the same with three centres mutually within 60 ly.
+   Four statistics: D18-D19, D18-D20, D19-D20 and the triple. D18-D19 is the one with a direct meaning: the same
+   quantity measured by two instruments.
+
+11. NULL AND THRESHOLDS
+   Each study's own null realisations are regenerated by importing its sealed scoring module and replaying its
+   seeds (1,000 per study) and kept as maps of e. Only the first draw of each realisation is needed for N1, so this
+   takes minutes, not the hours of the original runs. Pairing the real map of one study with the null maps of
+   the other keeps each study's geometry, overlap between groups and density, and removes any link between them.
+   For T(a,b): 1,000 values from (real a, null b) and 1,000 from (null a, real b); p = the larger of the two
+   tail fractions (number of null values >= T, divided by 1,000). For the triple: two real maps with the third null,
+   each of the three ways; p = the largest.
+   Family-wise alpha 0.01: each of the four statistics at 0.0025 (so a statistic counts only if no null value in
+   one of its pairings exceeds it more than twice in 1,000).
+   Secondary, description only: the same four statistics in the scan-matched strata (N2), where the known
+   D18-D20 near-coincidence lies and where shared systematics are expected.
+
+12. GATES, BEFORE THE REAL MAPS ARE PAIRED
+   G1: the regenerated null maxima of each study reproduce its sealed maxt.json (difference below 1e-4 in every
+       realisation and key), and the real map recomputed from the star values reproduces the sealed real.npz.
+   G2: 50 dry runs (each study's phase-3 seeds 1..50) in which a null map stands in for each real map. CHANGED: the
+       p-values are the larger of two tail fractions and so run high by construction; the gate asks only that they
+       are not too small: one-sided KS p > 0.01 and at most 2 of 200 below 0.0025.
+   G3: the Part A code in mode gate (mock sets, unshifted): calibrated p of 2,000 held-out sets uniform (KS p > 0.01).
+   Also: the pair search is checked against a brute-force search on null maps (d21b_check.py).
+
+13. SENSITIVITY (after the real result)
+   5 random places per statistic: one N1 group centre per study, mutually within 30 ly, free of catalogued-cluster
+   members. m = 4, 6, 8, 12, 16, 24 members of each study's group (k = 16 up to m = 16, then k = 32) are overwritten:
+   D18 and D19 with one shared period for class and high stability, D20 with grey, as the sealed injection scripts.
+   All N1 groups are rescored and the statistic's p computed as for the data. The depth is the smallest m from which
+   every larger m is recovered (p < 0.0025) in at least 4 of 5 places. It is compared with the single-study depths
+   (12 / 16 / 24). If the joint depth is no better, Part B adds nothing and that is stated.
+
+14. WHAT WOULD COUNT (PART B)
+   Anything above a threshold is a LEAD, never a candidate: every value here has been scored before, and a place
+   extreme in two studies can share ordinary causes (activity ties rotation to colour response; brightness and
+   distance tie both to their controls). A lead is described: members, periods in both catalogues, cluster
+   membership, distance of group and controls, position against the scan pattern.
+
+15. DECLARED LIMITS
+   - Part A does not re-measure colour. It compares two amplitudes taken years apart in different bands; TESS's
+     21-arcsecond pixels dilute its amplitudes in crowded fields (target C lies toward Orion at b -18).
+   - Only 19 of target B's 95 stars and 63 of target C's 106 have TESS amplitudes, and TESS periods stop at 13 days,
+     so the scored stars are the faster rotators of each target.
+   - The scale of the Gaia chromatic index is uncertain (D20 section 2), so the expected shift in section 7 is rough.
+   - Part B reuses the three studies' samples, astrometry, cluster lists and (D18, D20) photometry. It cannot find a
+     pattern none of them was sensitive to, and comb and order patterns are excluded.
+   - 27,020 D18 pass-B stars are also in D19 pass T; outside that overlap a D18-D19 coincidence rests on different
+     stars of the same neighbourhood.
+   - Positions of the top groups of all three studies were seen before this draft.
+
+16. PROCEDURE
+   Done: code written; target lists fixed; power measured (section 7); rehearsal on null maps (section 17).
+   To do: checksum text, parameters, target lists and code; record the seal. Then, on the PI's instruction only:
+   gates, Part A, Part B, sensitivity, report. Heavy steps run under Slurm outside Monday-Friday 15:00-19:00.
+
+17. REHEARSAL ON NULL MAPS, 2026-12-09 (~/d21/rehearse; no real map paired; dry maps from phase-3 seeds 201..250,
+    which no gate uses)
+   - G1 holds for all three studies: 1,000 regenerated null realisations each, largest difference from the sealed
+     maxima 0 (D18, D19) and 4e-15 (D20); real maps recomputed from the star values match the sealed files.
+   - N1 group centres: D18 31,987, D19 26,050, D20 16,848. Pairs of centres within 60 ly: D18-D19 217,734,
+     D18-D20 616,329, D19-D20 71,854. Pair search against brute force: 40 comparisons, identical.
+   - 50 dry runs, 200 p-values: none below 0.0025, 5 below 0.05, 73 below 0.5. The p-values run high (two-sided
+     KS p 0.0003), as expected from taking the larger of two; the one-sided gate passes.
+   - Sensitivity on a stand-in background (a null map of each study), places recovered of 5:
+       members m        4   6   8   12   16   24     depth
+       D18-D19          0   0   1    5    5    5       12
+       D18-D20          0   0   0    4    5    5       12
+       D19-D20          0   0   1    4    4    5       12
+       D18-D19-D20      0   0   0    3    5    4       16
+     At m = 12 the injected group alone already passes its own study's sealed threshold in 4 or 5 of 5 places (D18,
+     D19) and 2 of 5 (D20). At m = 8 it passes in none, and the joint statistic recovers 0 or 1 of 5.
+     READING: the joint test reaches no fewer members than D18 and D19 did alone (12 at k = 16). On this evidence
+     Part B adds no depth; it would only show whether sub-threshold places coincide by chance less often than seen.
+
+18. FILES (~/d21)
+   d21_params.json, d21_targets.py, d21a.py (Part A: power, gate, real), d21b_lib.py, d21b_maps.py, d21b_pair.py
+   (dry, real), d21b_inject.py, d21b_check.py, d21_power.sbatch, d21_rehearse.sbatch.
+   d21a.py real and d21b_pair.py real refuse to run without SEALED_OK and GATES_OK, which do not exist.

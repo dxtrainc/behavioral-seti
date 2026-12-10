@@ -1,0 +1,15 @@
+D21 PART B SENSITIVITY (STAND-IN BACKGROUND: a null map of each study) | null maps 1000
+d18-d19      places found: 5
+d18-d20      places found: 5
+d19-d20      places found: 5
+d18-d19-d20  places found: 5
+d18-d19      recovered places (of 5) per m {4: 0, 6: 0, 8: 1, 12: 5, 16: 5, 24: 5} -> DEPTH m = 12
+             places where the injected group alone reaches its own study's threshold, per m: {4: {'d18': 0, 'd19': 0}, 6: {'d18': 0, 'd19': 0}, 8: {'d18': 0, 'd19': 0}, 12: {'d18': 4, 'd19': 5}, 16: {'d18': 5, 'd19': 5}, 24: {'d18': 5, 'd19': 5}}
+d18-d20      recovered places (of 5) per m {4: 0, 6: 0, 8: 0, 12: 4, 16: 5, 24: 5} -> DEPTH m = 12
+             places where the injected group alone reaches its own study's threshold, per m: {4: {'d18': 0, 'd20': 0}, 6: {'d18': 0, 'd20': 0}, 8: {'d18': 0, 'd20': 0}, 12: {'d18': 4, 'd20': 2}, 16: {'d18': 5, 'd20': 5}, 24: {'d18': 5, 'd20': 4}}
+d19-d20      recovered places (of 5) per m {4: 0, 6: 0, 8: 1, 12: 4, 16: 4, 24: 5} -> DEPTH m = 12
+             places where the injected group alone reaches its own study's threshold, per m: {4: {'d19': 0, 'd20': 0}, 6: {'d19': 0, 'd20': 0}, 8: {'d19': 1, 'd20': 1}, 12: {'d19': 4, 'd20': 2}, 16: {'d19': 5, 'd20': 3}, 24: {'d19': 5, 'd20': 5}}
+d18-d19-d20  recovered places (of 5) per m {4: 0, 6: 0, 8: 0, 12: 3, 16: 5, 24: 4} -> DEPTH m = 16
+             places where the injected group alone reaches its own study's threshold, per m: {4: {'d18': 0, 'd19': 0, 'd20': 0}, 6: {'d18': 0, 'd19': 0, 'd20': 0}, 8: {'d18': 0, 'd19': 1, 'd20': 0}, 12: {'d18': 5, 'd19': 5, 'd20': 2}, 16: {'d18': 5, 'd19': 5, 'd20': 4}, 24: {'d18': 5, 'd19': 5, 'd20': 4}}
+single-study depths for comparison (N1, unison): D18 12 / 16 / 24 at k = 16 / 32 / 64 (sealed sensitivity files)
+87 s

@@ -1,0 +1,35 @@
+D22 PRE-SEAL CHECKS -- SUMMARY (2026-12-10; run on the PI instruction "go ahead, write the code and run the pre-seal checks")
+D22 is NOT sealed. No real group was scored: mode real of d22_run.py was never run and refuses without SEALED_OK and GATES_OK.
+Everything below uses pairs of unrelated stars, control-star draws, or sets of stars that are not groups in space.
+
+RESULT: the shelve rule of section 8.3 is triggered. Recommendation: shelve D22 (the PI decides).
+
+8.3 POWER (decisive). Common mode R 10 deg / 2 d, null background, k = 16: a signal as large as each star own scatter
+   (A = 1.0) in ALL 16 members gives a median z of 7.8 (W = 0.5 d) against a threshold of 8.15; depth not reached at any
+   m for A = 0.3, 0.5 or 1.0, either pattern. Rule: worse than 12 at A = 1.0 -> shelve. Without removal: the same.
+   k = 32 reaches depth 24 at A = 1.0 only; k = 64 reaches nothing. Cause: the null maxima are heavy-tailed (median of
+   the catalogue maximum about z = 5, the 1% threshold z = 7.2 to 9.1), and one group has too few coincident transits.
+   The per-group null scatter is the same (1.6 at W = 0.1 d, 1.2 at W = 0.5 d) for every common-mode setting tried, so
+   no setting on the list changes this. Files: run_cm/PRESEAL_8_3_POWER.txt, run_raw/PRESEAL_8_3_POWER.txt.
+
+8.1 FLOOR. Not met as written (limit 0.005 in every bin). Unrelated stars correlate at +0.03 to +0.07 before removal
+   (out to 10 deg and about 20 d; zero beyond 30 deg). Best setting (R 10 deg, 2 d): 0.010 to 0.014 remaining.
+   Files: DIAG.txt, PRESEAL_8_1_FLOOR.txt (references more than 300 ly away), PRESEAL_8_1_FLOOR_ALLREFS.txt (all references).
+   DESIGN FLAW FOUND IN THE DRAFT (4.2): excluding a star neighbours in space from its references treats real groups and
+   control stars differently (control stars are each other references and get a negative bias of 0.02 to 0.13 that true
+   neighbours would not), which would push real groups upward. Runs below use references at any distance.
+
+8.2 DEPTH-SCRAMBLED SETS AGAINST THE CONTROL-STAR NULL (limit |mean z| < 0.1, z > 3 in at most 0.5%).
+   no removal: FAIL (mean z +0.55 to +1.86). R 10 deg / 2 d: FAIL (+0.12 to +0.57). R 6 / 2 d: FAIL. R 6 / 0.5 d: FAIL.
+   R 3 / 0.1 d: FAIL (negative). R 3 / 2 d: FAIL (k = 64). R 3 / 0.5 d and R 1.5 / 2 d: centred within 0.1 but z > 3
+   in up to 0.95% / 0.75% of sets. The control-star null (stars from a cone of 8 to 10 deg) understates the
+   instrument correlations of sets as compact on the sky as real groups. Files: */PRESEAL_8_2_SCRAMBLED_1.txt.
+
+EXPLORATORY (not in the draft): a null that keeps the footprint (each member replaced by a star within 1.5 or 0.75 deg at
+   a different depth). Sets against that null are centred (mean z -0.03 to +0.07, sd 1.00 to 1.08), with and without
+   common-mode removal. A valid null therefore exists, but it does not change the power. Files: */EXPLORE_FOOTPRINT_NULL_*.txt.
+
+CODE: d22_lib.py d22_cm.py d22_floor.py d22_run.py d22_balance.py d22_scr.py d22_scr2.py d22_power.py d22_diag.py; *.sbatch.
+CHANGES FROM THE DRAFT: x centred on its mean; references at any distance; R 10 deg and tau 2 d added to the list;
+   members without a control pool left out in null and data; depth-scrambled sets drawn within 1.5 deg.
+Slurm jobs 429-436, 2026-12-10 10:47 to 12:16 EST, all outside the 15:00-19:00 window.

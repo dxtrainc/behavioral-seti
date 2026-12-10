@@ -1,0 +1,11 @@
+D22 EXPLORATORY: FOOTPRINT-KEEPING NULL | run run_raw | common mode None | sky pool radius 1.5 deg
+sky pool size: percentiles 5/25/50/75/95 [2, 9, 20, 35, 61] | stars with an empty pool: 1.6%
+k=16: members kept per set, generation 1/2/3: 16.0 / 16.0 / 16.0
+k=32: members kept per set, generation 1/2/3: 32.0 / 32.0 / 32.0
+k=64: members kept per set, generation 1/2/3: 64.0 / 64.0 / 64.0
+   k=16 W=0.1 d: mean S generation 1 / 2 / 3: +1.895 / +1.887 / +1.764 (+- 0.049) | generation 1 against generation-2 null: mean z +0.059 +- 0.023 | sd of z 1.031 | z > 3: 0.70% | above the null's 2nd-largest: 1.40% (1.0% expected)
+   k=16 W=0.5 d: mean S generation 1 / 2 / 3: +2.320 / +2.324 / +2.204 (+- 0.044) | generation 1 against generation-2 null: mean z +0.059 +- 0.023 | sd of z 1.010 | z > 3: 0.55% | above the null's 2nd-largest: 1.25% (1.0% expected)
+   k=32 W=0.1 d: mean S generation 1 / 2 / 3: +3.450 / +3.324 / +3.280 (+- 0.057) | generation 1 against generation-2 null: mean z +0.057 +- 0.023 | sd of z 1.016 | z > 3: 0.40% | above the null's 2nd-largest: 1.15% (1.0% expected)
+   k=32 W=0.5 d: mean S generation 1 / 2 / 3: +4.313 / +4.165 / +4.112 (+- 0.058) | generation 1 against generation-2 null: mean z +0.063 +- 0.024 | sd of z 1.055 | z > 3: 0.95% | above the null's 2nd-largest: 1.70% (1.0% expected)
+   k=64 W=0.1 d: mean S generation 1 / 2 / 3: +5.898 / +5.958 / +5.919 (+- 0.072) | generation 1 against generation-2 null: mean z -0.028 +- 0.022 | sd of z 1.004 | z > 3: 0.35% | above the null's 2nd-largest: 0.80% (1.0% expected)
+   k=64 W=0.5 d: mean S generation 1 / 2 / 3: +7.490 / +7.505 / +7.438 (+- 0.078) | generation 1 against generation-2 null: mean z -0.011 +- 0.023 | sd of z 1.024 | z > 3: 0.50% | above the null's 2nd-largest: 1.25% (1.0% expected)

@@ -1,0 +1,9 @@
+D21 PART B dry | stratum N1 (local-sky controls) | centres {'d18': 31987, 'd19': 26050, 'd20': 16848} | null maps {'d18': 1000, 'd19': 1000, 'd20': 1000} | radius 60 ly
+dry runs 50 (phase-3 seeds 201..250) | p-values 200 | below 0.0025: 0 | below 0.05: 5 | below 0.5: 73
+   d18-d19      median T 0.589 | p: median 0.619 | below 0.05: 0 of 50
+   d18-d20      median T 0.602 | p: median 0.562 | below 0.05: 2 of 50
+   d19-d20      median T 0.537 | p: median 0.639 | below 0.05: 3 of 50
+   d18-d19-d20  median T 0.480 | p: median 0.665 | below 0.05: 0 of 50
+KS against uniform: two-sided p = 0.000309 | one-sided (p-values too small) p = 1
+G2 (not too many small p: one-sided KS p > 0.01 and at most 2 below 0.0025): PASS
+148 s

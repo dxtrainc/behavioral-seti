@@ -1,0 +1,5 @@
+D21 SHELVED 2026-12-09 on the PI instruction ("shelve it").
+Never sealed. No TESS amplitude of a target star was read; no real maps were paired; d21a.py real and d21b_pair.py real were never run.
+Reason: Part A power 5.4% (target B) and 1.4% (target C) at the expected shifts, so neither lead can be tested;
+Part B joint injection depth 12/12/12/16 on a stand-in background, no better than the single studies.
+Draft, code, power and rehearsal outputs are kept here unchanged. Do not seal or run without a new instruction from the PI.
