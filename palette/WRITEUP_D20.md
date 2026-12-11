@@ -6,6 +6,8 @@ D20 found no local group of unrelated field stars whose brightness variations ar
 
 Two patterns outside the candidate family did exceed their thresholds and are recorded as leads: young stars of the Orion region vary greyer than field stars of the same type, and one patch of sky has stars whose colour changes more than their controls'. Both have ordinary readings.
 
+Two follow-up studies, D21 and D22, were drafted afterwards and shelved before sealing because their measured power was too low. Neither scored real data, so the leads remain untested ([Follow-up studies](#follow-up-studies-shelved)).
+
 ## Question and design
 
 Starspots make a star redder when it is fainter. A modulation imposed by other means, such as an occulting structure, need not: it could dim all colours alike. D20 asks whether any compact group of unrelated field stars varies more grey than comparable stars, beyond what position-free controls allow. It is a third reading of the group-beacon hypothesis tested in D18 and D19 ([WRITEUP.md](WRITEUP.md)), on a quantity those studies did not use. The registration was sealed with checksums on 2026-12-07, before any group statistic existed.
@@ -97,6 +99,23 @@ This is a null for one pattern, fully grey variability in most members of a comp
 - **Time span:** the index mixes rotation with slower changes such as activity cycles over 5.5 years.
 - **Shared inputs:** the sample, astrometry and cluster lists are those of D18 and D19.
 - **Prior art:** no full-text literature search has been made for earlier work on this idea.
+
+## Follow-up studies (shelved)
+
+Added 2026-12-10. Two studies were drafted after this result, and both were shelved before sealing because their power, measured in advance, was too low to test anything. Neither was sealed and neither scored real data: no target star's value was read in D21 and no real group was scored in D22. They add no result, and nothing above changes.
+
+| Study | Question | Power measured before sealing | Shelved |
+| --- | --- | --- | --- |
+| D21 part A | Do the stars of the two leads also stand out in TESS amplitudes relative to Gaia scatter? | 5.4% for the chromatic patch and 1.4% for the Orion lead, at the shift each lead predicts | 2026-12-09 |
+| D21 part B | Do weak excesses in D18, D19 and D20 coincide in space? | Recovered from 12 / 12 / 12 / 16 members for the four combinations of studies, no better than D18 alone (12 of 16) | 2026-12-09 |
+| D22 | Do members of a compact group brighten and fade in step when Gaia measured them within 0.1 or 0.5 days of each other? | Not recovered even with all 16 of 16 members carrying a signal as large as each star's own scatter (median z 7.8, threshold 8.15) | 2026-12-10 |
+
+- **D21 part A:** only 15 of the 95 stars of the chromatic patch and 48 of the 106 stars of the Orion lead have a usable TESS amplitude. The shift needed for an even chance of detection is about 0.37 and 0.20 in log amplitude ratio, against 0.121 and 0.022 predicted. Neither lead can be tested this way.
+- **D21 part B:** the combined-map depths come from a stand-in background (a shuffled map of each study), since the real maps were never paired.
+- **D22, why the power is low:** the largest values under the null are heavy-tailed (a typical catalogue maximum is about z = 5, the 1% thresholds are 7.2 to 9.1), and one group has too few coincident transits.
+- **D22, an instrument effect found on the way:** unrelated stars vary in step in the Gaia epoch photometry, with a correlation of +0.03 to +0.07 out to 10 degrees on the sky and about 20 days, and none beyond 30 degrees. Removing a common mode left about 0.010 to 0.014 at best, against a limit of 0.005 set in the draft. Control stars drawn from a wide cone understate this for sets as compact as real groups, so the planned null also failed its check at all eight settings tried: for depth-scrambled sets the mean z was up to +1.86 against a limit of 0.1, or too many sets lay above z = 3.
+- **D22, a flaw in the draft:** leaving a star's neighbours in space out of its reference stars would have treated real groups and control stars differently and biased real groups upward. The pre-seal runs used references at any distance; the draft is kept as written.
+- **Records:** both drafts, the shelving notes, the code and the power and pre-seal outputs are in [shelved/](shelved/README.md).
 
 ## Departures from plan and records
 
