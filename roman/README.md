@@ -113,5 +113,17 @@ No image data is included. File names to fetch are in `results/field_files.txt` 
     code/jumptest.py         drift inside the exposure vs jump flags -> results/JUMPTEST_01.txt, JUMPTEST_08.txt
     code/verify.sh           installed package against PyPI and the GitHub tag -> results/VERIFY.txt
     code/cmpmeta.py          versions, steps and reference files, archive vs reprocessed -> results/CMPMETA.txt
+    code/roman_monitor.py    monthly check of MAST for new Roman data (added 2026-12-12; see below)
 
 The scripts assume the analysis server's layout (`~/roman` with `cal/`, `uncal/`, `recal/` and a Python environment in `venv/` holding `romancal`, `roman_datamodels` and `photutils`).
+
+## Monthly archive check
+
+`code/roman_monitor.py` (added 2026-12-12) compares the public Roman listing in MAST with what it saw on its previous run and writes a short report. It is anonymous and read-only and downloads no data. It flags:
+
+- observations taken after the newest one seen so far, and older observations with a new release date;
+- new level 3 and 4 products, and any product that is not an image or spectrum (time series, catalogues);
+- a change in the files, sizes or pipeline version of three exposures measured here, as a sign that the archive has reprocessed them;
+- a change in the text of the archive's Roman page.
+
+It watches MAST and that one page only. State is kept in `state.json` beside the script; the first run records a baseline. On 2026-12-12 the listing ended at observations of 2026-12-02, with pipeline version 1.2.0 and no time-series or catalogue products. E-mail is sent only if `ROMAN_MONITOR_MAILTO` is set in the environment.
