@@ -1,0 +1,9 @@
+D23 ESTIMATOR LINEARITY | 36-day segments 257 | each spectrum moved by a known amount (linear interpolation), reference unchanged
+   moved -0.40 uHz: mean change -0.4003 (ratio 1.001) | sd of the change 0.0010 | fits failed 0
+   moved -0.20 uHz: mean change -0.2008 (ratio 1.004) | sd of the change 0.0008 | fits failed 0
+   moved -0.10 uHz: mean change -0.0998 (ratio 0.998) | sd of the change 0.0007 | fits failed 0
+   moved -0.05 uHz: mean change -0.0497 (ratio 0.993) | sd of the change 0.0004 | fits failed 0
+   moved +0.05 uHz: mean change +0.0496 (ratio 0.992) | sd of the change 0.0004 | fits failed 0
+   moved +0.10 uHz: mean change +0.0997 (ratio 0.997) | sd of the change 0.0006 | fits failed 0
+   moved +0.20 uHz: mean change +0.2006 (ratio 1.003) | sd of the change 0.0007 | fits failed 0
+   moved +0.40 uHz: mean change +0.4001 (ratio 1.000) | sd of the change 0.0008 | fits failed 0

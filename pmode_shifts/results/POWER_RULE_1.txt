@@ -1,0 +1,13 @@
+D23 POWER OF THE COMPLETE RULE (control series only) | 300 draws per amplitude | above = family maximum above threshold at the injected period (within 2 steps); candidate = above and checks (a), (c), (d) hold. Check (b) concerns the activity indices and is not exercised here.
+   solar: in both instruments   amplitude 0.000 uHz: above threshold   2.3% | candidate   2.0%
+   solar: in both instruments   amplitude 0.030 uHz: above threshold  52.7% | candidate  44.7%
+   solar: in both instruments   amplitude 0.040 uHz: above threshold  92.0% | candidate  84.7%
+   solar: in both instruments   amplitude 0.050 uHz: above threshold 100.0% | candidate  97.7%
+   solar: in both instruments   amplitude 0.060 uHz: above threshold 100.0% | candidate  99.7%
+   solar: in both instruments   amplitude 0.080 uHz: above threshold 100.0% | candidate  99.3%
+   instrumental: in GOLF only   amplitude 0.000 uHz: above threshold   0.7% | candidate   0.7%
+   instrumental: in GOLF only   amplitude 0.030 uHz: above threshold  53.7% | candidate   0.0%
+   instrumental: in GOLF only   amplitude 0.040 uHz: above threshold  88.7% | candidate   0.0%
+   instrumental: in GOLF only   amplitude 0.050 uHz: above threshold  99.7% | candidate   0.0%
+   instrumental: in GOLF only   amplitude 0.060 uHz: above threshold 100.0% | candidate   0.0%
+   instrumental: in GOLF only   amplitude 0.080 uHz: above threshold 100.0% | candidate   0.0%

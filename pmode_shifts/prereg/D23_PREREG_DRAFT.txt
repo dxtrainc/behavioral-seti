@@ -1,0 +1,122 @@
+D23 PRE-REGISTRATION - DRAFT, NOT SEALED
+Periodic structure in solar p-mode frequency shifts that surface activity does not explain
+Draft of 2026-12-22. Nothing in this text binds until it is sealed with checksums on the PI's instruction.
+Sealing is not authorisation to run; the run needs its own instruction.
+
+0. STATUS AND WHAT HAS BEEN LOOKED AT
+   Source of the idea: the PI's note "Solar magnetic field as a technosignature channel" (2026-12-21), section 3:
+   p-mode frequency shifts as the one magnetically sensitive observable with cadence, precision and volume.
+   Done so far (2026-12-22), all on zeus ~/d23:
+   - FEASIBILITY_1.txt: shifts measured from GOLF in 36-, 72- and 144-day segments. Only numbers that do not depend on
+     the order of the segments in time were printed (correlation with F10.7, scatter, noise from independent halves).
+   - POWER_1.txt: thresholds and injection recovery on noise-only control series (section 5). The scored series was not read.
+   - LINEARITY_1.txt: the estimator returns a known displacement of the spectra to within 1%.
+   Not done, and not to be done before sealing: no residual has been listed or plotted against date, and no periodogram
+   or autocorrelation of the scored series has been computed. The file shifts_36.npz holds the scored series; it must not
+   be examined in time order before the seal.
+   The world is not blind to these data: the quasi-biennial signal in GOLF and BiSON frequency shifts is published.
+   This registration therefore treats that band as a lead, not a candidate (section 4).
+
+1. QUESTION
+   The Sun's low-degree p-mode frequencies rise by about 0.4 to 0.5 uHz from activity minimum to maximum, in step with
+   surface magnetic activity. If something modulated the magnetic layer just below the surface in a regular way that the
+   surface indices do not show, the frequencies would carry a periodic component that the indices do not predict.
+   D23 asks: after removing what the 10.7 cm radio flux predicts, does the GOLF frequency-shift series contain a
+   strictly periodic component, at a period where no natural or instrumental period is known?
+   This is one reading of the note (a periodic flag). It does not test reversal timing, dipole tilt, hemispheric
+   asymmetry or odd/even cycle coding, and it does not test a non-periodic code.
+
+2. DATA
+   - GOLF mean velocity (PM1 + PM2), 20 s cadence, 1996-04-11 to 2022-02-28, calibration of Appourchaux et al. (2018);
+     file GOLF_26y_MEAN.fits from the SOHO mission bundles (soho.nascom.nasa.gov/data/EntireMissionBundles/).
+     sha256 to be recorded at sealing.
+   - Adjusted 10.7 cm flux (Penticton), zeus ~/f107.csv, values between 50 and 500 sfu. sha256 at sealing.
+   - Replication instrument for a candidate only (section 6): VIRGO SPM green channel, same bundles.
+
+3. MEASUREMENT (fixed; code d23_feas.py, d23_lib.py)
+   - Segments: consecutive non-overlapping 36-day segments from the first sample (262; 257 have duty cycle >= 0.7 and
+     are used). Missing samples (value 0) are left at zero after subtracting the mean of the valid samples.
+   - Spectrum: |FFT|^2 between 2,200 and 3,900 uHz, divided by its sum. Reference: mean of the 257 spectra.
+   - Mode windows: radial orders n = 17 to 25. Even pair (l = 2, 0): [nu0 - 25, nu0 + 14] uHz with
+     nu0 = 3033.8 + 135.1 (n - 21). Odd pair (l = 3, 1): [nu1 - 30, nu1 + 14] with nu1 = 3098.2 + 135.1 (n - 21).
+   - Two independent halves: A = windows of even n, B = windows of odd n. Different modes, so independent noise.
+   - Shift of a half: cross-correlation of the segment spectrum with the reference over the half's windows, lags
+     -4 to +4 uHz; position of a Gaussian-plus-constant fit. All 257 x 2 fits succeeded in the feasibility run.
+   - Scored series S = (A + B)/2. Control series D = (A - B)/2: measurement noise with no solar signal.
+   - Activity model: least-squares fit of S on a constant, x and x^2 (x = (segment-mean F10.7 - 100)/100), a linear
+     trend in time, and two steps for GOLF's observing modes (red wing from 1998-06-25, blue wing again from
+     2002-11-18). [OPEN 1: confirm the two dates against the GOLF documentation before sealing.]
+     The residual r of this fit is what is scored. The same fit is applied to every control realisation.
+   - Statistic: classical periodogram of r divided by the variance of r, at frequencies k/(4T), T = 25.8 yr, for
+     periods from 80 days to 4 years (446 frequencies), each divided by its mean over 200 control realisations
+     (seeds default_rng([23, 1])).
+
+4. FAMILIES (period windows, fixed before any scored periodogram exists)
+     candidate      197-336 d and 394-440 d          89 frequencies
+     lead: short    80-197 d                          280   (alias of the 26-29 d rotation at 93-150 d; Rieger-type
+                                                            periods 140-175 d; half year)
+     lead: annual   336-394 d                          17   (SOHO orbit, Earth distance in the radio flux)
+     lead: 1.3 yr   440-548 d                          17   (reported tachocline period)
+     lead: QBO      548 d - 4 yr                       43   (published quasi-biennial signal)
+   Periods longer than 4 years are not scored: they cannot be separated from the activity model and the trend.
+   Only the candidate family can yield a candidate. A lead is reported and described, never promoted.
+   [OPEN 2: the candidate windows are what is left after known periods are set aside. The PI may prefer to drop the
+   narrow 394-440 d window.]
+
+5. NULL, THRESHOLDS, GATES
+   - Null realisation: D with an independent random sign per segment, passed through the same fit and statistic.
+     It keeps each segment's own noise level and the sampling, and contains no solar signal.
+   - Thresholds: family maximum, 10th largest of 1,000 realisations (seeds [23, 2]) = family-wise 1%.
+     Measured on 2026-12-22: candidate 8.48, short 9.67, annual 6.93, 1.3 yr 7.40, QBO 7.17.
+   - G1 (null calibrated): 1,000 further realisations (seeds [23, 3]); the fraction above threshold must lie between
+     0.003 and 0.020 for the candidate family. Measured: 0.008. PASS as a pre-seal check; repeated after sealing.
+   - G2 (estimator): spectra displaced by +-0.05 to +-0.4 uHz are recovered with ratio 0.99 to 1.00. PASS.
+   - G3 (background, on the real series, read before the family maximum): the median of the statistic over the
+     candidate family must lie below the 99th percentile of the same median over the 1,000 null realisations.
+     If it does not, the residual has a continuum the null lacks; the family is then reported as NOT CALIBRATED
+     and cannot yield a candidate.
+   - G4 (rehearsal): the complete driver is run once with S replaced by a sign-flipped D (seed [23, 9]) before the
+     real series is scored, and must report no candidate.
+   The variance normalisation absorbs any white residual the null lacks. The measured common residual of the two
+   halves (0.028 uHz, order-free) is small beside the measurement noise (0.084 uHz per segment).
+
+6. WHAT COUNTS
+   Candidate: the candidate-family maximum exceeds its threshold, G1 to G4 pass, and all three checks hold:
+   (a) both halves: A and B, each fitted and scored alone, show power at that frequency above the 95th percentile of
+       their own null at that frequency, with phases within 60 degrees of each other;
+   (b) not in the activity index: the periodogram of the F10.7 regressor at that frequency is below the 99th
+       percentile of its neighbours within +-10 frequency steps;
+   (c) second instrument: the same measurement on VIRGO SPM green gives power at that frequency above the 95th
+       percentile of its own null, phase within 60 degrees of GOLF's. VIRGO sees the same modes, so this excludes an
+       instrumental origin in GOLF, not a solar one. [OPEN 3: VIRGO SPM code is not written; it is run only if (a)
+       and (b) hold, and its absence does not block sealing if the PI agrees.]
+   A candidate would mean "a periodic component of the frequencies not shared by the radio flux". It would not show
+   an artificial origin: a periodic sub-surface process is the ordinary reading. The registered next step would be
+   the same test on an independent record (BiSON or GONG), requested from their teams.
+   Null result: reported with the depth of section 7.
+
+7. SENSITIVITY (measured before sealing, control series only)
+   Sinusoid of random period inside the family and random phase, 300 draws per amplitude; recovered = family maximum
+   above threshold within 2 frequency steps of the injected period.
+     amplitude (uHz)   0.020  0.025  0.030  0.035  0.040  0.050
+     candidate          12%    25%    52%    77%    93%   100%
+     QBO lead           19%    41%    63%    81%    91%   100%
+   Depth: a periodic component of 0.04 uHz amplitude (0.08 peak to peak), 7.5% of the 0.53 uHz activity range,
+   lasting the whole 25.8 years. A component present for part of the record, or drifting in period, needs more.
+   Shelve rule: none triggered. [OPEN 4: the PI may set a depth below which the study is not worth sealing.]
+
+8. LIMITS DECLARED IN ADVANCE
+   - One pattern (strict periodicity, 0.5 to 1.2 yr), one star, one instrument for the primary test.
+   - The candidate windows exclude every period where something natural or instrumental is known; a signal placed at
+     such a period would be reported only as a lead.
+   - The activity model uses one index. A component shared with another index (sunspot number, Mg II) but not with
+     F10.7 would pass check (b). [OPEN 5: add the sunspot number to check (b)?]
+   - Low-degree modes only (l <= 3), sensitive to the whole near-surface layer, not to latitude.
+   - The cross-correlation estimator is about twice as noisy as published mode-by-mode fits; a better estimator would
+     lower the depth and would be a new registration.
+   - Prior art: no full-text literature search has been made (waiting for the PI's ADS token).
+
+9. FILES (zeus ~/d23)
+   d23_feas.py, d23_lib.py, d23_power.py, d23_lin.py; FEASIBILITY_1.txt, POWER_1.txt, LINEARITY_1.txt; shifts_36.npz
+   (scored series, not to be examined in time order before the seal). Still to write before sealing: the driver
+   (real run refuses without seal and gate markers), checks (a) and (b), G3, G4.

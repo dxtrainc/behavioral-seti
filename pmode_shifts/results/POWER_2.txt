@@ -1,0 +1,22 @@
+D23 POWER (control series only) | 36-day segments 257 | span 25.8 yr | sd of D 0.0838 uHz | frequencies scored 446 | per family: {'candidate': 89, 'lead_short': 280, 'lead_annual': 17, 'lead_1p3yr': 17, 'lead_qbo': 43}
+1% family thresholds on power/null-mean (10th largest of 1,000): candidate 8.48, lead_short 9.67, lead_annual 6.93, lead_1p3yr 7.40, lead_qbo 7.17
+check on 1,000 further control realisations, fraction above threshold: candidate 0.008, lead_short 0.010, lead_annual 0.016, lead_1p3yr 0.014, lead_qbo 0.013
+injection of a sinusoid (random period inside the family, random phase), 300 draws per amplitude; recovered = family maximum above threshold AND within 2 frequency steps of the injected period
+   candidate  amplitude 0.015 uHz (2.8% of the 0.53 uHz activity range): recovered 2%
+   candidate  amplitude 0.020 uHz (3.8% of the 0.53 uHz activity range): recovered 12%
+   candidate  amplitude 0.025 uHz (4.7% of the 0.53 uHz activity range): recovered 25%
+   candidate  amplitude 0.030 uHz (5.7% of the 0.53 uHz activity range): recovered 52%
+   candidate  amplitude 0.035 uHz (6.6% of the 0.53 uHz activity range): recovered 77%
+   candidate  amplitude 0.040 uHz (7.5% of the 0.53 uHz activity range): recovered 93%
+   candidate  amplitude 0.050 uHz (9.4% of the 0.53 uHz activity range): recovered 100%
+   candidate  amplitude 0.060 uHz (11.3% of the 0.53 uHz activity range): recovered 100%
+   candidate  amplitude 0.080 uHz (15.1% of the 0.53 uHz activity range): recovered 100%
+   lead_qbo   amplitude 0.015 uHz (2.8% of the 0.53 uHz activity range): recovered 5%
+   lead_qbo   amplitude 0.020 uHz (3.8% of the 0.53 uHz activity range): recovered 19%
+   lead_qbo   amplitude 0.025 uHz (4.7% of the 0.53 uHz activity range): recovered 41%
+   lead_qbo   amplitude 0.030 uHz (5.7% of the 0.53 uHz activity range): recovered 63%
+   lead_qbo   amplitude 0.035 uHz (6.6% of the 0.53 uHz activity range): recovered 81%
+   lead_qbo   amplitude 0.040 uHz (7.5% of the 0.53 uHz activity range): recovered 91%
+   lead_qbo   amplitude 0.050 uHz (9.4% of the 0.53 uHz activity range): recovered 100%
+   lead_qbo   amplitude 0.060 uHz (11.3% of the 0.53 uHz activity range): recovered 100%
+   lead_qbo   amplitude 0.080 uHz (15.1% of the 0.53 uHz activity range): recovered 100%

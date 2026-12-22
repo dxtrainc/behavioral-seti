@@ -1,0 +1,42 @@
+D23 REAL | 2026-12-22 12:06 | 36-day segments 257 | frequencies 446
+thresholds GOLF : candidate 8.48, lead_short 9.67, lead_annual 6.93, lead_1p3yr 7.40, lead_qbo 7.17
+thresholds VIRGO: candidate 9.11, lead_short 9.82, lead_annual 7.23, lead_1p3yr 6.50, lead_qbo 7.50
+thresholds DIFF : candidate 8.69, lead_short 10.15, lead_annual 6.51, lead_1p3yr 7.59, lead_qbo 7.75
+
+SERIES GOLF (primary), REAL | sd of the residual about the activity model 0.0856 uHz
+   candidate    maximum 4.73 at period 269.5 d | threshold 8.48 | family-wise p 0.3397 | below
+                five highest separate peaks: 4.73 at 269.5 d, 3.49 at 201.8 d, 3.13 at 260.2 d, 2.71 at 215.6 d, 1.85 at 322.5 d
+   lead_short   maximum 4.14 at period 106.9 d | threshold 9.67 | family-wise p 0.9221 | below
+                five highest separate peaks: 4.14 at 106.9 d, 3.56 at 140.8 d, 3.48 at 122.5 d, 3.30 at 144.0 d, 3.06 at 99.0 d
+   lead_annual  maximum 2.39 at period 359.3 d | threshold 6.93 | family-wise p 0.5195 | below
+                five highest separate peaks: 2.39 at 359.3 d, 0.64 at 339.9 d, 0.41 at 381.1 d
+   lead_1p3yr   maximum 2.56 at period 539.0 d | threshold 7.40 | family-wise p 0.4935 | below
+                five highest separate peaks: 2.56 at 539.0 d, 1.41 at 471.6 d, 1.15 at 443.9 d, 0.66 at 503.0 d
+   lead_qbo     maximum 4.97 at period 1019.7 d | threshold 7.17 | family-wise p 0.1339 | below
+                five highest separate peaks: 4.97 at 1019.7 d, 4.53 at 1301.0 d, 3.82 at 686.0 d, 1.18 at 770.0 d, 1.11 at 589.5 d
+   G3 background: median of the statistic over the candidate family 0.904 | 99th percentile of the null 1.138 -> PASS
+   RESULT (REAL): no candidate
+
+SERIES VIRGO green (second instrument; leads only), REAL | sd of the residual about the activity model 0.0824 uHz
+   candidate    maximum 3.94 at period 202.8 d | threshold 9.11 | family-wise p 0.6194 | below
+                five highest separate peaks: 3.94 at 202.8 d, 2.90 at 258.4 d, 2.89 at 269.5 d, 2.36 at 238.8 d, 2.05 at 414.6 d
+   lead_short   maximum 4.20 at period 81.5 d | threshold 9.82 | family-wise p 0.9021 | below
+                five highest separate peaks: 4.20 at 81.5 d, 3.53 at 106.9 d, 3.04 at 140.8 d, 2.65 at 117.2 d, 2.55 at 133.8 d
+   lead_annual  maximum 1.46 at period 355.9 d | threshold 7.23 | family-wise p 0.8851 | below
+                five highest separate peaks: 1.46 at 355.9 d, 0.32 at 388.9 d, 0.24 at 339.9 d
+   lead_1p3yr   maximum 1.69 at period 539.0 d | threshold 6.50 | family-wise p 0.8062 | below
+                five highest separate peaks: 1.69 at 539.0 d, 1.67 at 443.9 d, 1.12 at 477.6 d
+   lead_qbo     maximum 3.70 at period 1347.4 d | threshold 7.50 | family-wise p 0.4276 | below
+                five highest separate peaks: 3.70 at 1347.4 d, 3.54 at 1019.7 d, 3.37 at 770.0 d, 2.92 at 686.0 d, 1.64 at 898.3 d
+
+SERIES GOLF minus VIRGO (instrumental differences; leads only), REAL | sd of the residual about the activity model 0.0428 uHz
+   candidate    maximum 2.58 at period 215.6 d | threshold 8.69 | family-wise p 0.9451 | below
+                five highest separate peaks: 2.58 at 215.6 d, 1.93 at 205.0 d, 1.82 at 237.3 d, 1.36 at 281.6 d, 1.19 at 428.7 d
+   lead_short   maximum 7.15 at period 143.5 d | threshold 10.15 | family-wise p 0.1129 | below
+                five highest separate peaks: 7.15 at 143.5 d, 5.32 at 91.4 d, 5.03 at 169.2 d, 4.10 at 111.3 d, 3.40 at 195.5 d
+   lead_annual  maximum 2.87 at period 385.0 d | threshold 6.51 | family-wise p 0.3766 | below
+                five highest separate peaks: 2.87 at 385.0 d, 1.22 at 359.3 d, 0.50 at 339.9 d
+   lead_1p3yr   maximum 1.45 at period 531.4 d | threshold 7.59 | family-wise p 0.8701 | below
+                five highest separate peaks: 1.45 at 531.4 d, 0.48 at 471.6 d, 0.31 at 443.9 d
+   lead_qbo     maximum 1.95 at period 739.8 d | threshold 7.75 | family-wise p 0.9181 | below
+                five highest separate peaks: 1.95 at 739.8 d, 1.95 at 967.4 d, 1.35 at 628.8 d, 1.03 at 838.4 d, 0.96 at 1301.0 d

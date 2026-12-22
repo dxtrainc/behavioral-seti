@@ -1,0 +1,34 @@
+D23 FEASIBILITY | GOLF mean velocity 1996-04-11 to 2022-02-28, 20 s | cross-correlation of each segment's power spectrum with the mission mean, radial orders n = 17..25 (about 2.45 to 3.65 mHz)
+
+SEGMENTS OF 72 DAYS | resolution 0.161 uHz | segments 131 | duty >= 0.7: 128 | all five shifts fitted and F10.7 available: 128 | duty cycle of those [min, median] 0.75 1.00
+   F10.7 over the segments: min 67, median 92, max 222 sfu
+   ALL  shift vs F10.7: correlation +0.894 | slope +0.337 uHz per 100 sfu | full range of fitted shift 0.520 uHz | rms about the line 0.0642 uHz | sd of shift 0.1433
+   A    shift vs F10.7: correlation +0.851 | slope +0.365 uHz per 100 sfu | full range of fitted shift 0.563 uHz | rms about the line 0.0855 uHz | sd of shift 0.1630
+   B    shift vs F10.7: correlation +0.802 | slope +0.317 uHz per 100 sfu | full range of fitted shift 0.489 uHz | rms about the line 0.0897 uHz | sd of shift 0.1502
+   L02  shift vs F10.7: correlation +0.856 | slope +0.289 uHz per 100 sfu | full range of fitted shift 0.447 uHz | rms about the line 0.0666 uHz | sd of shift 0.1286
+   L13  shift vs F10.7: correlation +0.824 | slope +0.365 uHz per 100 sfu | full range of fitted shift 0.563 uHz | rms about the line 0.0952 uHz | sd of shift 0.1682
+   independent halves (alternate radial orders): sd of (A - B)/sqrt2 0.0843 uHz (robust 0.0849) = measurement noise of one half; of the full set about 0.0596 (robust 0.0600)
+   residuals about the F10.7 line: covariance of halves +0.00075 uHz^2 -> common (solar or instrumental) residual sd 0.0273 uHz | correlation of the two halves' residuals +0.097
+   fraction of segments whose |A - B| exceeds 5 robust sd: 0.000
+
+SEGMENTS OF 36 DAYS | resolution 0.322 uHz | segments 262 | duty >= 0.7: 257 | all five shifts fitted and F10.7 available: 257 | duty cycle of those [min, median] 0.70 1.00
+   F10.7 over the segments: min 67, median 90, max 225 sfu
+   ALL  shift vs F10.7: correlation +0.827 | slope +0.335 uHz per 100 sfu | full range of fitted shift 0.530 uHz | rms about the line 0.0873 uHz | sd of shift 0.1554
+   A    shift vs F10.7: correlation +0.750 | slope +0.361 uHz per 100 sfu | full range of fitted shift 0.570 uHz | rms about the line 0.1221 uHz | sd of shift 0.1845
+   B    shift vs F10.7: correlation +0.710 | slope +0.316 uHz per 100 sfu | full range of fitted shift 0.499 uHz | rms about the line 0.1201 uHz | sd of shift 0.1706
+   L02  shift vs F10.7: correlation +0.748 | slope +0.293 uHz per 100 sfu | full range of fitted shift 0.463 uHz | rms about the line 0.1000 uHz | sd of shift 0.1505
+   L13  shift vs F10.7: correlation +0.742 | slope +0.360 uHz per 100 sfu | full range of fitted shift 0.568 uHz | rms about the line 0.1248 uHz | sd of shift 0.1860
+   independent halves (alternate radial orders): sd of (A - B)/sqrt2 0.1185 uHz (robust 0.1201) = measurement noise of one half; of the full set about 0.0838 (robust 0.0849)
+   residuals about the F10.7 line: covariance of halves +0.00077 uHz^2 -> common (solar or instrumental) residual sd 0.0278 uHz | correlation of the two halves' residuals +0.053
+   fraction of segments whose |A - B| exceeds 5 robust sd: 0.000
+
+SEGMENTS OF 144 DAYS | resolution 0.080 uHz | segments 65 | duty >= 0.7: 63 | all five shifts fitted and F10.7 available: 63 | duty cycle of those [min, median] 0.82 1.00
+   F10.7 over the segments: min 68, median 91, max 215 sfu
+   ALL  shift vs F10.7: correlation +0.937 | slope +0.341 uHz per 100 sfu | full range of fitted shift 0.501 uHz | rms about the line 0.0482 uHz | sd of shift 0.1379
+   A    shift vs F10.7: correlation +0.915 | slope +0.364 uHz per 100 sfu | full range of fitted shift 0.535 uHz | rms about the line 0.0609 uHz | sd of shift 0.1506
+   B    shift vs F10.7: correlation +0.888 | slope +0.320 uHz per 100 sfu | full range of fitted shift 0.470 uHz | rms about the line 0.0629 uHz | sd of shift 0.1365
+   L02  shift vs F10.7: correlation +0.919 | slope +0.293 uHz per 100 sfu | full range of fitted shift 0.431 uHz | rms about the line 0.0476 uHz | sd of shift 0.1208
+   L13  shift vs F10.7: correlation +0.889 | slope +0.370 uHz per 100 sfu | full range of fitted shift 0.544 uHz | rms about the line 0.0721 uHz | sd of shift 0.1575
+   independent halves (alternate radial orders): sd of (A - B)/sqrt2 0.0564 uHz (robust 0.0527) = measurement noise of one half; of the full set about 0.0399 (robust 0.0372)
+   residuals about the F10.7 line: covariance of halves +0.00079 uHz^2 -> common (solar or instrumental) residual sd 0.0280 uHz | correlation of the two halves' residuals +0.205
+   fraction of segments whose |A - B| exceeds 5 robust sd: 0.000

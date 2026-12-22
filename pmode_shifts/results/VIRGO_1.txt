@@ -1,0 +1,9 @@
+D23 VIRGO SPM | 36-day segments on GOLF's boundaries | 60 s cadence | same mode windows and estimator; reference = mean VIRGO spectrum
+   GREEN segments with duty >= 0.7: 257 | fitted in both halves and in GOLF: 257 | shift vs F10.7 correlation +0.827, slope +0.321 uHz per 100 sfu | noise of S (sd of D) 0.0816 uHz [GOLF 0.0838] | rms about the line 0.0838
+         shared with GOLF (same modes, same excitation): correlation of the control series D +0.850 | of the residuals about the F10.7 line +0.874 | sd of (S_GOLF - S_VIRGO) 0.0437, of (D_GOLF - D_VIRGO) 0.0453
+   BLUE  segments with duty >= 0.7: 253 | fitted in both halves and in GOLF: 250 | shift vs F10.7 correlation +0.769, slope +0.293 uHz per 100 sfu | noise of S (sd of D) 0.1339 uHz [GOLF 0.0843] | rms about the line 0.0923
+         shared with GOLF (same modes, same excitation): correlation of the control series D +0.497 | of the residuals about the F10.7 line +0.770 | sd of (S_GOLF - S_VIRGO) 0.0642, of (D_GOLF - D_VIRGO) 0.1175
+   RED   segments with duty >= 0.7: 257 | fitted in both halves and in GOLF: 257 | shift vs F10.7 correlation +0.822, slope +0.322 uHz per 100 sfu | noise of S (sd of D) 0.0798 uHz [GOLF 0.0838] | rms about the line 0.0854
+         shared with GOLF (same modes, same excitation): correlation of the control series D +0.833 | of the residuals about the F10.7 line +0.861 | sd of (S_GOLF - S_VIRGO) 0.0462, of (D_GOLF - D_VIRGO) 0.0475
+   MEAN3 segments with duty >= 0.7: 250 | fitted in both halves and in GOLF: 247 | shift vs F10.7 correlation +0.757, slope +0.313 uHz per 100 sfu | noise of S (sd of D) 0.1361 uHz [GOLF 0.0847] | rms about the line 0.1024
+         shared with GOLF (same modes, same excitation): correlation of the control series D +0.481 | of the residuals about the F10.7 line +0.677 | sd of (S_GOLF - S_VIRGO) 0.0785, of (D_GOLF - D_VIRGO) 0.1209
