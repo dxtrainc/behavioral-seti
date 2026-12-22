@@ -1,0 +1,16 @@
+D24 TEST | 2026-12-22 12:59 | days 17841, with a value 14564 | frequencies per family {'candidate': 27531, 'lead_rotation': 3781, 'lead_calendar': 2076, 'lead_nyquist': 1700}
+thresholds: candidate 14.79, lead_rotation 18.83, lead_calendar 12.00, lead_nyquist 112.84
+G1 null calibration, 1,000 further surrogates above threshold: candidate 0.012, lead_rotation 0.007, lead_calendar 0.017, lead_nyquist 0.018 -> candidate family PASS
+
+SERIES: REHEARSAL, a surrogate in place of the real series
+G3 background: fraction of candidate frequencies with z > 5 = 0.00556 | surrogates 0.5th to 99.5th percentile 0.00418 to 0.00854 -> PASS
+candidate      maximum 9.10 at period 3.8827 d | threshold 14.79 | family-wise p 0.7992 | below
+               five highest separate peaks: 9.10 at 3.8827 d, 8.18 at 3.0382 d, 8.16 at 6.7153 d, 8.15 at 2.7612 d, 7.68 at 3.9915 d
+lead_rotation  maximum 8.94 at period 27.1656 d | threshold 18.83 | family-wise p 0.6324 | below
+               five highest separate peaks: 8.94 at 27.1656 d, 8.86 at 27.9859 d, 8.56 at 28.3190 d, 8.03 at 13.4294 d, 7.41 at 8.2502 d
+lead_calendar  maximum 9.87 at period 3.0690 d | threshold 12.00 | family-wise p 0.0779 | below
+               five highest separate peaks: 9.87 at 3.0690 d, 7.24 at 5.3722 d, 7.18 at 9.3715 d, 6.61 at 7.4532 d, 5.88 at 3.1760 d
+lead_nyquist   maximum 16.69 at period 2.0012 d | threshold 112.84 | family-wise p 0.2328 | below
+               five highest separate peaks: 16.69 at 2.0012 d, 16.69 at 2.0035 d, 8.10 at 2.0022 d, 7.35 at 2.0924 d, 6.31 at 2.0629 d
+RESULT (REHEARSAL, a surrogate in place of the real series): no candidate
+G4 rehearsal reports no candidate -> PASS

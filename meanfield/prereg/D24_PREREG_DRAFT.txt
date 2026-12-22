@@ -1,0 +1,110 @@
+D24 PRE-REGISTRATION - DRAFT, NOT SEALED
+A strictly periodic line in the Sun's daily mean magnetic field, outside the rotation bands
+Draft of 2026-12-22. Nothing in this text binds until it is sealed with checksums on the PI's instruction.
+Sealing is not authorisation to run; the run needs its own instruction.
+
+0. STATUS AND WHAT HAS BEEN LOOKED AT
+   Source of the idea: the PI's note "Solar magnetic field as a technosignature channel" (2026-12-21); study 2 of the
+   four proposed on 2026-12-22 (study 1 was D23, sealed and null).
+   Earlier use of these data in the programme: the WSO mean field was one of thirty daily channels in the pair and
+   triple sweeps (relations between two or three channels; null). Its own spectrum was never searched for lines.
+   Done so far (2026-12-22), zeus ~/d24, on SURROGATES only (section 5):
+   - FEASIBILITY_1.txt: first power run. The candidate threshold was inflated (112.8) by surrogate maxima that all
+     fell at a period of exactly 2.00 days, the sampling limit.
+   - FEASIBILITY_2.txt: periods 2.0 to 2.1 days set aside as a lead window of their own; thresholds and injection
+     recovery as quoted in sections 5 and 7.
+   From the real series only order-free numbers were printed: 14,564 daily values over 17,841 days (81.6%),
+   1975-05-16 to 2024-03-19, standard deviation 35.6 microtesla.
+   The periodogram of the real series has not been computed. One fact about it is known indirectly: the surrogates
+   keep strong power at exactly 2.00 days, so the real series has a day-to-day alternation there. It is at the
+   sampling limit of a once-a-day measurement and is treated as instrumental (lead only).
+   No literature search was made (PI's decision of 2026-12-22 for these studies).
+
+1. QUESTION
+   The Sun's mean magnetic field (the line-of-sight field averaged over the visible disc) swings between about
+   -100 and +100 microtesla as magnetic sectors rotate past, with a period near 27 days. Its natural variations are
+   quasi-periodic: patterns last months, at most a few years, and the rotation period itself wanders.
+   D24 asks: does the 48.8-year WSO record contain a line that keeps its period and phase for the whole record, at a
+   period that is not the rotation period or one of its first harmonics, and not a calendar period?
+   This is a periodic flag with a clock steadier than the Sun's own. It does not test a pattern inside the rotation
+   bands, a non-periodic code, or anything slower than 120 days.
+
+2. DATA
+   WSO daily mean field, http://wso.stanford.edu/meanfld/MF_timeseries.txt, fetched 2026-12-22 (17,841 lines,
+   last value 2024-03-19), microtesla, one value per day near 20 h UT. Missing days stay missing.
+   sha256 recorded at sealing.
+
+3. MEASUREMENT (fixed; code d24_lib.py)
+   - Detrending: the running mean over 365 days of the available values is subtracted; missing days are set to zero.
+   - Spectrum: |FFT|^2 of the 17,841-day series, zero-padded four times (frequency step 1/(4 x 48.8 yr)).
+   - Statistic z: power divided by the local level, the running median of the power over +-200 frequency steps
+     divided by ln 2. For noise with a locally smooth spectrum z has mean 1 and an exponential distribution.
+   - Scored periods: 2.1 to 120 days.
+
+4. FAMILIES
+     candidate        2.1-120 d outside the windows below                       27,531 frequencies
+     lead: rotation   24-31 d, 12-15.5 d, 8-10.34 d (rotation and its 2nd, 3rd harmonics)   3,781
+     lead: calendar   within 1.5 resolution elements of a whole number of cycles per year
+                      or per week                                                 2,076
+     lead: sampling   2.0-2.1 d                                                   1,700
+   Only the candidate family can yield a candidate. A lead is reported and described, never promoted.
+   [OPEN 1: the rotation windows stop at the third harmonic. Higher harmonics (6.0-7.75 d, 4.8-6.2 d, ...) overlap
+   and would remove everything below 8 days; they are left in the candidate family because natural power there is
+   broad, which the surrogates reproduce. The PI may prefer to exclude them.]
+
+5. NULL, THRESHOLDS, GATES
+   - Surrogate: the detrended series cut into consecutive blocks of 240 to 480 days (lengths drawn at random), each
+     block multiplied by a random sign. Everything that lasts less than a block (the natural sector patterns, the
+     gaps, the noise) is kept; a line that holds its phase across blocks is destroyed. This assumes the natural
+     field is statistically the same under a change of sign.
+   - Thresholds: family maximum of z, 10th largest of 1,000 surrogates (seed default_rng([24, 2])) = family-wise 1%.
+     Measured: candidate 14.8, rotation 18.8, calendar 12.0, sampling 112.8.
+   - G1 (null calibrated): of 1,000 further surrogates (seed [24, 3]) between 0.3% and 2.0% must exceed the
+     candidate threshold. Measured: 1.2%.
+   - G3 (background, on the real series): the fraction of candidate frequencies with z > 5 must lie between the
+     0.5th and 99.5th percentiles of the same fraction over the 1,000 threshold surrogates. If not, the real
+     spectrum has structure the surrogates lack and the family is reported as NOT CALIBRATED.
+   - G4 (rehearsal): the complete driver is run with a surrogate (seed [24, 9]) in place of the real series and
+     must report no candidate.
+   [OPEN 2: block length. Shorter blocks destroy more natural long-lived patterns and make the test more
+   conservative against them; longer blocks keep more. 240-480 days is my choice, made before any real spectrum.]
+
+6. WHAT COUNTS
+   Candidate: the candidate-family maximum exceeds its threshold, G1, G3 and G4 pass, and at that frequency:
+   (a) both halves of the record: the first and second halves, each scored alone, exceed the 95th percentile of
+       the surrogates' halves at that frequency;
+   (b) not the gap pattern: the same statistic computed on the pattern of observed and missing days is below 9.2
+       at that frequency (one chance in 10,000 for noise).
+   A candidate would mean "a line in the mean field that held its phase for 48.8 years at a period unrelated to
+   rotation or the calendar". The first reading would be instrumental (one observatory, one instrument). The
+   registered next step would be a second instrument: the mean field from SDO/HMI magnetograms (2010 onward) or
+   another synoptic record, which would need a new download and its own registration.
+   [OPEN 3: no second instrument is on hand. HMI magnetograms were reduced only for 2014 in earlier work. The PI
+   may want that record prepared before sealing, as VIRGO was for D23.]
+   Null result: reported with the depth of section 7.
+
+7. SENSITIVITY (measured before sealing, on surrogates)
+   A sinusoid of fixed period and phase, added on the observed days; 100 draws per amplitude; recovered = candidate
+   maximum above threshold within 2 frequency steps of the injected one.
+     amplitude (microtesla)     1.0    1.5    2.0    3.0    4.0    6.0
+     periods 2.1-8 d            50%    88%   100%   100%   100%   100%
+     periods 10.3-24 d           2%    16%    52%    92%   100%   100%
+     periods 31-120 d            0%     5%    24%    85%    93%   100%
+   Depth: 2 microtesla at periods below 8 days, 4 at 10 to 24 days, 6 at 31 to 120 days, against natural swings of
+   35 microtesla (standard deviation). In gauss: 0.02 to 0.06 G.
+   A line present for part of the record, or one whose period drifts, needs more. Not measured.
+
+8. LIMITS DECLARED IN ADVANCE
+   - One pattern (a line with a fixed period and phase), one observatory, one star.
+   - Nothing inside the rotation windows can be a candidate; that is where an imposed pattern would hide best.
+   - The surrogates assume sign symmetry and that no natural pattern outside the rotation windows keeps its phase
+     for much longer than a year. G3 tests this only coarsely.
+   - Changes of the instrument's sensitivity or zero level over 49 years are not modelled; slow ones are removed by
+     the detrending, sudden ones add broad-band power.
+   - Periods shorter than 2.1 days cannot be reached with one value per day; a faster line would appear aliased.
+   - No second instrument (OPEN 3).
+
+9. FILES (zeus ~/d24)
+   d24_lib.py, d24_feas.py, d24_diag.py; FEASIBILITY_1.txt, FEASIBILITY_2.txt; data/MF_timeseries.txt.
+   Still to write before sealing: the driver (test | gates | real; real refuses without seal and gate markers),
+   checks (a) and (b), G3, G4.

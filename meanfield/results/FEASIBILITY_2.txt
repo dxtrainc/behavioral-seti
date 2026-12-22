@@ -1,0 +1,26 @@
+D24 FEASIBILITY | WSO daily mean field | first day JD 2442549 | span 17841 days = 48.8 yr | days with a value 14564 (81.6%) | sd 35.6 uT, median |B| 16.0 uT, sd after removing the 365-day running mean 35.3 uT
+   coverage per year of record: min 0.62, median 0.82 | frequencies per family: {'candidate': 27531, 'lead_rotation': 3781, 'lead_calendar': 2076, 'lead_nyquist': 1700} | resolution 1/48.8 yr
+1% family thresholds (power over local mean level; 10th largest of 1,000 surrogates): candidate 14.8, lead_rotation 18.8, lead_calendar 12.0, lead_nyquist 112.8 | median of surrogate maxima: candidate 9.9, lead_rotation 9.6, lead_calendar 7.6, lead_nyquist 8.4
+check on 1,000 further surrogates, fraction above threshold: candidate 0.012, lead_rotation 0.007, lead_calendar 0.017, lead_nyquist 0.018
+injection of a strictly periodic sinusoid into surrogates (random candidate frequency, random phase; added on observed days before detrending), 100 draws per amplitude; recovered = candidate maximum above threshold within 2 bins of the injected frequency
+   periods   2.1-  8.0 d  amplitude 1.00 uT: recovered  50%
+   periods   2.1-  8.0 d  amplitude 1.50 uT: recovered  88%
+   periods   2.1-  8.0 d  amplitude 2.00 uT: recovered 100%
+   periods   2.1-  8.0 d  amplitude 3.00 uT: recovered 100%
+   periods   2.1-  8.0 d  amplitude 4.00 uT: recovered 100%
+   periods   2.1-  8.0 d  amplitude 6.00 uT: recovered 100%
+   periods   2.1-  8.0 d  amplitude 8.00 uT: recovered 100%
+   periods  10.3- 24.0 d  amplitude 1.00 uT: recovered   2%
+   periods  10.3- 24.0 d  amplitude 1.50 uT: recovered  16%
+   periods  10.3- 24.0 d  amplitude 2.00 uT: recovered  52%
+   periods  10.3- 24.0 d  amplitude 3.00 uT: recovered  92%
+   periods  10.3- 24.0 d  amplitude 4.00 uT: recovered 100%
+   periods  10.3- 24.0 d  amplitude 6.00 uT: recovered 100%
+   periods  10.3- 24.0 d  amplitude 8.00 uT: recovered 100%
+   periods  31.0-120.0 d  amplitude 1.00 uT: recovered   0%
+   periods  31.0-120.0 d  amplitude 1.50 uT: recovered   5%
+   periods  31.0-120.0 d  amplitude 2.00 uT: recovered  24%
+   periods  31.0-120.0 d  amplitude 3.00 uT: recovered  85%
+   periods  31.0-120.0 d  amplitude 4.00 uT: recovered  93%
+   periods  31.0-120.0 d  amplitude 6.00 uT: recovered 100%
+   periods  31.0-120.0 d  amplitude 8.00 uT: recovered 100%

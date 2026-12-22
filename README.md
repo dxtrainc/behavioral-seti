@@ -24,6 +24,8 @@ modulation: arranged rotation periods (D18 on Gaia DR4, D19 on TESS) and grey br
 
 D23 (2026-12-22) tested the Sun's p-mode frequency shifts for a periodic component that surface activity does not
 explain, with GOLF and VIRGO; null: see [pmode_shifts/README.md](pmode_shifts/README.md).
+D24 (2026-12-22) searched the Wilcox daily mean magnetic field for a line of fixed period and phase outside the
+rotation bands; null: see [meanfield/README.md](meanfield/README.md).
 
 Two follow-up studies (D21, D22) were drafted and shelved before sealing because their measured
 power was too low; neither scored real data: see [palette/shelved/README.md](palette/shelved/README.md).

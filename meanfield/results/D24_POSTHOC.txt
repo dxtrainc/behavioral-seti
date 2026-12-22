@@ -1,0 +1,29 @@
+D24 POST HOC (after the result) | leads only
+1. the 2-day alternation: component of the series that changes sign every day, y(t) * (-1)^t
+   days     0- 1825 from the start (year 1975.4-1980.4): values 1604 | mean of y(-1)^t  +0.44 uT (+- 0.74) | sd of y 29.7
+   days  1826- 3651 from the start (year 1980.4-1985.4): values 1529 | mean of y(-1)^t  +1.00 uT (+- 1.35) | sd of y 52.6
+   days  3652- 5477 from the start (year 1985.4-1990.4): values 1474 | mean of y(-1)^t  -1.12 uT (+- 1.03) | sd of y 39.5
+   days  5478- 7303 from the start (year 1990.4-1995.4): values 1444 | mean of y(-1)^t  -0.33 uT (+- 1.35) | sd of y 51.2
+   days  7304- 9129 from the start (year 1995.4-2000.4): values 1436 | mean of y(-1)^t  -0.71 uT (+- 0.65) | sd of y 24.7
+   days  9130-10955 from the start (year 2000.4-2005.4): values 1443 | mean of y(-1)^t  +0.43 uT (+- 1.13) | sd of y 42.8
+   days 10956-12781 from the start (year 2005.4-2010.4): values 1469 | mean of y(-1)^t  +0.27 uT (+- 0.38) | sd of y 14.7
+   days 12782-14607 from the start (year 2010.4-2015.4): values 1538 | mean of y(-1)^t  +0.09 uT (+- 0.75) | sd of y 29.6
+   days 14608-16433 from the start (year 2015.4-2020.4): values 1518 | mean of y(-1)^t  +0.14 uT (+- 0.50) | sd of y 19.6
+   days 16434-17840 from the start (year 2020.4-2024.2): values 1109 | mean of y(-1)^t  -0.38 uT (+- 0.74) | sd of y 24.7
+   whole record: mean of y(-1)^t +0.00 uT (+- 0.29); as a line of amplitude 0.00 uT
+   spacing of successive observed days: 1 day 88.9%, 2 days 6.5%, 3 or more 4.7%
+   observed days on even / odd day numbers: 7312 / 7252
+2. the rotation lead: z of the real series near 26.87 d, by half of the record
+   first half: highest z between 26 and 28 d = 49.0 at 26.908 d
+   second half: highest z between 26 and 28 d = 64.1 at 27.177 d
+
+3. DIAGNOSIS OF THE SAMPLING-LIMIT RESULT (after the result, 2026-12-22): AN ERROR IN THE STATISTIC, NOT A SIGNAL
+   The registered result "lead_nyquist maximum 604.46 at 2.0003 d, ABOVE THRESHOLD" is an artefact of the local level.
+   The running median uses +-200 frequency steps and, at the end of the spectrum, pads with the last value. The last
+   value (exactly 0.5 cycles per day) happens to be very small (5.4e2 against a level of 1.9e6), so within 200 steps
+   of the end (periods 2.0000 to 2.0113 d) the local level is underestimated by up to 90 times and z is inflated.
+   Raw power at 2.0003 d is 2.4e7 against a true local median of 1.9e6: about 9 in the units of z, unremarkable.
+   The series has no day-to-day alternation: mean of y(-1)^t over the record +0.00 +- 0.29 uT (table 1 above).
+   The statement in the sealed text (section 0) that the real series has such an alternation was a wrong inference.
+   The candidate family is not affected: its shortest period, 2.1 d, is 1,700 steps from the end of the spectrum.
+   The sampling-limit family (2.0-2.1 d) is VOID: its thresholds and its result both carry the artefact.

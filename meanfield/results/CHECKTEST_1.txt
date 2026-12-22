@@ -1,0 +1,4 @@
+check (a) on an injected line of 3 uT (30 draws, 60 surrogates each): holds in 100%
+check (a) on an injected line of 4 uT (30 draws, 60 surrogates each): holds in 100%
+check (a) on an injected line of 6 uT (30 draws, 60 surrogates each): holds in 100%
+check (b): statistic of the observed/missing pattern over candidate frequencies: fraction at or above 9.2 = 0.0001 (these frequencies could not yield a candidate); maximum 10.7 at 5.189 d
