@@ -31,6 +31,8 @@ Keck/HIRES calcium data for 451 stars; null: see [neighbours/README.md](neighbou
 
 Two follow-up studies (D21, D22) were drafted and shelved before sealing because their measured
 power was too low; neither scored real data: see [palette/shelved/README.md](palette/shelved/README.md).
+D25 (2026-12-22), a code in the sequence of solar cycles, got a power calculation only and was shelved before
+any registration: see [cycle_coding/README.md](cycle_coding/README.md).
 
 ## Roman first look (roman/)
 

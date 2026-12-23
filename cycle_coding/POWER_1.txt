@@ -1,0 +1,41 @@
+D25 POWER (simulation only) | family-wise 1%: each of three tests at 0.33% | 20,000 null and 4,000 pattern realisations per line
+
+SAMPLE S24 (24 cycles) | null medians: clock statistic 1.17, kurtosis -0.40, largest autocorrelation 0.21 | cut-offs 0.69, -1.38, 0.51
+   CLOCK   random-walk share of the length variance 0.00 (0 = pure clock): power  57.3%
+   CLOCK   random-walk share of the length variance 0.10 (0 = pure clock): power  26.3%
+   CLOCK   random-walk share of the length variance 0.25 (0 = pure clock): power  11.9%
+   CLOCK   random-walk share of the length variance 0.50 (0 = pure clock): power   3.1%
+   LEVELS  half-separation 1.20 yr, within-level sd 0.00 yr: power  71.7%
+   LEVELS  half-separation 1.15 yr, within-level sd 0.34 yr: power  37.3%
+   LEVELS  half-separation 1.10 yr, within-level sd 0.48 yr: power  15.6%
+   LEVELS  half-separation 1.00 yr, within-level sd 0.66 yr: power   3.9%
+   LEVELS  half-separation 0.90 yr, within-level sd 0.79 yr: power   1.2%
+   REPEAT  sequence of 2 lengths, share of variance in the sequence 1.00: power 100.0%
+   REPEAT  sequence of 2 lengths, share of variance in the sequence 0.75: power  86.7%
+   REPEAT  sequence of 2 lengths, share of variance in the sequence 0.50: power  33.1%
+   REPEAT  sequence of 4 lengths, share of variance in the sequence 1.00: power 100.0%
+   REPEAT  sequence of 4 lengths, share of variance in the sequence 0.75: power  69.0%
+   REPEAT  sequence of 4 lengths, share of variance in the sequence 0.50: power  18.2%
+   REPEAT  sequence of 8 lengths, share of variance in the sequence 1.00: power  93.4%
+   REPEAT  sequence of 8 lengths, share of variance in the sequence 0.75: power  24.6%
+   REPEAT  sequence of 8 lengths, share of variance in the sequence 0.50: power   3.9%
+
+SAMPLE S96 (96 cycles) | null medians: clock statistic 1.70, kurtosis +0.02, largest autocorrelation 0.14 | cut-offs 0.98, -0.83, 0.35
+   CLOCK   random-walk share of the length variance 0.00 (0 = pure clock): power 100.0%
+   CLOCK   random-walk share of the length variance 0.10 (0 = pure clock): power  81.9%
+   CLOCK   random-walk share of the length variance 0.25 (0 = pure clock): power  37.2%
+   CLOCK   random-walk share of the length variance 0.50 (0 = pure clock): power   8.8%
+   LEVELS  half-separation 1.20 yr, within-level sd 0.00 yr: power   5.3%
+   LEVELS  half-separation 1.15 yr, within-level sd 0.34 yr: power   3.1%
+   LEVELS  half-separation 1.10 yr, within-level sd 0.48 yr: power   2.3%
+   LEVELS  half-separation 1.00 yr, within-level sd 0.66 yr: power   0.9%
+   LEVELS  half-separation 0.90 yr, within-level sd 0.79 yr: power   0.7%
+   REPEAT  sequence of 2 lengths, share of variance in the sequence 1.00: power  96.7%
+   REPEAT  sequence of 2 lengths, share of variance in the sequence 0.75: power  73.9%
+   REPEAT  sequence of 2 lengths, share of variance in the sequence 0.50: power  32.6%
+   REPEAT  sequence of 4 lengths, share of variance in the sequence 1.00: power  92.8%
+   REPEAT  sequence of 4 lengths, share of variance in the sequence 0.75: power  62.3%
+   REPEAT  sequence of 4 lengths, share of variance in the sequence 0.50: power  21.9%
+   REPEAT  sequence of 8 lengths, share of variance in the sequence 1.00: power  82.0%
+   REPEAT  sequence of 8 lengths, share of variance in the sequence 0.75: power  43.0%
+   REPEAT  sequence of 8 lengths, share of variance in the sequence 0.50: power  12.3%

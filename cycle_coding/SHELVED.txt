@@ -1,0 +1,9 @@
+D25 SHELVED 2026-12-22 on the PI instruction ("shelve it").
+Study 3 of the solar-magnetic-field note: a code in the sequence of solar cycles (lengths and timing).
+Only a power calculation by simulation was made (d25_power.py, POWER_1.txt). No registration was drafted, nothing was
+sealed, and no solar data was scored. data/TableCyclesMiMa.txt (SILSO cycle table) was downloaded and not analysed.
+Why: the patterns are detectable only in their strongest forms and only with about 96 cycles (strict clock 100%,
+repeated sequence 82-97%; two-level coding 5%). The carbon-14 cycle table needed for that was not in hand, cycle
+counting in grand minima is uncertain, and the clock question on these records is already argued in the literature,
+so the test would not be blind. With the 24 sunspot cycles alone only strict repetition is testable.
+Do not draft, seal or run without a new instruction from the PI.
