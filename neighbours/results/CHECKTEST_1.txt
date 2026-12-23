@@ -1,0 +1,5 @@
+   check (a) sky control T 0.58 against 2.91 -> pass
+   check (b) without the five largest contributors (HD23249, HIP23512, HD109358, HD36395, HIP22762): T -2.66 against 0.70 -> FAIL (a few stars)
+   check (a) sky control T 0.58 against 2.91 -> pass
+   check (b) without the five largest contributors (HD165222, HD190406, HD180617, HD189733, HD104304): T -1.71 against 0.39 -> FAIL (a few stars)
+RESULT (REHEARSAL, a permuted arrangement in place of the real one): no candidate

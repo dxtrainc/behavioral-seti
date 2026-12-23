@@ -1,0 +1,99 @@
+D26 PRE-REGISTRATION - SEALED TEXT
+Activity variations in step among neighbouring stars
+Sealed 2026-12-22 on the PI instruction ("keep the radius and the cut, write the driver and seal it").
+Nothing in this text, the code or the data lists may change after sealing.
+Sealing is not authorisation to run; the run needs its own instruction.
+
+0. STATUS AND WHAT HAS BEEN LOOKED AT
+   Source: the PI note "Solar magnetic field as a technosignature channel" (2026-12-21); study 4 of the four proposed on
+   2026-12-22 (D23 null, D24 null, D25 shelved).
+   Done so far (zeus ~/d26):
+   - FEASIBILITY_1.txt: counts and coverage of the Keck/HIRES activity series, one star at a time.
+   - GEOMETRY_1.txt: numbers of neighbour pairs from positions and coverage. No series was correlated.
+   - POWER_1.txt: thresholds and injection recovery. Every statistic was computed on PERMUTED data (each series assigned
+     to another star position). The statistic of the real arrangement has not been computed or printed.
+   - test/TEST_GATES.txt: the complete driver in test mode (G1 and the rehearsal on permuted data): PASS.
+   - CHECKTEST_1.txt: checks (a) and (b) exercised on a permuted arrangement with the thresholds lowered.
+   - The driver refused modes gates and real while unsealed.
+   The Mount Wilson archive (Harvard Dataverse) was not reachable on 2026-12-22 and is not used.
+   No literature search was made (PI decision of 2026-12-22 for these studies).
+
+1. QUESTION
+   Do stars that are neighbours in space vary in activity in step with each other, beyond what stars anywhere do?
+   Two readings, each a family:
+     A  in step as observed from Earth (no lag);
+     B  in step at emission: simultaneous in the stars rest frame, so that the nearer star is seen earlier by the
+        difference of the two distances in light-years (rounded to whole years, at most 7).
+   This tests shared year-to-year variations over 13 years. It does not measure cycle periods or phases, and it does
+   not use magnetic maps or reversals.
+
+2. DATA
+   - Keck/HIRES S-index (calcium H and K emission) from the public release of Butler et al. 2017 with later updates,
+     file keck_vels.tar from the Earthbound Planet Search page: 1,700 stars, 69,476 usable values, 1996.5 to 2017.9.
+   - Only values after the HIRES detector change of 2004-08 (JD >= 2453237) are used: 53,999 values, 13.4 years.
+   - Positions, parallaxes, B-V: Hipparcos table of the ESA Gaia archive, matched by HD or HIP number (1,539 stars).
+   - Sample: parallax at 5 sigma or better, at least 8 yearly bins: 451 stars (median distance 23 pc, median 11 bins).
+   sha256 of the tar file and of positions.csv recorded at sealing.
+
+3. MEASUREMENT (fixed; code d26_lib.py)
+   - Yearly series: per star, the median of ln S in each 365.25-day bin from JD 2453237 (14 bins).
+   - Cleaning: star mean removed; for each of three colour classes (terciles of B-V) the median over stars is removed
+     in each year (instrument and calibration changes); each star scaled to unit variance.
+   - Pair value: Fisher z of the correlation of the two series over their common years (at least 6), times sqrt(n-3).
+     For family B one series is shifted by the lag first.
+   - Statistic T: sum of the pair values over all neighbour pairs, divided by the square root of their number.
+   - Neighbour pairs: separation in space above 0.1 pc and at most 5 pc: 457 pairs (family A), 299 with a lag of at
+     most 7 years (family B), among 258 stars. Three pairs closer than 0.1 pc (same system) are set aside.
+   The driver counts 478 pairs inside 5 pc; 457 of them have the 6 common years and enter T.
+   Decided by the PI on 2026-12-22: the 5 pc radius (chosen from the pair counts; 3 pc gives 112 pairs, 8 pc 1,688)
+   and the cut at the 2004 detector change both stand. One radius only.
+
+4. NULL, THRESHOLDS, GATES
+   - Null: the series are reassigned among stars at random within nine strata (terciles of distance x terciles of
+     colour), positions kept. This keeps every series, the coverage, and any dependence of the series on distance
+     or colour; it destroys only the link between a series and its place.
+   - Thresholds: 99.5th percentile of T over 2,000 permutations (seed default_rng([26, 2])) for each family, so 1%
+     for the two together. Measured: A 3.34, B 2.75.
+   - G1 (null calibrated): of 2,000 further permutations (seed [26, 3]) between 0.1% and 1.2% exceed each threshold.
+     Measured: A 0.45%, B 0.75%.
+   - G4 (rehearsal): the complete driver run on one permuted arrangement (seed [26, 9]) must report no candidate.
+
+5. WHAT COUNTS
+   Candidate: T of family A or B exceeds its threshold, G1 and G4 pass, and
+   (a) sky control: the same statistic for the 458 pairs that are within 10 degrees on the sky but more than 20 pc
+       apart is below its own 99.5th percentile (2.91). Stars close on the sky are observed on the same nights; a
+       signal there is observational, and so would a neighbour signal be.
+   (b) not a few stars: each star contribution is the sum of the pair values of its neighbour pairs. After removing
+       every pair that contains one of the five largest contributors, T is still above the 95th percentile of the
+       2,000 threshold permutations treated the same way.
+   Reported for each family: T, its threshold, and p within the family = (1 + permutations at or above T) / 2,001.
+   The sky-control statistic is reported in every case; above its threshold without a family above is a lead only.
+   A candidate would mean "neighbouring stars shared part of their activity variations in 2004-2017". The first
+   reading would be instrumental or a selection effect; the registered next step would be the Mount Wilson record
+   (1966-1995, other stars and years), under its own registration.
+   Null result: reported with the depth of section 6.
+
+6. SENSITIVITY (measured before sealing, on permuted data; 60 draws each)
+   A field shared among neighbours (Gaussian in space, scale 2.5 pc; smooth in time) replacing a fraction of each
+   star variance:
+     fraction of variance          5%    10%    20%    30%    50%
+     in step as observed (A)       6%    40%    98%   100%   100%
+     in step at emission (B)       5%    10%    78%   100%   100%
+   Depth: a shared part of 20% of the variance (A) or 30% (B).
+
+7. LIMITS DECLARED IN ADVANCE
+   - 13 years is about one activity cycle; "cycles in step" is tested only as shared variation within that span.
+   - 258 stars in 457 pairs, all within reach of one telescope; the sample was chosen for planet searches.
+   - One radius, one kernel shape in the power test; a signal shared over much more than 5 pc is partly removed by
+     the yearly median over all stars.
+   - A signal shared by all stars alike is removed with the instrument common mode and cannot be found.
+   - Hipparcos distances carry errors of 1 to 3 pc beyond 40 pc; such pairs are diluted.
+   - Family B assumes lags of whole years and at most 7; most pairs further apart along the line of sight drop out.
+   - No second instrument.
+
+8. FILES (zeus ~/d26)
+   d26_feas.py, d26_pos.py, d26_lib.py, d26_geom.py, d26_power.py; FEASIBILITY_1.txt, GEOMETRY_1.txt, POWER_1.txt;
+   data/keck/, data/positions.csv.
+   d26_run.py (driver: test | gates | real; real refuses without the seal marker, verified checksums and GATES_OK),
+   d26_checktest.py; test/TEST_GATES.txt, CHECKTEST_1.txt; dl/keck_vels.tar.
+   Checksums: D26_PREREG.sha256 (this text), d26_code.sha256, d26_data.sha256.

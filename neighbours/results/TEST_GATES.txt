@@ -1,0 +1,10 @@
+D26 TEST | 2026-12-22 17:06 | stars 451 | neighbour pairs 478 | sky-control pairs 458
+thresholds (99.5th percentile of 2000 stratified permutations): A as observed 3.34, B at emission 2.75, sky control 2.91
+G1 null calibration, 2000 further permutations above threshold: A 0.0045, B 0.0075 (0.001 to 0.012 required) -> PASS
+
+ARRANGEMENT: REHEARSAL, a permuted arrangement in place of the real one
+family A as observed  T -1.57 | threshold 3.34 | p within family 0.9535 | below
+family B at emission  T -0.90 | threshold 2.75 | p within family 0.7791 | below
+sky control (10 deg on the sky, more than 20 pc apart): T 0.58 | threshold 2.91 | below
+RESULT (REHEARSAL, a permuted arrangement in place of the real one): no candidate
+G4 rehearsal reports no candidate -> PASS

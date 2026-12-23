@@ -1,0 +1,8 @@
+D26 REAL | 2026-12-22 17:23 | stars 451 | neighbour pairs 478 | sky-control pairs 458
+thresholds (99.5th percentile of 2000 stratified permutations): A as observed 3.34, B at emission 2.75, sky control 2.91
+
+ARRANGEMENT: REAL
+family A as observed  T -0.11 | threshold 3.34 | p within family 0.6407 | below
+family B at emission  T -0.97 | threshold 2.75 | p within family 0.7936 | below
+sky control (10 deg on the sky, more than 20 pc apart): T 2.00 | threshold 2.91 | below
+RESULT (REAL): no candidate

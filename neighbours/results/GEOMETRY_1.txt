@@ -1,0 +1,8 @@
+stars with a parallax (5 sigma), >= 8 yearly bins after the detector change: 451
+distance pc: median 23.2, quartiles [15.4 41.1] | within 25 pc: 254 | within 50 pc: 362
+yearly bins per star: median 11.0
+r0  3 pc: neighbour pairs   116, with >= 6 common years   112, of which |lag| <= 7 yr   106 | stars in at least one pair 138 | pairs closer than 0.1 pc (set aside) 3
+r0  5 pc: neighbour pairs   478, with >= 6 common years   457, of which |lag| <= 7 yr   299 | stars in at least one pair 258 | pairs closer than 0.1 pc (set aside) 3
+r0  8 pc: neighbour pairs  1753, with >= 6 common years  1688, of which |lag| <= 7 yr   758 | stars in at least one pair 332 | pairs closer than 0.1 pc (set aside) 3
+r0 10 pc: neighbour pairs  3207, with >= 6 common years  3088, of which |lag| <= 7 yr  1146 | stars in at least one pair 355 | pairs closer than 0.1 pc (set aside) 3
+control pairs (within 10 deg on the sky, more than 20 pc apart): 458

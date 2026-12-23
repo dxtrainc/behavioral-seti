@@ -1,0 +1,10 @@
+files 1700 unreadable 0 | name kinds {'HD': 1312, 'HIP': 267, 'GL': 47, 'HTR': 35, 'G': 8, 'T': 6, 'S': 5, 'TRES': 4, 'num': 3, 'WASP': 3, 'BD': 2, 'RXJ': 2}
+observations with a usable S: 69476 | before / after the 2004-08 detector change: 15476 53999
+first, last JD: 2450275.76117 2458100.17549 = years 1996.526382395619 2017.9484613004786
+obs per star: median 19.0 quartiles [ 7. 39.]
+stars with >= 5 seasons observed: 1141 | and span >= 10 yr: 880
+stars with >= 8 seasons observed: 860 | and span >= 10 yr: 805
+stars with >= 10 seasons observed: 681 | and span >= 10 yr: 673
+stars with >= 12 seasons observed: 525 | and span >= 10 yr: 525
+stars with >= 15 seasons observed: 279 | and span >= 10 yr: 279
+fractional scatter of S (stars with >=10 obs): median 0.078, quartiles [0.057 0.106]

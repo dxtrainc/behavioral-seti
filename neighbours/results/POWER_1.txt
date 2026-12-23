@@ -1,0 +1,12 @@
+D26 POWER | r0 5 pc | stars 451 | thresholds (99.5th pct of 2,000 stratified permutations): A as observed 3.34, B emission time 2.75, sky control 2.91 | permutation mean, sd: A 0.28 1.12, B -0.07 1.11
+further 2,000 permutations above threshold: A 0.0045, B 0.0075 (0.005 intended each)
+inject A (shared in step as observed), fraction of variance 0.05: family A above threshold   6%, family B   0% | median A 1.58, B 0.08
+inject A (shared in step as observed), fraction of variance 0.10: family A above threshold  40%, family B   0% | median A 3.16, B 0.78
+inject A (shared in step as observed), fraction of variance 0.20: family A above threshold  98%, family B   1% | median A 6.22, B 0.91
+inject A (shared in step as observed), fraction of variance 0.30: family A above threshold 100%, family B  25% | median A 9.70, B 1.59
+inject A (shared in step as observed), fraction of variance 0.50: family A above threshold 100%, family B  46% | median A 16.83, B 2.63
+inject B (shared in step at emission), fraction of variance 0.05: family A above threshold   0%, family B   5% | median A 0.37, B 0.87
+inject B (shared in step at emission), fraction of variance 0.10: family A above threshold   0%, family B  10% | median A 0.46, B 1.45
+inject B (shared in step at emission), fraction of variance 0.20: family A above threshold   5%, family B  78% | median A 0.57, B 3.53
+inject B (shared in step at emission), fraction of variance 0.30: family A above threshold   0%, family B 100% | median A 0.91, B 5.32
+inject B (shared in step at emission), fraction of variance 0.50: family A above threshold   6%, family B 100% | median A 1.06, B 10.00
