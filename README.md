@@ -22,6 +22,9 @@ modulation: arranged rotation periods (D18 on Gaia DR4, D19 on TESS) and grey br
 [palette/WRITEUP.md](palette/WRITEUP.md), [palette/WRITEUP_D20.md](palette/WRITEUP_D20.md) and
 [palette/README.md](palette/README.md).
 
+Four studies (D23 to D26) were drawn from a note on the solar magnetic field as a technosignature channel;
+three are null and one is shelved. Overview: [SOLAR_STUDIES.md](SOLAR_STUDIES.md).
+
 D23 (2026-12-22) tested the Sun's p-mode frequency shifts for a periodic component that surface activity does not
 explain, with GOLF and VIRGO; null: see [pmode_shifts/README.md](pmode_shifts/README.md).
 D24 (2026-12-22) searched the Wilcox daily mean magnetic field for a line of fixed period and phase outside the
